@@ -70,6 +70,10 @@ class RetrievalService:
             require_compatible(embedder, self.manifest["embedding"])
         self.embedder = embedder
         self._client = None
+        if ranker is None and config.data.get("ranking") == "lexical":
+            from .lexical import LexicalRanker
+
+            ranker = LexicalRanker(self.points, self.order, config)
         if ranker is None and embedder is not None:
             self._client = open_client(handle.directory)
             ranker = DenseRanker(self._client, COLLECTION, embedder, self.points, self.order, config)
@@ -93,10 +97,13 @@ class RetrievalService:
         if not report["ok"]:
             raise IntegrityError("refusing to serve an index that fails validation: " + str(report["failures"]))
         handle = IndexHandle.open(directory)
-        if embedder is None:
+        config = config or SearchConfig.load(DEFAULT_SEARCH_CONFIG)
+        if config.data.get("ranking", "semantic") not in ("semantic", "lexical"):
+            raise IntegrityError(f"unknown ranking {config.data.get('ranking')!r}")
+        if embedder is None and config.data.get("ranking", "semantic") == "semantic":
             recorded = {key: value for key, value in handle.manifest["embedding"].items() if key != "identity"}
             embedder = embedder_factory(EmbeddingConfig.from_dict(recorded), home)
-        return cls(handle, embedder, config or SearchConfig.load(DEFAULT_SEARCH_CONFIG))
+        return cls(handle, embedder, config)
 
     def close(self) -> None:
         if self._client is not None:

@@ -1,6 +1,6 @@
 # Retrieval evaluation protocol
 
-Protocol version `1.0.0`, frozen on 2026-11-29 before any retrieval or review measurement was made. A change to anything below after a measurement has been seen is a new protocol version, recorded at the end of this file with the reason, and results under different protocol versions are not pooled.
+Protocol version `1.1.0`. Version `1.0.0` was frozen on 2026-11-29 before any retrieval or review measurement was made; the change to `1.1.0` is recorded at the end, with when and why it was made. A change to anything below after a measurement has been seen is a new protocol version, recorded at the end of this file with the reason, and results under different protocol versions are not pooled.
 
 The design behind it is [ADR 0001](../../docs/adr/0001-guideline-retrieval.md); the plan it implements is [docs/plans/qdrant-guideline-retrieval.md](../../docs/plans/qdrant-guideline-retrieval.md).
 
@@ -114,4 +114,7 @@ Retrieval stays experimental and opt-in until these criteria are met. Changing a
 
 ## Changes to this protocol
 
-None yet.
+### 1.1.0, 2026-11-29, after the dev retrieval run and before any test-split measurement
+
+- **Chance-level recall is reported beside recall.** Most review-mode cases are scoped to one pass of eight or nine guidelines, so returning five scores well by chance. Each case now also records the expected recall of a uniformly random ranking of the same eligible set at the same limit. Metrics and the selection rule are otherwise unchanged.
+- **Secondary held-out measurements.** The frozen rule selected `lexical/sccg-record-windows/k5` on dev, where every configuration was near ceiling. So that the planned semantic configuration also has a held-out measurement, the single `--final` test run covers all four configurations at the selected limit (`semantic` and `lexical`, `sccg-sections` and `sccg-record-windows`, k = 5). Only the selected configuration is the result of section 3; the other three are reported as secondary, and the selection is not revisited on test results.

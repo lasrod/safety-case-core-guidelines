@@ -1,0 +1,16 @@
+{
+  "config_version": "1.0.0",
+  "ranking": "lexical",
+  "max_queries": 3,
+  "default_limit": 5,
+  "max_limit": 10,
+  "max_query_chars": 1000,
+  "max_ids_per_get": 12,
+  "initial_section_factor": 4,
+  "score_aggregation": "max_section_score",
+  "matched_sections_reported": 3,
+  "max_response_bytes": 40000,
+  "review_max_calls": 30,
+  "review_max_bytes": 400000,
+  "note": "The configuration selected by the dev retrieval run (evals/retrieval/results/README.md): BM25 over the index's own section texts, same limits and budgets as default.json. It needs no query embedder."
+}

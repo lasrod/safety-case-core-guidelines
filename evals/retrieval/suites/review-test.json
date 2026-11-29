@@ -1,0 +1,7 @@
+{
+  "suite_id": "review-test",
+  "kind": "review",
+  "split": "test",
+  "files": ["cases/review/test/*.json"],
+  "description": "Every test review case, per PROTOCOL.md section 4."
+}

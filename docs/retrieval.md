@@ -111,7 +111,22 @@ A Qdrant server with collection aliases is a possible later step; an alias alone
 
 ## Evaluation
 
-The protocol, frozen before any measurement, is [evals/retrieval/PROTOCOL.md](../evals/retrieval/PROTOCOL.md). Cases are under [evals/retrieval/cases/](../evals/retrieval/cases/) and are never ingested.
+The protocol, frozen before any measurement, is [evals/retrieval/PROTOCOL.md](../evals/retrieval/PROTOCOL.md). Cases are under [evals/retrieval/cases/](../evals/retrieval/cases/) and are never ingested. Results are in [evals/retrieval/results/](../evals/retrieval/results/README.md).
+
+### Retrieval only, without a reviewing model
+
+```bash
+uv run sccg-retrieval build --chunking sccg-sections --promote
+uv run sccg-retrieval build --chunking sccg-record-windows
+uv run sccg-retrieval list                                     # note both index ids
+uv run sccg-retrieval eval-retrieval --suite retrieval-dev --index <sections-id> --index <record-windows-id>
+uv run sccg-retrieval eval-retrieval --suite retrieval-test --final --limits 5 --index <sections-id> --index <record-windows-id>
+uv run sccg-retrieval eval-summary <home>/runs/<run_id>.json --misses-for semantic/sccg-sections/k5
+```
+
+`eval-retrieval` runs every case through the same service the MCP tools use, for semantic and BM25 ranking, each chunking policy, and each limit, and writes a run record (per [schemas/retrieval_eval_run.schema.json](../schemas/retrieval_eval_run.schema.json)) and a summary to `<home>/runs/`. The test split is refused without `--final`.
+
+Measured on 2026-11-29, on unadjudicated cases: on 45 dev cases every configuration was far above chance and BM25 reached the ceiling, so the frozen rule selected `lexical/sccg-record-windows/k5`; on 26 held-out cases, recall at 5 was 0.885 for that configuration and 0.846 for `semantic/sccg-sections/k5`, against 0.515 by chance. Every returned record arrived intact. On these cases embeddings have not shown that they add value over BM25; the cases are too few, too easy, and too unadjudicated to say more. To serve the selected configuration, pass `--search-config lexical` to `serve`, `search`, or `get`; it needs no query embedder.
 
 ## Troubleshooting
 

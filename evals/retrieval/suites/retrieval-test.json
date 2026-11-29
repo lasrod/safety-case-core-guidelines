@@ -1,0 +1,7 @@
+{
+  "suite_id": "retrieval-test",
+  "kind": "retrieval",
+  "split": "test",
+  "files": ["cases/retrieval/test.jsonl"],
+  "description": "Every test retrieval case. Scored without a reviewing model, per PROTOCOL.md section 3."
+}

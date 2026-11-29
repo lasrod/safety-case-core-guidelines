@@ -250,6 +250,54 @@ def _cmd_profile(args: argparse.Namespace) -> int:
     return 0
 
 
+EVALS_DIR = Path(__file__).resolve().parents[4] / "evals" / "retrieval"
+
+
+def _suite_path(name_or_path: str) -> Path:
+    path = Path(name_or_path)
+    return path if path.is_file() else EVALS_DIR / "suites" / f"{name_or_path}.json"
+
+
+def _write_run(home: Path, run: dict[str, Any], summary: str | None) -> dict[str, str]:
+    runs = home / "runs"
+    runs.mkdir(parents=True, exist_ok=True)
+    record = runs / f"{run['run_id']}.json"
+    record.write_text(json.dumps(run, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    written = {"run_record": str(record)}
+    if summary is not None:
+        path = runs / f"{run['run_id']}.md"
+        path.write_text(summary, encoding="utf-8")
+        written["summary"] = str(path)
+    return written
+
+
+def _cmd_eval_retrieval(args: argparse.Namespace) -> int:
+    from .evaluation.cases import load_suite
+    from .evaluation.retrieval_eval import run_retrieval_eval, summary_markdown
+
+    home = _home(args)
+    suite = load_suite(_suite_path(args.suite), final=args.final)
+    run = run_retrieval_eval(suite, home, args.index or ["current"], arms=tuple(args.arms.split(",")),
+                             limits=tuple(int(k) for k in args.limits.split(",")))
+    written = _write_run(home, run, summary_markdown(run))
+    _print({"status": run["status"], "run_id": run["run_id"], **written,
+            "selection": run["aggregate"]["selection"],
+            "macro_recall": {name: agg["macro_recall"] for name, agg in run["aggregate"]["by_configuration"].items()}})
+    return 0
+
+
+def _cmd_eval_summary(args: argparse.Namespace) -> int:
+    from .evaluation.retrieval_eval import reaggregate, summary_markdown
+
+    path = Path(args.run)
+    run = reaggregate(json.loads(path.read_text(encoding="utf-8")))
+    path.write_text(json.dumps(run, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary = path.with_suffix(".md")
+    summary.write_text(summary_markdown(run, args.misses_for), encoding="utf-8")
+    _print({"status": "ok", "run_record": str(path), "summary": str(summary)})
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sccg-retrieval", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -321,6 +369,19 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_argument("--profile")
     sub.add_argument("--pass", dest="pass_id")
     sub.set_defaults(handler=_cmd_get)
+
+    sub = with_home(commands.add_parser("eval-retrieval", help="Retrieval-only evaluation, no reviewing model"))
+    sub.add_argument("--suite", default="retrieval-dev", help="Suite name under evals/retrieval/suites, or a path")
+    sub.add_argument("--index", action="append", help="Index to evaluate (repeat, one per chunking policy)")
+    sub.add_argument("--arms", default="semantic,lexical")
+    sub.add_argument("--limits", default="3,5,8")
+    sub.add_argument("--final", action="store_true", help="Allow the reserved test split (frozen comparison only)")
+    sub.set_defaults(handler=_cmd_eval_retrieval)
+
+    sub = commands.add_parser("eval-summary", help="Recompute a saved retrieval run's aggregates and summary")
+    sub.add_argument("run", help="Path to a run record written by eval-retrieval")
+    sub.add_argument("--misses-for", help="Configuration whose misses to list")
+    sub.set_defaults(handler=_cmd_eval_summary)
 
     sub = with_service(commands.add_parser("profile", help="Resolve a review profile through an index"))
     sub.add_argument("--profile")
