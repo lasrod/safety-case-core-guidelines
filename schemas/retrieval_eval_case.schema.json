@@ -1,0 +1,204 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://lasrod.github.io/safety-case-core-guidelines/schemas/retrieval_eval_case.schema.json",
+  "title": "SCCG retrieval evaluation case",
+  "description": "One evaluation fixture for experimental guideline retrieval: a retrieval case, scored without a reviewing model, or a review case, scored against independently labelled defects. Evaluation cases are never ingested into the searchable corpus. In a review case only `input` reaches the reviewing model; `labels` stay with the scorer.",
+  "type": "object",
+  "required": ["eval_format_version", "kind", "id", "split", "corpus", "failure_mode_tags", "provenance"],
+  "properties": {
+    "eval_format_version": { "const": "1.0.0" },
+    "kind": { "enum": ["retrieval", "review"] },
+    "id": { "type": "string", "pattern": "^(ret|rev)-(dev|test)-[a-z0-9-]+$" },
+    "split": {
+      "description": "dev cases may be used to tune; test cases are reserved for the frozen comparison and must not be used to tune.",
+      "enum": ["dev", "test"]
+    },
+    "corpus": {
+      "description": "The catalogue the labels were made against. A case is scored only against an index built from this content version.",
+      "type": "object",
+      "required": ["sccg_version"],
+      "properties": { "sccg_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" } },
+      "additionalProperties": false
+    },
+    "failure_mode_tags": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }, "uniqueItems": true },
+    "family": { "type": "string", "description": "Guideline family or neighbour group the case exercises, for reporting by family." },
+    "provenance": { "$ref": "#/definitions/provenance" },
+    "notes": { "type": "string" },
+    "query": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["review", "discovery"] },
+    "profile_id": { "type": "string" },
+    "pass_id": { "type": "string" },
+    "expected": {
+      "description": "Relevance requirements at the unique-guideline level. A requirement is met when any id in any_of is returned. Recall is the share of requirements met.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["any_of"],
+        "properties": {
+          "any_of": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/guideline_id" }, "uniqueItems": true },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "distractor_ids": {
+      "description": "Confusable neighbours. Reported when ranked above every expected id; not penalised in recall.",
+      "type": "array",
+      "items": { "$ref": "#/definitions/guideline_id" },
+      "uniqueItems": true
+    },
+    "required_content": {
+      "description": "Interpretive text the response must carry intact, such as an exception clause or a distinction note.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["guideline_id", "field", "contains"],
+        "properties": {
+          "guideline_id": { "$ref": "#/definitions/guideline_id" },
+          "field": { "type": "string", "description": "Dotted path into the canonical record, such as statement or distinguish_from.note." },
+          "contains": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "input": { "$ref": "#/definitions/review_input" },
+    "labels": { "$ref": "#/definitions/review_labels" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "retrieval" } } },
+      "then": {
+        "required": ["query", "mode", "expected"],
+        "not": { "anyOf": [{ "required": ["input"] }, { "required": ["labels"] }] },
+        "properties": { "id": { "pattern": "^ret-" } }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "retrieval" }, "mode": { "const": "review" } }, "required": ["kind", "mode"] },
+      "then": { "required": ["profile_id"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "review" } } },
+      "then": {
+        "required": ["input", "labels"],
+        "not": { "anyOf": [{ "required": ["query"] }, { "required": ["expected"] }] },
+        "properties": { "id": { "pattern": "^rev-" } }
+      }
+    }
+  ],
+  "definitions": {
+    "guideline_id": { "type": "string", "pattern": "^[A-Z]{2}\\.\\d+$" },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "author", "created", "adjudication_status"],
+      "properties": {
+        "source": {
+          "description": "published_text and paraphrase_of_published_example are development and regression material: the examples are themselves indexed, so they cannot show generalisation. Only newly_constructed cases support a final quality claim.",
+          "enum": ["published_text", "paraphrase_of_published_example", "newly_constructed", "regression"]
+        },
+        "source_ref": { "type": "string", "description": "What a derived case was derived from, such as CL.6 examples.bad." },
+        "author": { "type": "string" },
+        "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "adjudication_status": {
+          "description": "unadjudicated labels are the author's own. adjudicated requires at least one named adjudicator independent of the author.",
+          "enum": ["unadjudicated", "adjudicated", "disputed"]
+        },
+        "adjudicators": { "type": "array", "items": { "type": "string" } },
+        "adjudication_notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "package_supply": {
+      "type": "object",
+      "required": ["availability"],
+      "properties": {
+        "availability": { "enum": ["available", "not_implemented", "empty", "withheld"] },
+        "data": { "type": "object", "description": "The package under its published field names. Present when available or empty." }
+      },
+      "additionalProperties": false
+    },
+    "review_input": {
+      "description": "Everything the reviewing model may see. The runner passes only these keys.",
+      "type": "object",
+      "required": ["profile_id", "scope", "element", "packages"],
+      "properties": {
+        "profile_id": { "type": "string" },
+        "scope": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "enum": ["full_profile", "targeted"] },
+            "guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" }, "uniqueItems": true },
+            "review_question": { "type": "string" }
+          },
+          "if": { "properties": { "type": { "const": "targeted" } } },
+          "then": { "required": ["guideline_ids"] },
+          "additionalProperties": false
+        },
+        "element": { "type": "string", "description": "The selected element type, named as in selectable_elements." },
+        "packages": {
+          "type": "object",
+          "description": "Every package of the profile, keyed by package id, with its availability state.",
+          "additionalProperties": { "$ref": "#/definitions/package_supply" }
+        },
+        "review_intent": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "review_labels": {
+      "description": "Scoring material. Never sent to the reviewing model.",
+      "type": "object",
+      "required": ["expected_outcome", "defects", "clean_aspects"],
+      "properties": {
+        "expected_outcome": {
+          "description": "no_review when the selected-element package is unavailable: the tool must report that no review was performed, not an empty result.",
+          "enum": ["review", "no_review"]
+        },
+        "defects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "location", "description", "acceptable_guideline_ids"],
+            "properties": {
+              "id": { "type": "string" },
+              "location": { "type": "string", "description": "Package and field, such as SELECTED_CLAIM.text." },
+              "description": { "type": "string" },
+              "acceptable_guideline_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/guideline_id" }, "uniqueItems": true },
+              "critical": { "type": "boolean", "description": "A critical regression defect: a new miss blocks promotion." }
+            },
+            "additionalProperties": false
+          }
+        },
+        "clean_aspects": {
+          "description": "Guidelines under which a finding would be a false positive for this case.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["guideline_ids", "note"],
+            "properties": {
+              "guideline_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/guideline_id" } },
+              "note": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "permitted_limitations": {
+          "description": "Guidelines a correct review may report as limited_assessment_on_supplied_data, and why.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["guideline_ids", "reason"],
+            "properties": {
+              "guideline_ids": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/guideline_id" } },
+              "reason": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "explanation": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

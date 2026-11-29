@@ -1,0 +1,330 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://lasrod.github.io/safety-case-core-guidelines/schemas/retrieval_response.schema.json",
+  "title": "SCCG retrieval tool response",
+  "description": "The response of one experimental SCCG retrieval tool call: sccg_get_review_profile, sccg_search_guidelines, or sccg_get_guidelines. Every response names the index, content and contract versions it was served from. Guideline records are the canonical rows of dist/sccg.rules.jsonl, returned whole; a record that does not fit the response budget is listed as omitted, never cut. Scores are ranking signals, not probabilities of applicability or correctness.",
+  "type": "object",
+  "required": ["retrieval_contract_version", "tool", "status", "provenance"],
+  "properties": {
+    "retrieval_contract_version": { "const": "0.1.0" },
+    "tool": { "enum": ["sccg_get_review_profile", "sccg_search_guidelines", "sccg_get_guidelines"] },
+    "status": { "enum": ["ok", "error"] },
+    "provenance": { "$ref": "#/definitions/provenance" },
+    "error": { "$ref": "#/definitions/error" },
+    "retrieval_status": {
+      "description": "Retrieval execution state. failed and budget_exhausted come with status error; an empty result is a successful call that found nothing eligible, which is not the same as a failure.",
+      "enum": ["succeeded", "empty_result", "failed", "budget_exhausted"]
+    },
+    "review_budget": { "$ref": "#/definitions/review_budget" },
+    "mode": { "enum": ["review", "discovery"] },
+    "scope": { "$ref": "#/definitions/scope" },
+    "queries": { "type": "array", "items": { "$ref": "#/definitions/query_result" } },
+    "guidelines": { "type": "array", "items": { "$ref": "#/definitions/delivered_guideline" } },
+    "budget": { "$ref": "#/definitions/response_budget" },
+    "detail": { "enum": ["full", "core"] },
+    "results": { "type": "array", "items": { "$ref": "#/definitions/lookup_result" } },
+    "notices": { "type": "array", "items": { "type": "string" } },
+    "profile": { "$ref": "#/definitions/profile" },
+    "resolved_from": {
+      "type": "object",
+      "properties": {
+        "profile_id": { "type": "string" },
+        "element": { "type": "string" },
+        "element_role": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "expected_guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } },
+    "passes": { "type": "array", "items": { "$ref": "#/definitions/pass" } },
+    "review_pass_instruction": { "type": "string" },
+    "review_pass_merge": { "type": "string" },
+    "availability_states": { "type": "array", "items": { "type": "object" } },
+    "when_unavailable": { "type": "string" },
+    "retired_guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } },
+    "guideline_bodies_included": { "const": false }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "error" } } },
+      "then": { "required": ["error"] },
+      "else": { "not": { "required": ["error"] } }
+    },
+    {
+      "if": { "properties": { "status": { "const": "ok" }, "tool": { "const": "sccg_search_guidelines" } } },
+      "then": { "required": ["mode", "scope", "retrieval_status", "queries", "guidelines", "budget", "notices"] }
+    },
+    {
+      "if": { "properties": { "status": { "const": "ok" }, "tool": { "const": "sccg_get_guidelines" } } },
+      "then": { "required": ["detail", "retrieval_status", "results", "budget"] }
+    },
+    {
+      "if": { "properties": { "status": { "const": "ok" }, "tool": { "const": "sccg_get_review_profile" } } },
+      "then": {
+        "required": [
+          "profile",
+          "resolved_from",
+          "expected_guideline_ids",
+          "passes",
+          "review_pass_instruction",
+          "review_pass_merge",
+          "availability_states",
+          "when_unavailable",
+          "retired_guideline_ids",
+          "guideline_bodies_included"
+        ]
+      }
+    }
+  ],
+  "definitions": {
+    "guideline_id": { "type": "string", "pattern": "^[A-Z]{2}\\.\\d+$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "provenance": {
+      "description": "Immutable identity of what served the call. A review pins index_id at its start and passes it on every call.",
+      "type": "object",
+      "required": ["index_id", "sccg_version", "schema_version", "catalog_id", "retrieval_contract_version"],
+      "properties": {
+        "index_id": { "type": "string", "pattern": "^sccg-\\d+\\.\\d+\\.\\d+-[0-9a-f]{16}$" },
+        "sccg_version": { "type": "string" },
+        "schema_version": { "type": "string" },
+        "catalog_id": { "$ref": "#/definitions/sha256" },
+        "build_fingerprint": { "$ref": "#/definitions/sha256" },
+        "embedding_identity": { "$ref": "#/definitions/sha256" },
+        "chunking_policy": { "type": "string" },
+        "retrieval_contract_version": { "const": "0.1.0" }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_request",
+            "index_mismatch",
+            "version_mismatch",
+            "unknown_profile",
+            "unknown_pass",
+            "unknown_element",
+            "ambiguous_profile_request",
+            "retrieval_failed",
+            "review_budget_exhausted"
+          ]
+        },
+        "message": { "type": "string" },
+        "details": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "review_budget": {
+      "description": "Review-wide tool budget, tracked per review_id across calls.",
+      "type": "object",
+      "required": ["review_id", "calls_used", "max_calls", "bytes_used", "max_bytes", "status"],
+      "properties": {
+        "review_id": { "type": "string" },
+        "calls_used": { "type": "integer", "minimum": 0 },
+        "max_calls": { "type": "integer", "minimum": 1 },
+        "bytes_used": { "type": "integer", "minimum": 0 },
+        "max_bytes": { "type": "integer", "minimum": 1 },
+        "status": { "enum": ["within_budget", "exhausted"] }
+      },
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": ["object", "null"],
+      "required": ["mode", "eligible_guideline_ids"],
+      "properties": {
+        "mode": { "enum": ["review", "discovery"] },
+        "profile_id": { "type": ["string", "null"] },
+        "pass_id": { "type": ["string", "null"] },
+        "eligible_guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } }
+      },
+      "additionalProperties": false
+    },
+    "matched_section": {
+      "type": "object",
+      "required": ["section_id", "chunk_index", "score"],
+      "properties": {
+        "section_id": { "type": "string" },
+        "chunk_index": { "type": "integer", "minimum": 0 },
+        "score": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "query_result": {
+      "type": "object",
+      "required": [
+        "query_index",
+        "query",
+        "status",
+        "requested_limit",
+        "returned_count",
+        "fewer_than_requested",
+        "eligible_guideline_count",
+        "results"
+      ],
+      "properties": {
+        "query_index": { "type": "integer", "minimum": 0 },
+        "query": { "type": "string" },
+        "status": { "enum": ["succeeded", "empty_result"] },
+        "requested_limit": { "type": "integer", "minimum": 1 },
+        "returned_count": { "type": "integer", "minimum": 0 },
+        "fewer_than_requested": { "type": "boolean" },
+        "eligible_guideline_count": { "type": "integer", "minimum": 0 },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rank", "guideline_id", "score", "score_kind", "matched_sections"],
+            "properties": {
+              "rank": { "type": "integer", "minimum": 1 },
+              "guideline_id": { "$ref": "#/definitions/guideline_id" },
+              "score": { "type": "number" },
+              "score_kind": { "type": "string" },
+              "matched_sections": { "type": "array", "items": { "$ref": "#/definitions/matched_section" } }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "guideline_scope": {
+      "description": "Whether a finding may be reported under this guideline in the requested scope. interpretation_only marks a neighbour fetched to read a distinction note: it may inform the judgment but does not authorise a finding under its id.",
+      "type": "object",
+      "required": ["in_scope", "eligible_for_findings", "role"],
+      "properties": {
+        "in_scope": { "type": "boolean" },
+        "eligible_for_findings": { "type": "boolean" },
+        "role": { "enum": ["assessable", "interpretation_only", "discovery"] },
+        "pass_id": { "type": ["string", "null"] },
+        "owning_pass_id": { "type": ["string", "null"], "description": "The pass of the same profile that carries this guideline, when it is outside the requested pass." }
+      },
+      "additionalProperties": false
+    },
+    "neighbour": {
+      "type": "object",
+      "required": ["id", "in_scope", "role"],
+      "properties": {
+        "id": { "$ref": "#/definitions/guideline_id" },
+        "in_scope": { "type": "boolean" },
+        "role": { "enum": ["assessable", "interpretation_only", "discovery"] },
+        "owning_pass_id": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "delivered_guideline": {
+      "type": "object",
+      "required": ["id", "delivery", "record", "record_sha256", "citation_url", "scope", "neighbours"],
+      "properties": {
+        "id": { "$ref": "#/definitions/guideline_id" },
+        "delivery": {
+          "description": "full is the whole canonical record. core is the exact assessment-core projection published in dist/retrieval_manifest.json, never a generated summary.",
+          "enum": ["full", "core"]
+        },
+        "record": { "type": "object", "required": ["id", "title", "statement"] },
+        "record_sha256": { "$ref": "#/definitions/sha256", "description": "Hash of the full canonical record, whatever the delivery." },
+        "core_sha256": { "$ref": "#/definitions/sha256" },
+        "citation_url": { "type": "string", "format": "uri" },
+        "scope": { "$ref": "#/definitions/guideline_scope" },
+        "neighbours": { "type": "array", "items": { "$ref": "#/definitions/neighbour" } }
+      },
+      "additionalProperties": false
+    },
+    "response_budget": {
+      "type": "object",
+      "required": ["status", "max_response_bytes", "returned_record_bytes", "omitted_ids"],
+      "properties": {
+        "status": { "enum": ["within_budget", "records_omitted"] },
+        "max_response_bytes": { "type": "integer", "minimum": 1 },
+        "returned_record_bytes": { "type": "integer", "minimum": 0 },
+        "omitted_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } },
+        "continuation": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "lookup_result": {
+      "type": "object",
+      "required": ["requested_id", "outcome"],
+      "properties": {
+        "requested_id": { "type": "string" },
+        "outcome": { "enum": ["found", "retired", "unknown", "omitted_by_budget"] },
+        "guideline": { "$ref": "#/definitions/delivered_guideline" },
+        "retirement": {
+          "type": "object",
+          "required": ["id", "title", "retired_in", "note", "replaced_by"],
+          "properties": {
+            "id": { "$ref": "#/definitions/guideline_id" },
+            "title": { "type": "string" },
+            "retired_in": { "type": "string" },
+            "note": { "type": "string" },
+            "replaced_by": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "short_rule", "scope"],
+                "properties": {
+                  "id": { "$ref": "#/definitions/guideline_id" },
+                  "title": { "type": "string" },
+                  "short_rule": { "type": "string" },
+                  "scope": { "$ref": "#/definitions/guideline_scope" }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "message": { "type": "string" }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        { "if": { "properties": { "outcome": { "const": "found" } } }, "then": { "required": ["guideline"] } },
+        { "if": { "properties": { "outcome": { "const": "retired" } } }, "then": { "required": ["retirement"] } },
+        { "if": { "properties": { "outcome": { "enum": ["unknown", "omitted_by_budget"] } } }, "then": { "required": ["message"] } }
+      ]
+    },
+    "pass": {
+      "type": "object",
+      "required": ["id", "display_name", "question", "guideline_ids", "instruction"],
+      "properties": {
+        "id": { "type": "string" },
+        "display_name": { "type": "string" },
+        "question": { "type": "string" },
+        "guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } },
+        "instruction": { "type": "string", "description": "review_pass_instruction with {question} replaced by this pass's question, to send verbatim." }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "id",
+        "display_name",
+        "description",
+        "applies_to",
+        "element_role",
+        "selected_element_package",
+        "required_data",
+        "optional_data",
+        "data_rationale",
+        "when_absent"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "display_name": { "type": "string" },
+        "description": { "type": "string" },
+        "applies_to": { "type": "array", "items": { "type": "string" } },
+        "element_role": { "type": "string" },
+        "selected_element_package": { "type": "string" },
+        "required_data": { "type": "array", "items": { "type": "string" } },
+        "optional_data": { "type": "array", "items": { "type": "string" } },
+        "data_rationale": { "type": "object" },
+        "when_absent": { "type": "array" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

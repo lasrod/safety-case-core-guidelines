@@ -653,6 +653,145 @@ def _validate_generated(model: dict[str, Any]) -> list[str]:
     return errors
 
 
+EVAL_CASES = CONTENT.parent / "evals" / "retrieval" / "cases"
+
+
+def _eval_case_documents() -> tuple[list[tuple[str, Any]], list[str]]:
+    """Every evaluation case, with a label naming its file and line."""
+    documents: list[tuple[str, Any]] = []
+    errors: list[str] = []
+    if not EVAL_CASES.exists():
+        return documents, errors
+    for path in sorted(EVAL_CASES.rglob("*")):
+        if path.suffix not in (".json", ".jsonl") or not path.is_file():
+            continue
+        relative = path.relative_to(CONTENT.parent).as_posix()
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".json":
+            entries = [(relative, text)]
+        else:
+            entries = [
+                (f"{relative} line {number}", line)
+                for number, line in enumerate(text.splitlines(), start=1)
+                if line.strip()
+            ]
+        for label, raw in entries:
+            try:
+                documents.append((label, json.loads(raw)))
+            except json.JSONDecodeError as error:
+                errors.append(f"[evals] {label}: JSON parse error: {error.msg}")
+    return documents, errors
+
+
+def _validate_eval_cases(model: dict[str, Any]) -> list[str]:
+    """Evaluation fixtures must match their schema and name real ids.
+
+    They are never ingested into the retrieval corpus, but a fixture naming a
+    profile, pass, or guideline that does not exist would score a retriever
+    against a question it cannot answer.
+    """
+    documents, errors = _eval_case_documents()
+    if not documents:
+        return errors
+    schema = load_json(SCHEMAS / "retrieval_eval_case.schema.json")
+    validator = Draft7Validator(schema)
+    guideline_ids = {guideline["id"] for guideline in model["guidelines"]}
+    profiles = {profile["id"]: profile for profile in model["review_profiles"]}
+    seen: dict[str, str] = {}
+    for label, case in documents:
+        schema_errors = sorted(validator.iter_errors(case), key=lambda item: list(item.absolute_path))
+        for error in schema_errors:
+            location = "/".join(str(part) for part in error.absolute_path) or "<root>"
+            errors.append(f"[evals] {label} {location}: {error.message}")
+        if schema_errors or not isinstance(case, dict):
+            continue
+        case_id = case["id"]
+        if case_id in seen:
+            errors.append(f"[evals] {label}: case id {case_id!r} is also used in {seen[case_id]}")
+        seen[case_id] = label
+        path_parts = label.split(" ", 1)[0].split("/")
+        if case["split"] not in path_parts and f"{case['split']}.jsonl" not in path_parts:
+            errors.append(f"[evals] {label}: split {case['split']!r} does not match the file location")
+        if f"-{case['split']}-" not in case_id:
+            errors.append(f"[evals] {label}: id {case_id!r} does not carry split {case['split']!r}")
+        if case["split"] == "test" and case["provenance"]["source"] != "newly_constructed":
+            errors.append(f"[evals] {label}: test cases must be newly_constructed, so they can support a final claim")
+        if case["provenance"]["adjudication_status"] == "adjudicated" and not case["provenance"].get("adjudicators"):
+            errors.append(f"[evals] {label}: adjudicated case names no adjudicator")
+        named: list[str] = []
+        profile_id = case.get("profile_id") or case.get("input", {}).get("profile_id")
+        profile = profiles.get(profile_id) if profile_id else None
+        if profile_id and profile is None:
+            errors.append(f"[evals] {label}: profile {profile_id!r} is not defined")
+            continue
+        if case["kind"] == "retrieval":
+            named = [gid for requirement in case["expected"] for gid in requirement["any_of"]]
+            named += case.get("distractor_ids", []) + [entry["guideline_id"] for entry in case.get("required_content", [])]
+            eligible = set(guideline_ids)
+            if case["mode"] == "discovery" and (profile_id or case.get("pass_id")):
+                errors.append(f"[evals] {label}: a discovery case names no profile or pass")
+            if profile is not None:
+                eligible = set(profile["guideline_ids"])
+                pass_id = case.get("pass_id")
+                if pass_id:
+                    passes = {entry["id"]: entry for entry in profile.get("review_passes", [])}
+                    if pass_id not in passes:
+                        errors.append(f"[evals] {label}: pass {pass_id!r} is not a pass of {profile_id}")
+                        continue
+                    eligible = set(passes[pass_id]["guideline_ids"])
+            for requirement in case["expected"]:
+                if not set(requirement["any_of"]) & eligible:
+                    errors.append(
+                        f"[evals] {label}: expected {requirement['any_of']!r} has no id in the case's scope, "
+                        "so retrieval cannot meet it"
+                    )
+        else:
+            labels = case["labels"]
+            named = [gid for defect in labels["defects"] for gid in defect["acceptable_guideline_ids"]]
+            named += [gid for entry in labels["clean_aspects"] for gid in entry["guideline_ids"]]
+            named += [gid for entry in labels.get("permitted_limitations", []) for gid in entry["guideline_ids"]]
+            expected_packages = set(profile["required_data"] + profile["optional_data"])
+            supplied = set(case["input"]["packages"])
+            if supplied != expected_packages:
+                errors.append(
+                    f"[evals] {label}: packages must be exactly the profile's required and optional data; "
+                    f"missing {sorted(expected_packages - supplied)!r}, extra {sorted(supplied - expected_packages)!r}"
+                )
+            if case["input"]["element"] not in profile["applies_to"]:
+                errors.append(f"[evals] {label}: element {case['input']['element']!r} is not reviewed by {profile_id}")
+            package_by_id = {package["id"]: package for package in model["data_packages"]}
+            for package_id, supply in case["input"]["packages"].items():
+                package = package_by_id.get(package_id)
+                if package is None:
+                    continue
+                fields = set(package["required_fields"] + package["optional_fields"])
+                data = supply.get("data")
+                if supply["availability"] in ("available", "empty") and data is None:
+                    errors.append(f"[evals] {label}: {package_id} is {supply['availability']} but carries no data")
+                if supply["availability"] in ("not_implemented", "withheld") and data is not None:
+                    errors.append(f"[evals] {label}: {package_id} is {supply['availability']} and must carry no data")
+                if data is not None:
+                    for field in sorted(set(data) - fields):
+                        errors.append(f"[evals] {label}: {package_id} field {field!r} is not a published field")
+                    if supply["availability"] == "available":
+                        for field in package["required_fields"]:
+                            if field not in data:
+                                errors.append(f"[evals] {label}: available {package_id} lacks required field {field!r}")
+            in_profile = set(profile["guideline_ids"])
+            scope = case["input"]["scope"]
+            if scope["type"] == "targeted" and not set(scope["guideline_ids"]) <= in_profile:
+                errors.append(f"[evals] {label}: targeted scope names guidelines outside {profile_id}")
+            for defect in labels["defects"]:
+                if not set(defect["acceptable_guideline_ids"]) <= in_profile:
+                    errors.append(
+                        f"[evals] {label}: defect {defect['id']} names guidelines outside {profile_id}"
+                    )
+        for guideline_id in named:
+            if guideline_id not in guideline_ids:
+                errors.append(f"[evals] {label}: guideline {guideline_id!r} is not an active guideline")
+    return errors
+
+
 def main() -> int:
     errors = _validate_schemas()
     if errors:
@@ -666,6 +805,7 @@ def main() -> int:
     errors.extend(_validate_cross_references(model))
     errors.extend(_validate_tool_contract(model))
     errors.extend(_validate_generated(model))
+    errors.extend(_validate_eval_cases(model))
 
     if errors:
         sys.stderr.write("Validation FAILED:\n")

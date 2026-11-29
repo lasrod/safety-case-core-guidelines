@@ -12,6 +12,13 @@ Schemas are stored in [schemas/](../schemas/) and validate authored content plus
 - [schemas/authoring_guidance.schema.json](../schemas/authoring_guidance.schema.json) validates [content/tool_support/authoring_guidance.yaml](../content/tool_support/authoring_guidance.yaml).
 - [schemas/ai_rule_export.schema.json](../schemas/ai_rule_export.schema.json) validates individual rows emitted to [dist/ai_rule_export.jsonl](../dist/ai_rule_export.jsonl).
 
+Experimental retrieval ([ADR 0001](adr/0001-guideline-retrieval.md)) adds schemas for its runtime contract. They pin their own versions (`retrieval_contract_version`, `eval_format_version`) rather than `schema_version`, because they describe the optional retrieval package, not a file in [dist/](../dist/):
+
+- [schemas/retrieval_response.schema.json](../schemas/retrieval_response.schema.json) validates the response of each retrieval tool call.
+- [schemas/review_coverage.schema.json](../schemas/review_coverage.schema.json) validates the coverage record of a retrieval-based review: scope, execution, per-guideline judgment, delivery, and retrieval state.
+- [schemas/retrieval_eval_case.schema.json](../schemas/retrieval_eval_case.schema.json) validates evaluation cases under [evals/retrieval/cases/](../evals/retrieval/cases/), which `scripts/validate.py` checks.
+- [schemas/retrieval_eval_run.schema.json](../schemas/retrieval_eval_run.schema.json) validates the record of an evaluation run.
+
 JSON Schema validates local structure. [scripts/validate.py](../scripts/validate.py) performs cross-file checks that schemas cannot express reliably, including duplicate IDs, guideline category consistency, reference integrity, review profile references, pre-check references, legacy field rejection, and generated-output freshness.
 
 It also enforces the contract rules a consuming tool relies on: one profile per selectable element, one selected-element package per profile matching its element role, guideline `applicable_elements` drawn only from the published element vocabulary, one selected-element package per pre-check, `when_absent` entries confined to their profile's required data and guidelines, `review_passes` that list every guideline of their profile exactly once, `distinguish_from` entries that name another active guideline, retired ids that are never reused and are replaced by active guidelines, a meaning for every data package field, a review pass instruction whose only placeholder is `{question}`, a `dist/sccg.full.json` that carries every per-concern file's content unchanged, an authoring guidance set covering every category, and `expected` marker lists that match their own guideline's good example.

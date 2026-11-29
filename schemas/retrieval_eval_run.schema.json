@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://lasrod.github.io/safety-case-core-guidelines/schemas/retrieval_eval_run.schema.json",
+  "title": "SCCG retrieval evaluation run",
+  "description": "The record of one evaluation run: what was run, against which index and configuration, on which cases, and what was measured. A blocked run records why it could not run instead of results; a run never carries measurements it did not make.",
+  "type": "object",
+  "required": ["eval_format_version", "run_id", "kind", "status", "started_at", "suite", "configuration", "environment"],
+  "properties": {
+    "eval_format_version": { "const": "1.0.0" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["retrieval", "review"] },
+    "status": {
+      "description": "blocked: a precondition such as credentials, a spending authorisation, or adjudicated cases was missing, and nothing was measured.",
+      "enum": ["completed", "incomplete", "blocked"]
+    },
+    "blocked_reasons": { "type": "array", "items": { "type": "string" } },
+    "started_at": { "type": "string" },
+    "finished_at": { "type": "string" },
+    "suite": {
+      "type": "object",
+      "required": ["id", "split", "case_ids", "cases_sha256"],
+      "properties": {
+        "id": { "type": "string" },
+        "split": { "enum": ["dev", "test"] },
+        "case_ids": { "type": "array", "items": { "type": "string" } },
+        "cases_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "adjudicated_case_count": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "configuration": {
+      "type": "object",
+      "required": ["arms"],
+      "properties": {
+        "index_id": { "type": ["string", "null"] },
+        "build_fingerprint": { "type": ["string", "null"] },
+        "embedding_identity": { "type": ["string", "null"] },
+        "search_config": { "type": "object" },
+        "arms": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "model": { "type": "object", "description": "Reviewing model, resolved version, and sampling settings, held fixed across arms." },
+        "pricing": { "type": "object", "description": "Pinned price table used for cost, with its source and date." },
+        "budgets": { "type": "object" },
+        "repetitions": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["python", "platform"],
+      "properties": {
+        "python": { "type": "string" },
+        "platform": { "type": "string" },
+        "packages": { "type": "object", "additionalProperties": { "type": "string" } },
+        "source_commit": { "type": ["string", "null"] }
+      }
+    },
+    "results": {
+      "description": "Per-case, per-arm, per-repetition measurements. Failed and fallback runs are included.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["case_id", "arm"],
+        "properties": {
+          "case_id": { "type": "string" },
+          "arm": { "type": "string" },
+          "repetition": { "type": "integer", "minimum": 0 },
+          "diagnostic": { "type": "boolean", "description": "A diagnostic rerun with relevant full records supplied. Never counted as an ordinary result." }
+        }
+      }
+    },
+    "aggregate": { "type": "object" },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "blocked" } } }, "then": { "required": ["blocked_reasons"] } },
+    { "if": { "properties": { "status": { "enum": ["completed", "incomplete"] } } }, "then": { "required": ["results", "aggregate", "finished_at"] } }
+  ]
+}

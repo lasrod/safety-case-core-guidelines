@@ -1,0 +1,181 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://lasrod.github.io/safety-case-core-guidelines/schemas/review_coverage.schema.json",
+  "title": "SCCG review coverage record",
+  "description": "What one experimental retrieval-based review covered, kept separate from what it found. Delivery of a guideline is not assessment of it: a guideline counts as assessed only when it is in the requested scope, its canonical core or full record was delivered under the pinned index, and the reviewer returned a judgment for it. A full-profile review is completed only when every expected guideline is assessed and every pass completed or recovered. The record exposes omissions; whether the judgments are right is established by labelled evaluation, not by this record.",
+  "type": "object",
+  "required": [
+    "retrieval_contract_version",
+    "review_id",
+    "provenance",
+    "requested_scope",
+    "execution",
+    "execution_reasons",
+    "expected_guideline_ids",
+    "assessed_guideline_ids",
+    "unassessed_guideline_ids",
+    "guidelines",
+    "passes",
+    "retrieval",
+    "context_limitations",
+    "findings",
+    "discarded_findings",
+    "invariant_violations"
+  ],
+  "properties": {
+    "retrieval_contract_version": { "const": "0.1.0" },
+    "review_id": { "type": "string", "minLength": 1 },
+    "provenance": {
+      "description": "The pinned index every call of the review used; the same shape as a tool response's provenance.",
+      "type": "object",
+      "required": ["index_id", "sccg_version", "schema_version", "catalog_id", "retrieval_contract_version"],
+      "properties": {
+        "index_id": { "type": "string", "pattern": "^sccg-\\d+\\.\\d+\\.\\d+-[0-9a-f]{16}$" },
+        "sccg_version": { "type": "string" },
+        "schema_version": { "type": "string" },
+        "catalog_id": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "build_fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "embedding_identity": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "chunking_policy": { "type": "string" },
+        "retrieval_contract_version": { "const": "0.1.0" }
+      },
+      "additionalProperties": false
+    },
+    "requested_scope": {
+      "description": "Declared before execution. A full-profile request that leaves expected guidelines unassessed is incomplete; it is never relabelled targeted afterwards.",
+      "type": "object",
+      "required": ["type", "profile_id", "guideline_ids"],
+      "properties": {
+        "type": { "enum": ["full_profile", "targeted"] },
+        "profile_id": { "type": "string" },
+        "pass_ids": { "type": "array", "items": { "type": "string" } },
+        "guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "description": "not_performed: the selected-element package was unavailable, so there was nothing to review; this is not a clean result. incomplete: a pass failed without recovery, a required assessment is unresolved, or the review budget ran out.",
+      "enum": ["completed", "incomplete", "not_performed"]
+    },
+    "execution_reasons": { "type": "array", "items": { "type": "string" } },
+    "expected_guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } },
+    "assessed_guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } },
+    "unassessed_guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } },
+    "guidelines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "pass_id", "judgment", "delivery", "finding_count"],
+        "properties": {
+          "id": { "$ref": "#/definitions/guideline_id" },
+          "pass_id": { "type": ["string", "null"] },
+          "judgment": {
+            "enum": ["finding", "no_finding_on_supplied_data", "limited_assessment_on_supplied_data", "not_assessed"]
+          },
+          "delivery": { "enum": ["full", "core", "not_delivered"] },
+          "finding_count": { "type": "integer", "minimum": 0 },
+          "limitation": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "passes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "attempts"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "enum": ["completed", "recovered", "failed", "not_run"] },
+          "attempts": { "type": "integer", "minimum": 0 },
+          "recovery": { "enum": ["retry", "fallback", null] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "required": ["calls", "statuses"],
+      "properties": {
+        "calls": { "type": "integer", "minimum": 0 },
+        "statuses": {
+          "type": "object",
+          "required": ["succeeded", "empty_result", "failed", "budget_exhausted"],
+          "properties": {
+            "succeeded": { "type": "integer", "minimum": 0 },
+            "empty_result": { "type": "integer", "minimum": 0 },
+            "failed": { "type": "integer", "minimum": 0 },
+            "budget_exhausted": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "completion_calls": { "type": "integer", "minimum": 0, "description": "Calls made by the coverage-completion step, counted in cost." },
+        "fallback_used": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "context_limitations": {
+      "description": "Packages that were not available, in their published availability state. Not fetched yet is a retrieval state and never appears here as empty or withheld.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["package_id", "availability"],
+        "properties": {
+          "package_id": { "type": "string" },
+          "availability": { "enum": ["not_implemented", "empty", "withheld"] },
+          "required": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "description": "Candidate review judgments under the existing source and attribution requirements.",
+      "type": "array",
+      "items": { "$ref": "#/definitions/finding" }
+    },
+    "discarded_findings": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "#/definitions/finding" },
+          {
+            "type": "object",
+            "required": ["discard_reason"],
+            "properties": {
+              "discard_reason": { "enum": ["outside_pass", "outside_scope", "interpretation_only", "not_delivered", "unknown_or_retired_id"] }
+            }
+          }
+        ]
+      }
+    },
+    "invariant_violations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "type": "string" },
+          "guideline_id": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "guideline_id": { "type": "string", "pattern": "^[A-Z]{2}\\.\\d+$" },
+    "finding": {
+      "type": "object",
+      "required": ["guideline_id", "pass_id", "location", "explanation"],
+      "properties": {
+        "guideline_id": { "type": "string" },
+        "pass_id": { "type": ["string", "null"] },
+        "location": { "type": "string" },
+        "explanation": { "type": "string" },
+        "repair": { "type": "string" },
+        "discard_reason": { "type": "string" }
+      }
+    }
+  }
+}
