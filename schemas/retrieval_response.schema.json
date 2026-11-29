@@ -41,7 +41,17 @@
     "availability_states": { "type": "array", "items": { "type": "object" } },
     "when_unavailable": { "type": "string" },
     "retired_guideline_ids": { "type": "array", "items": { "$ref": "#/definitions/guideline_id" } },
-    "guideline_bodies_included": { "const": false }
+    "guideline_bodies_included": { "const": false },
+    "timing": {
+      "description": "Wall-clock milliseconds spent embedding queries and looking up sections, measured separately.",
+      "type": "object",
+      "required": ["embed_ms", "lookup_ms"],
+      "properties": {
+        "embed_ms": { "type": "number", "minimum": 0 },
+        "lookup_ms": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
   },
   "additionalProperties": false,
   "allOf": [

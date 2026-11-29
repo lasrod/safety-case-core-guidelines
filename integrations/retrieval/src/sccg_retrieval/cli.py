@@ -186,6 +186,70 @@ def _cmd_list(args: argparse.Namespace) -> int:
     return 0
 
 
+def _service(args: argparse.Namespace):
+    from .search import SearchConfig
+    from .service import DEFAULT_SEARCH_CONFIG, RetrievalService
+
+    config_path = Path(args.search_config) if args.search_config else DEFAULT_SEARCH_CONFIG
+    if not config_path.is_file():
+        config_path = CONFIG_DIR / "search" / f"{args.search_config}.json"
+    return RetrievalService.open(_home(args), args.index, config=SearchConfig.load(config_path),
+                                 deep_validation=getattr(args, "deep_validation", False))
+
+
+def _cmd_serve(args: argparse.Namespace) -> int:
+    from .mcp_server import serve
+
+    service = _service(args)
+    sys.stderr.write(f"sccg-retrieval: serving {service.index_id} over stdio (read-only)\n")
+    serve(service)
+    return 0
+
+
+def _cmd_search(args: argparse.Namespace) -> int:
+    service = _service(args)
+    try:
+        request = {"index_id": service.index_id, "queries": args.queries, "limit": args.limit}
+        if args.profile:
+            request["profile_id"] = args.profile
+        if args.pass_id:
+            request["pass_id"] = args.pass_id
+        response = service.search_guidelines(request)
+        if args.ids_only and response["status"] == "ok":
+            response = {"index_id": service.index_id, "queries": [
+                {"query": q["query"], "results": [(r["guideline_id"], r["score"]) for r in q["results"]]}
+                for q in response["queries"]], "budget": response["budget"]}
+        _print(response)
+    finally:
+        service.close()
+    return 0
+
+
+def _cmd_get(args: argparse.Namespace) -> int:
+    service = _service(args)
+    try:
+        request = {"index_id": service.index_id, "ids": args.ids, "detail": "core" if args.core else "full"}
+        if args.profile:
+            request["profile_id"] = args.profile
+        if args.pass_id:
+            request["pass_id"] = args.pass_id
+        _print(service.get_guidelines(request))
+    finally:
+        service.close()
+    return 0
+
+
+def _cmd_profile(args: argparse.Namespace) -> int:
+    service = _service(args)
+    try:
+        request = {key: value for key, value in (("profile_id", args.profile), ("element", args.element),
+                                                  ("element_role", args.element_role)) if value}
+        _print(service.get_review_profile(request))
+    finally:
+        service.close()
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sccg-retrieval", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -232,6 +296,37 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = with_home(commands.add_parser("list", help="List installed indexes"))
     sub.set_defaults(handler=_cmd_list)
+
+    def with_service(sub: argparse.ArgumentParser) -> argparse.ArgumentParser:
+        with_home(sub)
+        sub.add_argument("--index", default="current", help="'current', an index_id, or an index directory")
+        sub.add_argument("--search-config", help="Search config name or path (default: configs/search/default.json)")
+        return sub
+
+    sub = with_service(commands.add_parser("serve", help="Serve the read-only MCP tools over stdio"))
+    sub.add_argument("--deep-validation", action="store_true", help="Also validate Qdrant storage at start-up")
+    sub.set_defaults(handler=_cmd_serve)
+
+    sub = with_service(commands.add_parser("search", help="Search an index (the same code path as the MCP tool)"))
+    sub.add_argument("queries", nargs="+")
+    sub.add_argument("--profile")
+    sub.add_argument("--pass", dest="pass_id")
+    sub.add_argument("--limit", type=int, default=5)
+    sub.add_argument("--ids-only", action="store_true", help="Print ranked ids and scores only")
+    sub.set_defaults(handler=_cmd_search)
+
+    sub = with_service(commands.add_parser("get", help="Exact lookup through an index"))
+    sub.add_argument("ids", nargs="+")
+    sub.add_argument("--core", action="store_true")
+    sub.add_argument("--profile")
+    sub.add_argument("--pass", dest="pass_id")
+    sub.set_defaults(handler=_cmd_get)
+
+    sub = with_service(commands.add_parser("profile", help="Resolve a review profile through an index"))
+    sub.add_argument("--profile")
+    sub.add_argument("--element")
+    sub.add_argument("--element-role")
+    sub.set_defaults(handler=_cmd_profile)
 
     catalog = commands.add_parser("catalog", help="Verify and query the canonical catalogue, without an index")
     catalog_commands = catalog.add_subparsers(dest="catalog_command", required=True)

@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "sccg-retrieval": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/path/to/safety-case-core-guidelines/integrations/retrieval",
+        "run",
+        "--extra",
+        "mcp",
+        "sccg-retrieval",
+        "serve"
+      ],
+      "env": {
+        "SCCG_RETRIEVAL_HOME": "/path/to/sccg-retrieval-home"
+      }
+    }
+  }
+}
