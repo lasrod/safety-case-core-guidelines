@@ -16,6 +16,9 @@ dependencies = [
 mcp = [
     "mcp>=2.3,<3",
 ]
+eval = [
+    "anthropic>=1.0",
+]
 
 [project.scripts]
 sccg-retrieval = "sccg_retrieval.cli:main"

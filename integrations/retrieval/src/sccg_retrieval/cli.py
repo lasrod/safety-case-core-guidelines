@@ -286,6 +286,42 @@ def _cmd_eval_retrieval(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_eval_review(args: argparse.Namespace) -> int:
+    from .evaluation.cases import load_suite
+    from .evaluation.providers import AnthropicProvider, ProviderUnavailable, ScriptedProvider
+    from .evaluation.review_eval import (blocked_run, load_pricing, load_settings, preconditions,
+                                         run_review_eval, summary_markdown)
+
+    home = _home(args)
+    suite = load_suite(_suite_path(args.suite), final=args.final)
+    settings = load_settings(Path(args.experiment_config) if args.experiment_config else None)
+    arms = args.arms.split(",")
+    provider, provider_error = None, None
+    if args.provider == "anthropic":
+        try:
+            provider = AnthropicProvider(settings)
+        except ProviderUnavailable as error:
+            provider_error = str(error)
+    else:
+        provider = ScriptedProvider()
+    reasons = preconditions(suite, args.provider, provider_error, args.max_spend_usd, args.allow_unadjudicated)
+    if reasons:
+        run = blocked_run(suite, arms, reasons, settings)
+        written = _write_run(home, run, summary_markdown(run))
+        _print({"status": "blocked", "run_id": run["run_id"], "blocked_reasons": reasons, **written})
+        return 4
+    service = _service(args)
+    try:
+        run = run_review_eval(suite, service, provider, settings, load_pricing(), arms,
+                              args.repetitions or 1, args.max_spend_usd)
+    finally:
+        service.close()
+    written = _write_run(home, run, summary_markdown(run))
+    _print({"status": run["status"], "run_id": run["run_id"], "conclusion": run["aggregate"]["conclusion"],
+            **written})
+    return 0
+
+
 def _cmd_eval_summary(args: argparse.Namespace) -> int:
     from .evaluation.retrieval_eval import reaggregate, summary_markdown
 
@@ -377,6 +413,19 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_argument("--limits", default="3,5,8")
     sub.add_argument("--final", action="store_true", help="Allow the reserved test split (frozen comparison only)")
     sub.set_defaults(handler=_cmd_eval_retrieval)
+
+    sub = with_service(commands.add_parser("eval-review", help="The controlled review experiment, arms A, B, C"))
+    sub.add_argument("--suite", default="review-dev")
+    sub.add_argument("--arms", default="A,B,C")
+    sub.add_argument("--provider", default="anthropic", choices=["anthropic", "scripted"],
+                     help="'scripted' is an offline plumbing check, never a measurement")
+    sub.add_argument("--max-spend-usd", type=float, help="Authorised spend cap; required for a paid run")
+    sub.add_argument("--repetitions", type=int)
+    sub.add_argument("--experiment-config", help="Default: configs/review/experiment.json")
+    sub.add_argument("--final", action="store_true", help="Allow the reserved test split")
+    sub.add_argument("--allow-unadjudicated", action="store_true",
+                     help="Run the test split without adjudicated cases; the conclusion stays inconclusive")
+    sub.set_defaults(handler=_cmd_eval_review)
 
     sub = commands.add_parser("eval-summary", help="Recompute a saved retrieval run's aggregates and summary")
     sub.add_argument("run", help="Path to a run record written by eval-retrieval")

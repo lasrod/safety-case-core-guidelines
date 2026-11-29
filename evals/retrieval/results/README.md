@@ -54,3 +54,14 @@ Misses of the selected configuration: a non-falsifiable claim phrased in domain 
 ### Candidate configuration
 
 The documented candidate for the review experiment is the selected configuration, `lexical/sccg-record-windows/k5`: index `sccg-0.10.0-14c560a97d614c04` served with [configs/search/lexical.json](../../../integrations/retrieval/configs/search/lexical.json). `semantic/sccg-sections/k5`, the plan's subject, stays available as a secondary arm through [configs/search/default.json](../../../integrations/retrieval/configs/search/default.json); the two differ only in ranking and chunking, behind the same tools. Neither is promoted, and nothing here is a reason to drop Qdrant or embeddings: the cases are few, unadjudicated, and near ceiling.
+
+## 2026-11-29: review experiment, blocked
+
+Not run. `sccg-retrieval eval-review --suite review-dev` recorded run `review-dev-20261129T010443Z-d2c24f` as blocked, with these reasons:
+
+- no usable provider: no Anthropic credential (`ANTHROPIC_API_KEY` unset, no `ant` login profile);
+- no spending budget has been authorised (`--max-spend-usd` not given).
+
+The final comparison is additionally blocked by the protocol's evidence rule: it needs at least 30 adjudicated newly constructed test cases with at least 60 labelled defects, and every case here is unadjudicated (11 test review cases exist). No review quality, cost, latency, coverage, or fallback figure has been measured for any arm, and none is reported. The 25% cost and 20% time figures in the protocol are planning targets, not results.
+
+What unblocks it, in order: an independent adjudicator reviews the review cases' labels and records themselves in each case's provenance; enough new adjudicated test cases are written to reach the protocol's minimum; a spend cap is approved; and the pilot is run on `review-dev` with `--repetitions 2`, followed, without changing the configuration, by the frozen run on `review-test --final --repetitions 3`.

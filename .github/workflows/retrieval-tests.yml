@@ -1,0 +1,70 @@
+name: Retrieval tests
+
+# Deterministic tests of the optional retrieval package: contracts, lookup,
+# retirement, scope filters, budgets, coverage, no-truncation, bundle loading
+# without re-embedding, and the MCP server. One pinned real-model test checks
+# the embedding and tokenizer integration; the model is fetched and verified
+# explicitly, and SCCG_REQUIRE_REAL_MODEL turns a missing model into a failure.
+# No paid API is called.
+
+on:
+  pull_request:
+    paths:
+      - "integrations/retrieval/**"
+      - "dist/**"
+      - "schemas/**"
+      - "evals/retrieval/**"
+      - ".github/workflows/retrieval-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "integrations/retrieval/**"
+      - "dist/**"
+      - "schemas/**"
+      - "evals/retrieval/**"
+      - ".github/workflows/retrieval-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  retrieval-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/retrieval
+    env:
+      SCCG_MODEL_CACHE: ${{ github.workspace }}/.model-cache
+      SCCG_REQUIRE_REAL_MODEL: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install the locked environment
+        run: uv sync --locked --all-extras
+
+      - name: Restore the verified model cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.model-cache
+          key: model-Qdrant-all-MiniLM-L6-v2-onnx-d13954661f83248295ba75c1ed411eef3b7b936e
+
+      - name: Fetch and verify the pinned model
+        run: uv run sccg-retrieval fetch-model
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Smoke test, build from source then load the bundle elsewhere
+        run: |
+          set -euo pipefail
+          uv run sccg-retrieval build --home "$RUNNER_TEMP/build" --promote
+          uv run sccg-retrieval validate --home "$RUNNER_TEMP/build" --with-embedder > /dev/null
+          uv run sccg-retrieval export --home "$RUNNER_TEMP/build" --out "$RUNNER_TEMP/bundles"
+          uv run sccg-retrieval load "$RUNNER_TEMP"/bundles/*.sccg-bundle.tar.gz --home "$RUNNER_TEMP/loaded" --promote
+          uv run sccg-retrieval search --home "$RUNNER_TEMP/loaded" --profile claim_review --pass reasoning \
+            --ids-only "Safety conclusion based on the absence of reported incidents"

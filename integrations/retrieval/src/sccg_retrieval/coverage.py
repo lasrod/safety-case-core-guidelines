@@ -62,6 +62,9 @@ class ReviewLedger:
         self.pass_ids = [entry["id"] for entry in catalog.passes(profile_id)]
         if scope_type == "targeted":
             self.pass_ids = [pid for pid in self.pass_ids if any(self.pass_of[g] == pid for g in expected)]
+        if not self.pass_ids:
+            # A profile without passes is reviewed in one request, recorded as the pass "single".
+            self.pass_ids = ["single"]
         self.delivery: dict[str, str] = {}
         self.passes: dict[str, dict[str, Any]] = {}
         self.judgments: dict[str, dict[str, Any]] = {}

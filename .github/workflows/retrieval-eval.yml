@@ -1,0 +1,88 @@
+name: Retrieval review evaluation
+
+# Paid model evaluation of experimental retrieval (evals/retrieval/PROTOCOL.md).
+# Manual only: it never runs on a push or a pull request. It needs the
+# ANTHROPIC_API_KEY secret and an explicit spend cap; without either the run
+# is recorded as blocked and nothing is spent.
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Suite: review-dev (pilot) or review-test (frozen comparison)"
+        required: true
+        default: review-dev
+      arms:
+        description: "Arms to run"
+        required: true
+        default: "A,B,C"
+      max_spend_usd:
+        description: "Authorised spend cap in US dollars for this run"
+        required: true
+      repetitions:
+        description: "Repetitions per case and arm (pilot 2, final 3)"
+        required: true
+        default: "2"
+      search_config:
+        description: "Search configuration: lexical (selected) or default (semantic)"
+        required: true
+        default: lexical
+      final:
+        description: "Allow the reserved test split"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retrieval-eval
+  cancel-in-progress: false
+
+jobs:
+  review-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: integrations/retrieval
+    env:
+      SCCG_RETRIEVAL_HOME: ${{ runner.temp }}/sccg-home
+      SCCG_MODEL_CACHE: ${{ github.workspace }}/.model-cache
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - run: uv sync --locked --all-extras
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.model-cache
+          key: model-Qdrant-all-MiniLM-L6-v2-onnx-d13954661f83248295ba75c1ed411eef3b7b936e
+
+      - name: Build the candidate index
+        run: |
+          uv run sccg-retrieval fetch-model
+          chunking=sccg-record-windows
+          if [ "${{ inputs.search_config }}" = "default" ]; then chunking=sccg-sections; fi
+          uv run sccg-retrieval build --chunking "$chunking" --promote
+
+      - name: Run the review evaluation
+        run: |
+          final_flag=""
+          if [ "${{ inputs.final }}" = "true" ]; then final_flag="--final"; fi
+          uv run sccg-retrieval eval-review --suite "${{ inputs.suite }}" --arms "${{ inputs.arms }}" \
+            --search-config "${{ inputs.search_config }}" --repetitions "${{ inputs.repetitions }}" \
+            --max-spend-usd "${{ inputs.max_spend_usd }}" $final_flag
+
+      - name: Keep the run records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-eval-runs
+          path: ${{ runner.temp }}/sccg-home/runs/

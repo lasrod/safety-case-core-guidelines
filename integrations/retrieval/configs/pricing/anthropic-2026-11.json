@@ -1,0 +1,14 @@
+{
+  "pricing_version": "2026-11-03",
+  "currency": "USD",
+  "source": "Anthropic first-party list prices as cached in the Claude API reference on 2026-11-03. Verify against the live pricing page before a final run and record the date used.",
+  "models": {
+    "claude-opus-5-5": {
+      "input_per_mtok": 4.0,
+      "output_per_mtok": 20.0,
+      "cache_read_per_mtok": 0.20,
+      "cache_write_per_mtok": 5.0
+    }
+  },
+  "note": "cache_write_per_mtok is 1.25 x input, the 5-minute cache write multiplier. Thinking tokens are billed as output tokens and are included in output_tokens."
+}

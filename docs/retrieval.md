@@ -128,6 +128,29 @@ uv run sccg-retrieval eval-summary <home>/runs/<run_id>.json --misses-for semant
 
 Measured on 2026-11-29, on unadjudicated cases: on 45 dev cases every configuration was far above chance and BM25 reached the ceiling, so the frozen rule selected `lexical/sccg-record-windows/k5`; on 26 held-out cases, recall at 5 was 0.885 for that configuration and 0.846 for `semantic/sccg-sections/k5`, against 0.515 by chance. Every returned record arrived intact. On these cases embeddings have not shown that they add value over BM25; the cases are too few, too easy, and too unadjudicated to say more. To serve the selected configuration, pass `--search-config lexical` to `serve`, `search`, or `get`; it needs no query embedder.
 
+### Review experiment, arms A, B, and C
+
+```bash
+uv sync --locked --all-extras
+uv run sccg-retrieval eval-review --suite review-dev --provider scripted          # offline plumbing check, never a result
+uv run sccg-retrieval eval-review --suite review-dev --search-config lexical \
+    --repetitions 2 --max-spend-usd <approved amount>                              # pilot, needs ANTHROPIC_API_KEY
+uv run sccg-retrieval eval-review --suite review-test --final --search-config lexical \
+    --repetitions 3 --max-spend-usd <approved amount>                              # frozen comparison
+```
+
+Or trigger [.github/workflows/retrieval-eval.yml](../.github/workflows/retrieval-eval.yml) by hand with a spend cap; it never runs on a push or pull request.
+
+The runner ([evaluation/review_runner.py](../integrations/retrieval/src/sccg_retrieval/evaluation/review_runner.py)) keeps the published passes, one system prompt, one `submit_review` output contract, and [configs/review/experiment.json](../integrations/retrieval/configs/review/experiment.json) (`claude-opus-5-5`, adaptive thinking, effort `high` set explicitly, no server-side refusal fallback so no request is served by another model) in every arm:
+
+- **A** sends `review_pass_instruction` and every record of the pass in full.
+- **B** sends the same instruction and case with no guideline text, and the three tools, executed through the same service as the MCP server. Its coverage is reported as it is; a full-profile request left partly unassessed is `incomplete`.
+- **C** is B followed, per pass, by the assessment cores of every guideline still unjudged, fetched with `sccg_get_guidelines` and counted as completion calls.
+
+Only a case's allowlisted `input` is sent; labels stay with [evaluation/scoring.py](../integrations/retrieval/src/sccg_retrieval/evaluation/scoring.py). A pass that ends without `submit_review` gets one reminder, then one retry, and is `failed` after that. Every request records the provider's own usage (input, output including thinking, cache reads and writes), latency, and cost from the pinned table in [configs/pricing/](../integrations/retrieval/configs/pricing/); tool calls record their own retrieval time and bytes. Before each request the runner checks that a worst-case estimate stays within `--max-spend-usd`, and stops with the remaining reviews `incomplete` if it would not. The conclusion (`proceed`, `revise`, `inconclusive`) follows the frozen rules in the protocol and is `inconclusive` whenever there are fewer than 30 adjudicated held-out cases.
+
+**Status on 2026-11-29: blocked, nothing measured.** No Anthropic credential was available, no spending budget had been authorised, and no case has been independently adjudicated. `eval-review` with the Anthropic provider writes a `blocked` run record naming those reasons. The runner, completion step, accounting, spend cap, failure handling, scoring, and the label boundary are verified offline with a scripted stand-in provider, whose runs say they are not a measurement.
+
 ## Troubleshooting
 
 | Symptom | Cause and fix |

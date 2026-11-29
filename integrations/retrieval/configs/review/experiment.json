@@ -1,0 +1,15 @@
+{
+  "config_version": "1.0.0",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "thinking": {"type": "adaptive"},
+  "max_tokens": 16000,
+  "fallbacks": null,
+  "prompt_cache": "on",
+  "max_model_requests_per_pass": 10,
+  "pass_retries": 1,
+  "profile": "claim_review",
+  "repetitions": {"pilot": 2, "final": 3},
+  "note": "Frozen before the pilot by evals/retrieval/PROTOCOL.md section 4: the same model, effort, thinking, output contract, and pass split in every arm. Effort is set explicitly because claude-opus-5-5 defaults to medium. Server-side refusal fallbacks are off, so no request is silently served by another model; a refusal is a failed attempt. prompt_cache 'on' places a cache breakpoint on the stable prefix; 'off' sends none, for the no-cache condition."
+}
