@@ -1,0 +1,205 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-dev-cl6-intentional-high-level",
+  "split": "dev",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "CL.6",
+  "failure_mode_tags": [
+    "corrected_pair",
+    "exception_clause",
+    "clean_case"
+  ],
+  "provenance": {
+    "source": "paraphrase_of_published_example",
+    "source_ref": "CL.6 statement and examples.good",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "claim_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Goal",
+    "packages": {
+      "SELECTED_CLAIM": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-TW-4",
+          "element_type": "GSN Goal",
+          "text": "Identified Tarrowmere lift controller hazards are mitigated and the mitigations are validated.",
+          "undeveloped": false
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-TW-1",
+          "element_type": "GSN Goal",
+          "text": "The Tarrowmere lift controller is acceptably safe for passenger service in the defined installation."
+        }
+      },
+      "CHILDREN": {
+        "availability": "available",
+        "data": {
+          "child_elements": [
+            {
+              "element_id": "G-TW-5",
+              "element_type": "GSN Goal",
+              "text": "Tarrowmere lift controller hazards are identified in hazard log HL-TW rev 7."
+            },
+            {
+              "element_id": "G-TW-6",
+              "element_type": "GSN Goal",
+              "text": "A mitigation is implemented for each hazard in HL-TW rev 7."
+            },
+            {
+              "element_id": "G-TW-7",
+              "element_type": "GSN Goal",
+              "text": "Each implemented mitigation is shown effective by test."
+            }
+          ],
+          "relationship_types": [
+            "supported by",
+            "supported by",
+            "supported by"
+          ]
+        }
+      },
+      "STRATEGY": {
+        "availability": "available",
+        "data": {
+          "element_id": "S-TW-2",
+          "element_type": "GSN Strategy",
+          "text": "Argument by assurance step: hazard identification, mitigation implementation, and mitigation validation, each argued separately.",
+          "strategy_context": [
+            {
+              "element_id": "J-TW-3",
+              "element_type": "GSN Justification",
+              "text": "The parent-facing claim is intentionally kept at summary level; the three steps are decomposed below because each needs different evidence."
+            }
+          ]
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "context_elements": [
+            {
+              "element_id": "C-TW-2",
+              "element_type": "GSN Context",
+              "text": "Hazards are those recorded in hazard log HL-TW rev 7."
+            }
+          ],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      "INHERITED_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "ancestor_context": [
+            {
+              "element_id": "C-TW-1",
+              "element_type": "GSN Context",
+              "text": "Installation: four-stop passenger lift, rated load 1000 kg, building BL-22."
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "available",
+        "data": {
+          "path_elements": [
+            {
+              "element_id": "S-TW-2",
+              "element_type": "GSN Strategy",
+              "text": "Argument by assurance step: hazard identification, mitigation implementation, and mitigation validation, each argued separately."
+            },
+            {
+              "element_id": "G-TW-5",
+              "element_type": "GSN Goal",
+              "text": "Tarrowmere lift controller hazards are identified in hazard log HL-TW rev 7."
+            },
+            {
+              "element_id": "G-TW-6",
+              "element_type": "GSN Goal",
+              "text": "A mitigation is implemented for each hazard in HL-TW rev 7."
+            },
+            {
+              "element_id": "G-TW-7",
+              "element_type": "GSN Goal",
+              "text": "Each implemented mitigation is shown effective by test."
+            }
+          ],
+          "evidence_items": [
+            {
+              "element_id": "Sn-TW-10",
+              "element_type": "GSN Solution",
+              "text": "Hazard identification workshop record HIW-TW-2, section 3."
+            },
+            {
+              "element_id": "Sn-TW-11",
+              "element_type": "GSN Solution",
+              "text": "Mitigation trace matrix MTM-TW rev 4, table 2."
+            },
+            {
+              "element_id": "Sn-TW-12",
+              "element_type": "GSN Solution",
+              "text": "System test report STR-TW-3 rev 2, tests T-41 to T-58."
+            }
+          ]
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "not_implemented"
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "not_implemented"
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "empty",
+        "data": {}
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "CL.6"
+        ],
+        "note": "The claim names several steps but is intentionally kept at a higher level, and the decomposition into the three steps is explicit in the strategy and its justification: the CL.6 exception applies."
+      },
+      {
+        "guideline_ids": [
+          "CL.2",
+          "CL.3"
+        ],
+        "note": "One main claim, short, with structure carried by the strategy."
+      },
+      {
+        "guideline_ids": [
+          "EV.1"
+        ],
+        "note": "Each child has an explicit evidence path."
+      }
+    ],
+    "explanation": "Clean twin of rev-dev-cl6-chained-leaf, exercising the CL.6 exception clause."
+  },
+  "notes": "Fully clean against all 33 claim_review guidelines is the author's judgment; adjudication should confirm."
+}

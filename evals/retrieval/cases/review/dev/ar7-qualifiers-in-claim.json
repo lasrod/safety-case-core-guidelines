@@ -1,0 +1,144 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-dev-ar7-qualifiers-in-claim",
+  "split": "dev",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "AR.6/AR.7/SU.2",
+  "failure_mode_tags": [
+    "neighbour_confusion"
+  ],
+  "provenance": {
+    "source": "newly_constructed",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "claim_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Goal",
+    "packages": {
+      "SELECTED_CLAIM": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-MV-3",
+          "element_type": "GSN Goal",
+          "text": "Merrivale tram door obstruction detection is acceptable for doors in passenger service, for obstructions at least 30 mm wide, when the door controller firmware is DC-4.2 or later."
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-MV-1",
+          "element_type": "GSN Goal",
+          "text": "Merrivale tram passenger doors are acceptably safe in service."
+        }
+      },
+      "CHILDREN": {
+        "availability": "available",
+        "data": {
+          "child_elements": [
+            {
+              "element_id": "G-MV-7",
+              "element_type": "GSN Goal",
+              "text": "Obstruction detection reverses the door within 0.5 s of contact with a 30 mm test body."
+            }
+          ]
+        }
+      },
+      "STRATEGY": {
+        "availability": "empty",
+        "data": {
+          "element_id": "",
+          "element_type": "",
+          "text": ""
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "empty",
+        "data": {
+          "context_elements": [],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      "INHERITED_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "ancestor_context": [
+            {
+              "element_id": "C-MV-1",
+              "element_type": "GSN Context",
+              "text": "Merrivale fleet: 24 low-floor trams, four double doors per side."
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "available",
+        "data": {
+          "path_elements": [
+            {
+              "element_id": "G-MV-7",
+              "element_type": "GSN Goal",
+              "text": "Obstruction detection reverses the door within 0.5 s of contact with a 30 mm test body."
+            }
+          ],
+          "evidence_items": [
+            {
+              "element_id": "Sn-MV-2",
+              "element_type": "GSN Solution",
+              "text": "Door type test report DTR-MV-5, section 6.3."
+            }
+          ]
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "not_implemented"
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "not_implemented"
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "not_implemented"
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [
+      {
+        "id": "d1",
+        "location": "SELECTED_CLAIM.text",
+        "description": "Scope (doors in passenger service), an operating qualifier (obstruction width), and a dependency (firmware version) are written into the claim text instead of context or an assumption.",
+        "acceptable_guideline_ids": [
+          "AR.7",
+          "CL.3"
+        ]
+      }
+    ],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "AR.6"
+        ],
+        "note": "The context needed is present, only misplaced; it is not missing from the branch."
+      }
+    ],
+    "explanation": "AR.7 versus AR.6: the information exists, carried in the claim. CL.3 is accepted as an alternative attribution."
+  },
+  "notes": "Judgment call: AR.7 and CL.3 both describe scope packed into claim text; AR.7 is the closer fit."
+}

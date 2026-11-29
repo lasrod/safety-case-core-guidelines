@@ -1,0 +1,170 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-test-lf7-unanswered-bench-exceedances",
+  "split": "test",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "LF.5/LF.7",
+  "failure_mode_tags": [
+    "low_lexical_overlap",
+    "terminology_mismatch",
+    "neighbour_confusion"
+  ],
+  "provenance": {
+    "source": "newly_constructed",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "claim_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Goal",
+    "packages": {
+      "SELECTED_CLAIM": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-WD-5",
+          "element_type": "GSN Goal",
+          "text": "The Wendling surgical arm haptic cutoff de-energises the arm within 20 ms of a force excursion above 15 N."
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-WD-2",
+          "element_type": "GSN Goal",
+          "text": "Wendling surgical arm force-limiting is acceptably safe."
+        }
+      },
+      "CHILDREN": {
+        "availability": "available",
+        "data": {
+          "child_elements": [
+            {
+              "element_id": "Sn-WD-7",
+              "element_type": "GSN Solution",
+              "text": "Bench test report BTR-WD-9 rev 1, section 4, trials 1 to 400."
+            }
+          ]
+        }
+      },
+      "STRATEGY": {
+        "availability": "empty",
+        "data": {
+          "element_id": "",
+          "element_type": "",
+          "text": ""
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "context_elements": [
+            {
+              "element_id": "C-WD-3",
+              "element_type": "GSN Context",
+              "text": "Force excursion measured at the instrument flange load cell."
+            }
+          ],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      "INHERITED_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "ancestor_context": [
+            {
+              "element_id": "C-WD-1",
+              "element_type": "GSN Context",
+              "text": "Wendling WS-3 robotic surgical system, laparoscopic use."
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "available",
+        "data": {
+          "path_elements": [
+            {
+              "element_id": "G-WD-5",
+              "element_type": "GSN Goal",
+              "text": "The Wendling surgical arm haptic cutoff de-energises the arm within 20 ms of a force excursion above 15 N."
+            }
+          ],
+          "evidence_items": [
+            {
+              "element_id": "Sn-WD-7",
+              "element_type": "GSN Solution",
+              "text": "Bench test report BTR-WD-9 rev 1, section 4, trials 1 to 400."
+            }
+          ]
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "available",
+        "data": {
+          "element_id": "Sn-WD-7",
+          "element_type": "GSN Solution",
+          "text": "Bench test report BTR-WD-9 rev 1, section 4, trials 1 to 400.",
+          "version": "rev 1",
+          "status": "approved",
+          "cited_section": "Section 4"
+        }
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "available",
+        "data": {
+          "acceptance_criteria": "Cutoff within 20 ms in every trial.",
+          "coverage": "400 trials, three instrument types.",
+          "limitations": "In 3 of 400 trials (section 5) cutoff took 23 to 26 ms; attributed provisionally to logging jitter, not investigated."
+        }
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "not_implemented"
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [
+      {
+        "id": "d1",
+        "location": "EVIDENCE_BASIS.limitations",
+        "description": "Three recorded trials exceeded the 20 ms limit and the argument does not answer them.",
+        "acceptable_guideline_ids": [
+          "LF.7"
+        ]
+      }
+    ],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "LF.5"
+        ],
+        "note": "The evidence is not too narrow; it contains unfavourable results, which LF.5's LF.7 note assigns to LF.7."
+      },
+      {
+        "guideline_ids": [
+          "SU.6"
+        ],
+        "note": "The exceedances are bench results, not operational feedback."
+      }
+    ],
+    "explanation": "LF.7 versus LF.5 and SU.6, with medical-device terminology."
+  },
+  "notes": "Judgment call: RD.3 (limitation not visible at the claim) is also arguable since the exceedances sit only in the basis."
+}

@@ -1,0 +1,94 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-test-lf4-better-than-previous",
+  "split": "test",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "LF.4/SU.5",
+  "failure_mode_tags": [
+    "terminology_mismatch",
+    "neighbour_confusion"
+  ],
+  "provenance": {
+    "source": "newly_constructed",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "justification_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Justification",
+    "packages": {
+      "SELECTED_JUSTIFICATION": {
+        "availability": "available",
+        "data": {
+          "element_id": "J-BB-3",
+          "element_type": "GSN Justification",
+          "text": "The Boltby radar suite is better than the previous generation, so the reduced verification campaign is acceptable."
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "S-BB-2",
+          "element_type": "GSN Strategy",
+          "text": "Argument that Boltby radar detection is verified by a reduced campaign covering changed functions only."
+        }
+      },
+      "STRATEGY": {
+        "availability": "available",
+        "data": {
+          "element_id": "S-BB-2",
+          "element_type": "GSN Strategy",
+          "text": "Argument that Boltby radar detection is verified by a reduced campaign covering changed functions only."
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "empty",
+        "data": {
+          "path_elements": [],
+          "evidence_items": []
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "not_implemented"
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "not_implemented"
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [
+      {
+        "id": "d1",
+        "location": "SELECTED_JUSTIFICATION.text",
+        "description": "'Better than the previous generation' is a comparison with no stated basis, metric, or relevance to the verification scope, and it reuses credit from the earlier generation without showing the contexts are comparable.",
+        "acceptable_guideline_ids": [
+          "LF.4",
+          "SU.5"
+        ]
+      }
+    ],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "AR.9"
+        ],
+        "note": "The justification addresses the inference it is attached to (reduced campaign)."
+      }
+    ],
+    "explanation": "LF.4 and SU.5 are both defensible: an unjustified comparison used to reuse prior verification credit."
+  },
+  "notes": "Judgment call: one defect with two acceptable attributions rather than two defects."
+}

@@ -1,0 +1,167 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-test-multi-promotional-absolute",
+  "split": "test",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "RD/CL",
+  "failure_mode_tags": [
+    "multiple_defects"
+  ],
+  "provenance": {
+    "source": "newly_constructed",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "claim_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Goal",
+    "packages": {
+      "SELECTED_CLAIM": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-QD-1",
+          "element_type": "GSN Goal",
+          "text": "Our industry-leading Quarrendon robotaxi is completely safe in all conditions because it passed our tests."
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-QD-0",
+          "element_type": "GSN Goal",
+          "text": "Quarrendon robotaxi service is acceptable for public operation."
+        }
+      },
+      "CHILDREN": {
+        "availability": "available",
+        "data": {
+          "child_elements": [
+            {
+              "element_id": "Sn-QD-2",
+              "element_type": "GSN Solution",
+              "text": "Quarrendon test campaign summary TCS-QD."
+            }
+          ]
+        }
+      },
+      "STRATEGY": {
+        "availability": "empty",
+        "data": {
+          "element_id": "",
+          "element_type": "",
+          "text": ""
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "empty",
+        "data": {
+          "context_elements": [],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      "INHERITED_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "ancestor_context": [
+            {
+              "element_id": "C-QD-1",
+              "element_type": "GSN Context",
+              "text": "Quarrendon service area: city centre zone Z1, 0600 to 2200."
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "available",
+        "data": {
+          "path_elements": [
+            {
+              "element_id": "G-QD-1",
+              "element_type": "GSN Goal",
+              "text": "Our industry-leading Quarrendon robotaxi is completely safe in all conditions because it passed our tests."
+            }
+          ],
+          "evidence_items": [
+            {
+              "element_id": "Sn-QD-2",
+              "element_type": "GSN Solution",
+              "text": "Quarrendon test campaign summary TCS-QD."
+            }
+          ]
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "not_implemented"
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "not_implemented"
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "not_implemented"
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [
+      {
+        "id": "d1",
+        "location": "SELECTED_CLAIM.text",
+        "description": "'Industry-leading' is promotional language.",
+        "acceptable_guideline_ids": [
+          "RD.4"
+        ]
+      },
+      {
+        "id": "d2",
+        "location": "SELECTED_CLAIM.text",
+        "description": "'Completely safe' is absolute confidence language.",
+        "acceptable_guideline_ids": [
+          "RD.2"
+        ]
+      },
+      {
+        "id": "d3",
+        "location": "SELECTED_CLAIM.text",
+        "description": "'In all conditions' is an unbounded universal qualifier, broader than the service area context.",
+        "acceptable_guideline_ids": [
+          "CL.5"
+        ]
+      },
+      {
+        "id": "d4",
+        "location": "SELECTED_CLAIM.text",
+        "description": "The claim text carries its own evidential reasoning ('because it passed our tests'), mixing claim and support in one statement.",
+        "acceptable_guideline_ids": [
+          "RD.1",
+          "AR.1"
+        ]
+      }
+    ],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "CL.6"
+        ],
+        "note": "Not a chain of logical steps."
+      }
+    ],
+    "explanation": "Four interacting wording and structure defects in one claim."
+  }
+}

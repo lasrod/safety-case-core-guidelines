@@ -1,0 +1,134 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-test-lf5-basis-stated-unrepresentative",
+  "split": "test",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "EV.5/LF.5",
+  "failure_mode_tags": [
+    "neighbour_confusion",
+    "long_record_tail",
+    "low_lexical_overlap"
+  ],
+  "provenance": {
+    "source": "newly_constructed",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "evidence_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Solution",
+    "packages": {
+      "SELECTED_EVIDENCE": {
+        "availability": "available",
+        "data": {
+          "element_id": "Sn-CH-6",
+          "element_type": "GSN Solution",
+          "text": "Cardenholt pedestrian detector evaluation report PDE-CH-2 rev 1, table 3."
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "available",
+        "data": {
+          "element_id": "Sn-CH-6",
+          "element_type": "GSN Solution",
+          "text": "Cardenholt pedestrian detector evaluation report PDE-CH-2 rev 1, table 3.",
+          "artifact_type": "test report",
+          "owner": "ML perception group",
+          "version": "rev 1",
+          "status": "approved",
+          "date": "2026-08-30",
+          "location": "DMS:CH/ML/PDE-CH-2/r1",
+          "cited_section": "Table 3"
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-CH-4",
+          "element_type": "GSN Goal",
+          "text": "Cardenholt pedestrian detection recall is at least 99 % within the Nordic winter deployment ODD."
+        }
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "available",
+        "data": {
+          "acceptance_criteria": "Recall at least 99 % at 0.5 IoU.",
+          "thresholds": "Recall >= 0.99",
+          "scenario_set": "4,200 annotated frames from summer daytime suburban drives near Sacramento.",
+          "coverage": "Dry roads, daylight, clear weather.",
+          "configuration": "Camera FC-7, detector build 2.4.1"
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "not_implemented"
+      },
+      "EVIDENCE_PATH": {
+        "availability": "available",
+        "data": {
+          "path_elements": [
+            {
+              "element_id": "G-CH-4",
+              "element_type": "GSN Goal",
+              "text": "Cardenholt pedestrian detection recall is at least 99 % within the Nordic winter deployment ODD."
+            }
+          ],
+          "evidence_items": [
+            {
+              "element_id": "Sn-CH-6",
+              "element_type": "GSN Solution",
+              "text": "Cardenholt pedestrian detector evaluation report PDE-CH-2 rev 1, table 3."
+            }
+          ]
+        }
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "not_implemented"
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [
+      {
+        "id": "d1",
+        "location": "EVIDENCE_BASIS.scenario_set",
+        "description": "The sufficiency basis is stated, but the data set (summer daylight suburban) does not represent the Nordic winter ODD the parent claims.",
+        "acceptable_guideline_ids": [
+          "LF.5"
+        ],
+        "critical": true
+      }
+    ],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "EV.5"
+        ],
+        "note": "A sufficiency basis is stated; EV.5's LF.5 note assigns an unrepresentative sample to LF.5."
+      },
+      {
+        "guideline_ids": [
+          "EV.4",
+          "EV.7"
+        ],
+        "note": "Precise, controlled citation."
+      }
+    ],
+    "explanation": "EV.5 versus LF.5, decided by the third LF.5 neighbour note and EV.5's note."
+  },
+  "notes": "Judgment call: SU.8 (human-designed data for autonomy) may be argued but the data mismatch is about operating conditions, not autonomy-specific behaviour."
+}

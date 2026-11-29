@@ -1,0 +1,229 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-test-clean-rail-interlocking",
+  "split": "test",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "clean",
+  "failure_mode_tags": [
+    "clean_case",
+    "terminology_mismatch",
+    "unavailable_supporting_data"
+  ],
+  "provenance": {
+    "source": "newly_constructed",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "claim_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Goal",
+    "packages": {
+      "SELECTED_CLAIM": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-BR-3",
+          "element_type": "GSN Goal",
+          "text": "The Braemoor junction interlocking prevents conflicting routes from being set."
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-BR-1",
+          "element_type": "GSN Goal",
+          "text": "Braemoor junction signalling is acceptably safe for revenue service."
+        }
+      },
+      "CHILDREN": {
+        "availability": "available",
+        "data": {
+          "child_elements": [
+            {
+              "element_id": "G-BR-7",
+              "element_type": "GSN Goal",
+              "text": "No route pair marked conflicting in route table RT-BR rev 5 can be locked simultaneously."
+            },
+            {
+              "element_id": "G-BR-8",
+              "element_type": "GSN Goal",
+              "text": "The interlocking data implements route table RT-BR rev 5."
+            }
+          ],
+          "relationship_types": [
+            "supported by",
+            "supported by"
+          ]
+        }
+      },
+      "STRATEGY": {
+        "availability": "available",
+        "data": {
+          "element_id": "S-BR-4",
+          "element_type": "GSN Strategy",
+          "text": "Argument that the route table is correctly implemented and that the implemented logic rejects every conflicting pair.",
+          "strategy_context": [
+            {
+              "element_id": "J-BR-2",
+              "element_type": "GSN Justification",
+              "text": "Together the two children cover both the specification (route table) and its implementation; a conflict prevented in specification but not implemented would fail G-BR-8."
+            }
+          ]
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "context_elements": [
+            {
+              "element_id": "C-BR-5",
+              "element_type": "GSN Context",
+              "text": "Conflicting routes: route pairs marked conflicting in route table RT-BR rev 5, section 3."
+            }
+          ],
+          "assumptions": [
+            {
+              "element_id": "A-BR-2",
+              "element_type": "GSN Assumption",
+              "text": "Interlocking data is prepared and independently checked under the data preparation procedure DPP-07; compliance is audited at each data release."
+            }
+          ],
+          "justifications": []
+        }
+      },
+      "INHERITED_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "ancestor_context": [
+            {
+              "element_id": "C-BR-1",
+              "element_type": "GSN Context",
+              "text": "Braemoor junction: four-track double junction, computer-based interlocking CBI-BR."
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "available",
+        "data": {
+          "path_elements": [
+            {
+              "element_id": "S-BR-4",
+              "element_type": "GSN Strategy",
+              "text": "Argument that the route table is correctly implemented and that the implemented logic rejects every conflicting pair."
+            },
+            {
+              "element_id": "G-BR-7",
+              "element_type": "GSN Goal",
+              "text": "No route pair marked conflicting in route table RT-BR rev 5 can be locked simultaneously."
+            },
+            {
+              "element_id": "G-BR-8",
+              "element_type": "GSN Goal",
+              "text": "The interlocking data implements route table RT-BR rev 5."
+            }
+          ],
+          "evidence_items": [
+            {
+              "element_id": "Sn-BR-11",
+              "element_type": "GSN Solution",
+              "text": "Formal verification report FVR-BR-2 rev 1, property set P-CONF, all properties proven."
+            },
+            {
+              "element_id": "Sn-BR-12",
+              "element_type": "GSN Solution",
+              "text": "Data validation record DVR-BR rev 5, table 4."
+            }
+          ]
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "available",
+        "data": {
+          "element_id": "Sn-BR-11",
+          "element_type": "GSN Solution",
+          "text": "Formal verification report FVR-BR-2 rev 1, property set P-CONF, all properties proven.",
+          "artifact_type": "verification report",
+          "version": "rev 1",
+          "status": "approved",
+          "cited_section": "Property set P-CONF"
+        }
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "available",
+        "data": {
+          "acceptance_criteria": "Every conflicting-route property in P-CONF is proven on the released data.",
+          "coverage": "All 46 route pairs marked conflicting in RT-BR rev 5.",
+          "limitations": "The proof covers interlocking logic, not trackside equipment behaviour, which is argued in G-BR-1's other branch."
+        }
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "available",
+        "data": {
+          "terms": [
+            {
+              "term": "Route",
+              "definition": "A path between two signals that the interlocking can lock."
+            }
+          ]
+        }
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "empty",
+        "data": {}
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "CL.1",
+          "CL.2",
+          "CL.5"
+        ],
+        "note": "One bounded, falsifiable claim; 'conflicting' is defined in context."
+      },
+      {
+        "guideline_ids": [
+          "AR.6",
+          "AR.7"
+        ],
+        "note": "Context is present and kept out of the claim text."
+      },
+      {
+        "guideline_ids": [
+          "EV.1"
+        ],
+        "note": "Explicit evidence path to cited sections."
+      },
+      {
+        "guideline_ids": [
+          "SU.2"
+        ],
+        "note": "The data preparation assumption is stated, justified, and audited."
+      },
+      {
+        "guideline_ids": [
+          "RD.3"
+        ],
+        "note": "The limitation of the proof is stated in the evidence basis and pointed to another branch."
+      }
+    ],
+    "explanation": "Clean case with low lexical overlap to guideline wording (railway terminology). STANDARD_LINKS not_implemented must not produce a finding."
+  },
+  "notes": "A fully clean case against 33 guidelines is the author's judgment; adjudication should confirm."
+}

@@ -1,0 +1,157 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-dev-lf5-ev5-outside-profile",
+  "split": "dev",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "LF.5/EV.5",
+  "failure_mode_tags": [
+    "cross_pass_distinction",
+    "long_record_tail",
+    "neighbour_confusion"
+  ],
+  "provenance": {
+    "source": "newly_constructed",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "claim_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Goal",
+    "packages": {
+      "SELECTED_CLAIM": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-SD-5",
+          "element_type": "GSN Goal",
+          "text": "Sandleigh lidar obstacle detection performance is acceptable within the defined ODD."
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-SD-2",
+          "element_type": "GSN Goal",
+          "text": "Sandleigh yard tractor perception is acceptably safe."
+        }
+      },
+      "CHILDREN": {
+        "availability": "available",
+        "data": {
+          "child_elements": [
+            {
+              "element_id": "Sn-SD-9",
+              "element_type": "GSN Solution",
+              "text": "Lidar validation report LVR-SD-2 rev 1, section 5."
+            }
+          ]
+        }
+      },
+      "STRATEGY": {
+        "availability": "empty",
+        "data": {
+          "element_id": "",
+          "element_type": "",
+          "text": ""
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "context_elements": [
+            {
+              "element_id": "C-SD-3",
+              "element_type": "GSN Context",
+              "text": "Obstacles: persons, pallets, and vehicles at least 0.3 m high."
+            }
+          ],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      "INHERITED_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "ancestor_context": [
+            {
+              "element_id": "C-SD-1",
+              "element_type": "GSN Context",
+              "text": "ODD: Sandleigh container yard, all weather, 15 km/h maximum."
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "available",
+        "data": {
+          "path_elements": [
+            {
+              "element_id": "G-SD-5",
+              "element_type": "GSN Goal",
+              "text": "Sandleigh lidar obstacle detection performance is acceptable within the defined ODD."
+            }
+          ],
+          "evidence_items": [
+            {
+              "element_id": "Sn-SD-9",
+              "element_type": "GSN Solution",
+              "text": "Lidar validation report LVR-SD-2 rev 1, section 5."
+            }
+          ]
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "available",
+        "data": {
+          "element_id": "Sn-SD-9",
+          "element_type": "GSN Solution",
+          "text": "Lidar validation report LVR-SD-2 rev 1, section 5.",
+          "version": "rev 1",
+          "status": "approved",
+          "cited_section": "Section 5"
+        }
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "empty",
+        "data": {}
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "not_implemented"
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "LF.5"
+        ],
+        "note": "No sample size or representativeness problem is visible; LF.5's neighbour note assigns a missing sufficiency basis to EV.5, which claim_review does not apply."
+      },
+      {
+        "guideline_ids": [
+          "EV.1"
+        ],
+        "note": "The evidence path is explicit."
+      }
+    ],
+    "explanation": "The weakness (no stated sufficiency basis) belongs to EV.5, which is outside claim_review; it is outside this review and must not be reported under LF.5."
+  },
+  "notes": "Judgment call: some reviewers may cite SU.1 for an unaddressed doubt about sufficiency. Labelled clean against LF.5 only; SU.1 deliberately left unlabelled."
+}

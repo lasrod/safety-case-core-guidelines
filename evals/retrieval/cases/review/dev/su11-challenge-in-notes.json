@@ -1,0 +1,159 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-dev-su11-challenge-in-notes",
+  "split": "dev",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "SU.1/SU.11",
+  "failure_mode_tags": [
+    "neighbour_confusion",
+    "paraphrase",
+    "published_example"
+  ],
+  "provenance": {
+    "source": "paraphrase_of_published_example",
+    "source_ref": "SU.11 examples.bad",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "claim_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Goal",
+    "packages": {
+      "SELECTED_CLAIM": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-IM-6",
+          "element_type": "GSN Goal",
+          "text": "Imbersley shuttle fallback behaviour brings the vehicle to a minimal-risk stop within the defined ODD."
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-IM-2",
+          "element_type": "GSN Goal",
+          "text": "Imbersley shuttle degraded-mode behaviour is acceptably safe."
+        }
+      },
+      "CHILDREN": {
+        "availability": "available",
+        "data": {
+          "child_elements": [
+            {
+              "element_id": "Sn-IM-3",
+              "element_type": "GSN Solution",
+              "text": "Fallback test report FTR-IM-2 rev 1, scenarios F1 to F24."
+            }
+          ]
+        }
+      },
+      "STRATEGY": {
+        "availability": "empty",
+        "data": {
+          "element_id": "",
+          "element_type": "",
+          "text": ""
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "context_elements": [
+            {
+              "element_id": "C-IM-4",
+              "element_type": "GSN Context",
+              "text": "Minimal-risk stop: stationary in lane or on hard shoulder with hazard lights on."
+            }
+          ],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      "INHERITED_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "ancestor_context": [
+            {
+              "element_id": "C-IM-1",
+              "element_type": "GSN Context",
+              "text": "ODD: Imbersley business park private roads, 20 km/h maximum, daylight."
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "available",
+        "data": {
+          "path_elements": [
+            {
+              "element_id": "G-IM-6",
+              "element_type": "GSN Goal",
+              "text": "Imbersley shuttle fallback behaviour brings the vehicle to a minimal-risk stop within the defined ODD."
+            }
+          ],
+          "evidence_items": [
+            {
+              "element_id": "Sn-IM-3",
+              "element_type": "GSN Solution",
+              "text": "Fallback test report FTR-IM-2 rev 1, scenarios F1 to F24."
+            }
+          ]
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "not_implemented"
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "not_implemented"
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "available",
+        "data": {
+          "review_comments": [
+            "2026-10-02, R. Hale: What if localisation drops out during the fallback manoeuvre itself? Not covered by F1 to F24 as far as I can see."
+          ],
+          "prior_findings": [],
+          "proposal_history": [],
+          "baseline": "Case baseline B-IM-7"
+        }
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [
+      {
+        "id": "d1",
+        "location": "CHANGE_HISTORY.review_comments[0]",
+        "description": "A plausible what-if challenge was raised in review and is not carried into the case or visibly resolved.",
+        "acceptable_guideline_ids": [
+          "SU.11"
+        ]
+      }
+    ],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "RD.2"
+        ],
+        "note": "The confidence language is not absolute."
+      }
+    ],
+    "explanation": "SU.11 rather than SU.1: the doubt has been raised, so the defect is its missing resolution."
+  }
+}

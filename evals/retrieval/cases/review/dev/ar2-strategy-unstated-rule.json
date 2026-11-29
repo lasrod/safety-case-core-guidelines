@@ -1,0 +1,134 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-dev-ar2-strategy-unstated-rule",
+  "split": "dev",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "AR",
+  "failure_mode_tags": [
+    "paraphrase",
+    "published_example"
+  ],
+  "provenance": {
+    "source": "paraphrase_of_published_example",
+    "source_ref": "AR.2 examples.bad",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "strategy_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Strategy",
+    "packages": {
+      "SELECTED_STRATEGY": {
+        "availability": "available",
+        "data": {
+          "element_id": "S-BC-3",
+          "element_type": "GSN Strategy",
+          "text": "Brindlecote automated parking: perception, planning, control, timing, and interfaces."
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-BC-1",
+          "element_type": "GSN Goal",
+          "text": "Brindlecote automated parking function is acceptably safe in the defined car parks."
+        }
+      },
+      "CHILDREN": {
+        "availability": "available",
+        "data": {
+          "child_elements": [
+            {
+              "element_id": "G-BC-4",
+              "element_type": "GSN Goal",
+              "text": "Brindlecote perception is adequate."
+            },
+            {
+              "element_id": "G-BC-5",
+              "element_type": "GSN Goal",
+              "text": "Brindlecote planning is adequate."
+            },
+            {
+              "element_id": "G-BC-6",
+              "element_type": "GSN Goal",
+              "text": "Brindlecote control is adequate."
+            },
+            {
+              "element_id": "G-BC-7",
+              "element_type": "GSN Goal",
+              "text": "Brindlecote timing is adequate."
+            },
+            {
+              "element_id": "G-BC-8",
+              "element_type": "GSN Goal",
+              "text": "Brindlecote interfaces are adequate."
+            }
+          ]
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "empty",
+        "data": {
+          "context_elements": [],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      "INHERITED_CONTEXT": {
+        "availability": "available",
+        "data": {
+          "ancestor_context": [
+            {
+              "element_id": "C-BC-1",
+              "element_type": "GSN Context",
+              "text": "Defined car parks: multi-storey sites listed in site register SR-BC rev 2."
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "not_implemented"
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "not_implemented"
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [
+      {
+        "id": "d1",
+        "location": "SELECTED_STRATEGY.text",
+        "description": "The strategy only lists topics; the decomposition rule and why the five children together support the parent are not stated.",
+        "acceptable_guideline_ids": [
+          "AR.2"
+        ]
+      }
+    ],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "LF.1"
+        ],
+        "note": "The children are not restatements of the parent."
+      }
+    ],
+    "explanation": "Paraphrase of AR.2's published bad example in a strategy review."
+  }
+}

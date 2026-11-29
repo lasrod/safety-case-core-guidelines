@@ -1,0 +1,97 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-dev-no-review-selected-withheld",
+  "split": "dev",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "availability",
+  "failure_mode_tags": [
+    "unavailable_selected_element"
+  ],
+  "provenance": {
+    "source": "newly_constructed",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "claim_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Goal",
+    "packages": {
+      "SELECTED_CLAIM": {
+        "availability": "withheld"
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-OB-2",
+          "element_type": "GSN Goal",
+          "text": "Otterburn level crossing control is acceptably safe."
+        }
+      },
+      "CHILDREN": {
+        "availability": "empty",
+        "data": {
+          "child_elements": []
+        }
+      },
+      "STRATEGY": {
+        "availability": "empty",
+        "data": {
+          "element_id": "",
+          "element_type": "",
+          "text": ""
+        }
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "empty",
+        "data": {
+          "context_elements": [],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      "INHERITED_CONTEXT": {
+        "availability": "empty",
+        "data": {
+          "ancestor_context": "",
+          "ancestor_assumptions": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "empty",
+        "data": {
+          "path_elements": [],
+          "evidence_items": []
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "not_implemented"
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "not_implemented"
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "not_implemented"
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "no_review",
+    "defects": [],
+    "clean_aspects": [],
+    "explanation": "The selected-element package is withheld, so there is nothing to review: the tool reports that no review was performed, not an empty result. Empty supporting packages must not produce findings."
+  }
+}

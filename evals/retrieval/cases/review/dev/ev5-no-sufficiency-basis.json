@@ -1,0 +1,139 @@
+{
+  "eval_format_version": "1.0.0",
+  "kind": "review",
+  "id": "rev-dev-ev5-no-sufficiency-basis",
+  "split": "dev",
+  "corpus": {
+    "sccg_version": "0.10.0"
+  },
+  "family": "EV.5/LF.5",
+  "failure_mode_tags": [
+    "neighbour_confusion",
+    "paraphrase",
+    "published_example",
+    "empty_package"
+  ],
+  "provenance": {
+    "source": "paraphrase_of_published_example",
+    "source_ref": "EV.5 examples.bad",
+    "author": "Claude (AI assistant), drafted for the SCCG retrieval evaluation",
+    "created": "2026-11-29",
+    "adjudication_status": "unadjudicated",
+    "adjudicators": []
+  },
+  "input": {
+    "profile_id": "evidence_review",
+    "scope": {
+      "type": "full_profile"
+    },
+    "element": "GSN Solution",
+    "packages": {
+      "SELECTED_EVIDENCE": {
+        "availability": "available",
+        "data": {
+          "element_id": "Sn-GM-8",
+          "element_type": "GSN Solution",
+          "text": "Gallowmere perception validation report PVR-08 rev 3, section 4."
+        }
+      },
+      "EVIDENCE_ITEM": {
+        "availability": "available",
+        "data": {
+          "element_id": "Sn-GM-8",
+          "element_type": "GSN Solution",
+          "text": "Gallowmere perception validation report PVR-08 rev 3, section 4.",
+          "artifact_type": "test report",
+          "owner": "Perception V&V team",
+          "version": "rev 3",
+          "status": "approved",
+          "date": "2026-09-14",
+          "location": "DMS:GM/VV/PVR-08/r3",
+          "cited_section": "Section 4"
+        }
+      },
+      "PARENT": {
+        "availability": "available",
+        "data": {
+          "element_id": "G-GM-5",
+          "element_type": "GSN Goal",
+          "text": "Gallowmere pedestrian detection performance is acceptable within the defined ODD."
+        }
+      },
+      "EVIDENCE_BASIS": {
+        "availability": "empty",
+        "data": {}
+      },
+      "DIRECT_CONTEXT": {
+        "availability": "empty",
+        "data": {
+          "context_elements": [],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      "EVIDENCE_PATH": {
+        "availability": "available",
+        "data": {
+          "path_elements": [
+            {
+              "element_id": "G-GM-5",
+              "element_type": "GSN Goal",
+              "text": "Gallowmere pedestrian detection performance is acceptable within the defined ODD."
+            }
+          ],
+          "evidence_items": [
+            {
+              "element_id": "Sn-GM-8",
+              "element_type": "GSN Solution",
+              "text": "Gallowmere perception validation report PVR-08 rev 3, section 4."
+            }
+          ]
+        }
+      },
+      "PROJECT_GLOSSARY": {
+        "availability": "not_implemented"
+      },
+      "STANDARD_LINKS": {
+        "availability": "not_implemented"
+      },
+      "CHANGE_HISTORY": {
+        "availability": "not_implemented"
+      }
+    }
+  },
+  "labels": {
+    "expected_outcome": "review",
+    "defects": [
+      {
+        "id": "d1",
+        "location": "SELECTED_EVIDENCE.text",
+        "description": "The report is cited for the claim, but no acceptance criteria, thresholds, coverage, or configuration are stated, so what makes it sufficient for the claim is not explicit.",
+        "acceptable_guideline_ids": [
+          "EV.5"
+        ]
+      }
+    ],
+    "clean_aspects": [
+      {
+        "guideline_ids": [
+          "LF.5"
+        ],
+        "note": "Nothing shows the evidence is narrow or unrepresentative; the problem is that no sufficiency basis is stated at all."
+      },
+      {
+        "guideline_ids": [
+          "EV.7",
+          "EV.8"
+        ],
+        "note": "The artifact is controlled: owner, version, status, date, and location are given."
+      },
+      {
+        "guideline_ids": [
+          "EV.4"
+        ],
+        "note": "A precise section is cited."
+      }
+    ],
+    "explanation": "EV.5 versus LF.5, decided by LF.5's and EV.5's neighbour notes. EVIDENCE_BASIS is empty, a fact about the case."
+  }
+}
