@@ -98,9 +98,11 @@ GitHub Pages is deployed by a dedicated workflow that runs the same generation a
 
 Tools should consume [dist/](dist/) rather than the authored YAML unless they specifically need source-level authoring data. See [tool-integration.md](tool-integration.md), [docs/tool-support.md](docs/tool-support.md), [docs/ai-integration.md](docs/ai-integration.md), [docs/review-profiles.md](docs/review-profiles.md), and [docs/prechecks.md](docs/prechecks.md).
 
-Two versions are published: `schema_version` is the tool-facing contract, and `sccg_version` is the guideline content. The current contract is `3.1.0`; what changed and what a consumer has to do about it is recorded in the versioning section of [tool-integration.md](tool-integration.md).
+Two versions are published: `schema_version` is the tool-facing contract, and `sccg_version` is the guideline content. The current contract is `3.2.0`; what changed and what a consumer has to do about it is recorded in the versioning section of [tool-integration.md](tool-integration.md).
 
 Schema details are summarized in [docs/schema-reference.md](docs/schema-reference.md).
+
+Experimental, opt-in guideline retrieval for AI reviewers, with a prepared Qdrant index and a read-only MCP server, lives in the optional package [integrations/retrieval/](integrations/retrieval/). It returns canonical SCCG records and leaves review semantics unchanged; nothing in the site build or the commands above depends on it. See [docs/retrieval.md](docs/retrieval.md) and [ADR 0001](docs/adr/0001-guideline-retrieval.md).
 
 ## Contributing
 

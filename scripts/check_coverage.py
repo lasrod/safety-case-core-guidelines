@@ -103,6 +103,76 @@ def _rule_coverage(model: dict[str, Any]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def _field_values(record: dict[str, Any], path: str) -> list[str]:
+    """Text values at a dotted path, with [] stepping into a list of objects."""
+    values: list[Any] = [record]
+    for part in path.split("."):
+        is_list = part.endswith("[]")
+        key = part[:-2] if is_list else part
+        values = [value.get(key) for value in values if isinstance(value, dict)]
+        if is_list:
+            values = [item for value in values if isinstance(value, list) for item in value]
+    texts: list[str] = []
+    for value in values:
+        if isinstance(value, list):
+            texts.extend(str(item) for item in value)
+        elif value not in (None, ""):
+            texts.append(str(value))
+    return texts
+
+
+def _retrieval_coverage(model: dict[str, Any]) -> str:
+    """What sectioned retrieval would index for each guideline, without a model.
+
+    Token counts need the embedding model's tokenizer and are checked by the
+    retrieval builder; this report shows that every guideline yields every
+    section kind, and how large the authored text behind each section is.
+    """
+    from build_dist import RETRIEVAL_RECORD_SECTIONS, _rule_row
+
+    pass_of: dict[str, list[str]] = defaultdict(list)
+    for profile in model["review_profiles"]:
+        for entry in profile.get("review_passes", []):
+            for guideline_id in entry["guideline_ids"]:
+                pass_of[guideline_id].append(f"{profile['id']}/{entry['id']}")
+    lines = [
+        "# Retrieval Coverage",
+        "",
+        "What experimental sectioned retrieval indexes for each active guideline, from the record sections "
+        "published in dist/retrieval_manifest.json. Sizes are characters of authored text behind each section, "
+        "before the heading is added. Token counts, and the check that no input is truncated, belong to the "
+        "retrieval builder, because they depend on the embedding model's tokenizer.",
+        "",
+        "| Guideline | " + " | ".join(section["id"] for section in RETRIEVAL_RECORD_SECTIONS) + " | Profiles | Passes |",
+        "| --- | " + " | ".join("---" for _ in RETRIEVAL_RECORD_SECTIONS) + " | --- | --- |",
+    ]
+    missing: list[str] = []
+    unscoped: list[str] = []
+    for guideline in model["guidelines"]:
+        row = _rule_row(model, guideline)
+        cells = []
+        for section in RETRIEVAL_RECORD_SECTIONS:
+            texts = [text for field in section["fields"] for text in _field_values(row, field["path"])]
+            if section.get("per_item"):
+                count = len(row.get(section["per_item"], []))
+                cells.append(f"{count} × {sum(len(text) for text in texts)}" if count else "0")
+                continue
+            if not texts:
+                missing.append(f"{guideline['id']} has no text for section {section['id']}")
+            cells.append(str(sum(len(text) for text in texts)))
+        profiles = row["review_profile_ids"]
+        if not profiles:
+            unscoped.append(f"{guideline['id']} is in no review profile, so review-mode search never returns it")
+        lines.append(
+            f"| {guideline['id']} | "
+            + " | ".join(cells)
+            + f" | {', '.join(profiles) or '-'} | {', '.join(pass_of.get(guideline['id'], [])) or '-'} |"
+        )
+    lines.extend(["", "## Sections without text", "", _warning(missing, "missing sections")])
+    lines.extend(["## Guidelines outside every review profile", "", _warning(unscoped, "unscoped guidelines")])
+    return "\n".join(lines).rstrip() + "\n"
+
+
 def build_outputs(model: dict[str, Any] | None = None) -> dict[Path, str]:
     if model is None:
         model = load_content_model()
@@ -110,6 +180,7 @@ def build_outputs(model: dict[str, Any] | None = None) -> dict[Path, str]:
         GENERATED / "review_profile_coverage.md": _profile_coverage(model),
         GENERATED / "data_package_coverage.md": _data_package_coverage(model),
         GENERATED / "rule_coverage.md": _rule_coverage(model),
+        GENERATED / "retrieval_coverage.md": _retrieval_coverage(model),
     }
 
 

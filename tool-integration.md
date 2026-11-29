@@ -42,6 +42,8 @@ Tools should normally consume generated files in `dist/` rather than authored YA
 
 - [dist/vectorstore_manifest.json](dist/vectorstore_manifest.json): Recommended ingestion files and metadata fields for retrieval systems.
 
+- [dist/retrieval_manifest.json](dist/retrieval_manifest.json): Experimental. Inputs for sectioned retrieval: the canonical sources a retrieval index may ingest, by hash; the labelled record sections to embed and the fields deliberately not embedded; and the exact assessment-core projection. Its retrieval object is also carried in dist/sccg.full.json. A section match selects a guideline; the record a reviewer receives is the whole canonical row. See docs/retrieval.md.
+
 - [schemas/sccg.schema.json](schemas/sccg.schema.json): JSON Schema contract for the canonical document metadata model.
 
 - [schemas/guideline_category.schema.json](schemas/guideline_category.schema.json): JSON Schema contract for authored guideline category files.
@@ -59,6 +61,12 @@ Tools should normally consume generated files in `dist/` rather than authored YA
 - [schemas/authoring_guidance.schema.json](schemas/authoring_guidance.schema.json): JSON Schema contract for the authoring-time guidance set.
 
 - [schemas/ai_rule_export.schema.json](schemas/ai_rule_export.schema.json): JSON Schema contract for AI rule export rows.
+
+- [schemas/retrieval_manifest.schema.json](schemas/retrieval_manifest.schema.json): JSON Schema contract for the experimental retrieval manifest.
+
+- [schemas/retrieval_response.schema.json](schemas/retrieval_response.schema.json): Experimental. JSON Schema contract for the responses of the three retrieval tools, versioned by retrieval_contract_version.
+
+- [schemas/review_coverage.schema.json](schemas/review_coverage.schema.json): Experimental. JSON Schema contract for the coverage record of a retrieval-based review: scope, execution, judgment, delivery, and retrieval state.
 
 
 ### Review workflow model
@@ -308,6 +316,13 @@ What a tool may rely on being stable within a `schema_version` major:
 - The `examples.bad` and `examples.good` of each guideline, as described above.
 
 A tool should check the major of `schema_version` only. A minor version adds to the contract without changing what a tool already reads.
+
+Changes in contract `3.2.0`, from `3.1.0`, all additive (content stays `0.10.0`, because no guideline, profile, check, or published instruction changes meaning):
+
+- **Retrieval manifest.** A new file, `dist/retrieval_manifest.json`, with a `retrieval` object for experimental sectioned retrieval: the canonical sources an index may ingest with the SHA-256 of each (taken over the file's text with LF line endings, so a CRLF checkout hashes the same) and a `catalog_id` over them; the active and retired ids; the profile registry and its passes; the labelled `record_sections` to embed, the `excluded_fields` deliberately not embedded, and the `assessment_core_fields` a coverage step may deliver in place of a full record. Validation requires every field of every rule row to be either embedded or excluded.
+- **One sufficient file still.** `dist/sccg.full.json` carries the same `retrieval` object at its root, as it carries every per-concern file's keys. The manifest hashes the rules export and the per-concern registries, not `dist/sccg.full.json`, so no file's hash depends on itself.
+- **Pointers.** `dist/vectorstore_manifest.json` gained `retrieval_manifest`, and `dist/research_metadata.json` gained `retrieval_format_version`, `retrieval_catalog_id`, and `retrieval_section_kind_count`, and lists the new file in `generated_exports`. `chunking_hint` is unchanged: one guideline per line remains a valid way to load the rules.
+- **Experimental runtime contract.** The optional retrieval package under `integrations/retrieval/` publishes its own tool response and review coverage contract, versioned by `retrieval_contract_version`, separately from `schema_version`. A consumer that does not use retrieval needs no change.
 
 Changes in contract `3.1.0`, from `3.0.0`, all additive:
 

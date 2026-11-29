@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "availability_states", "when_unavailable", "data_packages"],
   "properties": {
-    "schema_version": { "const": "3.1.0" },
+    "schema_version": { "const": "3.2.0" },
     "when_unavailable": {
       "description": "What a review does when a package it would use is not available, for every profile and package. A profile's when_absent entry is the only exception.",
       "type": "string",

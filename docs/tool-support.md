@@ -67,3 +67,9 @@ Pre-checks are deterministic candidate checks. They can identify cases worth rev
 The authoring set is the SCCG subset a tool delivers while an element is being written, rather than when it is reviewed. `core_rules` is an ordered list of guidelines, each rendered from that guideline's own `short_rule`, with a recorded reason for its inclusion; every guideline category is represented. `element_rules` names the review profile each element role will be judged under, so a tool's authoring guidance and its review criteria come from the same source and cannot drift apart.
 
 The set is a delivery subset, not a reduced standard. A tool must not present it as the whole of SCCG.
+
+## Experimental retrieval
+
+A tool may deliver guidelines by retrieval instead of sending every applicable record up front, using [dist/retrieval_manifest.json](../dist/retrieval_manifest.json) and the optional package described in [docs/retrieval.md](retrieval.md). Everything above keeps its meaning under retrieval: profile selection, review passes and their instruction and merge rule, the availability states and `when_unavailable`, `when_absent`, and the rule that an unavailable selected element means no review was performed.
+
+What retrieval adds is a second question beside each judgment: was the guideline's record delivered at all? A retrieval-based review reports, per guideline, both the judgment (`finding`, `no_finding_on_supplied_data`, `limited_assessment_on_supplied_data`, or `not_assessed`) and the delivery (`full`, `core`, or `not_delivered`), in the record defined by [schemas/review_coverage.schema.json](../schemas/review_coverage.schema.json). A full-profile review is `completed` only when every expected guideline was assessed and every pass completed or recovered; otherwise it is `incomplete`, and a review of an unavailable selected element is `not_performed`. Neither may be presented as a review that found nothing.

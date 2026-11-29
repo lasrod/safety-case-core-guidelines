@@ -96,6 +96,7 @@ def _tool_assets() -> list[dict[str, str]]:
         {"path": "dist/sccg.rules.jsonl", "description": "One guideline per JSONL line for retrieval or rule loading."},
         {"path": "dist/ai_rule_export.jsonl", "description": "AI-oriented export with one SCCG guideline per line and tool-facing metadata."},
         {"path": "dist/vectorstore_manifest.json", "description": "Recommended ingestion files and metadata fields for retrieval systems."},
+        {"path": "dist/retrieval_manifest.json", "description": "Experimental. Inputs for sectioned retrieval: the canonical sources a retrieval index may ingest, by hash; the labelled record sections to embed and the fields deliberately not embedded; and the exact assessment-core projection. Its retrieval object is also carried in dist/sccg.full.json. A section match selects a guideline; the record a reviewer receives is the whole canonical row. See docs/retrieval.md."},
         {"path": "schemas/sccg.schema.json", "description": "JSON Schema contract for the canonical document metadata model."},
         {"path": "schemas/guideline_category.schema.json", "description": "JSON Schema contract for authored guideline category files."},
         {"path": "schemas/references.schema.json", "description": "JSON Schema contract for the reference source registry."},
@@ -105,6 +106,9 @@ def _tool_assets() -> list[dict[str, str]]:
         {"path": "schemas/prechecks.schema.json", "description": "JSON Schema contract for deterministic pre-check metadata."},
         {"path": "schemas/authoring_guidance.schema.json", "description": "JSON Schema contract for the authoring-time guidance set."},
         {"path": "schemas/ai_rule_export.schema.json", "description": "JSON Schema contract for AI rule export rows."},
+        {"path": "schemas/retrieval_manifest.schema.json", "description": "JSON Schema contract for the experimental retrieval manifest."},
+        {"path": "schemas/retrieval_response.schema.json", "description": "Experimental. JSON Schema contract for the responses of the three retrieval tools, versioned by retrieval_contract_version."},
+        {"path": "schemas/review_coverage.schema.json", "description": "Experimental. JSON Schema contract for the coverage record of a retrieval-based review: scope, execution, judgment, delivery, and retrieval state."},
     ]
 
 

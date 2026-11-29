@@ -8,7 +8,7 @@
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
     "sccg_version": "0.10.0",
-    "schema_version": "3.1.0",
+    "schema_version": "3.2.0",
     "title": "Safety Case Core Guidelines"
   },
   "metadata_fields": [
@@ -39,6 +39,12 @@
       "purpose": "Complete normalized SCCG model."
     }
   ],
+  "retrieval_manifest": {
+    "format_version": "1.0.0",
+    "path": "dist/retrieval_manifest.json",
+    "purpose": "For sectioned retrieval: the labelled record sections to embed, the fields deliberately not embedded, source hashes, and the assessment-core projection. A section match selects a guideline; the record returned is the whole canonical row.",
+    "status": "experimental"
+  },
   "sccg_version": "0.10.0",
-  "schema_version": "3.1.0"
+  "schema_version": "3.2.0"
 }

@@ -1,0 +1,29 @@
+[project]
+name = "sccg-retrieval"
+version = "0.1.0"
+description = "Experimental, opt-in guideline retrieval for the Safety Case Core Guidelines: prepared Qdrant index, canonical lookup, and a read-only MCP server."
+readme = "README.md"
+license = "CC-BY-4.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+
+[project.scripts]
+sccg-retrieval = "sccg_retrieval.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "jsonschema>=4.20"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sccg_retrieval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "real_model: needs the pinned embedding model in the local cache; fails rather than skips when SCCG_REQUIRE_REAL_MODEL=1",
+]

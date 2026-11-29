@@ -752,7 +752,7 @@
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
     "sccg_version": "0.10.0",
-    "schema_version": "3.1.0",
+    "schema_version": "3.2.0",
     "title": "Safety Case Core Guidelines"
   },
   "guidelines": [
@@ -4593,6 +4593,321 @@
       "title": "Do not bury important limitations or hidden assumptions"
     }
   ],
+  "retrieval": {
+    "active_guideline_count": 45,
+    "active_guideline_ids": [
+      "CL.1",
+      "CL.2",
+      "CL.3",
+      "CL.4",
+      "CL.5",
+      "CL.6",
+      "AR.1",
+      "AR.2",
+      "AR.4",
+      "AR.5",
+      "AR.6",
+      "AR.7",
+      "AR.8",
+      "AR.9",
+      "EV.1",
+      "EV.2",
+      "EV.3",
+      "EV.4",
+      "EV.5",
+      "EV.6",
+      "EV.7",
+      "EV.8",
+      "EV.9",
+      "SU.1",
+      "SU.2",
+      "SU.3",
+      "SU.4",
+      "SU.5",
+      "SU.6",
+      "SU.7",
+      "SU.8",
+      "SU.10",
+      "SU.11",
+      "LF.1",
+      "LF.2",
+      "LF.3",
+      "LF.4",
+      "LF.5",
+      "LF.6",
+      "LF.7",
+      "RD.1",
+      "RD.2",
+      "RD.3",
+      "RD.4",
+      "RD.5"
+    ],
+    "assessment_core_fields": [
+      "id",
+      "category",
+      "title",
+      "statement",
+      "short_rule",
+      "review_prompts",
+      "distinguish_from"
+    ],
+    "canonical_sources": [
+      {
+        "content_type": "application/jsonl",
+        "path": "dist/sccg.rules.jsonl",
+        "record_count": 45,
+        "role": "guidelines",
+        "sha256": "bc042a5022acc9b3ba07a7bb6d3611688cda9e73b6df3bb37298afc930e3e91d"
+      },
+      {
+        "content_type": "application/json",
+        "path": "dist/review_profiles.json",
+        "role": "review_profiles",
+        "sha256": "deb09294c08cc36ae791394199eee4cd3dc034907662fae2890fcc1121052ff6"
+      },
+      {
+        "content_type": "application/json",
+        "path": "dist/data_packages.json",
+        "role": "data_packages",
+        "sha256": "cec13db755ee24cabc7bb2f56861cbdc85905e7cd7655ac3d016a0d5305ed0c1"
+      },
+      {
+        "content_type": "application/json",
+        "path": "dist/prechecks.json",
+        "role": "prechecks",
+        "sha256": "4bc8ff86c31da2b42f553c5b76d550ffc969a25c6fbfee61be75ff34d878ff51"
+      }
+    ],
+    "catalog_id": "8927c51cbd21653c2bdb68541ef250df8b894377bfae7f35e60721c44d73589a",
+    "citation": {
+      "anchor_rule": "The guideline id in lower case with the dot removed, such as cl1 for CL.1. Retired ids keep an anchor.",
+      "url_template": "https://lasrod.github.io/safety-case-core-guidelines/#{anchor}"
+    },
+    "description": "Inputs for optional, experimental sectioned retrieval. A retrieval index selects candidate guidelines; the text a reviewer receives is the canonical record from dist/sccg.rules.jsonl, returned whole. Review profiles, passes, data packages, and availability rules keep their published meaning. See docs/retrieval.md.",
+    "excluded_fields": [
+      {
+        "path": "id",
+        "reason": "Carried in every section's heading and payload."
+      },
+      {
+        "path": "title",
+        "reason": "Carried in every section's heading."
+      },
+      {
+        "path": "category",
+        "reason": "Carried in the payload; a filter, not text."
+      },
+      {
+        "path": "schema_version",
+        "reason": "Provenance, carried in the payload."
+      },
+      {
+        "path": "sccg_version",
+        "reason": "Provenance, carried in the payload."
+      },
+      {
+        "path": "references",
+        "reason": "Source citations; returned in the record."
+      },
+      {
+        "path": "reference_source_ids",
+        "reason": "Source citations; returned in the record."
+      },
+      {
+        "path": "review_profile_ids",
+        "reason": "Scope is decided from the profile registry, not from text similarity."
+      },
+      {
+        "path": "data_package_ids",
+        "reason": "The union of packages over every profile applying the guideline: discovery metadata, not a per-guideline minimum context. A review uses its profile's packages."
+      },
+      {
+        "path": "distinguish_from[].id",
+        "reason": "Carried as the distinction section's identity."
+      },
+      {
+        "path": "tool.applicable_elements",
+        "reason": "Element names; profile resolution uses selectable_elements."
+      },
+      {
+        "path": "tool.suggested_checks[].id",
+        "reason": "Stable identifiers; returned in the record."
+      },
+      {
+        "path": "tool.markers[].kind",
+        "reason": "Identifiers; returned in the record."
+      },
+      {
+        "path": "tool.markers[].effect",
+        "reason": "Structured value; returned in the record."
+      },
+      {
+        "path": "tool.thresholds[].id",
+        "reason": "Identifiers; returned in the record."
+      },
+      {
+        "path": "tool.thresholds[].value",
+        "reason": "Structured value; returned in the record."
+      },
+      {
+        "path": "tool.thresholds[].unit",
+        "reason": "Structured value; returned in the record."
+      },
+      {
+        "path": "tool.repair[].action",
+        "reason": "Structured value; returned in the record."
+      },
+      {
+        "path": "tool.repair[].element_role",
+        "reason": "Structured value; returned in the record."
+      },
+      {
+        "path": "tool.repair[].attach_to",
+        "reason": "Structured value; returned in the record."
+      }
+    ],
+    "format_version": "1.0.0",
+    "hash_rule": "sha256 of the file's text as UTF-8 with LF line endings; catalog_id is the sha256 of the canonical JSON list of {path, sha256} for canonical_sources, in order.",
+    "ingestion_allowlist": [
+      "dist/sccg.rules.jsonl",
+      "dist/review_profiles.json",
+      "dist/data_packages.json",
+      "dist/prechecks.json"
+    ],
+    "profile_registry": {
+      "passes": {
+        "claim_review": [
+          "wording",
+          "structure",
+          "sufficiency",
+          "reasoning"
+        ]
+      },
+      "path": "dist/review_profiles.json",
+      "profile_ids": [
+        "claim_review",
+        "strategy_review",
+        "evidence_review",
+        "assumption_review",
+        "justification_review",
+        "context_review",
+        "challenge_review"
+      ],
+      "sha256": "deb09294c08cc36ae791394199eee4cd3dc034907662fae2890fcc1121052ff6"
+    },
+    "record_hash_rule": "sha256 of the rule row as canonical JSON: sorted keys, no insignificant whitespace, UTF-8 without escaping.",
+    "record_sections": [
+      {
+        "fields": [
+          {
+            "label": "Statement",
+            "path": "statement"
+          },
+          {
+            "label": "Rule",
+            "path": "short_rule"
+          }
+        ],
+        "id": "criterion",
+        "kind": "criterion",
+        "label": "Criterion"
+      },
+      {
+        "fields": [
+          {
+            "label": "Why",
+            "path": "rationale"
+          }
+        ],
+        "id": "rationale",
+        "kind": "interpretation",
+        "label": "Rationale"
+      },
+      {
+        "fields": [
+          {
+            "label": "Ask",
+            "path": "review_prompts"
+          }
+        ],
+        "id": "review_prompts",
+        "kind": "review_questions",
+        "label": "Review questions"
+      },
+      {
+        "fields": [
+          {
+            "label": "Defective text",
+            "path": "examples.bad"
+          },
+          {
+            "label": "Problem",
+            "path": "examples.problem"
+          }
+        ],
+        "id": "example_defect",
+        "kind": "example_of_defect",
+        "label": "Example of a defect, which does not satisfy this guideline"
+      },
+      {
+        "fields": [
+          {
+            "label": "Acceptable text",
+            "path": "examples.good"
+          }
+        ],
+        "id": "example_acceptable",
+        "kind": "example_of_acceptable_argument",
+        "label": "Example of an acceptable argument, which satisfies this guideline"
+      },
+      {
+        "fields": [
+          {
+            "label": "Which to cite",
+            "path": "distinguish_from[].note"
+          }
+        ],
+        "id": "distinction",
+        "item_key": "id",
+        "kind": "distinction",
+        "label": "Distinction from a neighbouring guideline",
+        "per_item": "distinguish_from"
+      },
+      {
+        "fields": [
+          {
+            "label": "Detection hint",
+            "path": "tool.detection_hints"
+          },
+          {
+            "label": "Suggested check",
+            "path": "tool.suggested_checks[].description"
+          },
+          {
+            "label": "Lexical markers",
+            "path": "tool.markers[].terms"
+          },
+          {
+            "label": "Threshold",
+            "path": "tool.thresholds[].note"
+          },
+          {
+            "label": "Repair",
+            "path": "tool.repair[].statement"
+          }
+        ],
+        "id": "tool_guidance",
+        "kind": "tool_guidance",
+        "label": "Tool guidance"
+      }
+    ],
+    "retired_guideline_ids": [
+      "AR.3",
+      "SU.9",
+      "RD.6"
+    ],
+    "status": "experimental"
+  },
   "review_pass_instruction": "This request is one pass of a review that is split into several passes. The question for this pass is: {question} Review the selected element only against the guidelines in this request, and do not report a finding under any other guideline; the other passes cover them. Where a note in this request says to cite a guideline that is not in this request for some defect, that defect is not a finding in this pass: another pass reports it if this review applies that guideline, and otherwise it is outside this review.",
   "review_pass_merge": "A finding counts only for the pass that carries its guideline. A finding that a pass cites under a guideline outside that pass is discarded, and a tool may record that it discarded it but does not report it as a finding. A review in which any pass did not complete is incomplete, not a review that found nothing in that pass.",
   "review_profile_diagram_layout": {
@@ -5234,7 +5549,7 @@
     }
   ],
   "sccg_version": "0.10.0",
-  "schema_version": "3.1.0",
+  "schema_version": "3.2.0",
   "selectable_elements": [
     {
       "basis": "GSN Community Standard v3 core element (Goal).",

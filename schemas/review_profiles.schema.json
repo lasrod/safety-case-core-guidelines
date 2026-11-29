@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "selectable_elements", "review_pass_instruction", "review_pass_merge", "review_profiles"],
   "properties": {
-    "schema_version": { "const": "3.1.0" },
+    "schema_version": { "const": "3.2.0" },
     "review_pass_instruction": {
       "description": "The instruction a tool sends with each pass request, verbatim, with {question} replaced by the pass's question. {question} is the only placeholder.",
       "type": "string",

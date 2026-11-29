@@ -29,3 +29,16 @@ Every tool-facing JSON file carries a `document` block with the title, purpose, 
 - Record who performed a review. An agent reviewing argument it wrote itself has not produced an independent review.
 
 For retrieval, chunk JSONL files one guideline per line, and preserve `id`, `category`, `title`, `short_rule`, `statement`, `rationale`, `review_prompts`, `references`, and `tool` metadata so results stay traceable to guideline IDs.
+
+## Experimental sectioned retrieval
+
+[dist/retrieval_manifest.json](../dist/retrieval_manifest.json) describes a finer-grained option: several labelled sections per guideline (criterion, rationale, review questions, an example of a defect, an example of an acceptable argument, distinction notes, tool guidance), each embedded with the guideline id and title, so a bad example is never indexed as an instruction. A section match selects a guideline; what the reviewer receives is the whole canonical record.
+
+The optional package [integrations/retrieval/](../integrations/retrieval/) implements it with a prepared Qdrant index and a read-only MCP server of three tools: `sccg_get_review_profile`, `sccg_search_guidelines`, and `sccg_get_guidelines`. It is experimental and opt-in until its evaluation supports more; [docs/retrieval.md](retrieval.md) explains how to build, load, and use it, and what it reports.
+
+Retrieval changes how guidelines are delivered, not what a review means. In particular:
+
+- A guideline is assessed only when its record was delivered and the reviewer judged it. Delivered is not assessed, and not fetched yet is a retrieval state, never relabelled `empty` or `withheld`.
+- A full-profile review that leaves expected guidelines unassessed is incomplete, not clean. The coverage record says which ids were expected, assessed, and not assessed.
+- A neighbour fetched to read a distinction note, outside the pass or profile under review, does not authorise a finding under its id.
+- The published availability rule, `when_unavailable`, `review_pass_instruction`, and `review_pass_merge` apply unchanged.

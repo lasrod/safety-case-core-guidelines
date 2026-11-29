@@ -11,6 +11,7 @@ Schemas are stored in [schemas/](../schemas/) and validate authored content plus
 - [schemas/prechecks.schema.json](../schemas/prechecks.schema.json) validates [content/tool_support/prechecks.yaml](../content/tool_support/prechecks.yaml).
 - [schemas/authoring_guidance.schema.json](../schemas/authoring_guidance.schema.json) validates [content/tool_support/authoring_guidance.yaml](../content/tool_support/authoring_guidance.yaml).
 - [schemas/ai_rule_export.schema.json](../schemas/ai_rule_export.schema.json) validates individual rows emitted to [dist/ai_rule_export.jsonl](../dist/ai_rule_export.jsonl).
+- [schemas/retrieval_manifest.schema.json](../schemas/retrieval_manifest.schema.json) validates the generated [dist/retrieval_manifest.json](../dist/retrieval_manifest.json).
 
 Experimental retrieval ([ADR 0001](adr/0001-guideline-retrieval.md)) adds schemas for its runtime contract. They pin their own versions (`retrieval_contract_version`, `eval_format_version`) rather than `schema_version`, because they describe the optional retrieval package, not a file in [dist/](../dist/):
 
@@ -30,4 +31,4 @@ Two version numbers are published, and they answer different questions.
 - `schema_version` is the version of the published contract: the file names under [dist/](../dist/), their top-level keys, and their field names. A major change means a consumer may need to change code. It appears in every authored file, every tool-facing file, and every rule row, and is pinned by a `const` in each schema.
 - `sccg_version` in [content/sccg.yaml](../content/sccg.yaml) is the version of the guideline content, and moves whenever guidelines, examples, profiles, or checks change.
 
-The current contract is `3.1.0`. What changed in each major, and what a consumer has to do about it, is recorded in the versioning section of [tool-integration.md](../tool-integration.md).
+The current contract is `3.2.0`. What changed in each major, and what a consumer has to do about it, is recorded in the versioning section of [tool-integration.md](../tool-integration.md).

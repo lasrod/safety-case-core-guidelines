@@ -11,7 +11,7 @@ from typing import Any
 import yaml
 from jsonschema import Draft7Validator
 
-from build_dist import build_outputs as build_dist_outputs
+from build_dist import build_outputs as build_dist_outputs, text_sha256
 from build_site import MarkerError, render_index, render_toc
 from build_tool_docs import MarkerError as ToolDocMarkerError, build_outputs as build_tool_doc_outputs
 from check_coverage import build_outputs as build_coverage_outputs
@@ -573,6 +573,7 @@ SUPERSET_SECTIONS = {
     "data_package_diagram_layout.json": None,
     "prechecks.json": None,
     "authoring_guidance.json": "authoring_guidance",
+    "retrieval_manifest.json": None,
 }
 PER_FILE_KEYS = {"schema_version", "sccg_version", "document"}
 # Every file carries these at its root; the whole-catalogue file must agree.
@@ -610,11 +611,105 @@ def _validate_full_is_superset(outputs: dict[Path, str]) -> list[str]:
     return errors
 
 
+def _leaf_paths(value: Any, prefix: str = "") -> set[str]:
+    """Dotted leaf paths of a record, with [] marking a list of objects."""
+    if isinstance(value, dict):
+        paths: set[str] = set()
+        for key, item in value.items():
+            paths |= _leaf_paths(item, f"{prefix}.{key}" if prefix else key)
+        return paths
+    if isinstance(value, list) and not value:
+        return set()
+    if isinstance(value, list) and any(isinstance(item, (dict, list)) for item in value):
+        paths = set()
+        for item in value:
+            paths |= _leaf_paths(item, f"{prefix}[]")
+        return paths
+    return {prefix}
+
+
+def _path_covers(rule: str, path: str) -> bool:
+    return path == rule or path.startswith(rule + ".") or path.startswith(rule + "[]")
+
+
+def _validate_retrieval(model: dict[str, Any], outputs: dict[Path, str]) -> list[str]:
+    """The retrieval manifest must describe the catalogue it ships with.
+
+    A builder embeds what the record sections name and nothing else, so a rule
+    field that is neither embedded nor deliberately excluded would silently go
+    unsearched, and a hash that does not match the file on disk would let an
+    index claim a catalogue it was not built from.
+    """
+    errors: list[str] = []
+    by_name = {path.name: text for path, text in outputs.items()}
+    manifest = json.loads(by_name["retrieval_manifest.json"])
+    errors.extend(_safe_schema_errors(manifest, SCHEMAS / "retrieval_manifest.schema.json", "dist/retrieval_manifest.json"))
+    retrieval = manifest.get("retrieval", {})
+    if retrieval.get("active_guideline_ids") != [guideline["id"] for guideline in model["guidelines"]]:
+        errors.append("[retrieval] active_guideline_ids do not match the active guidelines")
+    if retrieval.get("active_guideline_count") != len(model["guidelines"]):
+        errors.append("[retrieval] active_guideline_count does not match the active guidelines")
+    for source in retrieval.get("canonical_sources", []):
+        disk_path = CONTENT.parent / source["path"]
+        if source["path"] not in retrieval.get("ingestion_allowlist", []):
+            errors.append(f"[retrieval] {source['path']} is a canonical source but not in the ingestion allowlist")
+        if disk_path.exists():
+            # Universal-newline read, so a CRLF checkout hashes like the LF text.
+            if text_sha256(disk_path.read_text(encoding="utf-8")) != source["sha256"]:
+                errors.append(f"[retrieval] {source['path']} on disk does not match its sha256 in the manifest")
+    if set(retrieval.get("ingestion_allowlist", [])) != {source["path"] for source in retrieval.get("canonical_sources", [])}:
+        errors.append("[retrieval] ingestion_allowlist must name exactly the canonical sources")
+
+    rows = [json.loads(line) for line in by_name["sccg.rules.jsonl"].splitlines() if line.strip()]
+    embedded = [field["path"] for section in retrieval.get("record_sections", []) for field in section["fields"]]
+    excluded = [entry["path"] for entry in retrieval.get("excluded_fields", [])]
+    for duplicate in _duplicates(embedded + excluded):
+        errors.append(f"[retrieval] field {duplicate!r} is classified more than once")
+    seen_paths: set[str] = set()
+    for row in rows:
+        for path in sorted(_leaf_paths(row)):
+            seen_paths.add(path)
+            rules = [rule for rule in embedded + excluded if _path_covers(rule, path)]
+            if not rules:
+                errors.append(
+                    f"[retrieval] {row['id']}: field {path!r} is neither embedded by a record section nor listed "
+                    "in excluded_fields"
+                )
+            elif len(rules) > 1:
+                errors.append(f"[retrieval] {row['id']}: field {path!r} is classified by {rules!r}")
+    for path in embedded:
+        if not any(_path_covers(path, seen) for seen in seen_paths):
+            errors.append(f"[retrieval] record section field {path!r} matches no field of any rule row")
+    row_keys = set(rows[0]) if rows else set()
+    for field in retrieval.get("assessment_core_fields", []):
+        if field not in row_keys:
+            errors.append(f"[retrieval] assessment core field {field!r} is not a rule row field")
+    for required in ("id", "statement"):
+        if required not in retrieval.get("assessment_core_fields", []):
+            errors.append(f"[retrieval] the assessment core must carry {required!r}")
+    return errors
+
+
+def _validate_schema_versions(model: dict[str, Any]) -> list[str]:
+    """Every schema that pins schema_version pins the current contract."""
+    errors: list[str] = []
+    for path in sorted(SCHEMAS.glob("*.schema.json")):
+        schema = load_json(path)
+        const = schema.get("properties", {}).get("schema_version", {}).get("const")
+        if const is not None and const != model["schema_version"]:
+            errors.append(
+                f"[schema] {path.name}: schema_version const {const!r} does not match {model['schema_version']!r}"
+            )
+    return errors
+
+
 def _validate_generated(model: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     dist_outputs = build_dist_outputs(model)
     errors.extend(_validate_dist_provenance(model, dist_outputs))
     errors.extend(_validate_full_is_superset(dist_outputs))
+    errors.extend(_validate_retrieval(model, dist_outputs))
+    errors.extend(_validate_schema_versions(model))
     for path, expected in dist_outputs.items():
         errors.extend(_check_file_current(path, expected, str(path)))
     ai_export_schema = load_json(SCHEMAS / "ai_rule_export.schema.json")
