@@ -36,11 +36,11 @@ Tools should normally consume generated files in `dist/` rather than authored YA
 
 - [dist/authoring_guidance.json](dist/authoring_guidance.json): Authoring-time delivery set: the condensed core rules, and the review profile each element role will be judged under.
 
-- [dist/sccg.rules.jsonl](dist/sccg.rules.jsonl): One guideline per JSONL line for retrieval or rule loading.
+- [dist/sccg.rules.jsonl](dist/sccg.rules.jsonl): One guideline per JSONL line, for loading the rules or addressing one guideline by id.
 
 - [dist/ai_rule_export.jsonl](dist/ai_rule_export.jsonl): AI-oriented export with one SCCG guideline per line and tool-facing metadata.
 
-- [dist/vectorstore_manifest.json](dist/vectorstore_manifest.json): Recommended ingestion files and metadata fields for retrieval systems.
+- [dist/vectorstore_manifest.json](dist/vectorstore_manifest.json): Deprecated: ingestion files and metadata fields for retrieval systems. SCCG does not recommend similarity retrieval for review (docs/adr/0001-guideline-retrieval-rejected.md); it stays published until the next schema_version major.
 
 - [schemas/sccg.schema.json](schemas/sccg.schema.json): JSON Schema contract for the canonical document metadata model.
 
@@ -221,7 +221,7 @@ Nothing in this section is a separate standard. It is guidance on which publishe
 | Session or system instructions, including an MCP server's `initialize` instructions | `dist/authoring_guidance.json`, `core_rules` | One line per guideline, already condensed. Short enough to carry unprompted, and every guideline family is represented. |
 | A resource the client reads on demand, such as an MCP resource | `dist/sccg.compact.json`, or `dist/sccg.rules.jsonl` for one guideline per line | The full catalog. Address a single guideline by its id so a client can re-read one rule cheaply. |
 | Guidance for a specific authoring job | `dist/authoring_guidance.json`, `element_rules` | Names the review profile the written element will be judged under, and its guideline ids. Deriving the guidance from the profile is what stops writing criteria and review criteria drifting apart. |
-| Retrieval or vector store | `dist/vectorstore_manifest.json` | Recommended files, metadata fields, and chunking. |
+| Retrieval or vector store | Not recommended for review. `dist/vectorstore_manifest.json` is deprecated | Similarity retrieval of guidelines for review was measured and rejected in [ADR 0001](docs/adr/0001-guideline-retrieval-rejected.md). Deliver a review by pass, as the "A review" row says. The manifest stays published, unchanged, until the next `schema_version` major. |
 | The result of a write, staging, or save call | `tool.markers`, `tool.thresholds`, `tool.suggested_checks`, `tool.repair` | Mechanical signals a tool can decide, and the repair SCCG prescribes for each. |
 | A review | `dist/sccg.full.json` alone, or `dist/review_profiles.json`, `dist/data_packages.json`, `dist/prechecks.json` | The review workflow model above. `dist/sccg.full.json` carries everything the per-concern files do, with the same content, so one loader serves review, authoring, and retirement. `dist/review_profiles.json` also carries `retired_guidelines`, so a tool loading only the per-concern files still sees retirements. |
 
@@ -308,6 +308,10 @@ What a tool may rely on being stable within a `schema_version` major:
 - The `examples.bad` and `examples.good` of each guideline, as described above.
 
 A tool should check the major of `schema_version` only. A minor version adds to the contract without changing what a tool already reads.
+
+Deprecated, and removed no earlier than the next major:
+
+- **`dist/vectorstore_manifest.json`.** SCCG does not recommend selecting guidelines for a review by similarity search ([ADR 0001](docs/adr/0001-guideline-retrieval-rejected.md)). The file is unchanged and still validated. A tool that reads it can keep doing so until the next major, and should deliver a review by pass instead of by retrieval. The JSONL exports are not deprecated.
 
 Changes in contract `3.1.0`, from `3.0.0`, all additive:
 
