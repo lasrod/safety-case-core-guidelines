@@ -1,6 +1,6 @@
 [project]
 name = "sccg-retrieval"
-version = "0.1.0"
+version = "0.1.0rc1"
 description = "Experimental, opt-in guideline retrieval for the Safety Case Core Guidelines: prepared Qdrant index, canonical lookup, and a read-only MCP server."
 readme = "README.md"
 license = "CC-BY-4.0"

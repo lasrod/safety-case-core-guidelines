@@ -66,6 +66,11 @@ The retrieval response, coverage, and evaluation schemas pin their own versions 
 | Schemas pin `schema_version` | Runtime schemas pin `retrieval_contract_version` | They describe the experimental runtime contract, which is versioned separately from `dist/`. |
 | Arm A is the current workflow | Arm A is a reference implementation of the published workflow | No production Assurance Forge request was available. |
 | 12 to 20 adjudicated cases | Cases are drafted and labelled by an AI assistant and marked `unadjudicated` | No independent adjudicator was available. The protocol does not let unadjudicated cases support a promotion decision. |
+| Recall alone on retrieval cases | Chance-level recall reported beside it (protocol 1.1.0) | Most cases are scoped to one pass of eight or nine guidelines, so returning five scores well by chance; recall alone could not be read. Recorded before the test run. |
+| A Qdrant semantic candidate | The selected candidate is BM25 over the same section texts, served through the same tools | The frozen selection rule chose `lexical/sccg-record-windows/k5` on dev. The semantic configuration stays available and has a held-out measurement; Qdrant still stores and serves the dense index. |
+| Fallbacks by default | Server-side refusal fallbacks are off in the experiment | A fallback would serve a request with another model, breaking the protocol's fixed model across arms. A refusal is recorded as a failed attempt. |
+| Retrieval CI with PR 3 and PR 4 | `retrieval-tests.yml` lands with PR 6 | The deterministic tests grew through PR 2 to PR 6; the workflow was added once all of them, the real-model test, and the smoke path existed. Each earlier stage was verified by running the same commands locally. |
+| A published release | A reproducible release candidate, unpublished | The review evaluation gate is not evaluated, and the repository has no authorised release workflow. |
 
 ## Deferred
 

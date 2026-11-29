@@ -1,0 +1,15 @@
+{
+  "nodes": {
+    "G1": {"type": "Goal", "text": "The Fernhollow shuttle is acceptably safe to operate on the depot loop."},
+    "C1": {"type": "Context", "text": "Depot loop: 1.2 km private road, speeds below 20 km/h, daylight only."},
+    "S1": {"type": "Strategy", "text": "Argument over each identified hazard of depot operation."},
+    "G2": {"type": "Goal", "text": "All identified hazards have been mitigated and validated."},
+    "Sn1": {"type": "Solution", "text": "Hazard log HL-14 rev C, section 3."}
+  },
+  "edges": [
+    {"from": "G1", "to": "C1", "kind": "in_context_of"},
+    {"from": "G1", "to": "S1", "kind": "supported_by"},
+    {"from": "S1", "to": "G2", "kind": "supported_by"},
+    {"from": "G2", "to": "Sn1", "kind": "supported_by"}
+  ]
+}

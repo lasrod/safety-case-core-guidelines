@@ -2,7 +2,7 @@
 
 An optional way to deliver SCCG to an AI reviewer: start it with short instructions, the case, and three search tools, instead of every applicable guideline in full. A prepared Qdrant index selects candidate guidelines; what the reviewer receives is always the canonical record from [dist/sccg.rules.jsonl](../dist/sccg.rules.jsonl), whole, with its id, version, and index.
 
-**Status: experimental and opt-in.** No consumer default changes. Whether retrieval lowers review cost without losing quality has not been shown; see [Evaluation](#evaluation) for what has and has not been measured. The design and its departures from the plan are in [ADR 0001](adr/0001-guideline-retrieval.md).
+**Status: experimental and opt-in.** No consumer default changes. The current release candidate, its bundles, and the consumer migration guide are in [docs/retrieval-release.md](retrieval-release.md). Whether retrieval lowers review cost without losing quality has not been shown; see [Evaluation](#evaluation) for what has and has not been measured. The design and its departures from the plan are in [ADR 0001](adr/0001-guideline-retrieval.md).
 
 Nothing here changes what a review means. Profiles, passes, `review_pass_instruction`, `review_pass_merge`, the availability states, and `when_unavailable` apply as published in [tool-integration.md](../tool-integration.md).
 

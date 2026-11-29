@@ -368,3 +368,43 @@ def run_review(case: dict[str, Any], arm: str, repetition: int, service: Retriev
         },
         "spend_cap_reached": stop_reason,
     }
+
+
+def run_review_with_fallback(case: dict[str, Any], repetition: int, service: RetrievalService, provider: Provider,
+                             settings: dict[str, Any], pricing: dict[str, Any], spend: Spend) -> dict[str, Any]:
+    """Arm C, then the published workflow (arm A) if C could not complete.
+
+    This is the opt-in shape a consumer would ship: a retrieval-based review
+    that falls back to the existing workflow rather than report a partial one.
+    The result is arm A's coverage when the fallback ran, with both attempts'
+    requests, tool calls, and costs counted, and fallback_used set.
+    """
+    first = run_review(case, "C", repetition, service, provider, settings, pricing, spend)
+    if first["execution"] != "incomplete":
+        return {**first, "arm": "C+fallback", "fallback": None}
+    second = run_review(case, "A", repetition, service, provider, settings, pricing, spend)
+    totals = {}
+    for key, value in second["totals"].items():
+        other = first["totals"].get(key)
+        if isinstance(value, bool) or isinstance(other, bool):
+            totals[key] = bool(value) or bool(other)
+        elif value is None or other is None:
+            totals[key] = None
+        else:
+            totals[key] = round(value + other, 6)
+    coverage = {**second["coverage"],
+                "retrieval": {**second["coverage"]["retrieval"], "fallback_used": True,
+                              "calls": first["coverage"]["retrieval"]["calls"],
+                              "statuses": first["coverage"]["retrieval"]["statuses"],
+                              "completion_calls": first["coverage"]["retrieval"]["completion_calls"]}}
+    return {
+        **second,
+        "arm": "C+fallback",
+        "execution": coverage["execution"],
+        "coverage": coverage,
+        "trace": {"requests": first["trace"]["requests"] + second["trace"]["requests"],
+                  "tool_calls": first["trace"]["tool_calls"] + second["trace"]["tool_calls"]},
+        "totals": totals,
+        "fallback": {"from_review_id": first["review_id"], "reasons": first["coverage"]["execution_reasons"]},
+        "spend_cap_reached": first["spend_cap_reached"] or second["spend_cap_reached"],
+    }
