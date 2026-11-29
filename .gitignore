@@ -6,3 +6,9 @@ vendor/
 __pycache__/
 *.py[cod]
 assets/generated/review_profile_diagrams/
+
+# Experimental retrieval: model caches, built indexes, bundles, and raw
+# evaluation runs are local work products or release assets, never committed.
+integrations/retrieval/.work/
+integrations/retrieval/.venv/
+*.sccg-bundle.tar.gz

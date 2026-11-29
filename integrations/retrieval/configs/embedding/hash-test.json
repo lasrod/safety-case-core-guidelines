@@ -1,0 +1,15 @@
+{
+  "config_version": "1.0.0",
+  "provider": "hash",
+  "model_name": "sccg-test/feature-hash-64",
+  "artifact": null,
+  "dimensions": 64,
+  "distance": "cosine",
+  "normalized": true,
+  "pooling": "none",
+  "max_input_tokens": 80,
+  "token_counter": "whitespace_plus_two",
+  "query_prefix": "",
+  "document_prefix": "",
+  "note": "Deterministic feature-hashing embedder for tests only. Its small input window forces sections to split. Never use it for an evaluation result."
+}

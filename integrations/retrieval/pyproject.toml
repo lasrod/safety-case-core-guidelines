@@ -5,7 +5,12 @@ description = "Experimental, opt-in guideline retrieval for the Safety Case Core
 readme = "README.md"
 license = "CC-BY-4.0"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "fastembed>=0.7,<1",
+    "huggingface-hub>=0.30",
+    "numpy>=1.26",
+    "qdrant-client>=1.15,<2",
+]
 
 [project.optional-dependencies]
 

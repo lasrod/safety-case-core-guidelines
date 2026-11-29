@@ -13,7 +13,7 @@ from typing import Any
 
 from .catalog import Catalog
 from .errors import IntegrityError, RetrievalError
-from .paths import default_dist_dir
+from .paths import default_dist_dir, default_home
 
 
 def _print(data: Any) -> None:
@@ -80,9 +80,158 @@ def _cmd_catalog_profile(args: argparse.Namespace) -> int:
     return 0
 
 
+CONFIG_DIR = Path(__file__).resolve().parents[2] / "configs"
+DEFAULT_EMBEDDING = "fastembed-all-minilm-l6-v2"
+
+
+def _home(args: argparse.Namespace) -> Path:
+    return Path(args.home) if getattr(args, "home", None) else default_home()
+
+
+def _embedding_config(name_or_path: str):
+    from .embedding import EmbeddingConfig
+
+    path = Path(name_or_path)
+    if not path.is_file():
+        path = CONFIG_DIR / "embedding" / f"{name_or_path}.json"
+    return EmbeddingConfig.load(path)
+
+
+def _cmd_fetch_model(args: argparse.Namespace) -> int:
+    from .embedding import fetch_model
+
+    config = _embedding_config(args.embedding_config)
+    directory = fetch_model(config, _home(args))
+    _print({"status": "ok", "model_dir": str(directory), "revision": config.data["artifact"]["revision"],
+            "identity": config.identity, "files_verified": sorted(config.data["artifact"]["files"])})
+    return 0
+
+
+def _cmd_build(args: argparse.Namespace) -> int:
+    from .chunking import ChunkingConfig
+    from .embedding import create_embedder
+    from .index import build_index
+
+    home = _home(args)
+    catalog = _catalog(args)
+    config = _embedding_config(args.embedding_config)
+    embedder = create_embedder(config, home)
+    handle = build_index(catalog, embedder, ChunkingConfig(args.chunking), home, promote_after=args.promote)
+    manifest = handle.manifest
+    _print({"status": "ok", "index_id": handle.index_id, "directory": str(handle.directory),
+            "promoted": args.promote, "build_fingerprint": manifest["build_fingerprint"],
+            "counts": manifest["counts"], "timings": manifest["provenance"]["timings"]})
+    return 0
+
+
+def _cmd_validate(args: argparse.Namespace) -> int:
+    from .embedding import EmbeddingConfig, create_embedder
+    from .index import IndexHandle, resolve_index, validate_index
+
+    home = _home(args)
+    directory = resolve_index(home, args.index)
+    embedder = None
+    if args.with_embedder:
+        manifest = IndexHandle.open(directory).manifest
+        config = EmbeddingConfig.from_dict({k: v for k, v in manifest["embedding"].items() if k != "identity"})
+        embedder = create_embedder(config, home)
+    report = validate_index(directory, embedder=embedder)
+    _print(report)
+    return 0 if report["ok"] else 1
+
+
+def _cmd_export(args: argparse.Namespace) -> int:
+    from .index import export_bundle, resolve_index
+
+    home = _home(args)
+    archive, digest = export_bundle(resolve_index(home, args.index), Path(args.out) if args.out else home / "bundles")
+    _print({"status": "ok", "bundle": str(archive), "sha256": digest, "checksum_file": str(archive) + ".sha256"})
+    return 0
+
+
+def _cmd_load(args: argparse.Namespace) -> int:
+    from .index import load_bundle
+
+    handle, record = load_bundle(Path(args.bundle), _home(args), expected_sha256=args.sha256,
+                                 allow_unverified_archive=args.allow_unverified_archive, promote_after=args.promote)
+    _print({"status": "ok", "index_id": handle.index_id, "directory": str(handle.directory),
+            "promoted": args.promote, **record})
+    return 0
+
+
+def _cmd_promote(args: argparse.Namespace) -> int:
+    from .index import promote
+
+    _print({"status": "ok", **promote(_home(args), args.index_id)})
+    return 0
+
+
+def _cmd_rollback(args: argparse.Namespace) -> int:
+    from .index import pointer_path, promote
+
+    home = _home(args)
+    if not pointer_path(home).is_file():
+        raise IntegrityError("nothing has been promoted, so there is nothing to roll back")
+    previous = json.loads(pointer_path(home).read_text(encoding="utf-8")).get("previous_index_id")
+    if not previous:
+        raise IntegrityError("the current index has no previous index to roll back to")
+    _print({"status": "ok", **promote(home, previous)})
+    return 0
+
+
+def _cmd_list(args: argparse.Namespace) -> int:
+    from .index import list_indexes
+
+    _print({"home": str(_home(args)), "indexes": list_indexes(_home(args))})
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="sccg-retrieval", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+
+    def with_home(sub: argparse.ArgumentParser) -> argparse.ArgumentParser:
+        sub.add_argument("--home", help="Work directory (default: integrations/retrieval/.work or SCCG_RETRIEVAL_HOME)")
+        return sub
+
+    sub = with_home(commands.add_parser("fetch-model", help="Download and verify the pinned model revision"))
+    sub.add_argument("--embedding-config", default=DEFAULT_EMBEDDING)
+    sub.set_defaults(handler=_cmd_fetch_model)
+
+    sub = with_home(commands.add_parser("build", help="Build an index from the canonical catalogue"))
+    sub.add_argument("--dist", help="Catalogue directory (default: the repository's dist/)")
+    sub.add_argument("--embedding-config", default=DEFAULT_EMBEDDING, help="Config name or path")
+    sub.add_argument("--chunking", default="sccg-sections", choices=["sccg-sections", "sccg-record-windows"])
+    sub.add_argument("--promote", action="store_true", help="Make it the current index once validated")
+    sub.set_defaults(handler=_cmd_build)
+
+    sub = with_home(commands.add_parser("validate", help="Validate an installed index"))
+    sub.add_argument("--index", default="current")
+    sub.add_argument("--with-embedder", action="store_true",
+                     help="Also re-measure tokens and run smoke queries with the index's own embedder")
+    sub.set_defaults(handler=_cmd_validate)
+
+    sub = with_home(commands.add_parser("export", help="Export an index as a portable prepared bundle"))
+    sub.add_argument("--index", default="current")
+    sub.add_argument("--out", help="Output directory (default: <home>/bundles)")
+    sub.set_defaults(handler=_cmd_export)
+
+    sub = with_home(commands.add_parser("load", help="Verify and install a prepared bundle, without embedding"))
+    sub.add_argument("bundle")
+    sub.add_argument("--sha256", help="Expected archive sha256 (default: the .sha256 file beside it)")
+    sub.add_argument("--allow-unverified-archive", action="store_true")
+    sub.add_argument("--promote", action="store_true")
+    sub.set_defaults(handler=_cmd_load)
+
+    sub = with_home(commands.add_parser("promote", help="Make a validated index current"))
+    sub.add_argument("index_id")
+    sub.set_defaults(handler=_cmd_promote)
+
+    sub = with_home(commands.add_parser("rollback", help="Make the previous index current again"))
+    sub.set_defaults(handler=_cmd_rollback)
+
+    sub = with_home(commands.add_parser("list", help="List installed indexes"))
+    sub.set_defaults(handler=_cmd_list)
 
     catalog = commands.add_parser("catalog", help="Verify and query the canonical catalogue, without an index")
     catalog_commands = catalog.add_subparsers(dest="catalog_command", required=True)
