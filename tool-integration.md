@@ -315,6 +315,10 @@ Changes in contract `3.1.0`, from `3.0.0`, all additive:
 - **Field meanings.** Every data package gained `field_meanings`, one line per field. `required_fields` and `optional_fields` are unchanged.
 - **Pass instruction and merge rule.** `dist/review_profiles.json` gained `review_pass_instruction` and `review_pass_merge`.
 
+Changes in content `0.11.0`, from `0.10.0`, which change behaviour without changing the contract's shape (issue #26):
+
+- **`check-explicit-strategy` fires on sub-claims only.** Its `fires_when` said "at least one supporting child element", and `CHILDREN` includes solutions and evidence links, so read literally every claim supported directly by evidence fired. AR.2's check description, detection hint, and bad example all concern a claim decomposed into sub-claims, and that is the question the pre-check answers: it now fires when the selected claim has at least one supporting child claim and no strategy or reasoning element between them. A claim whose only supporting children are evidence elements does not fire, and evidence children alongside a sub-claim do not change the result. This corrects an unclear definition rather than asking a new question, but a tool that implemented the literal reading must narrow it to keep reporting the pre-check's id; a tool that already ran it on sub-claims only needs no change. The pre-check id and `expected_data` are unchanged, and its `display_name` now says "sub-claims".
+
 Changes in content `0.10.0`, from `0.9.0`, which change behaviour without changing the contract's shape (issue #19):
 
 - **RD.2 covers confidence language only.** Its title, statement, short rule, review prompts, and repair no longer ask for the operating scope; a claim whose scope is stated nowhere in the branch, neither in the claim nor in its context, is AR.6. The bad example is unchanged, its problem text no longer names the missing scope, and the good example now keeps scope and assumptions in their own elements, as AR.7 asks. A check calibrated against the good example should be re-run. The check id `check-scope-and-confidence-language` is kept, because check ids are stable, but it now examines confidence language only, and a tool should stop reporting a missing scope under RD.2. RD.2 and AR.6 now carry `distinguish_from` notes naming each other.
@@ -593,7 +597,7 @@ Optional data:
 <!-- END GENERATED: review-profiles -->
 
 <!-- BEGIN GENERATED: prechecks -->
-### Claim has children but no explicit reasoning step
+### Claim has sub-claims but no explicit reasoning step
 
 Detects candidate cases where a claim is decomposed without an explicit reasoning step.
 
@@ -601,7 +605,7 @@ Detects candidate cases where a claim is decomposed without an explicit reasonin
 - Expected data: SELECTED_CLAIM, CHILDREN, STRATEGY
 - Related guidelines: AR.2
 - Result type: `boolean_candidate`
-- Fires when: The selected claim has at least one supporting child element and no strategy or reasoning element between the claim and those children. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.
+- Fires when: The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 
 

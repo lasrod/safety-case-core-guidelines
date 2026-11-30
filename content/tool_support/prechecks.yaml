@@ -1,7 +1,7 @@
 schema_version: 3.1.0
 prechecks:
 - id: check-explicit-strategy
-  display_name: Claim has children but no explicit reasoning step
+  display_name: Claim has sub-claims but no explicit reasoning step
   related_guideline_ids:
   - AR.2
   expected_data:
@@ -10,7 +10,7 @@ prechecks:
   - STRATEGY
   result_type: boolean_candidate
   description: Detects candidate cases where a claim is decomposed without an explicit reasoning step.
-  fires_when: The selected claim has at least one supporting child element and no strategy or reasoning element between the claim and those children. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.
+  fires_when: The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.
   interpretation: Candidate finding only; reviewer or AI judgment is still required.
 - id: check-evidence-trace
   display_name: Claim has no evidence path

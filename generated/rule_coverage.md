@@ -184,7 +184,7 @@
 
 ## Related guidelines by pre-check
 
-### Claim has children but no explicit reasoning step (`check-explicit-strategy`)
+### Claim has sub-claims but no explicit reasoning step (`check-explicit-strategy`)
 
 - AR.2
 

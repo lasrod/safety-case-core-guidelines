@@ -21,7 +21,7 @@ Pre-checks do not implement tool-specific logic. They define what a deterministi
 
 A tool that answers a different question must not report the pre-check's id. Reporting a pre-check id for a different check is worse than reporting no id: a tool that says `check-explicit-strategy` found nothing will be read as having run SCCG's check, and it has not.
 
-`expected_data` names exactly one selected-element package, which is what identifies the element the check runs on. `check-explicit-strategy`, for example, expects `SELECTED_CLAIM`, `CHILDREN`, and `STRATEGY`: it fires on a claim that has children and no reasoning step, not on a strategy that develops into nothing.
+`expected_data` names exactly one selected-element package, which is what identifies the element the check runs on. `check-explicit-strategy`, for example, expects `SELECTED_CLAIM`, `CHILDREN`, and `STRATEGY`: it fires on a claim that has sub-claims and no reasoning step, not on a claim supported only by evidence, and not on a strategy that develops into nothing.
 
 ## Two registries, deliberately separate
 
