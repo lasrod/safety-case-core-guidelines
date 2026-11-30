@@ -751,7 +751,7 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.10.0",
+    "sccg_version": "0.11.0",
     "schema_version": "3.1.0",
     "title": "Safety Case Core Guidelines"
   },
@@ -4378,13 +4378,13 @@
   "prechecks": [
     {
       "description": "Detects candidate cases where a claim is decomposed without an explicit reasoning step.",
-      "display_name": "Claim has children but no explicit reasoning step",
+      "display_name": "Claim has sub-claims but no explicit reasoning step",
       "expected_data": [
         "SELECTED_CLAIM",
         "CHILDREN",
         "STRATEGY"
       ],
-      "fires_when": "The selected claim has at least one supporting child element and no strategy or reasoning element between the claim and those children. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.",
+      "fires_when": "The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.",
       "id": "check-explicit-strategy",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [
@@ -5233,7 +5233,7 @@
       ]
     }
   ],
-  "sccg_version": "0.10.0",
+  "sccg_version": "0.11.0",
   "schema_version": "3.1.0",
   "selectable_elements": [
     {
