@@ -37,7 +37,7 @@ Tool-facing files are generated into [dist/](dist/):
 - `sccg.rules.jsonl` and `ai_rule_export.jsonl` provide one guideline per JSONL line.
 - `review_profiles.json`, `data_packages.json`, `data_package_diagram_layout.json`, and `prechecks.json` expose tool-support registries.
 - `authoring_guidance.json` exposes the authoring-time delivery set for AI, agent, and MCP integrations.
-- `vectorstore_manifest.json` describes recommended files and chunking guidance.
+- `vectorstore_manifest.json` is deprecated: SCCG does not recommend similarity retrieval for review ([ADR 0001](docs/adr/0001-guideline-retrieval-rejected.md)). It stays published until the next contract major.
 - `research_metadata.json` records deterministic counts and export metadata.
 
 Coverage reports are generated into [generated/](generated/):
