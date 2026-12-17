@@ -1354,9 +1354,12 @@
    {
     "element": "SnShared",
     "package": "PARENT",
-    "state": "available",
+    "state": "partial",
     "count": {
-     "parent_elements": 50
+     "parent_elements": 20
+    },
+    "omitted": {
+     "parent_elements": 30
     }
    },
    {
@@ -1366,7 +1369,8 @@
     "count": {
      "ancestor_context": 50,
      "ancestor_assumptions": 0
-    }
+    },
+    "omitted": {}
    },
    {
     "element": "GShared",

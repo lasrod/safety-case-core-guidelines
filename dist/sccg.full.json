@@ -302,6 +302,11 @@
       "display_name": "Withheld",
       "id": "withheld",
       "meaning": "The data exists and was deliberately not shared with the review, for example by a consent or confidentiality decision."
+    },
+    {
+      "display_name": "Partial",
+      "id": "partial",
+      "meaning": "The package is supplied and populated, but at least one of its fields held more items than the package's max_items allows, so the tool sent the first items in that field's published order and left the rest out. With the state, the tool reports for each field it cut how many items it left out. A package is partial instead of available whenever a field was cut."
     }
   ],
   "categories": [
@@ -533,6 +538,9 @@
         "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument."
       },
       "id": "PARENT",
+      "max_items": {
+        "parent_elements": 20
+      },
       "optional_fields": [],
       "required_fields": [
         "parent_elements"
@@ -543,10 +551,14 @@
       "description": "Immediate supporting claims, strategies, solutions, or evidence links below the selected element.",
       "display_name": "Child elements",
       "field_meanings": {
-        "child_elements": "Each element directly below the selected element in the argument, as element_id, element_type, and text.",
-        "relationship_types": "The kind of link from the selected element to each child, in the same order as child_elements."
+        "child_elements": "Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, and text.",
+        "relationship_types": "The kind of link from the selected element to each child, in the same order as child_elements, and cut with it."
       },
       "id": "CHILDREN",
+      "max_items": {
+        "child_elements": 100,
+        "relationship_types": 100
+      },
       "optional_fields": [
         "relationship_types"
       ],
@@ -559,11 +571,16 @@
       "description": "Context, assumptions, and justifications directly attached to the selected element.",
       "display_name": "Direct context",
       "field_meanings": {
-        "assumptions": "Each assumption attached directly to the selected element, in the same shape.",
-        "context_elements": "Each context element attached directly to the selected element, as element_id, element_type, and text.",
-        "justifications": "Each justification, warrant, or rationale element attached directly to the selected element, in the same shape."
+        "assumptions": "Each assumption attached directly to the selected element, in the same shape and order.",
+        "context_elements": "Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text.",
+        "justifications": "Each justification, warrant, or rationale element attached directly to the selected element, in the same shape and order."
       },
       "id": "DIRECT_CONTEXT",
+      "max_items": {
+        "assumptions": 25,
+        "context_elements": 25,
+        "justifications": 25
+      },
       "optional_fields": [],
       "required_fields": [
         "context_elements",
@@ -580,6 +597,10 @@
         "ancestor_context": "Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited."
       },
       "id": "INHERITED_CONTEXT",
+      "max_items": {
+        "ancestor_assumptions": 50,
+        "ancestor_context": 50
+      },
       "optional_fields": [],
       "required_fields": [
         "ancestor_context",
@@ -594,6 +615,9 @@
         "strategy_elements": "Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence."
       },
       "id": "STRATEGY",
+      "max_items": {
+        "strategy_elements": 10
+      },
       "optional_fields": [],
       "required_fields": [
         "strategy_elements"
@@ -633,13 +657,17 @@
       "role": "supporting"
     },
     {
-      "description": "Path from a selected claim to descendant evidence.",
+      "description": "The support below a selected claim, down to the evidence it reaches by supported-by links at any depth.",
       "display_name": "Evidence path",
       "field_meanings": {
-        "evidence_items": "The evidence elements the path reaches, in the same shape.",
-        "path_elements": "The elements on the path from the selected claim down to its evidence, as element_id, element_type, and text, in order from the claim."
+        "evidence_items": "The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.",
+        "path_elements": "The elements between the selected claim and its evidence, once, as element_id, element_type, and text, nearest the claim first by the fewest links down, then in argument order."
       },
       "id": "EVIDENCE_PATH",
+      "max_items": {
+        "evidence_items": 100,
+        "path_elements": 200
+      },
       "optional_fields": [],
       "required_fields": [
         "path_elements",
@@ -5322,5 +5350,6 @@
   "source_policy": {
     "summary": "These guidelines draw on several source classes. The wording in this\ndocument is intended to paraphrase source material and established\npractice rather than reproduce source text."
   },
+  "when_partial": "Assess every guideline of the profile against the items that were supplied, and state in the result which packages were partial and how many items each left out. The omitted items exist in the case, so the review never concludes from a partial list that something is missing from the case, for example that a decomposition leaves a case out, that a claim has no path to evidence, or that unfavourable evidence was not cited. A judgment that needs the whole list is reported as not possible on the data supplied, with the reason, rather than as a finding or as nothing found. A finding about an item that was supplied stands as usual. The limits bound what a tool sends to a review; pre-checks run on the whole case.",
   "when_unavailable": "Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result."
 }

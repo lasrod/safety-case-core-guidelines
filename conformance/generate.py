@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 OUT = HERE / "generated"
 
 GOAL, STRATEGY, SOLUTION, CONTEXT = "GSN Goal", "GSN Strategy", "GSN Solution", "GSN Context"
@@ -65,6 +66,22 @@ def _count(element: str, package: str, state: str, **count: int) -> dict[str, An
     return {"element": element, "package": package, "state": state, "count": count}
 
 
+# The published max_items, so that a changed limit makes these fixtures out of date.
+LIMITS = {
+    package["id"]: package.get("max_items", {})
+    for package in json.loads((ROOT / "dist" / "data_packages.json").read_text(encoding="utf-8"))["data_packages"]
+}
+
+
+def _sent(element: str, package: str, **held: int) -> dict[str, Any]:
+    """What a tool sends when the case holds `held` items in each field: cut to the limits, and partial if cut."""
+    limits = LIMITS[package]
+    count = {name: min(total, limits.get(name, total)) for name, total in held.items()}
+    omitted = {name: total - count[name] for name, total in held.items() if total > count[name]}
+    state = "partial" if omitted else "available" if any(held.values()) else "empty"
+    return {"element": element, "package": package, "state": state, "count": count, "omitted": omitted}
+
+
 def deep_chain(depth: int) -> dict[str, Any]:
     """A chain of claims and strategies `depth` levels deep, each claim with its own context."""
     b = Builder()
@@ -96,8 +113,15 @@ def deep_chain(depth: int) -> dict[str, Any]:
         prechecks=[{"check": AR2, "element": f"G{direct_at}"}, {"check": EV1, "element": "GOrphan"}],
         packets=[
             _count("G0", "EVIDENCE_PATH", "available", evidence_items=2),
-            _count(f"G{depth}", "INHERITED_CONTEXT", "available", ancestor_context=depth, ancestor_assumptions=0),
-            _count("SnEnd", "INHERITED_CONTEXT", "available", ancestor_context=depth + 1, ancestor_assumptions=0),
+            _sent(f"G{depth}", "INHERITED_CONTEXT", ancestor_context=depth, ancestor_assumptions=0),
+            _sent("SnEnd", "INHERITED_CONTEXT", ancestor_context=depth + 1, ancestor_assumptions=0),
+            # The nearest are kept: the parent strategy's claim, two links up.
+            {
+                "element": f"G{depth}",
+                "package": "INHERITED_CONTEXT",
+                "state": "partial" if depth > LIMITS["INHERITED_CONTEXT"]["ancestor_context"] else "available",
+                "details": {"ancestor_context": {f"C{depth - 1}": {"distance": 2, "through": [f"S{depth - 1}"]}}},
+            },
             _count(f"S{depth - 1}", "CHILDREN", "available", child_elements=1),
         ],
     )
@@ -133,8 +157,12 @@ def wide(width: int) -> dict[str, Any]:
             {"check": EV4, "element": f"Sn{broad}"},
         ],
         packets=[
-            _count("S0", "CHILDREN", "available", child_elements=width),
-            _count("G0", "EVIDENCE_PATH", "available", evidence_items=width),
+            _sent("S0", "CHILDREN", child_elements=width),
+            _sent("G0", "EVIDENCE_PATH", evidence_items=width),
+            # The nearest evidence comes first: the direct sub-claim's report, two links down.
+            {"element": "G0", "package": "EVIDENCE_PATH", "state": "partial" if width > LIMITS["EVIDENCE_PATH"]["evidence_items"] else "available",
+             "ids": {"evidence_items": ["SnDirect"] + [f"Sn{index}" for index in range(1, width + 1) if index != orphan][: LIMITS["EVIDENCE_PATH"]["evidence_items"] - 1]},
+             "order": "exact"},
         ],
     )
 
@@ -166,15 +194,20 @@ def shared(claims: int) -> dict[str, Any]:
         prechecks=[],
         packets=[
             _count("G0", "EVIDENCE_PATH", "available", evidence_items=2),
-            _count("SnShared", "PARENT", "available", parent_elements=claims),
-            _count("SnShared", "INHERITED_CONTEXT", "available", ancestor_context=claims, ancestor_assumptions=0),
+            _sent("SnShared", "PARENT", parent_elements=claims),
+            _sent("SnShared", "INHERITED_CONTEXT", ancestor_context=claims, ancestor_assumptions=0),
             {"element": "GShared", "package": "PARENT", "state": "available", "ids": {"parent_elements": ["SA", "SB"]}, "order": "exact"},
             {"element": "G0", "package": "STRATEGY", "state": "available", "ids": {"strategy_elements": ["S0", "SA", "SB"]}, "order": "exact"},
             {
                 "element": "SnShared",
                 "package": "INHERITED_CONTEXT",
-                "state": "available",
-                "details": {"ancestor_context": {f"C{index}": {"distance": 1, "through": [f"G{index}"]} for index in (1, claims)}},
+                "state": "partial" if claims > LIMITS["INHERITED_CONTEXT"]["ancestor_context"] else "available",
+                "details": {
+                    "ancestor_context": {
+                        f"C{index}": {"distance": 1, "through": [f"G{index}"]}
+                        for index in (1, min(claims, LIMITS["INHERITED_CONTEXT"]["ancestor_context"]))
+                    }
+                },
             },
         ],
     )

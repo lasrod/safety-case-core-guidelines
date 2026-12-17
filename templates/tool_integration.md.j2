@@ -56,6 +56,20 @@ A tool that cannot supply a package should say which of these applies, rather th
 
 When a package is not available: {{ when_unavailable }}
 
+### Size limits
+
+What a tool sends for one element would otherwise grow with the case: a claim many levels deep inherits every ancestor's context, a strategy over a long enumeration has every item as a child, and the top claim's evidence path is most of the case. These limits bound it. A tool that holds more items than a field's limit sends the first items in the field's published order, which puts the nearest or first-listed items first, reports the package as `partial`, and says how many items it left out.
+
+| Package | Field | Most items sent |
+| --- | --- | --- |
+{% for package in data_packages if package.get("max_items") -%}
+{% for field in package.required_fields + package.optional_fields if field in package.max_items -%}
+| `{{ package.id }}` | `{{ field }}` | {{ package.max_items[field] }} |
+{% endfor -%}
+{% endfor %}
+
+When a package is partial: {{ when_partial }}
+
 ## Authoring-time guidance
 
 {{ authoring.description }}

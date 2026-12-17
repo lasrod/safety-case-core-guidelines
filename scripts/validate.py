@@ -363,6 +363,9 @@ def _validate_tool_contract(model: dict[str, Any]) -> list[str]:
         for field in fields:
             if field not in meanings:
                 errors.append(f"[data_packages] {package['id']}: field {field!r} has no field_meanings entry")
+        for field in package.get("max_items", {}):
+            if field not in fields:
+                errors.append(f"[data_packages] {package['id']}: max_items names {field!r}, which is not one of its fields")
         for field in meanings:
             if field not in fields:
                 errors.append(

@@ -70,6 +70,7 @@ IMPACT_RULES: dict[str, list[tuple[str, str]]] = {
         ("optional_fields", TOOL),
         ("role", TOOL),
         ("element_role", TOOL),
+        ("max_items", TOOL),
         ("*", REVIEW),
     ],
     "availability_states": [("<item>", TOOL), ("*", REVIEW)],
@@ -78,6 +79,7 @@ IMPACT_RULES: dict[str, list[tuple[str, str]]] = {
     "review_pass_instruction": [("*", REVIEW)],
     "review_pass_merge": [("*", REVIEW)],
     "when_unavailable": [("*", REVIEW)],
+    "when_partial": [("*", REVIEW)],
     "authoring_guidance": [("*", REVIEW)],
 }
 IMPACT_MEANING = {

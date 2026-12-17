@@ -100,7 +100,7 @@ def write_if_changed(path: Path, text: str) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() and path.read_text(encoding="utf-8") == text:
         return False
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
     return True
 
 
@@ -188,6 +188,7 @@ def load_content_model() -> dict[str, Any]:
         "data_packages": data_packages["data_packages"],
         "availability_states": data_packages["availability_states"],
         "when_unavailable": data_packages["when_unavailable"],
+        "when_partial": data_packages["when_partial"],
         "review_profile_diagram_layout": data_package_diagram_layout["review_profile_diagram_layout"],
         "prechecks": prechecks["prechecks"],
         "authoring_guidance": authoring_guidance["authoring_guidance"],

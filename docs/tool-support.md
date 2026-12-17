@@ -48,6 +48,8 @@ Every package publishes `field_meanings`, one line per field. Because availabili
 
 What the review then does is one rule for every profile, published as `when_unavailable` in [dist/data_packages.json](../dist/data_packages.json): assess every guideline against what was supplied, and say which packages were unavailable. An `empty` package is a fact about the case that a review may rely on, such as a claim with no path to evidence. A package that is `not_implemented` or `withheld` is never a finding and never a reason to skip a guideline. A profile's `when_absent` entry is the only exception, and no profile currently carries one. The rule covers the packages around the reviewed element: if the selected-element package itself is unavailable there is nothing to review, and the tool reports that no review was performed rather than an empty result.
 
+What a tool sends for one element is bounded. The packages that grow with the case (`PARENT`, `CHILDREN`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_PATH`) publish `max_items` for each list field. A tool that holds more sends the first items in the field's published order, which keeps the nearest or first-listed, reports the package as `partial`, and says how many items it left out. A review then follows `when_partial`: it judges what was sent, never concludes from a partial list that something is missing from the case, and says that a judgment needing the whole list could not be made on the data supplied. Pre-checks are not limited; a tool runs them on the whole case.
+
 ## Review profiles
 
 A review profile groups guidelines for a common review intent. Profiles identify applicable notation elements, guideline IDs, required data packages, and optional data packages.
