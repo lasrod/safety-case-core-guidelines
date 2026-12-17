@@ -99,6 +99,15 @@ class Repo:
         old = self.sccg_version()
         self.replace("content/sccg.yaml", f"\nsccg_version: {old}\n", f"\nsccg_version: {new}\n")
 
+    def add_changelog_entry(self, kind: str, version: str, text: str) -> None:
+        """Add a tool-integration.md changelog entry above the newest one."""
+        relative = "tool-integration.md"
+        document = self.read(relative)
+        at = document.index("\nChanges in ") + 1
+        previous = self.sccg_version() if kind == "content" else "3.1.0"
+        entry = f"Changes in {kind} `{version}`, from `{previous}`: {text}\n\n"
+        self.write(relative, document[:at] + entry + document[at:])
+
     def sccg_version(self) -> str:
         for line in self.read("content/sccg.yaml").splitlines():
             if line.startswith("sccg_version:"):

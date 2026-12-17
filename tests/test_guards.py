@@ -47,25 +47,51 @@ def test_guideline_in_no_profile_is_rejected(repo: Repo) -> None:
 
 
 def test_unversioned_behaviour_change_is_rejected(repo: Repo) -> None:
-    repo.replace(
-        "content/tool_support/prechecks.yaml",
-        STRATEGY_TRIGGER,
-        "The selected claim has at least two supporting child claims (sub-claims)",
-    )
+    _two_sub_claims(repo)
     repo.build()
     stderr = assert_rejected(repo, "the catalogue changed but sccg_version is still")
     assert "prechecks: check-explicit-strategy" in stderr
 
 
-def test_versioned_behaviour_change_is_accepted(repo: Repo) -> None:
+def _two_sub_claims(repo: Repo) -> None:
     repo.replace(
         "content/tool_support/prechecks.yaml",
         STRATEGY_TRIGGER,
         "The selected claim has at least two supporting child claims (sub-claims)",
     )
+
+
+def test_versioned_and_explained_behaviour_change_is_accepted(repo: Repo) -> None:
+    _two_sub_claims(repo)
+    repo.add_changelog_entry("content", "0.99.0", "`check-explicit-strategy` now needs two sub-claims.")
     repo.bump_sccg_version("0.99.0")
     repo.build()
     assert_accepted(repo)
+
+
+def test_versioned_change_without_a_changelog_entry_is_rejected(repo: Repo) -> None:
+    _two_sub_claims(repo)
+    repo.bump_sccg_version("0.99.0")
+    repo.build()
+    assert_rejected(repo, "has no changelog entry starting", "Changes in content `0.99.0`", "check-explicit-strategy")
+
+
+def test_change_the_changelog_entry_does_not_name_is_rejected(repo: Repo) -> None:
+    _two_sub_claims(repo)
+    repo.replace("content/guidelines/EV.yaml", "title: Cite fixed evidence, not live mutable content", "title: Cite fixed evidence, never live content")
+    repo.add_changelog_entry("content", "0.99.0", "`check-explicit-strategy` now needs two sub-claims.")
+    repo.bump_sccg_version("0.99.0")
+    repo.build()
+    # Only the change the entry leaves out is reported.
+    assert_rejected(repo, "does not name EV.8. Say what changed")
+
+
+def test_contract_change_needs_a_contract_changelog_entry(repo: Repo) -> None:
+    for path in sorted((repo.path / "schemas").glob("*.json")) + sorted((repo.path / "content").rglob("*.yaml")):
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace("3.1.0", "3.2.0"), encoding="utf-8")
+    repo.build()
+    assert_rejected(repo, "no changelog entry starting \"Changes in contract `3.2.0`")
 
 
 def test_version_may_not_go_backwards(repo: Repo) -> None:

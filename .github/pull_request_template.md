@@ -24,6 +24,7 @@ earlier reviews may warrant reassessment.
 
 - [ ] `python scripts/validate.py` and `python -m pytest` pass, and generated files are committed
 - [ ] New or changed behaviour has a test, or the PR states the invariant a refactor keeps
-- [ ] If the catalogue changed, `sccg_version` was raised; if a published schema changed, `schema_version` was raised
-- [ ] A change a tool would notice is in the `tool-integration.md` changelog, with what a consumer has to do
+- [ ] If the catalogue changed, `sccg_version` was raised and the `tool-integration.md` changelog entry names every changed id with what a consumer has to do (`python scripts/release_diff.py`; CI shows it on the run's summary)
+- [ ] If a published schema changed, `schema_version` was raised and there is a contract changelog entry
+- [ ] For a `review` change: review results on the baseline cases, before and after
 - [ ] No guideline id was renumbered or reused; a removed guideline is retired with its replacement

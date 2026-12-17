@@ -137,10 +137,13 @@ Record any contract change in the versioning section of [tool-integration.md](to
 
 Validation enforces these rules against the last release tag (the nearest `x.y.z` tag reachable from `HEAD`), because a finding identifies the guidance it used by its version and two different catalogues must never carry the same one:
 
-- If anything in the built `dist/sccg.full.json` other than the version fields differs from the release, `sccg_version` must be higher. The error lists the sections and ids that changed.
+- If anything in the built `dist/sccg.full.json` other than the version fields differs from the release, `sccg_version` must be higher, and [tool-integration.md](tool-integration.md) must have a changelog entry starting ``Changes in content `<new version>`, from `<released version>` `` that names every changed id (or, for a section without ids, its key, such as `review_pass_instruction`). The entry says what changed and what a consumer has to do; the check only makes sure nothing is left out.
+- If `schema_version` moved, tool-integration.md must also have an entry starting ``Changes in contract `<new version>` ``.
 - If any schema published in that release changed or was removed, `schema_version` must be higher. A new schema file on its own does not count.
 - Neither version may go backwards.
 - A guideline id from the release is still active or is retired, and a retired id stays retired, in every version. Review profile, data package, pre-check and check ids from the release stay within the same `schema_version` major.
+
+`python scripts/release_diff.py` prints what changed since the release, by id and field, and who each change affects: `tool` (a tool implementing it in code has to check its implementation, as Assurance Forge does for pre-checks and packets), `review` (text a reviewer is given changed, so compare review results on the baseline cases before release), or `reference` (documentation, sources and layout only). CI puts the same report on each run's summary page.
 
 To compare with a different release, pass `--release-ref <tag>`. In a checkout without history or tags, `--no-release-check` skips the comparison; CI never skips it.
 

@@ -44,6 +44,12 @@ jobs:
       - name: Validate authored content, generated outputs, and the last release
         run: python scripts/validate.py
 
+      # What changed since the last release, by id, and who it affects; shown
+      # on the run's summary page, whether or not validation passed.
+      - name: Report catalogue changes since the last release
+        if: success() || failure()
+        run: python scripts/release_diff.py >> "$GITHUB_STEP_SUMMARY"
+
       - name: Run tests
         run: python -m pytest -q
 
