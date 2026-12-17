@@ -112,13 +112,18 @@
             "properties": {
               "element": { "type": "string" },
               "package": { "type": "string" },
-              "state": { "enum": ["available", "empty"] },
+              "state": { "enum": ["available", "empty", "partial"] },
               "ids": {
                 "description": "For each field, the element ids it carries. In order when order is exact.",
                 "type": "object",
                 "additionalProperties": { "type": "array", "items": { "type": "string" } }
               },
-              "details": {
+              "omitted": {
+              "description": "For a partial package: for each field cut at its max_items, how many items the tool left out. Stated in full: a field not named was not cut.",
+              "type": "object",
+              "additionalProperties": { "type": "integer", "minimum": 1 }
+            },
+            "details": {
               "description": "For INHERITED_CONTEXT: for each field, each inherited element's distance (the fewest links up to the ancestor it is attached to) and through (the selected element's parents whose upward paths reach it, in PARENT's order).",
               "type": "object",
               "additionalProperties": {

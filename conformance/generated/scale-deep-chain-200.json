@@ -6124,19 +6124,40 @@
    {
     "element": "G200",
     "package": "INHERITED_CONTEXT",
-    "state": "available",
+    "state": "partial",
     "count": {
-     "ancestor_context": 200,
+     "ancestor_context": 50,
      "ancestor_assumptions": 0
+    },
+    "omitted": {
+     "ancestor_context": 150
     }
    },
    {
     "element": "SnEnd",
     "package": "INHERITED_CONTEXT",
-    "state": "available",
+    "state": "partial",
     "count": {
-     "ancestor_context": 201,
+     "ancestor_context": 50,
      "ancestor_assumptions": 0
+    },
+    "omitted": {
+     "ancestor_context": 151
+    }
+   },
+   {
+    "element": "G200",
+    "package": "INHERITED_CONTEXT",
+    "state": "partial",
+    "details": {
+     "ancestor_context": {
+      "C199": {
+       "distance": 2,
+       "through": [
+        "S199"
+       ]
+      }
+     }
     }
    },
    {

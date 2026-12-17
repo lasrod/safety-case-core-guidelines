@@ -134,6 +134,7 @@ def _render_tool_sections(model: dict) -> tuple[str, str, str, str]:
         selectable_elements=model["selectable_elements"],
         availability_states=model["availability_states"],
         when_unavailable=model["when_unavailable"],
+        when_partial=model["when_partial"],
         data_packages=model["data_packages"],
         review_pass_instruction=model["review_pass_instruction"],
         review_pass_merge=model["review_pass_merge"],

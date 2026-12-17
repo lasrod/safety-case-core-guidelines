@@ -23,6 +23,7 @@
     "data_packages",
     "availability_states",
     "when_unavailable",
+    "when_partial",
     "review_profile_diagram_layout",
     "prechecks",
     "authoring_guidance"
@@ -67,6 +68,7 @@
     "data_packages": { "$ref": "data_packages.schema.json#/properties/data_packages" },
     "availability_states": { "$ref": "data_packages.schema.json#/properties/availability_states" },
     "when_unavailable": { "$ref": "data_packages.schema.json#/properties/when_unavailable" },
+    "when_partial": { "$ref": "data_packages.schema.json#/properties/when_partial" },
     "review_profile_diagram_layout": { "$ref": "data_package_diagram_layout.schema.json#/properties/review_profile_diagram_layout" },
     "prechecks": { "$ref": "prechecks.schema.json#/properties/prechecks" },
     "authoring_guidance": {

@@ -262,6 +262,7 @@ def build_outputs(model: dict[str, Any] | None = None) -> dict[Path, str]:
                 "document": _document_block(model),
                 "availability_states": model["availability_states"],
                 "when_unavailable": model["when_unavailable"],
+                "when_partial": model["when_partial"],
                 "data_packages": model["data_packages"],
             }
         ),

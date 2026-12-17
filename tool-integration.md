@@ -154,11 +154,11 @@ What each field of each package carries. Availability is judged by whether these
 | `SELECTED_CHALLENGE` | `tags` | no | Labels the tool or the author attached to the element. |
 | `SELECTED_CHALLENGE` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
 | `PARENT` | `parent_elements` | yes | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument. |
-| `CHILDREN` | `child_elements` | yes | Each element directly below the selected element in the argument, as element_id, element_type, and text. |
-| `CHILDREN` | `relationship_types` | no | The kind of link from the selected element to each child, in the same order as child_elements. |
-| `DIRECT_CONTEXT` | `context_elements` | yes | Each context element attached directly to the selected element, as element_id, element_type, and text. |
-| `DIRECT_CONTEXT` | `assumptions` | yes | Each assumption attached directly to the selected element, in the same shape. |
-| `DIRECT_CONTEXT` | `justifications` | yes | Each justification, warrant, or rationale element attached directly to the selected element, in the same shape. |
+| `CHILDREN` | `child_elements` | yes | Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, and text. |
+| `CHILDREN` | `relationship_types` | no | The kind of link from the selected element to each child, in the same order as child_elements, and cut with it. |
+| `DIRECT_CONTEXT` | `context_elements` | yes | Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text. |
+| `DIRECT_CONTEXT` | `assumptions` | yes | Each assumption attached directly to the selected element, in the same shape and order. |
+| `DIRECT_CONTEXT` | `justifications` | yes | Each justification, warrant, or rationale element attached directly to the selected element, in the same shape and order. |
 | `INHERITED_CONTEXT` | `ancestor_context` | yes | Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited. |
 | `INHERITED_CONTEXT` | `ancestor_assumptions` | yes | Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context. |
 | `STRATEGY` | `strategy_elements` | yes | Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence. |
@@ -172,8 +172,8 @@ What each field of each package carries. Availability is judged by whether these
 | `EVIDENCE_ITEM` | `date` | no | The date of the cited version, such as its approval or release date. |
 | `EVIDENCE_ITEM` | `location` | no | Where the cited version can be retrieved, such as a repository path or a document-control identifier. |
 | `EVIDENCE_ITEM` | `cited_section` | no | The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier. |
-| `EVIDENCE_PATH` | `path_elements` | yes | The elements on the path from the selected claim down to its evidence, as element_id, element_type, and text, in order from the claim. |
-| `EVIDENCE_PATH` | `evidence_items` | yes | The evidence elements the path reaches, in the same shape. |
+| `EVIDENCE_PATH` | `path_elements` | yes | The elements between the selected claim and its evidence, once, as element_id, element_type, and text, nearest the claim first by the fewest links down, then in argument order. |
+| `EVIDENCE_PATH` | `evidence_items` | yes | The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order. |
 | `EVIDENCE_BASIS` | `acceptance_criteria` | no | The criteria the evidence has to meet for the claim, such as pass conditions or required results. |
 | `EVIDENCE_BASIS` | `coverage` | no | What the evidence covers and what it does not, such as conditions, functions, or hazards. |
 | `EVIDENCE_BASIS` | `thresholds` | no | The numeric limits the results are judged against. |
@@ -197,9 +197,31 @@ A tool that cannot supply a package should say which of these applies, rather th
 - `not_implemented`: The tool has no source for this package at all.
 - `empty`: The tool has a source for this package and this case has nothing in it, so none of its fields is populated. That is a fact about the case, for example a claim with no children.
 - `withheld`: The data exists and was deliberately not shared with the review, for example by a consent or confidentiality decision.
+- `partial`: The package is supplied and populated, but at least one of its fields held more items than the package's max_items allows, so the tool sent the first items in that field's published order and left the rest out. With the state, the tool reports for each field it cut how many items it left out. A package is partial instead of available whenever a field was cut.
 
 
 When a package is not available: Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result.
+
+### Size limits
+
+What a tool sends for one element would otherwise grow with the case: a claim many levels deep inherits every ancestor's context, a strategy over a long enumeration has every item as a child, and the top claim's evidence path is most of the case. These limits bound it. A tool that holds more items than a field's limit sends the first items in the field's published order, which puts the nearest or first-listed items first, reports the package as `partial`, and says how many items it left out.
+
+| Package | Field | Most items sent |
+| --- | --- | --- |
+| `PARENT` | `parent_elements` | 20 |
+| `CHILDREN` | `child_elements` | 100 |
+| `CHILDREN` | `relationship_types` | 100 |
+| `DIRECT_CONTEXT` | `context_elements` | 25 |
+| `DIRECT_CONTEXT` | `assumptions` | 25 |
+| `DIRECT_CONTEXT` | `justifications` | 25 |
+| `INHERITED_CONTEXT` | `ancestor_context` | 50 |
+| `INHERITED_CONTEXT` | `ancestor_assumptions` | 50 |
+| `STRATEGY` | `strategy_elements` | 10 |
+| `EVIDENCE_PATH` | `path_elements` | 200 |
+| `EVIDENCE_PATH` | `evidence_items` | 100 |
+
+
+When a package is partial: Assess every guideline of the profile against the items that were supplied, and state in the result which packages were partial and how many items each left out. The omitted items exist in the case, so the review never concludes from a partial list that something is missing from the case, for example that a decomposition leaves a case out, that a claim has no path to evidence, or that unfavourable evidence was not cited. A judgment that needs the whole list is reported as not possible on the data supplied, with the reason, rather than as a finding or as nothing found. A finding about an item that was supplied stands as usual. The limits bound what a tool sends to a review; pre-checks run on the whole case.
 <!-- END GENERATED: tool-overview -->
 
 ## Integrating with AI assistants, agents, and MCP servers
@@ -308,10 +330,13 @@ Changes in contract `4.0.0`, from `3.1.0`, which a tool must change code for (is
 - **`PARENT` carries every parent.** Its fields `element_id`, `element_type`, `text` and `relationship_type` are replaced by one required field, `parent_elements`: each element the selected element is directly attached to, once, in argument order, each with `element_id`, `element_type`, `text`, `relationship_type` and, where the tool has modules, `module`. A challenge's parent is the element it challenges. The list is empty at the top of the argument, so the package's availability is `empty` there, as before. A guideline judged against the parent is judged against each parent, and a finding says which parent it concerns.
 - **`STRATEGY` carries every connecting strategy.** Its fields `element_id`, `element_type`, `text` and `strategy_context` are replaced by one required field, `strategy_elements`, each item with `element_id`, `element_type`, `text` and `strategy_context`. For a selected claim or challenge these are the strategies directly below it; for any other element, those directly above it.
 - **`INHERITED_CONTEXT` says where each item comes from.** Its fields keep their names, and each item gains `distance`, the fewest links up to the ancestor it is attached to (1 for a parent), and `through`, the ids of the selected element's parents whose upward paths reach that ancestor. Ancestors are found along every upward path, each item is listed once, nearest first by distance and then in argument order, a cycle ends the walk, and the selected element is never its own ancestor. Where branches with different scopes meet, as when one report supports a dry-road claim and a wet-road claim, `through` keeps the scopes apart.
+- **Size limits and a `partial` state.** What a tool sends for one element no longer grows with the case. Data packages gained `max_items`, the most items a tool may send in each list field; `PARENT`, `CHILDREN`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `STRATEGY` and `EVIDENCE_PATH` publish one for every list field. A tool that holds more sends the first items in the field's published order, reports the package with the new availability state `partial`, and says for each cut field how many items it left out. The data package registry gained `when_partial`, the rule a review follows for a partial package, carried into the review verbatim like `when_unavailable`. Pre-checks are not limited.
 
 Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 
-- **`PARENT`, `STRATEGY` and `INHERITED_CONTEXT`**: descriptions, display names and field meanings rewritten for the several-parent shapes above.
+- **`PARENT`, `STRATEGY` and `INHERITED_CONTEXT`**: descriptions, display names and field meanings rewritten for the several-parent shapes above, and limits set: 20 parents, 10 strategies, 50 inherited context elements and 50 inherited assumptions.
+- **`CHILDREN`, `DIRECT_CONTEXT` and `EVIDENCE_PATH`**: each list field now states its order, which decides what a cut keeps, and has a limit. `CHILDREN` and `DIRECT_CONTEXT` are in argument order, with 100 children and 25 of each kind of direct context. `EVIDENCE_PATH` is nearest the claim first, with 100 evidence items and 200 path elements, and its description now says it is all the support below the claim, not one path. A strategy over 80 items, the widest in Assurance Forge's test cases, is still sent whole.
+- **`partial` and `when_partial`**: a package cut at its limits is `partial`. Under `when_partial` the review judges what was sent, never concludes from a partial list that something is missing from the case, such as a case left out of a decomposition, a claim with no path to evidence, or unfavourable evidence not cited, and says that a judgment needing the whole list could not be made on the data supplied.
 - **`claim_review`**: the rationales for `PARENT` and `INHERITED_CONTEXT` now say that a claim in several branches must preserve the scope of each, and that each inherited element names its branch.
 - **`evidence_review`**: the rationale for `PARENT` now asks for relevance to each claim the evidence supports, since a shared item may be relevant to one and not another.
 

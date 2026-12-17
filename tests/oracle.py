@@ -49,6 +49,7 @@ class Case:
     parents: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     attached: dict[str, list[str]] = field(default_factory=dict)
     order: dict[str, int] = field(default_factory=dict)  # argument order: as the case lists its nodes
+    limits: dict[str, dict[str, int]] = field(default_factory=dict)  # max_items, by package and field
 
     @classmethod
     def load(cls, case: dict[str, Any], catalogue: dict[str, Any]) -> "Case":
@@ -60,6 +61,7 @@ class Case:
         }
         built = cls({node["id"]: node for node in case["nodes"]}, case["links"], roles, markers)
         built.order = {node["id"]: index for index, node in enumerate(case["nodes"])}
+        built.limits = {package["id"]: package.get("max_items", {}) for package in catalogue["data_packages"]}
         for link in case["links"]:
             if link["type"] == SUPPORT:
                 built.children.setdefault(link["from"], []).append(link["to"])
@@ -69,6 +71,9 @@ class Case:
                 built.parents.setdefault(link["to"], []).append((link["from"], link["type"]))
             if link["type"] == CHALLENGE:  # a challenge's parent is the element it challenges
                 built.parents.setdefault(link["from"], []).append((link["to"], link["type"]))
+        for index in (built.children, built.attached):
+            for key, values in index.items():
+                index[key] = sorted(dict.fromkeys(values), key=built.order.__getitem__)
         return built
 
     def role(self, node_id: str) -> str | None:
@@ -253,23 +258,33 @@ class Case:
                 candidates = [parent for parent, _ in self.parents.get(node_id, []) if self.role(parent) == "strategy"]
             return {"strategy_elements": sorted(dict.fromkeys(candidates), key=self.order.__getitem__)}
         if package == "EVIDENCE_PATH":
-            seen, stack, evidence = {node_id}, list(self.children.get(node_id, [])), []
-            while stack:
-                at = stack.pop()
-                if at in seen:
-                    continue
-                seen.add(at)
-                if self.nodes[at].get("cites"):
-                    raise Gap("#29", f"EVIDENCE_PATH: {node_id}'s support reaches away element {at}")
-                if self.role(at) == "evidence":
-                    evidence.append(at)
-                stack.extend(self.children.get(at, []))
-            return {"evidence_items": evidence}
+            depth, frontier, level = {node_id: 0}, [node_id], 0
+            while frontier:  # breadth first: each element at its fewest links down
+                level += 1
+                following = []
+                for at in frontier:
+                    for below in self.children.get(at, []):
+                        if below in depth:
+                            continue
+                        if self.nodes[below].get("cites"):
+                            raise Gap("#29", f"EVIDENCE_PATH: {node_id}'s support reaches away element {below}")
+                        depth[below] = level
+                        following.append(below)
+                frontier = following
+            evidence = [each for each in depth if each != node_id and self.role(each) == "evidence"]
+            return {"evidence_items": sorted(evidence, key=lambda each: (depth[each], self.order[each]))}
         if package == "EVIDENCE_ITEM":
             return {"element_id": [node_id] if self.role(node_id) == "evidence" else []}
         raise KeyError(f"{package} is not a structural package the oracle builds")
 
-    def state(self, node_id: str, package: str) -> str:
-        """available when any field is populated, else empty (the one availability rule)."""
+    def sent(self, node_id: str, package: str) -> tuple[dict[str, list[str]], dict[str, int]]:
+        """What a tool sends: each limited field cut to its max_items, and how many items each cut left out."""
         built = self.package(node_id, package)
-        return "available" if any(built.values()) else "empty"
+        limits = self.limits.get(package, {})
+        omitted = {name: len(ids) - limits[name] for name, ids in built.items() if name in limits and len(ids) > limits[name]}
+        return {name: ids[: limits[name]] if name in limits else ids for name, ids in built.items()}, omitted
+
+    def state(self, node_id: str, package: str) -> str:
+        """partial when a field was cut, else available when any field is populated, else empty."""
+        built, omitted = self.sent(node_id, package)
+        return "partial" if omitted else "available" if any(built.values()) else "empty"

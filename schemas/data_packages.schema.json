@@ -3,11 +3,16 @@
   "title": "SCCG data package registry",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "availability_states", "when_unavailable", "data_packages"],
+  "required": ["schema_version", "availability_states", "when_unavailable", "when_partial", "data_packages"],
   "properties": {
     "schema_version": { "const": "4.0.0" },
     "when_unavailable": {
       "description": "What a review does when a package it would use is not available, for every profile and package. A profile's when_absent entry is the only exception.",
+      "type": "string",
+      "minLength": 1
+    },
+    "when_partial": {
+      "description": "What a review does with a package that is partial: some of its lists were cut at max_items.",
       "type": "string",
       "minLength": 1
     },
@@ -54,6 +59,11 @@
           "optional_fields": {
             "type": "array",
             "items": { "type": "string", "minLength": 1 }
+          },
+          "max_items": {
+            "description": "The most items a tool may send in each list-valued field named. A tool that holds more sends the first items in the field's published order, reports the package as partial, and says how many it left out. Fields not named are not limited.",
+            "type": "object",
+            "additionalProperties": { "type": "integer", "minimum": 1 }
           },
           "field_meanings": {
             "description": "One line of meaning for every required and optional field, keyed by field name, so that tools map their own data onto the same fields. Availability is judged by whether these fields are populated.",

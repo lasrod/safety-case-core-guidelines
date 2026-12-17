@@ -61,11 +61,13 @@ def check_fixture(fixture: dict[str, Any]) -> list[str]:
     for entry in expect.get("packets", []):
         where = f"{entry['package']} of {entry['element']}"
         try:
-            built = case.package(entry["element"], entry["package"])
+            built, omitted = case.sent(entry["element"], entry["package"])
         except Gap as gap:
             problems.append(f"{where}: is the contract gap {gap.issue}, but the fixture states it")
             continue
-        state = "available" if any(built.values()) else "empty"
+        state = case.state(entry["element"], entry["package"])
+        if "omitted" in entry and entry["omitted"] != omitted:
+            problems.append(f"{where}: left out {omitted}, expected {entry['omitted']}")
         if state != entry["state"]:
             problems.append(f"{where}: state {state}, expected {entry['state']}")
         for name, ids in entry.get("ids", {}).items():
@@ -79,7 +81,11 @@ def check_fixture(fixture: dict[str, Any]) -> list[str]:
         if entry.get("details"):
             inherited = case.inherited(entry["element"])
             for name, items in entry["details"].items():
-                actual_items = {item["id"]: {"distance": item["distance"], "through": item["through"]} for item in inherited.get(name, [])}
+                actual_items = {
+                    item["id"]: {"distance": item["distance"], "through": item["through"]}
+                    for item in inherited.get(name, [])
+                    if item["id"] in built.get(name, [])  # only what is sent
+                }
                 for element, stated in items.items():
                     if actual_items.get(element) != stated:
                         problems.append(f"{where}.{name}: {element} is {actual_items.get(element)}, expected {stated}")
@@ -183,8 +189,9 @@ def _edited(name: str, edit) -> dict[str, Any]:
         ("shared-evidence-two-scopes.json", lambda e: e.setdefault("contract_gaps", []).append({"issue": "#28", "element": "Sn1", "package": "PARENT", "reason": "x"}), "the catalogue's reading decides it"),
         ("ev1-evidence-in-another-module.json", lambda e: e.__setitem__("contract_gaps", []), "check-evidence-trace"),
         ("shared-evidence-two-scopes.json", lambda e: e["packets"][4]["details"]["ancestor_context"]["C2"].__setitem__("through", ["G2", "G3"]), "C2 is"),
+        ("scale-wide-300.json", lambda e: e["packets"][1]["omitted"].__setitem__("evidence_items", 199), "left out"),
     ],
-    ids=["missing-candidate", "extra-candidate", "missing-fields", "package-state", "child-order", "false-gap", "unrecorded-gap", "wrong-branch"],
+    ids=["missing-candidate", "extra-candidate", "missing-fields", "package-state", "child-order", "false-gap", "unrecorded-gap", "wrong-branch", "wrong-omitted"],
 )
 def test_the_checker_catches_a_wrong_expectation(name: str, edit, problem: str) -> None:
     problems = check_fixture(_edited(name, edit))
@@ -212,7 +219,7 @@ def test_large_cases_keep_their_planted_results(shape: str, size: int) -> None:
 
 
 def test_packages_grow_with_the_case() -> None:
-    """What a tool sends for one node grows with the case: a reason for the size limits proposed for 4.0."""
+    """What the case holds for one node grows with it; the limits are what keep what is sent bounded."""
     generator = _generator()
     for depth in (10, 100, 1000):
         case = Case.load(generator.deep_chain(depth)["case"], CATALOGUE)
@@ -221,3 +228,34 @@ def test_packages_grow_with_the_case() -> None:
         case = Case.load(generator.wide(width)["case"], CATALOGUE)
         assert len(case.package("S0", "CHILDREN")["child_elements"]) == width
         assert len(case.package("G0", "EVIDENCE_PATH")["evidence_items"]) == width
+    case = Case.load(generator.wide(1000)["case"], CATALOGUE)
+    sent, omitted = case.sent("G0", "EVIDENCE_PATH")
+    assert len(sent["evidence_items"]) == 100 and omitted == {"evidence_items": 900}
+
+
+STRUCTURAL = ["PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_ITEM"]
+
+
+@pytest.mark.parametrize("name", sorted(name for name in FIXTURES if name.startswith("scale-")))
+def test_what_is_sent_is_bounded_for_every_node(name: str) -> None:
+    """Whatever the size or shape of the case, no node's package sends more than the published limits."""
+    case = Case.load(FIXTURES[name]["case"], CATALOGUE)
+    for node_id in case.nodes:
+        for package in STRUCTURAL:
+            try:
+                sent, omitted = case.sent(node_id, package)
+            except Gap:
+                continue  # #29: the contract does not decide it
+            limits = case.limits[package]
+            for field_name, ids in sent.items():
+                assert len(ids) <= limits.get(field_name, 1), f"{package} of {node_id} sends {len(ids)} {field_name}"
+                if field_name in omitted:
+                    assert len(ids) == limits[field_name]
+
+
+def test_every_list_field_of_a_structural_package_has_a_limit() -> None:
+    by_id = {package["id"]: package for package in CATALOGUE["data_packages"]}
+    single = {"EVIDENCE_ITEM"}  # one element, not a list
+    for package_id in set(STRUCTURAL) - single:
+        package = by_id[package_id]
+        assert set(package["required_fields"]) <= set(package.get("max_items", {})), package_id
