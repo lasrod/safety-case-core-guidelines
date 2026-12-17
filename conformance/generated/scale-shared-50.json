@@ -1,14 +1,13 @@
 {
  "$schema": "../fixture.schema.json",
  "id": "scale-shared-50",
- "description": "One report supports 50 claims with different scopes, and one sub-claim sits under two strategies. Every claim reaches evidence; the shared nodes are the 3.x contract's gap (#28).",
+ "description": "One report supports 50 claims with different scopes, and one sub-claim sits under two strategies. Every claim reaches evidence; the report lists every claim as a parent, and each claim's context comes through that claim alone (#28).",
  "covers": [
   "check-explicit-strategy",
   "check-evidence-trace"
  ],
  "tags": [
-  "scale",
-  "contract-gap"
+  "scale"
  ],
  "case": {
   "nodes": [
@@ -1351,32 +1350,69 @@
     "count": {
      "evidence_items": 2
     }
-   }
-  ],
-  "contract_gaps": [
-   {
-    "issue": "#28",
-    "element": "SnShared",
-    "package": "PARENT",
-    "reason": "50 parents; PARENT carries one."
    },
    {
-    "issue": "#28",
+    "element": "SnShared",
+    "package": "PARENT",
+    "state": "available",
+    "count": {
+     "parent_elements": 50
+    }
+   },
+   {
     "element": "SnShared",
     "package": "INHERITED_CONTEXT",
-    "reason": "The contexts of 50 claims apply, each through its own branch."
+    "state": "available",
+    "count": {
+     "ancestor_context": 50,
+     "ancestor_assumptions": 0
+    }
    },
    {
-    "issue": "#28",
     "element": "GShared",
     "package": "PARENT",
-    "reason": "SA and SB: two or more parents, and the package carries one."
+    "state": "available",
+    "ids": {
+     "parent_elements": [
+      "SA",
+      "SB"
+     ]
+    },
+    "order": "exact"
    },
    {
-    "issue": "#28",
     "element": "G0",
     "package": "STRATEGY",
-    "reason": "S0, SA and SB: three strategies, and the package carries one."
+    "state": "available",
+    "ids": {
+     "strategy_elements": [
+      "S0",
+      "SA",
+      "SB"
+     ]
+    },
+    "order": "exact"
+   },
+   {
+    "element": "SnShared",
+    "package": "INHERITED_CONTEXT",
+    "state": "available",
+    "details": {
+     "ancestor_context": {
+      "C1": {
+       "distance": 1,
+       "through": [
+        "G1"
+       ]
+      },
+      "C50": {
+       "distance": 1,
+       "through": [
+        "G50"
+       ]
+      }
+     }
+    }
    }
   ]
  }

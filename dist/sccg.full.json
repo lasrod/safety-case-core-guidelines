@@ -527,22 +527,15 @@
       "role": "selected_element"
     },
     {
-      "description": "The immediate parent claim, goal, strategy, or reasoning element of the selected element.",
-      "display_name": "Parent element",
+      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns.",
+      "display_name": "Parent elements",
       "field_meanings": {
-        "element_id": "The identifier of the immediate parent of the selected element.",
-        "element_type": "The notation element type of the parent, named as in selectable_elements.",
-        "relationship_type": "The kind of link from the parent to the selected element, such as supported by or in context of.",
-        "text": "The full text of the parent."
+        "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument."
       },
       "id": "PARENT",
-      "optional_fields": [
-        "relationship_type"
-      ],
+      "optional_fields": [],
       "required_fields": [
-        "element_id",
-        "element_type",
-        "text"
+        "parent_elements"
       ],
       "role": "supporting"
     },
@@ -580,11 +573,11 @@
       "role": "supporting"
     },
     {
-      "description": "Context and assumptions inherited from ancestor elements.",
+      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. Following parents upward visits each element once, so a cycle ends, and the selected element is never its own ancestor.",
       "display_name": "Inherited context",
       "field_meanings": {
-        "ancestor_assumptions": "Each assumption attached to an ancestor of the selected element, in the same shape, nearest ancestor first.",
-        "ancestor_context": "Each context element attached to an ancestor of the selected element, as element_id, element_type, and text, nearest ancestor first."
+        "ancestor_assumptions": "Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context.",
+        "ancestor_context": "Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited."
       },
       "id": "INHERITED_CONTEXT",
       "optional_fields": [],
@@ -595,22 +588,15 @@
       "role": "supporting"
     },
     {
-      "description": "The strategy or reasoning element connecting a parent claim to supporting claims. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed.",
-      "display_name": "Connecting strategy",
+      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed.",
+      "display_name": "Connecting strategies",
       "field_meanings": {
-        "element_id": "The identifier of the strategy or reasoning element connecting the parent claim to its supporting claims.",
-        "element_type": "The notation element type of that strategy, named as in selectable_elements.",
-        "strategy_context": "Context, assumptions, and justifications attached to that strategy, as element_id, element_type, and text.",
-        "text": "The full text of that strategy."
+        "strategy_elements": "Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence."
       },
       "id": "STRATEGY",
-      "optional_fields": [
-        "strategy_context"
-      ],
+      "optional_fields": [],
       "required_fields": [
-        "element_id",
-        "element_type",
-        "text"
+        "strategy_elements"
       ],
       "role": "supporting"
     },
@@ -751,8 +737,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.11.0",
-    "schema_version": "3.1.0",
+    "sccg_version": "0.12.0",
+    "schema_version": "4.0.0",
     "title": "Safety Case Core Guidelines"
   },
   "guidelines": [
@@ -4706,7 +4692,7 @@
           },
           {
             "id": "PARENT",
-            "rationale": "The parent claim or reasoning step is needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1)."
+            "rationale": "The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them."
           },
           {
             "id": "CHILDREN",
@@ -4722,7 +4708,7 @@
           },
           {
             "id": "INHERITED_CONTEXT",
-            "rationale": "Scope and assumptions carried down from ancestors bound how broad or absolute the claim may be (CL.5, AR.5, RD.3) and show whether a dependency is stated where it constrains this claim or only higher up (SU.2)."
+            "rationale": "Scope and assumptions carried down from ancestors bound how broad or absolute the claim may be (CL.5, AR.5, RD.3) and show whether a dependency is stated where it constrains this claim or only higher up (SU.2). Where the claim sits in several branches, each inherited element says which branch it comes through."
           },
           {
             "id": "EVIDENCE_PATH",
@@ -4963,7 +4949,7 @@
           },
           {
             "id": "PARENT",
-            "rationale": "The claim the evidence supports is required to judge relevance to the immediate claim (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link is explained (EV.6)."
+            "rationale": "The claims the evidence supports are required to judge its relevance to each of them (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link to each is explained (EV.6). Evidence shared by claims with different scopes may be relevant to one and not to another."
           }
         ]
       },
@@ -5233,8 +5219,8 @@
       ]
     }
   ],
-  "sccg_version": "0.11.0",
-  "schema_version": "3.1.0",
+  "sccg_version": "0.12.0",
+  "schema_version": "4.0.0",
   "selectable_elements": [
     {
       "basis": "GSN Community Standard v3 core element (Goal).",

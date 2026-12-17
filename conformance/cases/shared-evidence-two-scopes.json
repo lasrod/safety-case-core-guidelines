@@ -1,13 +1,13 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "shared-evidence-two-scopes",
-  "description": "One test report supports a dry-road claim and a wet-road claim with different contexts. Both claims reach evidence, but the report has two parents, so the 3.x packages cannot say which context applies to it (#28).",
+  "description": "One test report supports a dry-road claim and a wet-road claim with different contexts. The report has two parents, and each inherited context says which parent it comes through, so the dry-road scope and the wet-road scope are judged apart (#28). The requirement's context on the top claim reaches the report through both branches.",
   "covers": [
     "check-explicit-strategy",
     "check-evidence-trace"
   ],
   "tags": [
-    "contract-gap"
+    "structure"
   ],
   "case": {
     "nodes": [
@@ -15,6 +15,11 @@
         "id": "G1",
         "type": "GSN Goal",
         "text": "The vehicle stops within the required distance."
+      },
+      {
+        "id": "C1",
+        "type": "GSN Context",
+        "text": "Stopping distance requirement R-4, at 50 km/h."
       },
       {
         "id": "S1",
@@ -86,6 +91,11 @@
         "from": "G3",
         "to": "Sn1",
         "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "C1",
+        "type": "in_context_of"
       }
     ]
   },
@@ -95,12 +105,24 @@
       {
         "element": "G2",
         "package": "INHERITED_CONTEXT",
-        "state": "empty",
+        "state": "available",
         "ids": {
-          "ancestor_context": [],
+          "ancestor_context": [
+            "C1"
+          ],
           "ancestor_assumptions": []
         },
-        "order": "exact"
+        "order": "exact",
+        "details": {
+          "ancestor_context": {
+            "C1": {
+              "distance": 2,
+              "through": [
+                "S1"
+              ]
+            }
+          }
+        }
       },
       {
         "element": "G2",
@@ -127,20 +149,77 @@
           "justifications": []
         },
         "order": "any"
-      }
-    ],
-    "contract_gaps": [
-      {
-        "issue": "#28",
-        "element": "Sn1",
-        "package": "PARENT",
-        "reason": "Two parents, G2 and G3; PARENT carries one."
       },
       {
-        "issue": "#28",
+        "element": "Sn1",
+        "package": "PARENT",
+        "state": "available",
+        "ids": {
+          "parent_elements": [
+            "G2",
+            "G3"
+          ]
+        },
+        "order": "exact"
+      },
+      {
         "element": "Sn1",
         "package": "INHERITED_CONTEXT",
-        "reason": "C2 applies through G2 and C3 through G3; the package cannot say which branch each came from."
+        "state": "available",
+        "ids": {
+          "ancestor_context": [
+            "C2",
+            "C3",
+            "C1"
+          ],
+          "ancestor_assumptions": []
+        },
+        "order": "exact",
+        "details": {
+          "ancestor_context": {
+            "C2": {
+              "distance": 1,
+              "through": [
+                "G2"
+              ]
+            },
+            "C3": {
+              "distance": 1,
+              "through": [
+                "G3"
+              ]
+            },
+            "C1": {
+              "distance": 3,
+              "through": [
+                "G2",
+                "G3"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "element": "G2",
+        "package": "PARENT",
+        "state": "available",
+        "ids": {
+          "parent_elements": [
+            "S1"
+          ]
+        },
+        "order": "exact"
+      },
+      {
+        "element": "G1",
+        "package": "STRATEGY",
+        "state": "available",
+        "ids": {
+          "strategy_elements": [
+            "S1"
+          ]
+        },
+        "order": "exact"
       }
     ]
   }

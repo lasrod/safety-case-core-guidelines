@@ -19,11 +19,11 @@ from dataclasses import dataclass, field
 from typing import Any
 
 CONTROL_FIELDS = ["owner", "version", "status", "date", "location"]
-SUPPORT, CONTEXT = "supported_by", "in_context_of"
+SUPPORT, CONTEXT, CHALLENGE = "supported_by", "in_context_of", "challenges"
 
 
 class Gap(Exception):
-    """The 3.x contract gives this package no carrier for the case (for example #28)."""
+    """The contract gives this package no carrier for the case (for example #29)."""
 
     def __init__(self, issue: str, reason: str) -> None:
         super().__init__(reason)
@@ -48,6 +48,7 @@ class Case:
     children: dict[str, list[str]] = field(default_factory=dict)
     parents: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     attached: dict[str, list[str]] = field(default_factory=dict)
+    order: dict[str, int] = field(default_factory=dict)  # argument order: as the case lists its nodes
 
     @classmethod
     def load(cls, case: dict[str, Any], catalogue: dict[str, Any]) -> "Case":
@@ -58,6 +59,7 @@ class Case:
             for marker in guideline.get("tool", {}).get("markers", [])
         }
         built = cls({node["id"]: node for node in case["nodes"]}, case["links"], roles, markers)
+        built.order = {node["id"]: index for index, node in enumerate(case["nodes"])}
         for link in case["links"]:
             if link["type"] == SUPPORT:
                 built.children.setdefault(link["from"], []).append(link["to"])
@@ -65,6 +67,8 @@ class Case:
                 built.attached.setdefault(link["from"], []).append(link["to"])
             if link["type"] in (SUPPORT, CONTEXT):
                 built.parents.setdefault(link["to"], []).append((link["from"], link["type"]))
+            if link["type"] == CHALLENGE:  # a challenge's parent is the element it challenges
+                built.parents.setdefault(link["from"], []).append((link["to"], link["type"]))
         return built
 
     def role(self, node_id: str) -> str | None:
@@ -178,11 +182,44 @@ class Case:
 
     # Structural packages ------------------------------------------------
 
-    def _one_parent(self, node_id: str, package: str) -> str | None:
-        up = self.parents.get(node_id, [])
-        if len(up) > 1:
-            raise Gap("#28", f"{package}: {node_id} has {len(up)} parents, and the package carries one")
-        return up[0][0] if up else None
+    def parent_ids(self, node_id: str) -> list[str]:
+        """PARENT's parent_elements: each element the node is attached to, once, in argument order."""
+        return sorted(dict.fromkeys(parent for parent, _ in self.parents.get(node_id, [])), key=self.order.__getitem__)
+
+    def inherited(self, node_id: str) -> dict[str, list[dict[str, Any]]]:
+        """INHERITED_CONTEXT with each item's distance and the parents it comes through."""
+        parents = self.parent_ids(node_id)
+        distance: dict[str, int] = {}
+        through: dict[str, set[str]] = {}
+        for parent in parents:
+            seen, frontier, level = {node_id, parent}, [parent], 1
+            while frontier:  # breadth first, so each ancestor is met at its fewest links
+                following = []
+                for at in frontier:
+                    distance[at] = min(distance.get(at, level), level)
+                    through.setdefault(at, set()).add(parent)
+                    for up in self.parent_ids(at):
+                        if up not in seen:
+                            seen.add(up)
+                            following.append(up)
+                frontier, level = following, level + 1
+        items: dict[str, dict[str, dict[str, Any]]] = {"ancestor_context": {}, "ancestor_assumptions": {}}
+        for ancestor in distance:
+            contexts, assumptions, _ = self._context_of(ancestor)
+            for field_name, found in (("ancestor_context", contexts), ("ancestor_assumptions", assumptions)):
+                for each in found:
+                    if each == node_id:
+                        continue
+                    item = items[field_name].setdefault(each, {"id": each, "distance": distance[ancestor], "through": set()})
+                    item["distance"] = min(item["distance"], distance[ancestor])
+                    item["through"] |= through[ancestor]
+        return {
+            field_name: [
+                {"id": item["id"], "distance": item["distance"], "through": [p for p in parents if p in item["through"]]}
+                for item in sorted(found.values(), key=lambda item: (item["distance"], self.order[item["id"]]))
+            ]
+            for field_name, found in items.items()
+        }
 
     def _context_of(self, node_id: str) -> tuple[list[str], list[str], list[str]]:
         contexts, assumptions, justifications = [], [], []
@@ -201,33 +238,20 @@ class Case:
         if package.startswith("SELECTED_"):
             return {"element_id": [node_id]}
         if package == "PARENT":
-            parent = self._one_parent(node_id, package)
-            return {"element_id": [parent] if parent else []}
+            return {"parent_elements": self.parent_ids(node_id)}
         if package == "CHILDREN":
             return {"child_elements": list(self.children.get(node_id, []))}
         if package == "DIRECT_CONTEXT":
             contexts, assumptions, justifications = self._context_of(node_id)
             return {"context_elements": contexts, "assumptions": assumptions, "justifications": justifications}
         if package == "INHERITED_CONTEXT":
-            contexts, assumptions, seen, at = [], [], {node_id}, node_id
-            while True:
-                parent = self._one_parent(at, package)
-                if parent is None or parent in seen:
-                    break
-                seen.add(parent)
-                found, assumed, _ = self._context_of(parent)
-                contexts += [each for each in found if each != node_id and each not in contexts]
-                assumptions += [each for each in assumed if each != node_id and each not in assumptions]
-                at = parent
-            return {"ancestor_context": contexts, "ancestor_assumptions": assumptions}
+            return {name: [item["id"] for item in items] for name, items in self.inherited(node_id).items()}
         if package == "STRATEGY":
             if self.role(node_id) in ("claim", "challenge"):
                 candidates = [child for child in self.children.get(node_id, []) if self.role(child) == "strategy"]
             else:
                 candidates = [parent for parent, _ in self.parents.get(node_id, []) if self.role(parent) == "strategy"]
-            if len(candidates) > 1:
-                raise Gap("#28", f"STRATEGY: {node_id} has {len(candidates)} strategies, and the package carries one")
-            return {"element_id": candidates}
+            return {"strategy_elements": sorted(dict.fromkeys(candidates), key=self.order.__getitem__)}
         if package == "EVIDENCE_PATH":
             seen, stack, evidence = {node_id}, list(self.children.get(node_id, [])), []
             while stack:

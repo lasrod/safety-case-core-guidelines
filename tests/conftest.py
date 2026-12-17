@@ -104,9 +104,15 @@ class Repo:
         relative = "tool-integration.md"
         document = self.read(relative)
         at = document.index("\nChanges in ") + 1
-        previous = self.sccg_version() if kind == "content" else "3.1.0"
+        previous = self.sccg_version() if kind == "content" else self.schema_version()
         entry = f"Changes in {kind} `{version}`, from `{previous}`: {text}\n\n"
         self.write(relative, document[:at] + entry + document[at:])
+
+    def schema_version(self) -> str:
+        for line in self.read("content/sccg.yaml").splitlines():
+            if line.startswith("schema_version:"):
+                return line.split(":", 1)[1].strip()
+        raise AssertionError("content/sccg.yaml has no schema_version")
 
     def sccg_version(self) -> str:
         for line in self.read("content/sccg.yaml").splitlines():
