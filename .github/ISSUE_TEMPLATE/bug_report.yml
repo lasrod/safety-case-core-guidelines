@@ -1,0 +1,33 @@
+name: Tooling or catalogue bug
+description: The build, validation, a published file in dist/, or the site does not work as it should.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not use this form for security vulnerabilities.** Report those
+        privately — see [SECURITY.md](https://github.com/lasrod/safety-case-core-guidelines/blob/main/SECURITY.md).
+
+        A problem with what a guideline says belongs in the Guideline problem form.
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+      description: What you ran or loaded, what happened, and what you expected instead.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The sccg_version and schema_version, or the commit.
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The error or the part of the file that is wrong.
+      render: text

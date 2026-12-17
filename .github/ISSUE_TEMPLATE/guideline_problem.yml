@@ -1,0 +1,49 @@
+name: Guideline problem
+description: A guideline, profile, data package or pre-check is wrong, ambiguous or missing.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        **Do not use this form for security vulnerabilities.** Report those
+        privately — see [SECURITY.md](https://github.com/lasrod/safety-case-core-guidelines/blob/main/SECURITY.md).
+
+        **Please redact anything confidential.** Assurance cases routinely
+        contain proprietary system detail, and text on a public issue cannot be
+        reliably unpublished. A cut-down claim or argument that still shows the
+        problem is more useful than a real one.
+
+  - type: checkboxes
+    id: effect
+    attributes:
+      label: What does it do to a review?
+      description: Tick anything that applies. These change how the report is prioritized.
+      options:
+        - label: A review following SCCG misses a real defect
+        - label: A review following SCCG reports a defect that is not there
+        - label: Two guidelines claim the same defect, or none does
+        - label: A source is cited for something it does not say
+
+  - type: input
+    id: ids
+    attributes:
+      label: Ids and version
+      description: The guideline, profile, pass or pre-check ids, and the sccg_version you read.
+      placeholder: "EV.4, evidence_review, check-evidence-citation-precision — sccg_version 0.11.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What the guidance says, what goes wrong, and an example element or argument that shows it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What it should say
+      description: Optional. Your proposed wording or rule, and its source if it comes from a standard or a paper.
