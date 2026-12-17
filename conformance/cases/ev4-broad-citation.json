@@ -1,0 +1,33 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-broad-citation",
+  "description": "Evidence that names a report and nothing within it is a candidate.",
+  "covers": [
+    "check-evidence-citation-precision"
+  ],
+  "tags": [
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Hazard analysis report HA-01",
+        "evidence_item": {
+          "location": "docs/HA-01.pdf",
+          "version": "2"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "Sn1"
+      }
+    ]
+  }
+}

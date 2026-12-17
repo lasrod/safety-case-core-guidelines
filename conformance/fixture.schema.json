@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SCCG conformance fixture",
+  "description": "A small argument and what a tool implementing SCCG's pre-checks and structural data packages must find in it. See conformance/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "description", "covers", "tags", "case", "expect"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "description": { "type": "string", "minLength": 1 },
+    "covers": {
+      "description": "The pre-check ids whose results this fixture states completely: expect.prechecks lists every candidate of these checks in the whole case, and no other node may be a candidate.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["positive", "negative", "boundary", "ambiguous", "contract-gap", "profiles", "scale"] }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nodes", "links"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "type", "text"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "type": { "description": "A selectable element name from the catalogue, such as GSN Goal or CAE Evidence.", "type": "string", "minLength": 1 },
+              "text": { "type": "string" },
+              "module": { "type": "string", "minLength": 1 },
+              "undeveloped": { "type": "boolean" },
+              "cites": { "description": "For an away element: the id of the element it stands for, in another module.", "type": "string", "minLength": 1 },
+              "evidence_item": {
+                "description": "What an evidence element cites, in EVIDENCE_ITEM's optional fields. Present means the element names an artifact.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "artifact_type": { "type": "string" },
+                  "owner": { "type": "string" },
+                  "version": { "type": "string" },
+                  "status": { "type": "string" },
+                  "date": { "type": "string" },
+                  "location": { "type": "string" },
+                  "cited_section": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "type"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "type": { "enum": ["supported_by", "in_context_of", "challenges"] }
+            }
+          }
+        }
+      }
+    },
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prechecks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["check", "element"],
+            "properties": {
+              "check": { "type": "string" },
+              "element": { "type": "string" },
+              "missing": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "ambiguous": {
+          "description": "Results the catalogue does not decide: either outcome is accepted, and the reason says what is unclear.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["check", "element", "reason"],
+            "properties": {
+              "check": { "type": "string" },
+              "element": { "type": "string" },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "packets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["element", "package", "state"],
+            "properties": {
+              "element": { "type": "string" },
+              "package": { "type": "string" },
+              "state": { "enum": ["available", "empty"] },
+              "ids": {
+                "description": "For each field, the element ids it carries. In order when order is exact.",
+                "type": "object",
+                "additionalProperties": { "type": "array", "items": { "type": "string" } }
+              },
+              "count": {
+                "description": "For each field, how many elements it carries.",
+                "type": "object",
+                "additionalProperties": { "type": "integer", "minimum": 0 }
+              },
+              "order": { "enum": ["exact", "any"] }
+            }
+          }
+        },
+        "contract_gaps": {
+          "description": "What the 3.x contract cannot express for this case. A tool may refuse, or answer in its own way; it must not report the result as SCCG's.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["issue", "element", "reason"],
+            "properties": {
+              "issue": { "type": "string", "pattern": "^#\\d+$" },
+              "element": { "type": "string" },
+              "check": { "type": "string" },
+              "package": { "type": "string" },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

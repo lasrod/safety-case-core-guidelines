@@ -1,0 +1,32 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev8-live-wiki-page",
+  "description": "A wiki reference with nothing fixing it is a candidate.",
+  "covers": [
+    "check-evidence-state-fixed"
+  ],
+  "tags": [
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Brake requirements on the team wiki",
+        "evidence_item": {
+          "location": "https://wiki.example.com/brake/requirements"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-state-fixed",
+        "element": "Sn1"
+      }
+    ]
+  }
+}

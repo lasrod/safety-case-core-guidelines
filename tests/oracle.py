@@ -1,0 +1,251 @@
+"""A literal reading of the catalogue's pre-checks and packages, for testing fixtures only.
+
+This is not a review engine and is not published. Tools implement the checks
+themselves; the conformance fixtures in conformance/ say what they must find.
+This module exists so that the fixtures cannot drift from the catalogue: it
+reads each pre-check's `fires_when` and each structural package's description
+as literally as possible, using the catalogue's own marker lists, and the
+tests require it to agree with every expectation a fixture states. Where it
+cannot decide, because the catalogue does not say, the fixture records the
+case as ambiguous or as a contract gap instead of asserting an answer.
+
+Every walk is iterative and visits each node once, so a cycle ends and a deep
+case does not exhaust the stack.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any
+
+CONTROL_FIELDS = ["owner", "version", "status", "date", "location"]
+SUPPORT, CONTEXT = "supported_by", "in_context_of"
+
+
+class Gap(Exception):
+    """The 3.x contract gives this package no carrier for the case (for example #28)."""
+
+    def __init__(self, issue: str, reason: str) -> None:
+        super().__init__(reason)
+        self.issue = issue
+
+
+def _populated(value: Any) -> bool:
+    return value not in (None, "", [], {})
+
+
+def matches_any(terms: list[str], text: str) -> bool:
+    """Word-boundary, case-insensitive, as tool-integration.md tells a tool to match markers."""
+    return any(re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, flags=re.IGNORECASE) for term in terms)
+
+
+@dataclass
+class Case:
+    nodes: dict[str, dict[str, Any]]
+    links: list[dict[str, str]]
+    roles: dict[str, str]
+    markers: dict[tuple[str, str], list[str]]
+    children: dict[str, list[str]] = field(default_factory=dict)
+    parents: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
+    attached: dict[str, list[str]] = field(default_factory=dict)
+
+    @classmethod
+    def load(cls, case: dict[str, Any], catalogue: dict[str, Any]) -> "Case":
+        roles = {entry["element"]: entry["element_role"] for entry in catalogue["selectable_elements"]}
+        markers = {
+            (guideline["id"], marker["kind"]): marker["terms"]
+            for guideline in catalogue["guidelines"]
+            for marker in guideline.get("tool", {}).get("markers", [])
+        }
+        built = cls({node["id"]: node for node in case["nodes"]}, case["links"], roles, markers)
+        for link in case["links"]:
+            if link["type"] == SUPPORT:
+                built.children.setdefault(link["from"], []).append(link["to"])
+            if link["type"] == CONTEXT:
+                built.attached.setdefault(link["from"], []).append(link["to"])
+            if link["type"] in (SUPPORT, CONTEXT):
+                built.parents.setdefault(link["to"], []).append((link["from"], link["type"]))
+        return built
+
+    def role(self, node_id: str) -> str | None:
+        node = self.nodes[node_id]
+        if node.get("cites"):
+            return None  # an away element stands for one in another module
+        return self.roles.get(node["type"])
+
+    def text(self, node_id: str) -> str:
+        return self.nodes[node_id].get("text", "")
+
+    # Pre-checks ---------------------------------------------------------
+
+    def explicit_strategy(self, node_id: str) -> bool:
+        """At least one supporting child claim, with no strategy between."""
+        return self.role(node_id) == "claim" and any(
+            self.role(child) == "claim" for child in self.children.get(node_id, [])
+        )
+
+    def _upward(self, starts: list[str], through_away: bool) -> set[str]:
+        """Every node that reaches one of `starts` by support links, in one walk up."""
+        up: dict[str, list[str]] = {}
+        for link in self.links:
+            if link["type"] == SUPPORT:
+                up.setdefault(link["to"], []).append(link["from"])
+        reached: set[str] = set()
+        stack = list(starts)
+        while stack:
+            at = stack.pop()
+            for parent in up.get(at, []):
+                if parent in reached:
+                    continue
+                if self.nodes[parent].get("cites") and not through_away:
+                    continue
+                reached.add(parent)
+                stack.append(parent)
+        return reached
+
+    def reaches_evidence(self, node_id: str) -> bool:
+        if not hasattr(self, "_reached"):
+            evidence = [i for i in self.nodes if self.role(i) == "evidence" and not self.nodes[i].get("cites")]
+            away = [i for i in self.nodes if self.nodes[i].get("cites")]
+            # An away element does not carry the evidence of its own module upward.
+            self._reached = self._upward(evidence, through_away=False)
+            self._reaches_away = self._upward(away, through_away=True)
+        if node_id in self._reached:
+            return True
+        if node_id in self._reaches_away:
+            # Evidence reached only through another module may or may not count.
+            raise Gap("#29", f"{node_id}'s only possible evidence is through an away element")
+        return False
+
+    def evidence_trace(self, node_id: str) -> bool:
+        """No descendant is an evidence element, and the claim is not marked undeveloped."""
+        if self.role(node_id) != "claim" or self.nodes[node_id].get("undeveloped"):
+            return False
+        return not self.reaches_evidence(node_id)
+
+    def _item(self, node_id: str) -> dict[str, Any] | None:
+        return self.nodes[node_id].get("evidence_item") if self.role(node_id) == "evidence" else None
+
+    def citation_precision(self, node_id: str) -> bool:
+        """Names an artifact, and neither its text nor cited_section locates the support within it."""
+        item = self._item(node_id)
+        if item is None:
+            return False
+        terms = self.markers[("EV.4", "citation_precision_marker")]
+        return not _populated(item.get("cited_section")) and not matches_any(terms, self.text(node_id))
+
+    def control_attributes(self, node_id: str) -> list[str] | None:
+        """None of the five carried or stated: the fields missing, or None when it does not fire."""
+        item = self._item(node_id)
+        if item is None:
+            return None
+        if any(_populated(item.get(name)) for name in CONTROL_FIELDS):
+            return None
+        if matches_any(self.markers[("EV.7", "control_attribute_marker")], self.text(node_id)):
+            return None
+        return list(CONTROL_FIELDS)
+
+    def state_fixed(self, node_id: str) -> bool:
+        """A mutable-source marker in the reference, and no fixing marker."""
+        if self.role(node_id) != "evidence":
+            return False
+        item = self.nodes[node_id].get("evidence_item") or {}
+        reference = " ".join([self.text(node_id), str(item.get("location", ""))])
+        mutable = matches_any(self.markers[("EV.8", "mutable_source_marker")], reference)
+        fixed = matches_any(self.markers[("EV.8", "fixing_marker")], reference)
+        return mutable and not fixed
+
+    def prechecks(self) -> list[dict[str, Any]]:
+        """The candidates. Results the contract cannot decide are left out and listed in self.gaps."""
+        self.gaps: list[dict[str, str]] = []
+        found: list[dict[str, Any]] = []
+        for node_id in self.nodes:
+            if self.explicit_strategy(node_id):
+                found.append({"check": "check-explicit-strategy", "element": node_id})
+            try:
+                if self.evidence_trace(node_id):
+                    found.append({"check": "check-evidence-trace", "element": node_id})
+            except Gap as gap:
+                self.gaps.append({"issue": gap.issue, "check": "check-evidence-trace", "element": node_id})
+            if self.citation_precision(node_id):
+                found.append({"check": "check-evidence-citation-precision", "element": node_id})
+            missing = self.control_attributes(node_id)
+            if missing is not None:
+                found.append({"check": "check-evidence-control-attributes", "element": node_id, "missing": missing})
+            if self.state_fixed(node_id):
+                found.append({"check": "check-evidence-state-fixed", "element": node_id})
+        return found
+
+    # Structural packages ------------------------------------------------
+
+    def _one_parent(self, node_id: str, package: str) -> str | None:
+        up = self.parents.get(node_id, [])
+        if len(up) > 1:
+            raise Gap("#28", f"{package}: {node_id} has {len(up)} parents, and the package carries one")
+        return up[0][0] if up else None
+
+    def _context_of(self, node_id: str) -> tuple[list[str], list[str], list[str]]:
+        contexts, assumptions, justifications = [], [], []
+        for target in self.attached.get(node_id, []):
+            role = self.role(target)
+            if role == "assumption":
+                assumptions.append(target)
+            elif role == "justification":
+                justifications.append(target)
+            else:
+                contexts.append(target)
+        return contexts, assumptions, justifications
+
+    def package(self, node_id: str, package: str) -> dict[str, list[str]]:
+        """The ids each field of a structural package carries for the selected node."""
+        if package.startswith("SELECTED_"):
+            return {"element_id": [node_id]}
+        if package == "PARENT":
+            parent = self._one_parent(node_id, package)
+            return {"element_id": [parent] if parent else []}
+        if package == "CHILDREN":
+            return {"child_elements": list(self.children.get(node_id, []))}
+        if package == "DIRECT_CONTEXT":
+            contexts, assumptions, justifications = self._context_of(node_id)
+            return {"context_elements": contexts, "assumptions": assumptions, "justifications": justifications}
+        if package == "INHERITED_CONTEXT":
+            contexts, assumptions, seen, at = [], [], {node_id}, node_id
+            while True:
+                parent = self._one_parent(at, package)
+                if parent is None or parent in seen:
+                    break
+                seen.add(parent)
+                found, assumed, _ = self._context_of(parent)
+                contexts += [each for each in found if each != node_id and each not in contexts]
+                assumptions += [each for each in assumed if each != node_id and each not in assumptions]
+                at = parent
+            return {"ancestor_context": contexts, "ancestor_assumptions": assumptions}
+        if package == "STRATEGY":
+            if self.role(node_id) in ("claim", "challenge"):
+                candidates = [child for child in self.children.get(node_id, []) if self.role(child) == "strategy"]
+            else:
+                candidates = [parent for parent, _ in self.parents.get(node_id, []) if self.role(parent) == "strategy"]
+            if len(candidates) > 1:
+                raise Gap("#28", f"STRATEGY: {node_id} has {len(candidates)} strategies, and the package carries one")
+            return {"element_id": candidates}
+        if package == "EVIDENCE_PATH":
+            seen, stack, evidence = {node_id}, list(self.children.get(node_id, [])), []
+            while stack:
+                at = stack.pop()
+                if at in seen:
+                    continue
+                seen.add(at)
+                if self.nodes[at].get("cites"):
+                    raise Gap("#29", f"EVIDENCE_PATH: {node_id}'s support reaches away element {at}")
+                if self.role(at) == "evidence":
+                    evidence.append(at)
+                stack.extend(self.children.get(at, []))
+            return {"evidence_items": evidence}
+        if package == "EVIDENCE_ITEM":
+            return {"element_id": [node_id] if self.role(node_id) == "evidence" else []}
+        raise KeyError(f"{package} is not a structural package the oracle builds")
+
+    def state(self, node_id: str, package: str) -> str:
+        """available when any field is populated, else empty (the one availability rule)."""
+        built = self.package(node_id, package)
+        return "available" if any(built.values()) else "empty"

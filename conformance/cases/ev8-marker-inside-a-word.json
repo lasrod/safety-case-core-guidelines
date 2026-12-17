@@ -1,0 +1,27 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev8-marker-inside-a-word",
+  "description": "Markers match whole words: 'currently' is not 'current'.",
+  "covers": [
+    "check-evidence-state-fixed"
+  ],
+  "tags": [
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Overcurrent test report OT-2, table 1, currently in use",
+        "evidence_item": {
+          "location": "docs/OT-2.pdf"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

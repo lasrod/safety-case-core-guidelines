@@ -1,0 +1,47 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-evidence-attached-as-context",
+  "description": "Evidence attached only as context, not as support: whether it is a descendant is not decided.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "ambiguous"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "Hazard H1 is mitigated."
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Test report TR-12, table 4",
+        "evidence_item": {
+          "location": "docs/TR-12.pdf",
+          "version": "3",
+          "cited_section": "Table 4"
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "Sn1",
+        "type": "in_context_of"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "ambiguous": [
+      {
+        "check": "check-evidence-trace",
+        "element": "G1",
+        "reason": "fires_when says no descendant is an evidence element; it does not say whether an in-context-of link makes a descendant."
+      }
+    ]
+  }
+}

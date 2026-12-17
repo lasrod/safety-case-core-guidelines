@@ -1,0 +1,1383 @@
+{
+ "$schema": "../fixture.schema.json",
+ "id": "scale-shared-50",
+ "description": "One report supports 50 claims with different scopes, and one sub-claim sits under two strategies. Every claim reaches evidence; the shared nodes are the 3.x contract's gap (#28).",
+ "covers": [
+  "check-explicit-strategy",
+  "check-evidence-trace"
+ ],
+ "tags": [
+  "scale",
+  "contract-gap"
+ ],
+ "case": {
+  "nodes": [
+   {
+    "id": "G0",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on every surface."
+   },
+   {
+    "id": "S0",
+    "type": "GSN Strategy",
+    "text": "Argument over road surface"
+   },
+   {
+    "id": "SnShared",
+    "type": "GSN Solution",
+    "text": "Braking test report BT-7, tables 1 to N",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    }
+   },
+   {
+    "id": "G1",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 1."
+   },
+   {
+    "id": "C1",
+    "type": "GSN Context",
+    "text": "Surface 1: friction at least 0.2."
+   },
+   {
+    "id": "G2",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 2."
+   },
+   {
+    "id": "C2",
+    "type": "GSN Context",
+    "text": "Surface 2: friction at least 0.3."
+   },
+   {
+    "id": "G3",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 3."
+   },
+   {
+    "id": "C3",
+    "type": "GSN Context",
+    "text": "Surface 3: friction at least 0.4."
+   },
+   {
+    "id": "G4",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 4."
+   },
+   {
+    "id": "C4",
+    "type": "GSN Context",
+    "text": "Surface 4: friction at least 0.5."
+   },
+   {
+    "id": "G5",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 5."
+   },
+   {
+    "id": "C5",
+    "type": "GSN Context",
+    "text": "Surface 5: friction at least 0.6."
+   },
+   {
+    "id": "G6",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 6."
+   },
+   {
+    "id": "C6",
+    "type": "GSN Context",
+    "text": "Surface 6: friction at least 0.7."
+   },
+   {
+    "id": "G7",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 7."
+   },
+   {
+    "id": "C7",
+    "type": "GSN Context",
+    "text": "Surface 7: friction at least 0.8."
+   },
+   {
+    "id": "G8",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 8."
+   },
+   {
+    "id": "C8",
+    "type": "GSN Context",
+    "text": "Surface 8: friction at least 0.9."
+   },
+   {
+    "id": "G9",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 9."
+   },
+   {
+    "id": "C9",
+    "type": "GSN Context",
+    "text": "Surface 9: friction at least 0.1."
+   },
+   {
+    "id": "G10",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 10."
+   },
+   {
+    "id": "C10",
+    "type": "GSN Context",
+    "text": "Surface 10: friction at least 0.2."
+   },
+   {
+    "id": "G11",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 11."
+   },
+   {
+    "id": "C11",
+    "type": "GSN Context",
+    "text": "Surface 11: friction at least 0.3."
+   },
+   {
+    "id": "G12",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 12."
+   },
+   {
+    "id": "C12",
+    "type": "GSN Context",
+    "text": "Surface 12: friction at least 0.4."
+   },
+   {
+    "id": "G13",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 13."
+   },
+   {
+    "id": "C13",
+    "type": "GSN Context",
+    "text": "Surface 13: friction at least 0.5."
+   },
+   {
+    "id": "G14",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 14."
+   },
+   {
+    "id": "C14",
+    "type": "GSN Context",
+    "text": "Surface 14: friction at least 0.6."
+   },
+   {
+    "id": "G15",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 15."
+   },
+   {
+    "id": "C15",
+    "type": "GSN Context",
+    "text": "Surface 15: friction at least 0.7."
+   },
+   {
+    "id": "G16",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 16."
+   },
+   {
+    "id": "C16",
+    "type": "GSN Context",
+    "text": "Surface 16: friction at least 0.8."
+   },
+   {
+    "id": "G17",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 17."
+   },
+   {
+    "id": "C17",
+    "type": "GSN Context",
+    "text": "Surface 17: friction at least 0.9."
+   },
+   {
+    "id": "G18",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 18."
+   },
+   {
+    "id": "C18",
+    "type": "GSN Context",
+    "text": "Surface 18: friction at least 0.1."
+   },
+   {
+    "id": "G19",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 19."
+   },
+   {
+    "id": "C19",
+    "type": "GSN Context",
+    "text": "Surface 19: friction at least 0.2."
+   },
+   {
+    "id": "G20",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 20."
+   },
+   {
+    "id": "C20",
+    "type": "GSN Context",
+    "text": "Surface 20: friction at least 0.3."
+   },
+   {
+    "id": "G21",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 21."
+   },
+   {
+    "id": "C21",
+    "type": "GSN Context",
+    "text": "Surface 21: friction at least 0.4."
+   },
+   {
+    "id": "G22",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 22."
+   },
+   {
+    "id": "C22",
+    "type": "GSN Context",
+    "text": "Surface 22: friction at least 0.5."
+   },
+   {
+    "id": "G23",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 23."
+   },
+   {
+    "id": "C23",
+    "type": "GSN Context",
+    "text": "Surface 23: friction at least 0.6."
+   },
+   {
+    "id": "G24",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 24."
+   },
+   {
+    "id": "C24",
+    "type": "GSN Context",
+    "text": "Surface 24: friction at least 0.7."
+   },
+   {
+    "id": "G25",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 25."
+   },
+   {
+    "id": "C25",
+    "type": "GSN Context",
+    "text": "Surface 25: friction at least 0.8."
+   },
+   {
+    "id": "G26",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 26."
+   },
+   {
+    "id": "C26",
+    "type": "GSN Context",
+    "text": "Surface 26: friction at least 0.9."
+   },
+   {
+    "id": "G27",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 27."
+   },
+   {
+    "id": "C27",
+    "type": "GSN Context",
+    "text": "Surface 27: friction at least 0.1."
+   },
+   {
+    "id": "G28",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 28."
+   },
+   {
+    "id": "C28",
+    "type": "GSN Context",
+    "text": "Surface 28: friction at least 0.2."
+   },
+   {
+    "id": "G29",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 29."
+   },
+   {
+    "id": "C29",
+    "type": "GSN Context",
+    "text": "Surface 29: friction at least 0.3."
+   },
+   {
+    "id": "G30",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 30."
+   },
+   {
+    "id": "C30",
+    "type": "GSN Context",
+    "text": "Surface 30: friction at least 0.4."
+   },
+   {
+    "id": "G31",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 31."
+   },
+   {
+    "id": "C31",
+    "type": "GSN Context",
+    "text": "Surface 31: friction at least 0.5."
+   },
+   {
+    "id": "G32",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 32."
+   },
+   {
+    "id": "C32",
+    "type": "GSN Context",
+    "text": "Surface 32: friction at least 0.6."
+   },
+   {
+    "id": "G33",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 33."
+   },
+   {
+    "id": "C33",
+    "type": "GSN Context",
+    "text": "Surface 33: friction at least 0.7."
+   },
+   {
+    "id": "G34",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 34."
+   },
+   {
+    "id": "C34",
+    "type": "GSN Context",
+    "text": "Surface 34: friction at least 0.8."
+   },
+   {
+    "id": "G35",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 35."
+   },
+   {
+    "id": "C35",
+    "type": "GSN Context",
+    "text": "Surface 35: friction at least 0.9."
+   },
+   {
+    "id": "G36",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 36."
+   },
+   {
+    "id": "C36",
+    "type": "GSN Context",
+    "text": "Surface 36: friction at least 0.1."
+   },
+   {
+    "id": "G37",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 37."
+   },
+   {
+    "id": "C37",
+    "type": "GSN Context",
+    "text": "Surface 37: friction at least 0.2."
+   },
+   {
+    "id": "G38",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 38."
+   },
+   {
+    "id": "C38",
+    "type": "GSN Context",
+    "text": "Surface 38: friction at least 0.3."
+   },
+   {
+    "id": "G39",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 39."
+   },
+   {
+    "id": "C39",
+    "type": "GSN Context",
+    "text": "Surface 39: friction at least 0.4."
+   },
+   {
+    "id": "G40",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 40."
+   },
+   {
+    "id": "C40",
+    "type": "GSN Context",
+    "text": "Surface 40: friction at least 0.5."
+   },
+   {
+    "id": "G41",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 41."
+   },
+   {
+    "id": "C41",
+    "type": "GSN Context",
+    "text": "Surface 41: friction at least 0.6."
+   },
+   {
+    "id": "G42",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 42."
+   },
+   {
+    "id": "C42",
+    "type": "GSN Context",
+    "text": "Surface 42: friction at least 0.7."
+   },
+   {
+    "id": "G43",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 43."
+   },
+   {
+    "id": "C43",
+    "type": "GSN Context",
+    "text": "Surface 43: friction at least 0.8."
+   },
+   {
+    "id": "G44",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 44."
+   },
+   {
+    "id": "C44",
+    "type": "GSN Context",
+    "text": "Surface 44: friction at least 0.9."
+   },
+   {
+    "id": "G45",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 45."
+   },
+   {
+    "id": "C45",
+    "type": "GSN Context",
+    "text": "Surface 45: friction at least 0.1."
+   },
+   {
+    "id": "G46",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 46."
+   },
+   {
+    "id": "C46",
+    "type": "GSN Context",
+    "text": "Surface 46: friction at least 0.2."
+   },
+   {
+    "id": "G47",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 47."
+   },
+   {
+    "id": "C47",
+    "type": "GSN Context",
+    "text": "Surface 47: friction at least 0.3."
+   },
+   {
+    "id": "G48",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 48."
+   },
+   {
+    "id": "C48",
+    "type": "GSN Context",
+    "text": "Surface 48: friction at least 0.4."
+   },
+   {
+    "id": "G49",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 49."
+   },
+   {
+    "id": "C49",
+    "type": "GSN Context",
+    "text": "Surface 49: friction at least 0.5."
+   },
+   {
+    "id": "G50",
+    "type": "GSN Goal",
+    "text": "The vehicle stops within the required distance on surface 50."
+   },
+   {
+    "id": "C50",
+    "type": "GSN Context",
+    "text": "Surface 50: friction at least 0.6."
+   },
+   {
+    "id": "SA",
+    "type": "GSN Strategy",
+    "text": "Argument SA"
+   },
+   {
+    "id": "SB",
+    "type": "GSN Strategy",
+    "text": "Argument SB"
+   },
+   {
+    "id": "GShared",
+    "type": "GSN Goal",
+    "text": "The brake actuator responds within 100 ms."
+   },
+   {
+    "id": "SnActuator",
+    "type": "GSN Solution",
+    "text": "Actuator test report AT-1, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    }
+   }
+  ],
+  "links": [
+   {
+    "from": "G0",
+    "to": "S0",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G1",
+    "type": "supported_by"
+   },
+   {
+    "from": "G1",
+    "to": "C1",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G1",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G2",
+    "type": "supported_by"
+   },
+   {
+    "from": "G2",
+    "to": "C2",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G2",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G3",
+    "type": "supported_by"
+   },
+   {
+    "from": "G3",
+    "to": "C3",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G3",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G4",
+    "type": "supported_by"
+   },
+   {
+    "from": "G4",
+    "to": "C4",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G4",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G5",
+    "type": "supported_by"
+   },
+   {
+    "from": "G5",
+    "to": "C5",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G5",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G6",
+    "type": "supported_by"
+   },
+   {
+    "from": "G6",
+    "to": "C6",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G6",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G7",
+    "type": "supported_by"
+   },
+   {
+    "from": "G7",
+    "to": "C7",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G7",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G8",
+    "type": "supported_by"
+   },
+   {
+    "from": "G8",
+    "to": "C8",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G8",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G9",
+    "type": "supported_by"
+   },
+   {
+    "from": "G9",
+    "to": "C9",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G9",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G10",
+    "type": "supported_by"
+   },
+   {
+    "from": "G10",
+    "to": "C10",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G10",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G11",
+    "type": "supported_by"
+   },
+   {
+    "from": "G11",
+    "to": "C11",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G11",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G12",
+    "type": "supported_by"
+   },
+   {
+    "from": "G12",
+    "to": "C12",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G12",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G13",
+    "type": "supported_by"
+   },
+   {
+    "from": "G13",
+    "to": "C13",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G13",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G14",
+    "type": "supported_by"
+   },
+   {
+    "from": "G14",
+    "to": "C14",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G14",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G15",
+    "type": "supported_by"
+   },
+   {
+    "from": "G15",
+    "to": "C15",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G15",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G16",
+    "type": "supported_by"
+   },
+   {
+    "from": "G16",
+    "to": "C16",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G16",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G17",
+    "type": "supported_by"
+   },
+   {
+    "from": "G17",
+    "to": "C17",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G17",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G18",
+    "type": "supported_by"
+   },
+   {
+    "from": "G18",
+    "to": "C18",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G18",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G19",
+    "type": "supported_by"
+   },
+   {
+    "from": "G19",
+    "to": "C19",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G19",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G20",
+    "type": "supported_by"
+   },
+   {
+    "from": "G20",
+    "to": "C20",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G20",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G21",
+    "type": "supported_by"
+   },
+   {
+    "from": "G21",
+    "to": "C21",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G21",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G22",
+    "type": "supported_by"
+   },
+   {
+    "from": "G22",
+    "to": "C22",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G22",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G23",
+    "type": "supported_by"
+   },
+   {
+    "from": "G23",
+    "to": "C23",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G23",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G24",
+    "type": "supported_by"
+   },
+   {
+    "from": "G24",
+    "to": "C24",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G24",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G25",
+    "type": "supported_by"
+   },
+   {
+    "from": "G25",
+    "to": "C25",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G25",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G26",
+    "type": "supported_by"
+   },
+   {
+    "from": "G26",
+    "to": "C26",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G26",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G27",
+    "type": "supported_by"
+   },
+   {
+    "from": "G27",
+    "to": "C27",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G27",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G28",
+    "type": "supported_by"
+   },
+   {
+    "from": "G28",
+    "to": "C28",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G28",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G29",
+    "type": "supported_by"
+   },
+   {
+    "from": "G29",
+    "to": "C29",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G29",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G30",
+    "type": "supported_by"
+   },
+   {
+    "from": "G30",
+    "to": "C30",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G30",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G31",
+    "type": "supported_by"
+   },
+   {
+    "from": "G31",
+    "to": "C31",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G31",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G32",
+    "type": "supported_by"
+   },
+   {
+    "from": "G32",
+    "to": "C32",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G32",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G33",
+    "type": "supported_by"
+   },
+   {
+    "from": "G33",
+    "to": "C33",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G33",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G34",
+    "type": "supported_by"
+   },
+   {
+    "from": "G34",
+    "to": "C34",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G34",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G35",
+    "type": "supported_by"
+   },
+   {
+    "from": "G35",
+    "to": "C35",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G35",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G36",
+    "type": "supported_by"
+   },
+   {
+    "from": "G36",
+    "to": "C36",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G36",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G37",
+    "type": "supported_by"
+   },
+   {
+    "from": "G37",
+    "to": "C37",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G37",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G38",
+    "type": "supported_by"
+   },
+   {
+    "from": "G38",
+    "to": "C38",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G38",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G39",
+    "type": "supported_by"
+   },
+   {
+    "from": "G39",
+    "to": "C39",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G39",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G40",
+    "type": "supported_by"
+   },
+   {
+    "from": "G40",
+    "to": "C40",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G40",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G41",
+    "type": "supported_by"
+   },
+   {
+    "from": "G41",
+    "to": "C41",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G41",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G42",
+    "type": "supported_by"
+   },
+   {
+    "from": "G42",
+    "to": "C42",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G42",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G43",
+    "type": "supported_by"
+   },
+   {
+    "from": "G43",
+    "to": "C43",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G43",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G44",
+    "type": "supported_by"
+   },
+   {
+    "from": "G44",
+    "to": "C44",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G44",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G45",
+    "type": "supported_by"
+   },
+   {
+    "from": "G45",
+    "to": "C45",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G45",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G46",
+    "type": "supported_by"
+   },
+   {
+    "from": "G46",
+    "to": "C46",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G46",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G47",
+    "type": "supported_by"
+   },
+   {
+    "from": "G47",
+    "to": "C47",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G47",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G48",
+    "type": "supported_by"
+   },
+   {
+    "from": "G48",
+    "to": "C48",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G48",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G49",
+    "type": "supported_by"
+   },
+   {
+    "from": "G49",
+    "to": "C49",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G49",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "G50",
+    "type": "supported_by"
+   },
+   {
+    "from": "G50",
+    "to": "C50",
+    "type": "in_context_of"
+   },
+   {
+    "from": "G50",
+    "to": "SnShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "G0",
+    "to": "SA",
+    "type": "supported_by"
+   },
+   {
+    "from": "SA",
+    "to": "GShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "G0",
+    "to": "SB",
+    "type": "supported_by"
+   },
+   {
+    "from": "SB",
+    "to": "GShared",
+    "type": "supported_by"
+   },
+   {
+    "from": "GShared",
+    "to": "SnActuator",
+    "type": "supported_by"
+   }
+  ]
+ },
+ "expect": {
+  "prechecks": [],
+  "packets": [
+   {
+    "element": "G0",
+    "package": "EVIDENCE_PATH",
+    "state": "available",
+    "count": {
+     "evidence_items": 2
+    }
+   }
+  ],
+  "contract_gaps": [
+   {
+    "issue": "#28",
+    "element": "SnShared",
+    "package": "PARENT",
+    "reason": "50 parents; PARENT carries one."
+   },
+   {
+    "issue": "#28",
+    "element": "SnShared",
+    "package": "INHERITED_CONTEXT",
+    "reason": "The contexts of 50 claims apply, each through its own branch."
+   },
+   {
+    "issue": "#28",
+    "element": "GShared",
+    "package": "PARENT",
+    "reason": "SA and SB: two or more parents, and the package carries one."
+   },
+   {
+    "issue": "#28",
+    "element": "G0",
+    "package": "STRATEGY",
+    "reason": "S0, SA and SB: three strategies, and the package carries one."
+   }
+  ]
+ }
+}

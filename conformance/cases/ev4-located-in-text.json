@@ -1,0 +1,28 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-located-in-text",
+  "description": "A section named in the element's text locates the support.",
+  "covers": [
+    "check-evidence-citation-precision"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Hazard analysis report HA-01, section 4.2",
+        "evidence_item": {
+          "location": "docs/HA-01.pdf",
+          "version": "2"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

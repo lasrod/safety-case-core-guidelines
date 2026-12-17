@@ -1,0 +1,29 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-located-in-cited-section",
+  "description": "cited_section locates the support even when the text does not.",
+  "covers": [
+    "check-evidence-citation-precision"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Hazard analysis report HA-01",
+        "evidence_item": {
+          "location": "docs/HA-01.pdf",
+          "version": "2",
+          "cited_section": "Table 3"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

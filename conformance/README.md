@@ -1,0 +1,72 @@
+# Conformance fixtures
+
+Small and large arguments, and what a tool that implements SCCG's pre-checks and structural data packages must find in them. A tool runs each fixture through its own implementation and compares the results. SCCG publishes no review engine; these files say what the catalogue's `fires_when` sentences and package descriptions mean on concrete cases.
+
+| Folder | What |
+| --- | --- |
+| [cases/](cases/) | Hand-written fixtures: for each pre-check a positive, a negative, a boundary and an ambiguous case; one argument with an element of every role, for the seven profiles' structural packages; and the shared-evidence case from issue #28. |
+| [generated/](generated/) | Large arguments with defects planted at known nodes, written by [generate.py](generate.py): a deep chain, a wide decomposition, shared nodes, cycles and modules. |
+| [fixture.schema.json](fixture.schema.json) | The format. |
+
+The fixtures follow the catalogue in this repository at the same commit: they are checked against its marker lists and wording on every change, and a change to a pre-check's meaning changes its fixtures in the same pull request.
+
+## Format
+
+A fixture has a `case` and an `expect`.
+
+**The case.** `nodes` each have an `id`, a `type` that is one of the catalogue's `selectable_elements` (such as `GSN Goal` or `CAE Evidence`), and a `text`. A node may have:
+
+- `module`: the module it is in. A node without one is in the case's only module.
+- `undeveloped: true`: deliberately marked undeveloped.
+- `cites`: it is an away element, standing for the named node in another module. An away element has no role of its own.
+- `evidence_item`: what an evidence element cites, in `EVIDENCE_ITEM`'s optional fields. Its presence means the element names an artifact.
+
+`links` go `from` an element `to` another, as `supported_by`, `in_context_of` (context, assumptions and justifications are attached this way), or `challenges`.
+
+**What to compare.** Expectations are of four kinds:
+
+- `prechecks`: for each check in `covers`, every candidate in the whole case. A tool must report exactly these for those checks: no fewer, and no other node. `missing` is the fields EV.7's result names. Checks not in `covers` are not stated.
+- `ambiguous`: results the catalogue does not decide. Either outcome is accepted; `reason` says what is unclear. Each of these is a question for the guidance, not for the tool.
+- `packets`: a structural package built for one selected `element`. Its availability `state`, and for each field either the element `ids` it carries (in that order when `order` is `exact`, as a set otherwise) or their `count`. Only ids are compared, not texts.
+- `contract_gaps`: what the 3.x contract cannot express for this case, such as a node with several parents (#28) or evidence reached in another module (#29). A tool may refuse the package or answer in its own way, but must not report its answer as SCCG's. A tool reporting a candidate for a gap's `check`, or building a gap's `package`, is outside these fixtures.
+
+## Readings the fixtures rely on
+
+Where the catalogue's words allow more than one reading, the fixtures take the one below. Each is a candidate for clearer wording in the catalogue.
+
+- **Markers** match whole words, case-insensitively, as [tool-integration.md](../tool-integration.md) says: `sections` is not `section`, and `currently` is not `current`.
+- **EV.8's reference** is the element's text and the cited item's `location`.
+- **PARENT** of an element is what it is attached to: the element above it by `supported_by`, or the one it is in the context of by `in_context_of`.
+- **STRATEGY** for a selected claim is the strategy below it, between the claim and its sub-claims, which is what `check-explicit-strategy` needs. For any other element it is a strategy above it.
+- **INHERITED_CONTEXT** is the context and assumptions of each ancestor, nearest first, each once, never the selected element itself; it stops at a cycle.
+- **EVIDENCE_PATH**'s `evidence_items` is every evidence element reached by `supported_by` links at any depth, each once.
+
+## Ambiguities found
+
+These cases are marked `ambiguous`, because the catalogue does not decide them. Each would be settled by a clearer `fires_when`.
+
+| Fixture | Question |
+| --- | --- |
+| `ar2-supported-by-a-counter-claim` | Does a counter claim linked as support count as a supporting child claim? |
+| `ev1-evidence-attached-as-context` | Does an `in_context_of` link make a descendant? |
+| `ev4-no-artifact-named` | Can the text alone name an artifact, with nothing cited? Does EV.7 apply with no item? |
+| `ev7-draft-with-version` | EV.7 publishes `draft` as a candidate marker, but `fires_when` does not use it. |
+| `ev8-version-only-in-the-item` | Is the cited item's `version` part of the reference that a fixing marker must be in? |
+| `ev8-page-of-a-report` | `page` is both an EV.4 precision marker and an EV.8 mutable-source marker, so a page of a fixed report reads as a live page. |
+
+## Large cases
+
+[generate.py](generate.py) builds each shape at any size, with the same planted defects:
+
+```bash
+python conformance/generate.py                                   # rewrite generated/
+python conformance/generate.py --shape deep_chain --size 10000 --out /tmp/cases
+```
+
+What a tool sends for one node grows with the case, and the 3.x contract sets no limit and has no state for a package cut short:
+
+- a claim `n` levels deep inherits up to `n` contexts and assumptions;
+- a strategy over `n` sub-claims has `n` children;
+- the top claim's `EVIDENCE_PATH` carries every evidence element below it, which in a large case is most of the case.
+
+The tests build cases of 5,000 to 10,000 elements of each shape in memory, and check that every planted result is still found exactly where it was planted and nowhere else.

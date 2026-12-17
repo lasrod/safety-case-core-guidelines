@@ -1,0 +1,27 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev7-one-attribute-carried",
+  "description": "One populated control attribute is enough.",
+  "covers": [
+    "check-evidence-control-attributes"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Test report TR-1, table 2",
+        "evidence_item": {
+          "owner": "Verification team"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

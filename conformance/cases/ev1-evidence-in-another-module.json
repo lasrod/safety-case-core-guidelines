@@ -1,0 +1,68 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-evidence-in-another-module",
+  "description": "A claim supported by an away goal whose evidence is in another module (issue #29).",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "contract-gap"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The vehicle is acceptably safe.",
+        "module": "system"
+      },
+      {
+        "id": "AG1",
+        "type": "GSN Goal",
+        "text": "The brake controller is acceptably safe.",
+        "module": "system",
+        "cites": "G9"
+      },
+      {
+        "id": "G9",
+        "type": "GSN Goal",
+        "text": "The brake controller is acceptably safe.",
+        "module": "brake"
+      },
+      {
+        "id": "Sn9",
+        "type": "GSN Solution",
+        "text": "Brake test report BT-2, table 1",
+        "module": "brake",
+        "evidence_item": {
+          "location": "docs/TR-12.pdf",
+          "version": "3",
+          "cited_section": "Table 4"
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "AG1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G9",
+        "to": "Sn9",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "contract_gaps": [
+      {
+        "issue": "#29",
+        "element": "G1",
+        "check": "check-evidence-trace",
+        "reason": "Whether evidence reached through an away goal counts is not decided; Assurance Forge counts it."
+      }
+    ]
+  }
+}

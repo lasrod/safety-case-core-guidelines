@@ -1,0 +1,39 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev7-uncontrolled-reference",
+  "description": "A cited item with none of the five control attributes, and none stated, is a candidate naming all five.",
+  "covers": [
+    "check-evidence-control-attributes"
+  ],
+  "tags": [
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Test report TR-1, table 2",
+        "evidence_item": {
+          "artifact_type": "test report"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-control-attributes",
+        "element": "Sn1",
+        "missing": [
+          "owner",
+          "version",
+          "status",
+          "date",
+          "location"
+        ]
+      }
+    ]
+  }
+}

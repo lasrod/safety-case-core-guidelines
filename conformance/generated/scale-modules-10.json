@@ -1,0 +1,393 @@
+{
+ "$schema": "../fixture.schema.json",
+ "id": "scale-modules-10",
+ "description": "A system argument over 10 modules, each through an away goal. Within each module every claim reaches evidence; across modules the contract does not decide (#29).",
+ "covers": [
+  "check-explicit-strategy",
+  "check-evidence-trace"
+ ],
+ "tags": [
+  "scale",
+  "contract-gap"
+ ],
+ "case": {
+  "nodes": [
+   {
+    "id": "G0",
+    "type": "GSN Goal",
+    "text": "The system is acceptably safe.",
+    "module": "system"
+   },
+   {
+    "id": "S0",
+    "type": "GSN Strategy",
+    "text": "Argument over each subsystem",
+    "module": "system"
+   },
+   {
+    "id": "AG1",
+    "type": "GSN Goal",
+    "text": "Subsystem 1 is acceptably safe.",
+    "module": "system",
+    "cites": "M1G"
+   },
+   {
+    "id": "M1G",
+    "type": "GSN Goal",
+    "text": "Subsystem 1 is acceptably safe.",
+    "module": "subsystem-1"
+   },
+   {
+    "id": "M1Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 1 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-1"
+   },
+   {
+    "id": "AG2",
+    "type": "GSN Goal",
+    "text": "Subsystem 2 is acceptably safe.",
+    "module": "system",
+    "cites": "M2G"
+   },
+   {
+    "id": "M2G",
+    "type": "GSN Goal",
+    "text": "Subsystem 2 is acceptably safe.",
+    "module": "subsystem-2"
+   },
+   {
+    "id": "M2Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 2 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-2"
+   },
+   {
+    "id": "AG3",
+    "type": "GSN Goal",
+    "text": "Subsystem 3 is acceptably safe.",
+    "module": "system",
+    "cites": "M3G"
+   },
+   {
+    "id": "M3G",
+    "type": "GSN Goal",
+    "text": "Subsystem 3 is acceptably safe.",
+    "module": "subsystem-3"
+   },
+   {
+    "id": "M3Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 3 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-3"
+   },
+   {
+    "id": "AG4",
+    "type": "GSN Goal",
+    "text": "Subsystem 4 is acceptably safe.",
+    "module": "system",
+    "cites": "M4G"
+   },
+   {
+    "id": "M4G",
+    "type": "GSN Goal",
+    "text": "Subsystem 4 is acceptably safe.",
+    "module": "subsystem-4"
+   },
+   {
+    "id": "M4Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 4 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-4"
+   },
+   {
+    "id": "AG5",
+    "type": "GSN Goal",
+    "text": "Subsystem 5 is acceptably safe.",
+    "module": "system",
+    "cites": "M5G"
+   },
+   {
+    "id": "M5G",
+    "type": "GSN Goal",
+    "text": "Subsystem 5 is acceptably safe.",
+    "module": "subsystem-5"
+   },
+   {
+    "id": "M5Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 5 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-5"
+   },
+   {
+    "id": "AG6",
+    "type": "GSN Goal",
+    "text": "Subsystem 6 is acceptably safe.",
+    "module": "system",
+    "cites": "M6G"
+   },
+   {
+    "id": "M6G",
+    "type": "GSN Goal",
+    "text": "Subsystem 6 is acceptably safe.",
+    "module": "subsystem-6"
+   },
+   {
+    "id": "M6Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 6 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-6"
+   },
+   {
+    "id": "AG7",
+    "type": "GSN Goal",
+    "text": "Subsystem 7 is acceptably safe.",
+    "module": "system",
+    "cites": "M7G"
+   },
+   {
+    "id": "M7G",
+    "type": "GSN Goal",
+    "text": "Subsystem 7 is acceptably safe.",
+    "module": "subsystem-7"
+   },
+   {
+    "id": "M7Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 7 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-7"
+   },
+   {
+    "id": "AG8",
+    "type": "GSN Goal",
+    "text": "Subsystem 8 is acceptably safe.",
+    "module": "system",
+    "cites": "M8G"
+   },
+   {
+    "id": "M8G",
+    "type": "GSN Goal",
+    "text": "Subsystem 8 is acceptably safe.",
+    "module": "subsystem-8"
+   },
+   {
+    "id": "M8Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 8 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-8"
+   },
+   {
+    "id": "AG9",
+    "type": "GSN Goal",
+    "text": "Subsystem 9 is acceptably safe.",
+    "module": "system",
+    "cites": "M9G"
+   },
+   {
+    "id": "M9G",
+    "type": "GSN Goal",
+    "text": "Subsystem 9 is acceptably safe.",
+    "module": "subsystem-9"
+   },
+   {
+    "id": "M9Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 9 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-9"
+   },
+   {
+    "id": "AG10",
+    "type": "GSN Goal",
+    "text": "Subsystem 10 is acceptably safe.",
+    "module": "system",
+    "cites": "M10G"
+   },
+   {
+    "id": "M10G",
+    "type": "GSN Goal",
+    "text": "Subsystem 10 is acceptably safe.",
+    "module": "subsystem-10"
+   },
+   {
+    "id": "M10Sn",
+    "type": "GSN Solution",
+    "text": "Subsystem 10 test report, table 1",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    },
+    "module": "subsystem-10"
+   }
+  ],
+  "links": [
+   {
+    "from": "G0",
+    "to": "S0",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG1",
+    "type": "supported_by"
+   },
+   {
+    "from": "M1G",
+    "to": "M1Sn",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG2",
+    "type": "supported_by"
+   },
+   {
+    "from": "M2G",
+    "to": "M2Sn",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG3",
+    "type": "supported_by"
+   },
+   {
+    "from": "M3G",
+    "to": "M3Sn",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG4",
+    "type": "supported_by"
+   },
+   {
+    "from": "M4G",
+    "to": "M4Sn",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG5",
+    "type": "supported_by"
+   },
+   {
+    "from": "M5G",
+    "to": "M5Sn",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG6",
+    "type": "supported_by"
+   },
+   {
+    "from": "M6G",
+    "to": "M6Sn",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG7",
+    "type": "supported_by"
+   },
+   {
+    "from": "M7G",
+    "to": "M7Sn",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG8",
+    "type": "supported_by"
+   },
+   {
+    "from": "M8G",
+    "to": "M8Sn",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG9",
+    "type": "supported_by"
+   },
+   {
+    "from": "M9G",
+    "to": "M9Sn",
+    "type": "supported_by"
+   },
+   {
+    "from": "S0",
+    "to": "AG10",
+    "type": "supported_by"
+   },
+   {
+    "from": "M10G",
+    "to": "M10Sn",
+    "type": "supported_by"
+   }
+  ]
+ },
+ "expect": {
+  "prechecks": [],
+  "contract_gaps": [
+   {
+    "issue": "#29",
+    "element": "G0",
+    "check": "check-evidence-trace",
+    "reason": "All of its evidence is in other modules, reached through away goals."
+   },
+   {
+    "issue": "#29",
+    "element": "G0",
+    "package": "EVIDENCE_PATH",
+    "reason": "The path leaves the module at each away goal."
+   }
+  ]
+ }
+}
