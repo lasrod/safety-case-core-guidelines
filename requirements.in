@@ -1,0 +1,8 @@
+# Direct runtime dependencies of the build and validation scripts.
+# Edit this file, then regenerate requirements.txt and requirements-dev.txt:
+#   uv pip compile --universal --python-version 3.11 --generate-hashes requirements.in -o requirements.txt
+#   uv pip compile --universal --python-version 3.11 --generate-hashes requirements-dev.in -o requirements-dev.txt
+PyYAML>=6.0.3
+Jinja2>=3.1.6
+jsonschema>=4.26
+referencing>=0.36

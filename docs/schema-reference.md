@@ -11,6 +11,7 @@ Schemas are stored in [schemas/](../schemas/) and validate authored content plus
 - [schemas/prechecks.schema.json](../schemas/prechecks.schema.json) validates [content/tool_support/prechecks.yaml](../content/tool_support/prechecks.yaml).
 - [schemas/authoring_guidance.schema.json](../schemas/authoring_guidance.schema.json) validates [content/tool_support/authoring_guidance.yaml](../content/tool_support/authoring_guidance.yaml).
 - [schemas/ai_rule_export.schema.json](../schemas/ai_rule_export.schema.json) validates individual rows emitted to [dist/ai_rule_export.jsonl](../dist/ai_rule_export.jsonl).
+- [schemas/sccg.full.schema.json](../schemas/sccg.full.schema.json) validates the whole catalogue, [dist/sccg.full.json](../dist/sccg.full.json). It reuses the schemas above section by section through relative `$ref`s, so a tool validating the catalogue has to load the schemas in this folder by file name.
 
 JSON Schema validates local structure. [scripts/validate.py](../scripts/validate.py) performs cross-file checks that schemas cannot express reliably, including duplicate IDs, guideline category consistency, reference integrity, review profile references, pre-check references, legacy field rejection, and generated-output freshness.
 

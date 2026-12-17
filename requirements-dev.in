@@ -1,0 +1,3 @@
+# Runtime dependencies plus the test runner. See requirements.in for how to regenerate.
+-r requirements.in
+pytest>=8

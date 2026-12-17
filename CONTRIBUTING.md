@@ -123,6 +123,9 @@ Rules that validation enforces, because tools rely on them:
 - `review_pass_instruction` contains `{question}` exactly once and no other placeholder.
 - `dist/sccg.full.json` carries every top-level key of the per-concern files in `dist/` with the same content, because tools may load it alone. A new per-concern key must also appear in the whole-catalogue file.
 - Every guideline category is represented in the authoring guidance set, so a tool carrying only that set never hides a whole family.
+- Every active guideline is applied by at least one review profile; a guideline no profile applies is never checked by a review.
+- No authored YAML mapping, schema or published JSON object names a key twice. YAML keeps the last value without a word, so a second `sccg_version` would silently win; the loaders refuse it and name the file, key and lines.
+- `dist/sccg.full.json` validates against [schemas/sccg.full.schema.json](schemas/sccg.full.schema.json), which reuses the authored files' schemas section by section.
 
 ## Versioning
 
@@ -131,6 +134,15 @@ Rules that validation enforces, because tools rely on them:
 `sccg_version` in [content/sccg.yaml](content/sccg.yaml) is the version of the guideline content, and moves whenever the guidelines, examples, profiles, or checks change. Text a tool uses as given, such as the availability state meanings, `when_unavailable`, and the review pass sentences, is content too: a change to what it means is a minor content version, recorded in the changelog with what a tool that re-implements it has to do. A wording change that keeps the meaning is a patch.
 
 Record any contract change in the versioning section of [tool-integration.md](tool-integration.md), including what a consumer has to do about it.
+
+Validation enforces these rules against the last release tag (the nearest `x.y.z` tag reachable from `HEAD`), because a finding identifies the guidance it used by its version and two different catalogues must never carry the same one:
+
+- If anything in the built `dist/sccg.full.json` other than the version fields differs from the release, `sccg_version` must be higher. The error lists the sections and ids that changed.
+- If any schema published in that release changed or was removed, `schema_version` must be higher. A new schema file on its own does not count.
+- Neither version may go backwards.
+- A guideline id from the release is still active or is retired, and a retired id stays retired, in every version. Review profile, data package, pre-check and check ids from the release stay within the same `schema_version` major.
+
+To compare with a different release, pass `--release-ref <tag>`. In a checkout without history or tags, `--no-release-check` skips the comparison; CI never skips it.
 
 ## References
 
@@ -144,17 +156,22 @@ When proposing a new reference:
 
 ## Local validation
 
-Requires Python 3.11+.
+Requires Python 3.11+ and a clone with its tags (`git fetch --tags` if you cloned shallow).
 
 ```bash
-pip install -r requirements.txt
+python -m pip install --require-hashes --no-deps -r requirements-dev.txt
 python scripts/build_dist.py
 python scripts/build_site.py
 python scripts/check_coverage.py
 python scripts/validate.py
+python -m pytest
 ```
 
-The build scripts are deterministic. Running them repeatedly on unchanged content should produce no diff.
+The build scripts are deterministic. Running them repeatedly on unchanged content should produce no diff, and a test rebuilds every output from nothing to check that.
+
+The tests in [tests/](tests/) edit content in a disposable copy of the repository, rebuild, and check that validation rejects what it should and accepts an intended, versioned change. Add a test with any new validation rule, and one that would have caught the defect when you fix one.
+
+Dependencies are pinned with hashes. To change one, edit [requirements.in](requirements.in) or [requirements-dev.in](requirements-dev.in) and regenerate both lock files with the `uv pip compile` commands at the top of `requirements.in`.
 
 ## Pull request checklist
 
@@ -164,7 +181,9 @@ Before opening a pull request, confirm:
 - [ ] `python scripts/build_dist.py` was run.
 - [ ] `python scripts/build_site.py` was run.
 - [ ] `python scripts/check_coverage.py` was run.
-- [ ] `python scripts/validate.py` passes.
+- [ ] `python scripts/validate.py` passes, including the comparison with the last release.
+- [ ] `python -m pytest` passes.
+- [ ] If the catalogue changed, `sccg_version` was raised and the change is recorded in the [tool-integration.md](tool-integration.md) changelog with what a consumer has to do.
 - [ ] `git diff --exit-code` passes after generated files are committed.
 - [ ] No guideline ID was renumbered or reused, and any retired ID is recorded in `retired_guidelines`.
 - [ ] Any new references, review profile links, data package links, or pre-check links validate.
