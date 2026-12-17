@@ -1,0 +1,67 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-away-solution",
+  "description": "A claim supported by an away solution, which repeats evidence of another module. Away evidence is evidence reached.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The brake controller meets its timing budget.",
+        "module": "system"
+      },
+      {
+        "id": "ASn1",
+        "type": "GSN Solution",
+        "text": "Timing analysis TA-3, section 2",
+        "module": "system",
+        "evidence_item": {
+          "location": "docs/ASn1.pdf",
+          "version": "2",
+          "cited_section": "Table 1"
+        },
+        "cites": "Sn9"
+      },
+      {
+        "id": "Sn9",
+        "type": "GSN Solution",
+        "text": "Timing analysis TA-3, section 2",
+        "module": "timing",
+        "evidence_item": {
+          "location": "docs/Sn9.pdf",
+          "version": "2",
+          "cited_section": "Table 1"
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "ASn1",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "G1",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "ids": {
+          "evidence_items": [
+            "ASn1"
+          ]
+        },
+        "order": "exact"
+      }
+    ]
+  }
+}

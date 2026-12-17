@@ -28,7 +28,7 @@ A fixture has a `case` and an `expect`.
 - `prechecks`: for each check in `covers`, every candidate in the whole case. A tool must report exactly these for those checks: no fewer, and no other node. `missing` is the fields EV.7's result names. Checks not in `covers` are not stated.
 - `ambiguous`: results the catalogue does not decide. Either outcome is accepted; `reason` says what is unclear. Each of these is a question for the guidance, not for the tool.
 - `packets`: a structural package as a tool sends it for one selected `element`, after its lists are cut at `max_items`. Its availability `state`, `omitted` (for a `partial` package, how many items each cut field left out), and for each field either the element `ids` it carries (in that order when `order` is `exact`, as a set otherwise) or their `count`. For `INHERITED_CONTEXT`, `details` gives an inherited element's `distance` and `through`. Only ids are compared, not texts.
-- `contract_gaps`: what the contract cannot express for this case, such as evidence reached in another module (#29). A tool may refuse the package or answer in its own way, but must not report its answer as SCCG's. A tool reporting a candidate for a gap's `check`, or building a gap's `package`, is outside these fixtures.
+- `contract_gaps`: what the contract cannot express for this case. No fixture records one now: several parents (#28) and support across modules (#29) were the last, and 4.0.0 settles both. A tool may refuse the package or answer in its own way, but must not report its answer as SCCG's. A tool reporting a candidate for a gap's `check`, or building a gap's `package`, is outside these fixtures.
 
 ## Readings the fixtures rely on
 
@@ -40,6 +40,7 @@ Where the catalogue's words allow more than one reading, the fixtures take the o
 - **PARENT** of an element is every element it is attached to: those above it by `supported_by`, the one it is in the context of by `in_context_of`, and for a challenge the element it `challenges`.
 - **STRATEGY** for a selected claim is every strategy below it, between the claim and its sub-claims, which is what `check-explicit-strategy` needs. For any other element it is every strategy above it.
 - **INHERITED_CONTEXT** is the context and assumptions of every ancestor along every upward path, each once, never the selected element itself; it stops at a cycle. An item's `distance` is the fewest links up to an ancestor it is attached to, and `through` is the selected element's parents from which that ancestor can be reached.
+- **Modules**: an away element `cites` an element of another module; a module or contract reference has `cites_module`, and enters that module at the claims of its `interface`, listed under the case's `modules`, or else at its top claims. A `cites` naming an element the case does not hold is a module the tool does not have.
 - **EVIDENCE_PATH**'s `evidence_items` is every evidence element reached by `supported_by` links at any depth, each once, nearest first by the fewest links down.
 
 ## Ambiguities found

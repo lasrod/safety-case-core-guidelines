@@ -1,0 +1,38 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-citation-not-available",
+  "description": "A claim supported by an away goal that cites a goal in a module the tool does not have. The trace cannot be completed, so the claim is not a candidate.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The vehicle is acceptably safe.",
+        "module": "system"
+      },
+      {
+        "id": "AG1",
+        "type": "GSN Goal",
+        "text": "The brake controller is acceptably safe.",
+        "module": "system",
+        "cites": "G99"
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "AG1",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

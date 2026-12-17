@@ -154,7 +154,7 @@ What each field of each package carries. Availability is judged by whether these
 | `SELECTED_CHALLENGE` | `tags` | no | Labels the tool or the author attached to the element. |
 | `SELECTED_CHALLENGE` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
 | `PARENT` | `parent_elements` | yes | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument. |
-| `CHILDREN` | `child_elements` | yes | Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, and text. |
+| `CHILDREN` | `child_elements` | yes | Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere). |
 | `CHILDREN` | `relationship_types` | no | The kind of link from the selected element to each child, in the same order as child_elements, and cut with it. |
 | `DIRECT_CONTEXT` | `context_elements` | yes | Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text. |
 | `DIRECT_CONTEXT` | `assumptions` | yes | Each assumption attached directly to the selected element, in the same shape and order. |
@@ -172,7 +172,7 @@ What each field of each package carries. Availability is judged by whether these
 | `EVIDENCE_ITEM` | `date` | no | The date of the cited version, such as its approval or release date. |
 | `EVIDENCE_ITEM` | `location` | no | Where the cited version can be retrieved, such as a repository path or a document-control identifier. |
 | `EVIDENCE_ITEM` | `cited_section` | no | The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier. |
-| `EVIDENCE_PATH` | `path_elements` | yes | The elements between the selected claim and its evidence, once, as element_id, element_type, and text, nearest the claim first by the fewest links down, then in argument order. |
+| `EVIDENCE_PATH` | `path_elements` | yes | The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link. |
 | `EVIDENCE_PATH` | `evidence_items` | yes | The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order. |
 | `EVIDENCE_BASIS` | `acceptance_criteria` | no | The criteria the evidence has to meet for the claim, such as pass conditions or required results. |
 | `EVIDENCE_BASIS` | `coverage` | no | What the evidence covers and what it does not, such as conditions, functions, or hazards. |
@@ -336,6 +336,7 @@ Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 
 - **`PARENT`, `STRATEGY` and `INHERITED_CONTEXT`**: descriptions, display names and field meanings rewritten for the several-parent shapes above, and limits set: 20 parents, 10 strategies, 50 inherited context elements and 50 inherited assumptions.
 - **`CHILDREN`, `DIRECT_CONTEXT` and `EVIDENCE_PATH`**: each list field now states its order, which decides what a cut keeps, and has a limit. `CHILDREN` and `DIRECT_CONTEXT` are in argument order, with 100 children and 25 of each kind of direct context. `EVIDENCE_PATH` is nearest the claim first, with 100 evidence items and 200 path elements, and its description now says it is all the support below the claim, not one path. A strategy over 80 items, the widest in Assurance Forge's test cases, is still sent whole.
+- **`check-evidence-trace` follows support across modules (issue #29).** Its `fires_when` read "no descendant is an evidence element", which fired on every claim whose only support is developed in another module, even where that support reaches evidence. The trace now goes on in the other module: an away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence counts as evidence reached. A claim whose trace needs a module the tool does not have is not a candidate. A tool that stopped at the module boundary must follow citations to keep reporting this pre-check's id; one that already does, as Assurance Forge does, needs no change. `EVIDENCE_PATH` is followed the same way, and its path elements and `CHILDREN`'s child elements carry `cites` for an element that stands for support developed elsewhere. EV.1 gained a detection hint to follow support into the module where it is developed.
 - **`partial` and `when_partial`**: a package cut at its limits is `partial`. Under `when_partial` the review judges what was sent, never concludes from a partial list that something is missing from the case, such as a case left out of a decomposition, a claim with no path to evidence, or unfavourable evidence not cited, and says that a judgment needing the whole list could not be made on the data supplied.
 - **`claim_review`**: the rationales for `PARENT` and `INHERITED_CONTEXT` now say that a claim in several branches must preserve the scope of each, and that each inherited element names its branch.
 - **`evidence_review`**: the rationale for `PARENT` now asks for relevance to each claim the evidence supports, since a shared item may be relevant to one and not another.
@@ -642,13 +643,13 @@ Detects candidate cases where a claim is decomposed without an explicit reasonin
 
 ### Claim has no evidence path
 
-Detects candidate cases where a claim has no path to evidence and is not intentionally undeveloped.
+Detects candidate cases where a claim has no path to evidence and is not intentionally undeveloped. The path is followed across modules.
 
 - Pre-check ID: `check-evidence-trace`
 - Expected data: SELECTED_CLAIM, EVIDENCE_PATH
 - Related guidelines: EV.1
 - Result type: `boolean_candidate`
-- Fires when: No descendant of the selected claim is an evidence element, and the claim is not marked undeveloped.
+- Fires when: No evidence element is reached from the selected claim by following supported-by links down, and the claim is not marked undeveloped. Where support is developed in another module, the trace goes on there: from an away claim to the claim it repeats; from a reference to a module, or to a contract module, to the claims its interface publishes or, where it has no interface, to its top claims, those no element of that module supports. Away evidence repeats evidence of another module and counts as evidence reached. Each element is visited once, so a cycle ends. When the trace needs an element of a module the tool does not have, the trace cannot be completed and the claim is not a candidate.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 
 

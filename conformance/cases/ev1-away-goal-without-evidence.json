@@ -1,0 +1,53 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-away-goal-without-evidence",
+  "description": "A claim supported by an away goal whose cited goal reaches no evidence. Following the citation finds none, so both the claim and the cited goal are candidates.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The vehicle is acceptably safe.",
+        "module": "system"
+      },
+      {
+        "id": "AG1",
+        "type": "GSN Goal",
+        "text": "The brake controller is acceptably safe.",
+        "module": "system",
+        "cites": "G9"
+      },
+      {
+        "id": "G9",
+        "type": "GSN Goal",
+        "text": "The brake controller is acceptably safe.",
+        "module": "brake"
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "AG1",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-trace",
+        "element": "G1"
+      },
+      {
+        "check": "check-evidence-trace",
+        "element": "G9"
+      }
+    ]
+  }
+}

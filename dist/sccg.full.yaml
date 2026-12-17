@@ -1067,6 +1067,7 @@ guidelines:
     - CAE Claim
     detection_hints:
     - Look for claims with no traceable path to evidence.
+    - In a modular argument, follow support into the module where it is developed. A claim supported by an away claim, away evidence, or a reference to a module or contract has a path to evidence when what it stands for does.
     - Look for solutions linked to claims without intermediate sub-claims when needed.
     suggested_checks:
     - id: check-evidence-trace
@@ -3516,7 +3517,7 @@ data_packages:
   optional_fields:
   - relationship_types
   field_meanings:
-    child_elements: Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, and text.
+    child_elements: Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere).
     relationship_types: The kind of link from the selected element to each child, in the same order as child_elements, and cut with it.
   max_items:
     child_elements: 100
@@ -3593,13 +3594,13 @@ data_packages:
 - id: EVIDENCE_PATH
   role: supporting
   display_name: Evidence path
-  description: The support below a selected claim, down to the evidence it reaches by supported-by links at any depth.
+  description: The support below a selected claim, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path.
   required_fields:
   - path_elements
   - evidence_items
   optional_fields: []
   field_meanings:
-    path_elements: The elements between the selected claim and its evidence, once, as element_id, element_type, and text, nearest the claim first by the fewest links down, then in argument order.
+    path_elements: The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link.
     evidence_items: The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.
   max_items:
     path_elements: 200
@@ -3751,8 +3752,8 @@ prechecks:
   - SELECTED_CLAIM
   - EVIDENCE_PATH
   result_type: boolean_candidate
-  description: Detects candidate cases where a claim has no path to evidence and is not intentionally undeveloped.
-  fires_when: No descendant of the selected claim is an evidence element, and the claim is not marked undeveloped.
+  description: Detects candidate cases where a claim has no path to evidence and is not intentionally undeveloped. The path is followed across modules.
+  fires_when: 'No evidence element is reached from the selected claim by following supported-by links down, and the claim is not marked undeveloped. Where support is developed in another module, the trace goes on there: from an away claim to the claim it repeats; from a reference to a module, or to a contract module, to the claims its interface publishes or, where it has no interface, to its top claims, those no element of that module supports. Away evidence repeats evidence of another module and counts as evidence reached. Each element is visited once, so a cycle ends. When the trace needs an element of a module the tool does not have, the trace cannot be completed and the claim is not a candidate.'
   interpretation: Candidate finding only; reviewer or AI judgment is still required.
 - id: check-evidence-citation-precision
   display_name: Evidence reference too broad
