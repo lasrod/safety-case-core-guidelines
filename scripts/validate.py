@@ -713,7 +713,8 @@ def _validate_against_release(model: dict[str, Any], release_ref: str | None) ->
     full_text = build_dist_outputs(model)[DIST / "sccg.full.json"]
     schemas = {path.name: path.read_text(encoding="utf-8") for path in SCHEMAS.glob("*.json")}
     try:
-        return compare_with_release(ROOT, full_text, schemas, ref)
+        changelog = (ROOT / "tool-integration.md").read_text(encoding="utf-8")
+        return compare_with_release(ROOT, full_text, schemas, ref, changelog)
     except ReleaseRefError as error:
         return [f"[release {ref}] {error}"]
 

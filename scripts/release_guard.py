@@ -5,7 +5,9 @@ A tool, and every review that cites SCCG, identifies the guidance it used by
 catalogues published under the same version pair would make that citation
 ambiguous. These checks hold the built catalogue to the last release tag:
 
-- If anything in the catalogue changed, `sccg_version` must have moved on.
+- If anything in the catalogue changed, `sccg_version` must have moved on,
+  and the changelog entry for that version in tool-integration.md must name
+  every changed id (release_diff.py prints what changed and who it affects).
 - If any published schema changed, `schema_version` must have moved on.
 - Neither version may go backwards.
 - Ids that findings and tools cite never disappear: an active guideline is
@@ -21,10 +23,10 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from release_diff import changelog_entry, diff_catalogues, unexplained
 from sccg_common import DuplicateKeyError, parse_json
 
 RELEASE_TAG_RE = re.compile(r"^\d+\.\d+\.\d+$")
-VERSION_KEYS = ("schema_version", "sccg_version")
 FULL_JSON = "dist/sccg.full.json"
 
 
@@ -67,38 +69,6 @@ def _version(text: str) -> tuple[int, ...]:
     return tuple(int(part) for part in text.split("."))
 
 
-def _without_versions(full: dict[str, Any]) -> dict[str, Any]:
-    stripped = {key: value for key, value in full.items() if key not in VERSION_KEYS}
-    stripped["document"] = {
-        key: value for key, value in full.get("document", {}).items() if key not in VERSION_KEYS
-    }
-    return stripped
-
-
-def _describe_differences(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
-    """Name what changed: top-level sections, and for id-keyed lists the ids."""
-    lines = []
-    for key in sorted(set(old) | set(new)):
-        if old.get(key) == new.get(key):
-            continue
-        before, after = old.get(key), new.get(key)
-        if isinstance(before, list) and isinstance(after, list) and all(
-            isinstance(item, dict) and "id" in item for item in before + after
-        ):
-            old_by_id = {item["id"]: item for item in before}
-            new_by_id = {item["id"]: item for item in after}
-            changed = sorted(
-                item_id
-                for item_id in set(old_by_id) | set(new_by_id)
-                if old_by_id.get(item_id) != new_by_id.get(item_id)
-            )
-            order_only = not changed
-            lines.append(f"{key}: " + ("order changed" if order_only else ", ".join(changed)))
-        else:
-            lines.append(key)
-    return lines
-
-
 def _ids(full: dict[str, Any], key: str) -> set[str]:
     return {entry["id"] for entry in full.get(key, [])}
 
@@ -111,19 +81,27 @@ def _check_ids(full: dict[str, Any]) -> set[str]:
     }
 
 
+def read_release_catalogue(root: Path, ref: str) -> dict[str, Any]:
+    try:
+        return parse_json(_git(root, "show", f"{ref}:{FULL_JSON}"), f"{ref}:{FULL_JSON}")
+    except (DuplicateKeyError, json.JSONDecodeError) as error:
+        raise ReleaseRefError(f"cannot read {FULL_JSON} at {ref}: {error}") from None
+
+
 def compare_with_release(
     root: Path,
     current_full_text: str,
     current_schemas: dict[str, str],
     ref: str,
+    changelog_text: str,
 ) -> list[str]:
     """Errors for every way the current catalogue breaks faith with release `ref`."""
     errors: list[str] = []
     label = f"[release {ref}]"
     try:
-        baseline = parse_json(_git(root, "show", f"{ref}:{FULL_JSON}"), f"{ref}:{FULL_JSON}")
-    except (ReleaseRefError, DuplicateKeyError, json.JSONDecodeError) as error:
-        return [f"{label} cannot read {FULL_JSON} at {ref}: {error}"]
+        baseline = read_release_catalogue(root, ref)
+    except ReleaseRefError as error:
+        return [f"{label} {error}"]
     current = json.loads(current_full_text)
 
     old_sccg, new_sccg = baseline["sccg_version"], current["sccg_version"]
@@ -134,14 +112,30 @@ def compare_with_release(
         errors.append(f"{label} schema_version {new_schema} is older than the released {old_schema}")
 
     # Content: anything a tool reads, other than the versions themselves.
-    old_content, new_content = _without_versions(baseline), _without_versions(current)
-    if old_content != new_content and new_sccg == old_sccg:
-        changes = "; ".join(_describe_differences(old_content, new_content))
+    changes = diff_catalogues(baseline, current)
+    if changes and new_sccg == old_sccg:
+        changed = ", ".join(sorted({f"{change.section}: {change.label}" for change in changes}))
         errors.append(
             f"{label} the catalogue changed but sccg_version is still {new_sccg}, so two different "
-            f"catalogues would carry one version. Changed: {changes}. Raise sccg_version in "
+            f"catalogues would carry one version. Changed: {changed}. Raise sccg_version in "
             "content/sccg.yaml and record the change in the tool-integration.md changelog"
         )
+    elif changes:
+        entry = changelog_entry(changelog_text, "content", new_sccg)
+        missing = unexplained(changes, entry)
+        if entry is None:
+            errors.append(
+                f"{label} the catalogue changed, and tool-integration.md has no changelog entry starting "
+                f"\"Changes in content `{new_sccg}`, from `{old_sccg}`\". Add one that names each change "
+                f"and what a consumer has to do: {', '.join(missing)}. python scripts/release_diff.py "
+                "prints what changed and who it affects"
+            )
+        elif missing:
+            errors.append(
+                f"{label} the changelog entry for content {new_sccg} in tool-integration.md does not name "
+                f"{', '.join(missing)}. Say what changed for each and what a consumer has to do; "
+                "python scripts/release_diff.py prints the changes"
+            )
 
     # Contract: the published schemas.
     if new_schema == old_schema:
@@ -164,6 +158,13 @@ def compare_with_release(
                 f"{', '.join(changed)}. Raise schema_version (major if a consumer may need to change "
                 "code, minor if the contract only gains keys or fields)"
             )
+
+    if new_schema != old_schema and changelog_entry(changelog_text, "contract", new_schema) is None:
+        errors.append(
+            f"{label} schema_version moved to {new_schema}, and tool-integration.md has no changelog entry "
+            f"starting \"Changes in contract `{new_schema}`, from `{old_schema}`\" saying what a consumer "
+            "has to change"
+        )
 
     # Ids that findings cite never vanish, in any version.
     active_now, retired_now = _ids(current, "guidelines"), _ids(current, "retired_guidelines")
