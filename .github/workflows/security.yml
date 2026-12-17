@@ -1,0 +1,141 @@
+name: Security
+
+# What the dependencies hold, what the history holds, what the code and the
+# workflows do, and how the project is run. Each job is a gate but Scorecard,
+# which reports. None needs a secret, and none installs the dependencies.
+#
+# Third-party tools are installed by taiki-e/install-action, which checks
+# each download's SHA-256 against its own manifest; gitleaks, which it does
+# not carry, is downloaded with its SHA-256 written here. Dependabot updates
+# the actions; the tool versions are updated by hand.
+#
+# No top-level env or defaults: Scorecard publishes only from a workflow
+# without them (its "workflow restrictions").
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Mondays 05:17 UTC: new advisories arrive without a change here.
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A pull request's run gives way to the next push to it. A run on main is
+# never cancelled, and each has a group of its own.
+concurrency:
+  group: security-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  osv-scanner:
+    name: Known vulnerabilities (osv-scanner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        with:
+          tool: osv-scanner@2.7.1
+      # The lock files only: nothing is installed or fetched, and only package
+      # names and versions go to osv.dev.
+      - name: Scan the lock files
+        run: |
+          code=0
+          osv-scanner scan source --config osv-scanner.toml \
+            -L requirements.txt -L requirements-dev.txt || code=$?
+          osv-scanner scan source --config osv-scanner.toml \
+            -L requirements.txt -L requirements-dev.txt \
+            --format sarif --output-file osv.sarif > /dev/null || true
+          exit "$code"
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        if: always() && hashFiles('osv.sarif') != ''
+        with:
+          sarif_file: osv.sarif
+          category: osv-scanner
+
+  gitleaks:
+    name: Secrets in the history (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks 8.30.1
+        run: |
+          curl -fsSL -o gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          rm gitleaks.tar.gz
+      # --redact keeps a real secret out of the log.
+      - run: ./gitleaks git . --redact --no-banner --verbose
+
+  codeql:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        # The build and validation scripts, and the workflows themselves.
+        language: [python, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          category: /language:${{ matrix.language }}
+
+  scorecard:
+    name: OpenSSF Scorecard
+    # Scorecard runs on the default branch only: a push to it, or the
+    # weekly schedule.
+    if: github.event_name == 'push' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+      # To publish the results to the OpenSSF API and its badge.
+      id-token: write
+      # To read the branch protection rules.
+      actions: read
+    # Only the actions Scorecard allows may run in this job.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: scorecard.sarif
+          results_format: sarif
+          publish_results: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scorecard
+          path: scorecard.sarif
+          retention-days: 5
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          sarif_file: scorecard.sarif
+          category: scorecard

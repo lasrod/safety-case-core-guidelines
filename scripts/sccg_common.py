@@ -25,14 +25,63 @@ LEGACY_GUIDELINE_KEYS = {"guideline", "why", "example", "tool_guidance"}
 ID_RE = re.compile(r"^([A-Z]{2})\.(\d+)$")
 
 
+class UniqueKeyLoader(yaml.SafeLoader):
+    """A safe loader that refuses a mapping which names a key twice.
+
+    PyYAML keeps the last value of a repeated key without a word, so a second
+    `sccg_version` would silently replace the first. The error names the file,
+    the key, and the lines of both occurrences.
+    """
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+        seen: dict[Any, yaml.Node] = {}
+        for key_node, _ in node.value:
+            if key_node.tag == "tag:yaml.org,2002:merge":
+                continue
+            key = self.construct_object(key_node, deep=True)
+            try:
+                first = seen.get(key)
+            except TypeError:
+                continue  # an unhashable key; the base constructor reports it
+            if first is not None:
+                raise yaml.constructor.ConstructorError(
+                    "while constructing a mapping",
+                    node.start_mark,
+                    f"found duplicate key {key!r} (first defined on line {first.start_mark.line + 1})",
+                    key_node.start_mark,
+                )
+            seen[key] = key_node
+        return super().construct_mapping(node, deep=deep)
+
+
+class DuplicateKeyError(ValueError):
+    pass
+
+
+def _unique_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateKeyError(f"duplicate key {key!r}")
+        result[key] = value
+    return result
+
+
 def load_yaml(path: Path) -> Any:
     with path.open("r", encoding="utf-8") as stream:
-        return yaml.safe_load(stream)
+        return yaml.load(stream, Loader=UniqueKeyLoader)  # noqa: S506 - a SafeLoader subclass
+
+
+def parse_json(text: str, label: str) -> Any:
+    """Parse JSON, refusing an object that names a key twice."""
+    try:
+        return json.loads(text, object_pairs_hook=_unique_pairs)
+    except DuplicateKeyError as error:
+        raise DuplicateKeyError(f"{label}: {error}") from None
 
 
 def load_json(path: Path) -> Any:
-    with path.open("r", encoding="utf-8") as stream:
-        return json.load(stream)
+    return parse_json(path.read_text(encoding="utf-8"), str(path))
 
 
 def json_text(data: Any) -> str:

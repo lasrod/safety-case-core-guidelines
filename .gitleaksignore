@@ -1,0 +1,10 @@
+# Findings of gitleaks (.github/workflows/security.yml) that are not secrets,
+# each with why. A fingerprint is commit:path:rule:line.
+
+# SHA-256 checksums of the public FastEmbed all-MiniLM-L6-v2 model files, pinned
+# by the retrieval experiment (PR #23, closed unmerged; kept on the
+# guideline-retrieval branch as its record). The generic rule reads a long hex
+# value under a JSON key as an API key.
+796941738cbaebab5038b4565a94f4ab647b3cd3:integrations/retrieval/configs/embedding/fastembed-all-minilm-l6-v2.json:generic-api-key:12
+796941738cbaebab5038b4565a94f4ab647b3cd3:integrations/retrieval/configs/embedding/fastembed-all-minilm-l6-v2.json:generic-api-key:13
+796941738cbaebab5038b4565a94f4ab647b3cd3:integrations/retrieval/configs/embedding/fastembed-all-minilm-l6-v2.json:generic-api-key:14

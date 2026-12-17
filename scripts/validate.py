@@ -1,6 +1,7 @@
 """Validate SCCG authored content and generated outputs."""
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -10,14 +11,19 @@ from typing import Any
 
 import yaml
 from jsonschema import Draft7Validator
+from referencing import Registry, Resource
+from referencing.jsonschema import DRAFT7
 
 from build_dist import build_outputs as build_dist_outputs
 from build_site import MarkerError, render_index, render_toc
 from build_tool_docs import MarkerError as ToolDocMarkerError, build_outputs as build_tool_doc_outputs
 from check_coverage import build_outputs as build_coverage_outputs
+from release_guard import ReleaseRefError, compare_with_release, find_release_ref
 from sccg_common import (
     CONTENT,
     DIST,
+    ROOT,
+    DuplicateKeyError,
     GUIDELINES_DIR,
     INDEX,
     LEGACY_GUIDELINE_KEYS,
@@ -28,6 +34,7 @@ from sccg_common import (
     load_content_model,
     load_json,
     load_yaml,
+    parse_json,
     slugify_anchor,
 )
 
@@ -61,6 +68,8 @@ def _load_json_for_validation(path: Path, label: str) -> tuple[Any | None, list[
         return None, [f"[schema] {label}: file is missing"]
     except json.JSONDecodeError as error:
         return None, [f"[schema] {label}: JSON parse error: {error.msg}"]
+    except DuplicateKeyError as error:
+        return None, [f"[schema] {error}"]
     return data, []
 
 
@@ -254,6 +263,16 @@ def _validate_cross_references(model: dict[str, Any]) -> list[str]:
                     f"[review_profiles] {profile['id']}: data_rationale.{rationale_key} ids must match "
                     f"{data_key} exactly; expected {expected_ids!r}, got {actual_ids!r}"
                 )
+
+    # A guideline no profile applies is never delivered to a review, so it
+    # cannot produce a finding however often its defect occurs.
+    profiled = {guideline_id for profile in model["review_profiles"] for guideline_id in profile.get("guideline_ids", [])}
+    for guideline_id in guideline_ids:
+        if guideline_id not in profiled:
+            errors.append(
+                f"[review_profiles] {guideline_id} is applied by no review profile, so no review would "
+                "ever check it; add it to the profile of the element it judges, or retire it"
+            )
 
     element_usage: dict[str, list[str]] = defaultdict(list)
     for profile in model["review_profiles"]:
@@ -610,11 +629,44 @@ def _validate_full_is_superset(outputs: dict[Path, str]) -> list[str]:
     return errors
 
 
+FULL_SCHEMA = SCHEMAS / "sccg.full.schema.json"
+
+
+def _schema_registry() -> Registry:
+    """Every schema under its file name, so relative $refs between them resolve."""
+    return Registry().with_resources(
+        (path.name, Resource(load_json(path), specification=DRAFT7)) for path in sorted(SCHEMAS.glob("*.schema.json"))
+    )
+
+
+def _validate_full_catalogue(label: str, text: str) -> list[str]:
+    """The whole-catalogue file against its published schema.
+
+    The authored files are each validated on their own; this holds the file a
+    tool actually loads to the same rules, and catches a build step that adds,
+    drops or reshapes a key on the way out.
+    """
+    try:
+        instance = parse_json(text, label)
+    except (DuplicateKeyError, json.JSONDecodeError) as error:
+        return [f"[schema] {label}: {error}"]
+    validator = Draft7Validator(load_json(FULL_SCHEMA), registry=_schema_registry())
+    errors = []
+    for error in sorted(validator.iter_errors(instance), key=lambda item: list(item.absolute_path)):
+        location = "/".join(str(part) for part in error.absolute_path) or "<root>"
+        errors.append(f"[schema] {label} {location}: {error.message}")
+    return errors
+
+
 def _validate_generated(model: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     dist_outputs = build_dist_outputs(model)
     errors.extend(_validate_dist_provenance(model, dist_outputs))
     errors.extend(_validate_full_is_superset(dist_outputs))
+    full_path = DIST / "sccg.full.json"
+    errors.extend(_validate_full_catalogue("built sccg.full.json", dist_outputs[full_path]))
+    if full_path.exists():
+        errors.extend(_validate_full_catalogue("dist/sccg.full.json", full_path.read_text(encoding="utf-8")))
     for path, expected in dist_outputs.items():
         errors.extend(_check_file_current(path, expected, str(path)))
     ai_export_schema = load_json(SCHEMAS / "ai_rule_export.schema.json")
@@ -653,7 +705,35 @@ def _validate_generated(model: dict[str, Any]) -> list[str]:
     return errors
 
 
-def main() -> int:
+def _validate_against_release(model: dict[str, Any], release_ref: str | None) -> list[str]:
+    try:
+        ref = release_ref or find_release_ref(ROOT)
+    except ReleaseRefError as error:
+        return [f"[release] {error}"]
+    full_text = build_dist_outputs(model)[DIST / "sccg.full.json"]
+    schemas = {path.name: path.read_text(encoding="utf-8") for path in SCHEMAS.glob("*.json")}
+    try:
+        return compare_with_release(ROOT, full_text, schemas, ref)
+    except ReleaseRefError as error:
+        return [f"[release {ref}] {error}"]
+
+
+def _parse_args(argv: list[str] | None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--release-ref",
+        help="git ref of the release to compare with (default: the nearest x.y.z tag reachable from HEAD)",
+    )
+    parser.add_argument(
+        "--no-release-check",
+        action="store_true",
+        help="skip the comparison with the last release, for a checkout without git history or tags",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parse_args(argv)
     errors = _validate_schemas()
     if errors:
         sys.stderr.write("Validation FAILED:\n")
@@ -666,6 +746,8 @@ def main() -> int:
     errors.extend(_validate_cross_references(model))
     errors.extend(_validate_tool_contract(model))
     errors.extend(_validate_generated(model))
+    if not args.no_release_check:
+        errors.extend(_validate_against_release(model, args.release_ref))
 
     if errors:
         sys.stderr.write("Validation FAILED:\n")

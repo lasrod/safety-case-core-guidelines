@@ -1,0 +1,12 @@
+# osv-scanner: the known vulnerabilities in requirements.txt and
+# requirements-dev.txt, from osv.dev. Run in CI by .github/workflows/security.yml
+# with `--config osv-scanner.toml`. See SECURITY.md (Dependency updates).
+#
+# An exception names the advisory, why it does not reach SCCG, and the issue
+# that removes it. Each lapses on its date, when the check fails again and the
+# exception is looked at anew. There are none.
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2027-01-31
+# reason = "Why it does not reach SCCG. #issue"

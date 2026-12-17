@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SCCG whole catalogue (dist/sccg.full.json)",
+  "description": "The published whole-catalogue file. Each section reuses the schema of the authored file it comes from, so the authored content and the published catalogue cannot be held to different rules. Relative references name the sibling schema files in this folder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "sccg_version",
+    "document",
+    "source_policy",
+    "method_application_guidance",
+    "id_scheme",
+    "required_guideline_sections",
+    "reference_sources",
+    "categories",
+    "guidelines",
+    "retired_guidelines",
+    "review_profiles",
+    "selectable_elements",
+    "review_pass_instruction",
+    "review_pass_merge",
+    "data_packages",
+    "availability_states",
+    "when_unavailable",
+    "review_profile_diagram_layout",
+    "prechecks",
+    "authoring_guidance"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "sccg.schema.json#/properties/schema_version" },
+    "sccg_version": { "$ref": "sccg.schema.json#/properties/sccg_version" },
+    "document": {
+      "description": "The authored document block, plus both versions so that a tool quoting the file can say what it quotes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "copyright", "license", "purpose", "sccg_version", "schema_version"],
+      "properties": {
+        "title": { "$ref": "sccg.schema.json#/properties/document/properties/title" },
+        "copyright": { "$ref": "sccg.schema.json#/properties/document/properties/copyright" },
+        "license": { "$ref": "sccg.schema.json#/properties/document/properties/license" },
+        "purpose": { "$ref": "sccg.schema.json#/properties/document/properties/purpose" },
+        "sccg_version": { "$ref": "sccg.schema.json#/properties/sccg_version" },
+        "schema_version": { "$ref": "sccg.schema.json#/properties/schema_version" }
+      }
+    },
+    "source_policy": { "$ref": "sccg.schema.json#/properties/source_policy" },
+    "method_application_guidance": { "$ref": "sccg.schema.json#/properties/method_application_guidance" },
+    "id_scheme": { "$ref": "sccg.schema.json#/properties/id_scheme" },
+    "required_guideline_sections": { "$ref": "sccg.schema.json#/properties/required_guideline_sections" },
+    "retired_guidelines": { "$ref": "sccg.schema.json#/properties/retired_guidelines" },
+    "reference_sources": { "$ref": "references.schema.json#/properties/reference_sources" },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "guideline_category.schema.json#/properties/category" }
+    },
+    "guidelines": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "guideline_category.schema.json#/definitions/guideline" }
+    },
+    "review_profiles": { "$ref": "review_profiles.schema.json#/properties/review_profiles" },
+    "selectable_elements": { "$ref": "review_profiles.schema.json#/properties/selectable_elements" },
+    "review_pass_instruction": { "$ref": "review_profiles.schema.json#/properties/review_pass_instruction" },
+    "review_pass_merge": { "$ref": "review_profiles.schema.json#/properties/review_pass_merge" },
+    "data_packages": { "$ref": "data_packages.schema.json#/properties/data_packages" },
+    "availability_states": { "$ref": "data_packages.schema.json#/properties/availability_states" },
+    "when_unavailable": { "$ref": "data_packages.schema.json#/properties/when_unavailable" },
+    "review_profile_diagram_layout": { "$ref": "data_package_diagram_layout.schema.json#/properties/review_profile_diagram_layout" },
+    "prechecks": { "$ref": "prechecks.schema.json#/properties/prechecks" },
+    "authoring_guidance": {
+      "description": "The authoring guidance set in resolved form, as in dist/authoring_guidance.json without its version and document keys.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "usage", "core_rules", "element_rules"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "usage": { "type": "string", "minLength": 1 },
+        "core_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "category", "short_rule", "statement", "reason"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[A-Z]{2}\\.\\d+$" },
+              "category": { "type": "string", "pattern": "^[A-Z]{2}$" },
+              "short_rule": { "type": "string", "minLength": 1 },
+              "statement": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "element_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["element_role", "elements", "review_profile_id", "guideline_ids"],
+            "properties": {
+              "element_role": { "type": "string", "minLength": 1 },
+              "elements": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+              "review_profile_id": { "type": "string", "minLength": 1 },
+              "guideline_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "pattern": "^[A-Z]{2}\\.\\d+$" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

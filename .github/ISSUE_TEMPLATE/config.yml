@@ -1,0 +1,7 @@
+# Blank issues stay enabled: not every report fits a form, and a rigid chooser
+# turns a would-be reporter away more often than it improves triage.
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/lasrod/safety-case-core-guidelines/security/advisories/new
+    about: Please do not open a public issue. This opens a private advisory.

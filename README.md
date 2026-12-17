@@ -74,12 +74,15 @@ The tool integration page [tool-integration.md](tool-integration.md) keeps hand-
 Requires Python 3.11+.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install --require-hashes --no-deps -r requirements-dev.txt
 python scripts/build_dist.py
 python scripts/build_site.py
 python scripts/check_coverage.py
 python scripts/validate.py
+python -m pytest
 ```
+
+Validation compares the catalogue with the last release tag, so clone with tags. See [CONTRIBUTING.md](CONTRIBUTING.md#versioning) for what that comparison enforces.
 
 For local edits, the usual flow is:
 
@@ -90,7 +93,7 @@ python scripts/check_coverage.py
 python scripts/validate.py
 ```
 
-CI runs the validation and generation commands and fails if tracked generated files are not committed. The ignored diagram assets under [assets/generated/review_profile_diagrams/](assets/generated/review_profile_diagrams/) are regenerated as needed and are not tracked.
+CI runs the validation, generation and test commands and fails if tracked generated files are not committed. The ignored diagram assets under [assets/generated/review_profile_diagrams/](assets/generated/review_profile_diagrams/) are regenerated as needed and are not tracked.
 
 GitHub Pages is deployed by a dedicated workflow that runs the same generation and validation commands before Jekyll builds the site artifact. This ensures generated diagram assets and tool-facing files are available on the published site even when they are ignored locally.
 

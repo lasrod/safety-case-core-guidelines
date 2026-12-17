@@ -6,3 +6,4 @@ vendor/
 __pycache__/
 *.py[cod]
 assets/generated/review_profile_diagrams/
+.pytest_cache/

@@ -5,20 +5,32 @@ on:
     branches: [main]
   pull_request:
 
+# Read-only by default; no job here writes to the repository or publishes.
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate-and-sync:
+    name: Catalogue (validate, test, outputs current)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      # Full history and tags: validation compares the catalogue with the last release tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --require-hashes --no-deps -r requirements-dev.txt
 
       - name: Build distribution files
         run: python scripts/build_dist.py
@@ -29,8 +41,11 @@ jobs:
       - name: Build coverage reports
         run: python scripts/check_coverage.py
 
-      - name: Validate authored content and generated outputs
+      - name: Validate authored content, generated outputs, and the last release
         run: python scripts/validate.py
+
+      - name: Run tests
+        run: python -m pytest -q
 
       - name: Fail if generated files are out of sync
         run: |
@@ -47,18 +62,20 @@ jobs:
           fi
 
   build-site:
+    name: Site (Jekyll build)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --require-hashes --no-deps -r requirements.txt
 
       - name: Generate site inputs
         run: |
@@ -66,7 +83,7 @@ jobs:
           python scripts/build_site.py
 
       - name: Build Jekyll site
-        uses: actions/jekyll-build-pages@v1
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./
           destination: ./_site
