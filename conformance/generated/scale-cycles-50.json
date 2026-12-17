@@ -1,0 +1,2247 @@
+{
+ "$schema": "../fixture.schema.json",
+ "id": "scale-cycles-50",
+ "description": "Two rings of 50 claims each. Every walk must end; the ring with evidence has no EV.1 candidate, and every claim of the other ring is one.",
+ "covers": [
+  "check-explicit-strategy",
+  "check-evidence-trace"
+ ],
+ "tags": [
+  "scale"
+ ],
+ "case": {
+  "nodes": [
+   {
+    "id": "AG0",
+    "type": "GSN Goal",
+    "text": "Ring A property P0 holds."
+   },
+   {
+    "id": "AS0",
+    "type": "GSN Strategy",
+    "text": "Argument from P0 to P1"
+   },
+   {
+    "id": "AG1",
+    "type": "GSN Goal",
+    "text": "Ring A property P1 holds."
+   },
+   {
+    "id": "AS1",
+    "type": "GSN Strategy",
+    "text": "Argument from P1 to P2"
+   },
+   {
+    "id": "AG2",
+    "type": "GSN Goal",
+    "text": "Ring A property P2 holds."
+   },
+   {
+    "id": "AS2",
+    "type": "GSN Strategy",
+    "text": "Argument from P2 to P3"
+   },
+   {
+    "id": "AG3",
+    "type": "GSN Goal",
+    "text": "Ring A property P3 holds."
+   },
+   {
+    "id": "AS3",
+    "type": "GSN Strategy",
+    "text": "Argument from P3 to P4"
+   },
+   {
+    "id": "AG4",
+    "type": "GSN Goal",
+    "text": "Ring A property P4 holds."
+   },
+   {
+    "id": "AS4",
+    "type": "GSN Strategy",
+    "text": "Argument from P4 to P5"
+   },
+   {
+    "id": "AG5",
+    "type": "GSN Goal",
+    "text": "Ring A property P5 holds."
+   },
+   {
+    "id": "AS5",
+    "type": "GSN Strategy",
+    "text": "Argument from P5 to P6"
+   },
+   {
+    "id": "AG6",
+    "type": "GSN Goal",
+    "text": "Ring A property P6 holds."
+   },
+   {
+    "id": "AS6",
+    "type": "GSN Strategy",
+    "text": "Argument from P6 to P7"
+   },
+   {
+    "id": "AG7",
+    "type": "GSN Goal",
+    "text": "Ring A property P7 holds."
+   },
+   {
+    "id": "AS7",
+    "type": "GSN Strategy",
+    "text": "Argument from P7 to P8"
+   },
+   {
+    "id": "AG8",
+    "type": "GSN Goal",
+    "text": "Ring A property P8 holds."
+   },
+   {
+    "id": "AS8",
+    "type": "GSN Strategy",
+    "text": "Argument from P8 to P9"
+   },
+   {
+    "id": "AG9",
+    "type": "GSN Goal",
+    "text": "Ring A property P9 holds."
+   },
+   {
+    "id": "AS9",
+    "type": "GSN Strategy",
+    "text": "Argument from P9 to P10"
+   },
+   {
+    "id": "AG10",
+    "type": "GSN Goal",
+    "text": "Ring A property P10 holds."
+   },
+   {
+    "id": "AS10",
+    "type": "GSN Strategy",
+    "text": "Argument from P10 to P11"
+   },
+   {
+    "id": "AG11",
+    "type": "GSN Goal",
+    "text": "Ring A property P11 holds."
+   },
+   {
+    "id": "AS11",
+    "type": "GSN Strategy",
+    "text": "Argument from P11 to P12"
+   },
+   {
+    "id": "AG12",
+    "type": "GSN Goal",
+    "text": "Ring A property P12 holds."
+   },
+   {
+    "id": "AS12",
+    "type": "GSN Strategy",
+    "text": "Argument from P12 to P13"
+   },
+   {
+    "id": "AG13",
+    "type": "GSN Goal",
+    "text": "Ring A property P13 holds."
+   },
+   {
+    "id": "AS13",
+    "type": "GSN Strategy",
+    "text": "Argument from P13 to P14"
+   },
+   {
+    "id": "AG14",
+    "type": "GSN Goal",
+    "text": "Ring A property P14 holds."
+   },
+   {
+    "id": "AS14",
+    "type": "GSN Strategy",
+    "text": "Argument from P14 to P15"
+   },
+   {
+    "id": "AG15",
+    "type": "GSN Goal",
+    "text": "Ring A property P15 holds."
+   },
+   {
+    "id": "AS15",
+    "type": "GSN Strategy",
+    "text": "Argument from P15 to P16"
+   },
+   {
+    "id": "AG16",
+    "type": "GSN Goal",
+    "text": "Ring A property P16 holds."
+   },
+   {
+    "id": "AS16",
+    "type": "GSN Strategy",
+    "text": "Argument from P16 to P17"
+   },
+   {
+    "id": "AG17",
+    "type": "GSN Goal",
+    "text": "Ring A property P17 holds."
+   },
+   {
+    "id": "AS17",
+    "type": "GSN Strategy",
+    "text": "Argument from P17 to P18"
+   },
+   {
+    "id": "AG18",
+    "type": "GSN Goal",
+    "text": "Ring A property P18 holds."
+   },
+   {
+    "id": "AS18",
+    "type": "GSN Strategy",
+    "text": "Argument from P18 to P19"
+   },
+   {
+    "id": "AG19",
+    "type": "GSN Goal",
+    "text": "Ring A property P19 holds."
+   },
+   {
+    "id": "AS19",
+    "type": "GSN Strategy",
+    "text": "Argument from P19 to P20"
+   },
+   {
+    "id": "AG20",
+    "type": "GSN Goal",
+    "text": "Ring A property P20 holds."
+   },
+   {
+    "id": "AS20",
+    "type": "GSN Strategy",
+    "text": "Argument from P20 to P21"
+   },
+   {
+    "id": "AG21",
+    "type": "GSN Goal",
+    "text": "Ring A property P21 holds."
+   },
+   {
+    "id": "AS21",
+    "type": "GSN Strategy",
+    "text": "Argument from P21 to P22"
+   },
+   {
+    "id": "AG22",
+    "type": "GSN Goal",
+    "text": "Ring A property P22 holds."
+   },
+   {
+    "id": "AS22",
+    "type": "GSN Strategy",
+    "text": "Argument from P22 to P23"
+   },
+   {
+    "id": "AG23",
+    "type": "GSN Goal",
+    "text": "Ring A property P23 holds."
+   },
+   {
+    "id": "AS23",
+    "type": "GSN Strategy",
+    "text": "Argument from P23 to P24"
+   },
+   {
+    "id": "AG24",
+    "type": "GSN Goal",
+    "text": "Ring A property P24 holds."
+   },
+   {
+    "id": "AS24",
+    "type": "GSN Strategy",
+    "text": "Argument from P24 to P25"
+   },
+   {
+    "id": "AG25",
+    "type": "GSN Goal",
+    "text": "Ring A property P25 holds."
+   },
+   {
+    "id": "AS25",
+    "type": "GSN Strategy",
+    "text": "Argument from P25 to P26"
+   },
+   {
+    "id": "AG26",
+    "type": "GSN Goal",
+    "text": "Ring A property P26 holds."
+   },
+   {
+    "id": "AS26",
+    "type": "GSN Strategy",
+    "text": "Argument from P26 to P27"
+   },
+   {
+    "id": "AG27",
+    "type": "GSN Goal",
+    "text": "Ring A property P27 holds."
+   },
+   {
+    "id": "AS27",
+    "type": "GSN Strategy",
+    "text": "Argument from P27 to P28"
+   },
+   {
+    "id": "AG28",
+    "type": "GSN Goal",
+    "text": "Ring A property P28 holds."
+   },
+   {
+    "id": "AS28",
+    "type": "GSN Strategy",
+    "text": "Argument from P28 to P29"
+   },
+   {
+    "id": "AG29",
+    "type": "GSN Goal",
+    "text": "Ring A property P29 holds."
+   },
+   {
+    "id": "AS29",
+    "type": "GSN Strategy",
+    "text": "Argument from P29 to P30"
+   },
+   {
+    "id": "AG30",
+    "type": "GSN Goal",
+    "text": "Ring A property P30 holds."
+   },
+   {
+    "id": "AS30",
+    "type": "GSN Strategy",
+    "text": "Argument from P30 to P31"
+   },
+   {
+    "id": "AG31",
+    "type": "GSN Goal",
+    "text": "Ring A property P31 holds."
+   },
+   {
+    "id": "AS31",
+    "type": "GSN Strategy",
+    "text": "Argument from P31 to P32"
+   },
+   {
+    "id": "AG32",
+    "type": "GSN Goal",
+    "text": "Ring A property P32 holds."
+   },
+   {
+    "id": "AS32",
+    "type": "GSN Strategy",
+    "text": "Argument from P32 to P33"
+   },
+   {
+    "id": "AG33",
+    "type": "GSN Goal",
+    "text": "Ring A property P33 holds."
+   },
+   {
+    "id": "AS33",
+    "type": "GSN Strategy",
+    "text": "Argument from P33 to P34"
+   },
+   {
+    "id": "AG34",
+    "type": "GSN Goal",
+    "text": "Ring A property P34 holds."
+   },
+   {
+    "id": "AS34",
+    "type": "GSN Strategy",
+    "text": "Argument from P34 to P35"
+   },
+   {
+    "id": "AG35",
+    "type": "GSN Goal",
+    "text": "Ring A property P35 holds."
+   },
+   {
+    "id": "AS35",
+    "type": "GSN Strategy",
+    "text": "Argument from P35 to P36"
+   },
+   {
+    "id": "AG36",
+    "type": "GSN Goal",
+    "text": "Ring A property P36 holds."
+   },
+   {
+    "id": "AS36",
+    "type": "GSN Strategy",
+    "text": "Argument from P36 to P37"
+   },
+   {
+    "id": "AG37",
+    "type": "GSN Goal",
+    "text": "Ring A property P37 holds."
+   },
+   {
+    "id": "AS37",
+    "type": "GSN Strategy",
+    "text": "Argument from P37 to P38"
+   },
+   {
+    "id": "AG38",
+    "type": "GSN Goal",
+    "text": "Ring A property P38 holds."
+   },
+   {
+    "id": "AS38",
+    "type": "GSN Strategy",
+    "text": "Argument from P38 to P39"
+   },
+   {
+    "id": "AG39",
+    "type": "GSN Goal",
+    "text": "Ring A property P39 holds."
+   },
+   {
+    "id": "AS39",
+    "type": "GSN Strategy",
+    "text": "Argument from P39 to P40"
+   },
+   {
+    "id": "AG40",
+    "type": "GSN Goal",
+    "text": "Ring A property P40 holds."
+   },
+   {
+    "id": "AS40",
+    "type": "GSN Strategy",
+    "text": "Argument from P40 to P41"
+   },
+   {
+    "id": "AG41",
+    "type": "GSN Goal",
+    "text": "Ring A property P41 holds."
+   },
+   {
+    "id": "AS41",
+    "type": "GSN Strategy",
+    "text": "Argument from P41 to P42"
+   },
+   {
+    "id": "AG42",
+    "type": "GSN Goal",
+    "text": "Ring A property P42 holds."
+   },
+   {
+    "id": "AS42",
+    "type": "GSN Strategy",
+    "text": "Argument from P42 to P43"
+   },
+   {
+    "id": "AG43",
+    "type": "GSN Goal",
+    "text": "Ring A property P43 holds."
+   },
+   {
+    "id": "AS43",
+    "type": "GSN Strategy",
+    "text": "Argument from P43 to P44"
+   },
+   {
+    "id": "AG44",
+    "type": "GSN Goal",
+    "text": "Ring A property P44 holds."
+   },
+   {
+    "id": "AS44",
+    "type": "GSN Strategy",
+    "text": "Argument from P44 to P45"
+   },
+   {
+    "id": "AG45",
+    "type": "GSN Goal",
+    "text": "Ring A property P45 holds."
+   },
+   {
+    "id": "AS45",
+    "type": "GSN Strategy",
+    "text": "Argument from P45 to P46"
+   },
+   {
+    "id": "AG46",
+    "type": "GSN Goal",
+    "text": "Ring A property P46 holds."
+   },
+   {
+    "id": "AS46",
+    "type": "GSN Strategy",
+    "text": "Argument from P46 to P47"
+   },
+   {
+    "id": "AG47",
+    "type": "GSN Goal",
+    "text": "Ring A property P47 holds."
+   },
+   {
+    "id": "AS47",
+    "type": "GSN Strategy",
+    "text": "Argument from P47 to P48"
+   },
+   {
+    "id": "AG48",
+    "type": "GSN Goal",
+    "text": "Ring A property P48 holds."
+   },
+   {
+    "id": "AS48",
+    "type": "GSN Strategy",
+    "text": "Argument from P48 to P49"
+   },
+   {
+    "id": "AG49",
+    "type": "GSN Goal",
+    "text": "Ring A property P49 holds."
+   },
+   {
+    "id": "AS49",
+    "type": "GSN Strategy",
+    "text": "Argument from P49 to P0"
+   },
+   {
+    "id": "ASn",
+    "type": "GSN Solution",
+    "text": "Proof record PR-1, lemma 3",
+    "evidence_item": {
+     "location": "docs/TR.pdf",
+     "version": "1",
+     "cited_section": "Table 1"
+    }
+   },
+   {
+    "id": "BG0",
+    "type": "GSN Goal",
+    "text": "Ring B property P0 holds."
+   },
+   {
+    "id": "BS0",
+    "type": "GSN Strategy",
+    "text": "Argument from P0 to P1"
+   },
+   {
+    "id": "BG1",
+    "type": "GSN Goal",
+    "text": "Ring B property P1 holds."
+   },
+   {
+    "id": "BS1",
+    "type": "GSN Strategy",
+    "text": "Argument from P1 to P2"
+   },
+   {
+    "id": "BG2",
+    "type": "GSN Goal",
+    "text": "Ring B property P2 holds."
+   },
+   {
+    "id": "BS2",
+    "type": "GSN Strategy",
+    "text": "Argument from P2 to P3"
+   },
+   {
+    "id": "BG3",
+    "type": "GSN Goal",
+    "text": "Ring B property P3 holds."
+   },
+   {
+    "id": "BS3",
+    "type": "GSN Strategy",
+    "text": "Argument from P3 to P4"
+   },
+   {
+    "id": "BG4",
+    "type": "GSN Goal",
+    "text": "Ring B property P4 holds."
+   },
+   {
+    "id": "BS4",
+    "type": "GSN Strategy",
+    "text": "Argument from P4 to P5"
+   },
+   {
+    "id": "BG5",
+    "type": "GSN Goal",
+    "text": "Ring B property P5 holds."
+   },
+   {
+    "id": "BS5",
+    "type": "GSN Strategy",
+    "text": "Argument from P5 to P6"
+   },
+   {
+    "id": "BG6",
+    "type": "GSN Goal",
+    "text": "Ring B property P6 holds."
+   },
+   {
+    "id": "BS6",
+    "type": "GSN Strategy",
+    "text": "Argument from P6 to P7"
+   },
+   {
+    "id": "BG7",
+    "type": "GSN Goal",
+    "text": "Ring B property P7 holds."
+   },
+   {
+    "id": "BS7",
+    "type": "GSN Strategy",
+    "text": "Argument from P7 to P8"
+   },
+   {
+    "id": "BG8",
+    "type": "GSN Goal",
+    "text": "Ring B property P8 holds."
+   },
+   {
+    "id": "BS8",
+    "type": "GSN Strategy",
+    "text": "Argument from P8 to P9"
+   },
+   {
+    "id": "BG9",
+    "type": "GSN Goal",
+    "text": "Ring B property P9 holds."
+   },
+   {
+    "id": "BS9",
+    "type": "GSN Strategy",
+    "text": "Argument from P9 to P10"
+   },
+   {
+    "id": "BG10",
+    "type": "GSN Goal",
+    "text": "Ring B property P10 holds."
+   },
+   {
+    "id": "BS10",
+    "type": "GSN Strategy",
+    "text": "Argument from P10 to P11"
+   },
+   {
+    "id": "BG11",
+    "type": "GSN Goal",
+    "text": "Ring B property P11 holds."
+   },
+   {
+    "id": "BS11",
+    "type": "GSN Strategy",
+    "text": "Argument from P11 to P12"
+   },
+   {
+    "id": "BG12",
+    "type": "GSN Goal",
+    "text": "Ring B property P12 holds."
+   },
+   {
+    "id": "BS12",
+    "type": "GSN Strategy",
+    "text": "Argument from P12 to P13"
+   },
+   {
+    "id": "BG13",
+    "type": "GSN Goal",
+    "text": "Ring B property P13 holds."
+   },
+   {
+    "id": "BS13",
+    "type": "GSN Strategy",
+    "text": "Argument from P13 to P14"
+   },
+   {
+    "id": "BG14",
+    "type": "GSN Goal",
+    "text": "Ring B property P14 holds."
+   },
+   {
+    "id": "BS14",
+    "type": "GSN Strategy",
+    "text": "Argument from P14 to P15"
+   },
+   {
+    "id": "BG15",
+    "type": "GSN Goal",
+    "text": "Ring B property P15 holds."
+   },
+   {
+    "id": "BS15",
+    "type": "GSN Strategy",
+    "text": "Argument from P15 to P16"
+   },
+   {
+    "id": "BG16",
+    "type": "GSN Goal",
+    "text": "Ring B property P16 holds."
+   },
+   {
+    "id": "BS16",
+    "type": "GSN Strategy",
+    "text": "Argument from P16 to P17"
+   },
+   {
+    "id": "BG17",
+    "type": "GSN Goal",
+    "text": "Ring B property P17 holds."
+   },
+   {
+    "id": "BS17",
+    "type": "GSN Strategy",
+    "text": "Argument from P17 to P18"
+   },
+   {
+    "id": "BG18",
+    "type": "GSN Goal",
+    "text": "Ring B property P18 holds."
+   },
+   {
+    "id": "BS18",
+    "type": "GSN Strategy",
+    "text": "Argument from P18 to P19"
+   },
+   {
+    "id": "BG19",
+    "type": "GSN Goal",
+    "text": "Ring B property P19 holds."
+   },
+   {
+    "id": "BS19",
+    "type": "GSN Strategy",
+    "text": "Argument from P19 to P20"
+   },
+   {
+    "id": "BG20",
+    "type": "GSN Goal",
+    "text": "Ring B property P20 holds."
+   },
+   {
+    "id": "BS20",
+    "type": "GSN Strategy",
+    "text": "Argument from P20 to P21"
+   },
+   {
+    "id": "BG21",
+    "type": "GSN Goal",
+    "text": "Ring B property P21 holds."
+   },
+   {
+    "id": "BS21",
+    "type": "GSN Strategy",
+    "text": "Argument from P21 to P22"
+   },
+   {
+    "id": "BG22",
+    "type": "GSN Goal",
+    "text": "Ring B property P22 holds."
+   },
+   {
+    "id": "BS22",
+    "type": "GSN Strategy",
+    "text": "Argument from P22 to P23"
+   },
+   {
+    "id": "BG23",
+    "type": "GSN Goal",
+    "text": "Ring B property P23 holds."
+   },
+   {
+    "id": "BS23",
+    "type": "GSN Strategy",
+    "text": "Argument from P23 to P24"
+   },
+   {
+    "id": "BG24",
+    "type": "GSN Goal",
+    "text": "Ring B property P24 holds."
+   },
+   {
+    "id": "BS24",
+    "type": "GSN Strategy",
+    "text": "Argument from P24 to P25"
+   },
+   {
+    "id": "BG25",
+    "type": "GSN Goal",
+    "text": "Ring B property P25 holds."
+   },
+   {
+    "id": "BS25",
+    "type": "GSN Strategy",
+    "text": "Argument from P25 to P26"
+   },
+   {
+    "id": "BG26",
+    "type": "GSN Goal",
+    "text": "Ring B property P26 holds."
+   },
+   {
+    "id": "BS26",
+    "type": "GSN Strategy",
+    "text": "Argument from P26 to P27"
+   },
+   {
+    "id": "BG27",
+    "type": "GSN Goal",
+    "text": "Ring B property P27 holds."
+   },
+   {
+    "id": "BS27",
+    "type": "GSN Strategy",
+    "text": "Argument from P27 to P28"
+   },
+   {
+    "id": "BG28",
+    "type": "GSN Goal",
+    "text": "Ring B property P28 holds."
+   },
+   {
+    "id": "BS28",
+    "type": "GSN Strategy",
+    "text": "Argument from P28 to P29"
+   },
+   {
+    "id": "BG29",
+    "type": "GSN Goal",
+    "text": "Ring B property P29 holds."
+   },
+   {
+    "id": "BS29",
+    "type": "GSN Strategy",
+    "text": "Argument from P29 to P30"
+   },
+   {
+    "id": "BG30",
+    "type": "GSN Goal",
+    "text": "Ring B property P30 holds."
+   },
+   {
+    "id": "BS30",
+    "type": "GSN Strategy",
+    "text": "Argument from P30 to P31"
+   },
+   {
+    "id": "BG31",
+    "type": "GSN Goal",
+    "text": "Ring B property P31 holds."
+   },
+   {
+    "id": "BS31",
+    "type": "GSN Strategy",
+    "text": "Argument from P31 to P32"
+   },
+   {
+    "id": "BG32",
+    "type": "GSN Goal",
+    "text": "Ring B property P32 holds."
+   },
+   {
+    "id": "BS32",
+    "type": "GSN Strategy",
+    "text": "Argument from P32 to P33"
+   },
+   {
+    "id": "BG33",
+    "type": "GSN Goal",
+    "text": "Ring B property P33 holds."
+   },
+   {
+    "id": "BS33",
+    "type": "GSN Strategy",
+    "text": "Argument from P33 to P34"
+   },
+   {
+    "id": "BG34",
+    "type": "GSN Goal",
+    "text": "Ring B property P34 holds."
+   },
+   {
+    "id": "BS34",
+    "type": "GSN Strategy",
+    "text": "Argument from P34 to P35"
+   },
+   {
+    "id": "BG35",
+    "type": "GSN Goal",
+    "text": "Ring B property P35 holds."
+   },
+   {
+    "id": "BS35",
+    "type": "GSN Strategy",
+    "text": "Argument from P35 to P36"
+   },
+   {
+    "id": "BG36",
+    "type": "GSN Goal",
+    "text": "Ring B property P36 holds."
+   },
+   {
+    "id": "BS36",
+    "type": "GSN Strategy",
+    "text": "Argument from P36 to P37"
+   },
+   {
+    "id": "BG37",
+    "type": "GSN Goal",
+    "text": "Ring B property P37 holds."
+   },
+   {
+    "id": "BS37",
+    "type": "GSN Strategy",
+    "text": "Argument from P37 to P38"
+   },
+   {
+    "id": "BG38",
+    "type": "GSN Goal",
+    "text": "Ring B property P38 holds."
+   },
+   {
+    "id": "BS38",
+    "type": "GSN Strategy",
+    "text": "Argument from P38 to P39"
+   },
+   {
+    "id": "BG39",
+    "type": "GSN Goal",
+    "text": "Ring B property P39 holds."
+   },
+   {
+    "id": "BS39",
+    "type": "GSN Strategy",
+    "text": "Argument from P39 to P40"
+   },
+   {
+    "id": "BG40",
+    "type": "GSN Goal",
+    "text": "Ring B property P40 holds."
+   },
+   {
+    "id": "BS40",
+    "type": "GSN Strategy",
+    "text": "Argument from P40 to P41"
+   },
+   {
+    "id": "BG41",
+    "type": "GSN Goal",
+    "text": "Ring B property P41 holds."
+   },
+   {
+    "id": "BS41",
+    "type": "GSN Strategy",
+    "text": "Argument from P41 to P42"
+   },
+   {
+    "id": "BG42",
+    "type": "GSN Goal",
+    "text": "Ring B property P42 holds."
+   },
+   {
+    "id": "BS42",
+    "type": "GSN Strategy",
+    "text": "Argument from P42 to P43"
+   },
+   {
+    "id": "BG43",
+    "type": "GSN Goal",
+    "text": "Ring B property P43 holds."
+   },
+   {
+    "id": "BS43",
+    "type": "GSN Strategy",
+    "text": "Argument from P43 to P44"
+   },
+   {
+    "id": "BG44",
+    "type": "GSN Goal",
+    "text": "Ring B property P44 holds."
+   },
+   {
+    "id": "BS44",
+    "type": "GSN Strategy",
+    "text": "Argument from P44 to P45"
+   },
+   {
+    "id": "BG45",
+    "type": "GSN Goal",
+    "text": "Ring B property P45 holds."
+   },
+   {
+    "id": "BS45",
+    "type": "GSN Strategy",
+    "text": "Argument from P45 to P46"
+   },
+   {
+    "id": "BG46",
+    "type": "GSN Goal",
+    "text": "Ring B property P46 holds."
+   },
+   {
+    "id": "BS46",
+    "type": "GSN Strategy",
+    "text": "Argument from P46 to P47"
+   },
+   {
+    "id": "BG47",
+    "type": "GSN Goal",
+    "text": "Ring B property P47 holds."
+   },
+   {
+    "id": "BS47",
+    "type": "GSN Strategy",
+    "text": "Argument from P47 to P48"
+   },
+   {
+    "id": "BG48",
+    "type": "GSN Goal",
+    "text": "Ring B property P48 holds."
+   },
+   {
+    "id": "BS48",
+    "type": "GSN Strategy",
+    "text": "Argument from P48 to P49"
+   },
+   {
+    "id": "BG49",
+    "type": "GSN Goal",
+    "text": "Ring B property P49 holds."
+   },
+   {
+    "id": "BS49",
+    "type": "GSN Strategy",
+    "text": "Argument from P49 to P0"
+   }
+  ],
+  "links": [
+   {
+    "from": "AG0",
+    "to": "AS0",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG1",
+    "to": "AS1",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG2",
+    "to": "AS2",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG3",
+    "to": "AS3",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG4",
+    "to": "AS4",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG5",
+    "to": "AS5",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG6",
+    "to": "AS6",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG7",
+    "to": "AS7",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG8",
+    "to": "AS8",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG9",
+    "to": "AS9",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG10",
+    "to": "AS10",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG11",
+    "to": "AS11",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG12",
+    "to": "AS12",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG13",
+    "to": "AS13",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG14",
+    "to": "AS14",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG15",
+    "to": "AS15",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG16",
+    "to": "AS16",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG17",
+    "to": "AS17",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG18",
+    "to": "AS18",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG19",
+    "to": "AS19",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG20",
+    "to": "AS20",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG21",
+    "to": "AS21",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG22",
+    "to": "AS22",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG23",
+    "to": "AS23",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG24",
+    "to": "AS24",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG25",
+    "to": "AS25",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG26",
+    "to": "AS26",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG27",
+    "to": "AS27",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG28",
+    "to": "AS28",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG29",
+    "to": "AS29",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG30",
+    "to": "AS30",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG31",
+    "to": "AS31",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG32",
+    "to": "AS32",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG33",
+    "to": "AS33",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG34",
+    "to": "AS34",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG35",
+    "to": "AS35",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG36",
+    "to": "AS36",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG37",
+    "to": "AS37",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG38",
+    "to": "AS38",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG39",
+    "to": "AS39",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG40",
+    "to": "AS40",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG41",
+    "to": "AS41",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG42",
+    "to": "AS42",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG43",
+    "to": "AS43",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG44",
+    "to": "AS44",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG45",
+    "to": "AS45",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG46",
+    "to": "AS46",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG47",
+    "to": "AS47",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG48",
+    "to": "AS48",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG49",
+    "to": "AS49",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS0",
+    "to": "AG1",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS1",
+    "to": "AG2",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS2",
+    "to": "AG3",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS3",
+    "to": "AG4",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS4",
+    "to": "AG5",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS5",
+    "to": "AG6",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS6",
+    "to": "AG7",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS7",
+    "to": "AG8",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS8",
+    "to": "AG9",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS9",
+    "to": "AG10",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS10",
+    "to": "AG11",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS11",
+    "to": "AG12",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS12",
+    "to": "AG13",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS13",
+    "to": "AG14",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS14",
+    "to": "AG15",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS15",
+    "to": "AG16",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS16",
+    "to": "AG17",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS17",
+    "to": "AG18",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS18",
+    "to": "AG19",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS19",
+    "to": "AG20",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS20",
+    "to": "AG21",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS21",
+    "to": "AG22",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS22",
+    "to": "AG23",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS23",
+    "to": "AG24",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS24",
+    "to": "AG25",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS25",
+    "to": "AG26",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS26",
+    "to": "AG27",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS27",
+    "to": "AG28",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS28",
+    "to": "AG29",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS29",
+    "to": "AG30",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS30",
+    "to": "AG31",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS31",
+    "to": "AG32",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS32",
+    "to": "AG33",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS33",
+    "to": "AG34",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS34",
+    "to": "AG35",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS35",
+    "to": "AG36",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS36",
+    "to": "AG37",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS37",
+    "to": "AG38",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS38",
+    "to": "AG39",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS39",
+    "to": "AG40",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS40",
+    "to": "AG41",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS41",
+    "to": "AG42",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS42",
+    "to": "AG43",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS43",
+    "to": "AG44",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS44",
+    "to": "AG45",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS45",
+    "to": "AG46",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS46",
+    "to": "AG47",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS47",
+    "to": "AG48",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS48",
+    "to": "AG49",
+    "type": "supported_by"
+   },
+   {
+    "from": "AS49",
+    "to": "AG0",
+    "type": "supported_by"
+   },
+   {
+    "from": "AG25",
+    "to": "ASn",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG0",
+    "to": "BS0",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG1",
+    "to": "BS1",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG2",
+    "to": "BS2",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG3",
+    "to": "BS3",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG4",
+    "to": "BS4",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG5",
+    "to": "BS5",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG6",
+    "to": "BS6",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG7",
+    "to": "BS7",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG8",
+    "to": "BS8",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG9",
+    "to": "BS9",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG10",
+    "to": "BS10",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG11",
+    "to": "BS11",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG12",
+    "to": "BS12",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG13",
+    "to": "BS13",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG14",
+    "to": "BS14",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG15",
+    "to": "BS15",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG16",
+    "to": "BS16",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG17",
+    "to": "BS17",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG18",
+    "to": "BS18",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG19",
+    "to": "BS19",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG20",
+    "to": "BS20",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG21",
+    "to": "BS21",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG22",
+    "to": "BS22",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG23",
+    "to": "BS23",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG24",
+    "to": "BS24",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG25",
+    "to": "BS25",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG26",
+    "to": "BS26",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG27",
+    "to": "BS27",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG28",
+    "to": "BS28",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG29",
+    "to": "BS29",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG30",
+    "to": "BS30",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG31",
+    "to": "BS31",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG32",
+    "to": "BS32",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG33",
+    "to": "BS33",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG34",
+    "to": "BS34",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG35",
+    "to": "BS35",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG36",
+    "to": "BS36",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG37",
+    "to": "BS37",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG38",
+    "to": "BS38",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG39",
+    "to": "BS39",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG40",
+    "to": "BS40",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG41",
+    "to": "BS41",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG42",
+    "to": "BS42",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG43",
+    "to": "BS43",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG44",
+    "to": "BS44",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG45",
+    "to": "BS45",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG46",
+    "to": "BS46",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG47",
+    "to": "BS47",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG48",
+    "to": "BS48",
+    "type": "supported_by"
+   },
+   {
+    "from": "BG49",
+    "to": "BS49",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS0",
+    "to": "BG1",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS1",
+    "to": "BG2",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS2",
+    "to": "BG3",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS3",
+    "to": "BG4",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS4",
+    "to": "BG5",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS5",
+    "to": "BG6",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS6",
+    "to": "BG7",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS7",
+    "to": "BG8",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS8",
+    "to": "BG9",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS9",
+    "to": "BG10",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS10",
+    "to": "BG11",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS11",
+    "to": "BG12",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS12",
+    "to": "BG13",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS13",
+    "to": "BG14",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS14",
+    "to": "BG15",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS15",
+    "to": "BG16",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS16",
+    "to": "BG17",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS17",
+    "to": "BG18",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS18",
+    "to": "BG19",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS19",
+    "to": "BG20",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS20",
+    "to": "BG21",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS21",
+    "to": "BG22",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS22",
+    "to": "BG23",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS23",
+    "to": "BG24",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS24",
+    "to": "BG25",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS25",
+    "to": "BG26",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS26",
+    "to": "BG27",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS27",
+    "to": "BG28",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS28",
+    "to": "BG29",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS29",
+    "to": "BG30",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS30",
+    "to": "BG31",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS31",
+    "to": "BG32",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS32",
+    "to": "BG33",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS33",
+    "to": "BG34",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS34",
+    "to": "BG35",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS35",
+    "to": "BG36",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS36",
+    "to": "BG37",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS37",
+    "to": "BG38",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS38",
+    "to": "BG39",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS39",
+    "to": "BG40",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS40",
+    "to": "BG41",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS41",
+    "to": "BG42",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS42",
+    "to": "BG43",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS43",
+    "to": "BG44",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS44",
+    "to": "BG45",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS45",
+    "to": "BG46",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS46",
+    "to": "BG47",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS47",
+    "to": "BG48",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS48",
+    "to": "BG49",
+    "type": "supported_by"
+   },
+   {
+    "from": "BS49",
+    "to": "BG0",
+    "type": "supported_by"
+   }
+  ]
+ },
+ "expect": {
+  "prechecks": [
+   {
+    "check": "check-evidence-trace",
+    "element": "BG0"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG1"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG2"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG3"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG4"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG5"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG6"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG7"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG8"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG9"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG10"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG11"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG12"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG13"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG14"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG15"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG16"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG17"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG18"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG19"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG20"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG21"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG22"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG23"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG24"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG25"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG26"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG27"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG28"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG29"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG30"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG31"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG32"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG33"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG34"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG35"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG36"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG37"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG38"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG39"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG40"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG41"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG42"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG43"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG44"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG45"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG46"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG47"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG48"
+   },
+   {
+    "check": "check-evidence-trace",
+    "element": "BG49"
+   }
+  ],
+  "packets": [
+   {
+    "element": "AG0",
+    "package": "EVIDENCE_PATH",
+    "state": "available",
+    "count": {
+     "evidence_items": 1
+    }
+   }
+  ]
+ }
+}

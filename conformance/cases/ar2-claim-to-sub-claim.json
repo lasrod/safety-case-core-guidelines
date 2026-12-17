@@ -1,0 +1,89 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ar2-claim-to-sub-claim",
+  "description": "A claim supported directly by a sub-claim, with no strategy between, is a candidate. The same in CAE.",
+  "covers": [
+    "check-explicit-strategy"
+  ],
+  "tags": [
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The brake controller is acceptably safe."
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Hazard H1 is mitigated."
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Test report TR-12, table 4",
+        "evidence_item": {
+          "location": "docs/TR-12.pdf",
+          "version": "3",
+          "cited_section": "Table 4"
+        }
+      },
+      {
+        "id": "C1",
+        "type": "CAE Claim",
+        "text": "The pump stops within 2 s of a fault."
+      },
+      {
+        "id": "C2",
+        "type": "CAE Claim",
+        "text": "The fault detector reports within 1 s."
+      },
+      {
+        "id": "E1",
+        "type": "CAE Evidence",
+        "text": "Timing test TT-3, test id 7",
+        "evidence_item": {
+          "location": "docs/TR-12.pdf",
+          "version": "3",
+          "cited_section": "Table 4"
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "Sn1",
+        "type": "supported_by"
+      },
+      {
+        "from": "C1",
+        "to": "C2",
+        "type": "supported_by"
+      },
+      {
+        "from": "C2",
+        "to": "E1",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-explicit-strategy",
+        "element": "G1"
+      },
+      {
+        "check": "check-explicit-strategy",
+        "element": "C1"
+      }
+    ]
+  }
+}

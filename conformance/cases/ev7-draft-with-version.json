@@ -1,0 +1,34 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev7-draft-with-version",
+  "description": "A version is carried, and the text says draft: fires_when does not mention the uncontrolled-source marker.",
+  "covers": [
+    "check-evidence-control-attributes"
+  ],
+  "tags": [
+    "ambiguous"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Draft test report TR-1, table 2",
+        "evidence_item": {
+          "version": "0.3"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [],
+    "ambiguous": [
+      {
+        "check": "check-evidence-control-attributes",
+        "element": "Sn1",
+        "reason": "EV.7 publishes 'draft' as an uncontrolled_source_marker with effect candidate, but fires_when does not use it."
+      }
+    ]
+  }
+}

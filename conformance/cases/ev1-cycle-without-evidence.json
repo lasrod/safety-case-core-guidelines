@@ -1,0 +1,70 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-cycle-without-evidence",
+  "description": "A cycle of support with no evidence ends, and each claim on it is a candidate.",
+  "covers": [
+    "check-evidence-trace",
+    "check-explicit-strategy"
+  ],
+  "tags": [
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The design is safe."
+      },
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "Argument over the design"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "The design meets its requirements."
+      },
+      {
+        "id": "S2",
+        "type": "GSN Strategy",
+        "text": "Argument over the requirements"
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "S1",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "S2",
+        "type": "supported_by"
+      },
+      {
+        "from": "S2",
+        "to": "G1",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-trace",
+        "element": "G1"
+      },
+      {
+        "check": "check-evidence-trace",
+        "element": "G2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-no-evidence-path",
+  "description": "A claim with no evidence below it and not marked undeveloped is a candidate.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "Hazard H1 is mitigated."
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-trace",
+        "element": "G1"
+      }
+    ]
+  }
+}

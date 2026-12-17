@@ -1,0 +1,147 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "shared-evidence-two-scopes",
+  "description": "One test report supports a dry-road claim and a wet-road claim with different contexts. Both claims reach evidence, but the report has two parents, so the 3.x packages cannot say which context applies to it (#28).",
+  "covers": [
+    "check-explicit-strategy",
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "contract-gap"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The vehicle stops within the required distance."
+      },
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "Argument over road surface"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "The vehicle stops within 40 m from 50 km/h on dry asphalt."
+      },
+      {
+        "id": "C2",
+        "type": "GSN Context",
+        "text": "Dry asphalt, friction at least 0.7."
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "The vehicle stops within 60 m from 50 km/h on wet asphalt."
+      },
+      {
+        "id": "C3",
+        "type": "GSN Context",
+        "text": "Wet asphalt, friction at least 0.4."
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Braking test report BT-7, table 2 (dry) and table 3 (wet)",
+        "evidence_item": {
+          "location": "docs/BT-7.pdf",
+          "version": "4"
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "S1",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G3",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "C2",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G3",
+        "to": "C3",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "Sn1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G3",
+        "to": "Sn1",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "G2",
+        "package": "INHERITED_CONTEXT",
+        "state": "empty",
+        "ids": {
+          "ancestor_context": [],
+          "ancestor_assumptions": []
+        },
+        "order": "exact"
+      },
+      {
+        "element": "G2",
+        "package": "DIRECT_CONTEXT",
+        "state": "available",
+        "ids": {
+          "context_elements": [
+            "C2"
+          ],
+          "assumptions": [],
+          "justifications": []
+        },
+        "order": "any"
+      },
+      {
+        "element": "G3",
+        "package": "DIRECT_CONTEXT",
+        "state": "available",
+        "ids": {
+          "context_elements": [
+            "C3"
+          ],
+          "assumptions": [],
+          "justifications": []
+        },
+        "order": "any"
+      }
+    ],
+    "contract_gaps": [
+      {
+        "issue": "#28",
+        "element": "Sn1",
+        "package": "PARENT",
+        "reason": "Two parents, G2 and G3; PARENT carries one."
+      },
+      {
+        "issue": "#28",
+        "element": "Sn1",
+        "package": "INHERITED_CONTEXT",
+        "reason": "C2 applies through G2 and C3 through G3; the package cannot say which branch each came from."
+      }
+    ]
+  }
+}

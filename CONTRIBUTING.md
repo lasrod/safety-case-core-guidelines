@@ -127,6 +127,14 @@ Rules that validation enforces, because tools rely on them:
 - No authored YAML mapping, schema or published JSON object names a key twice. YAML keeps the last value without a word, so a second `sccg_version` would silently win; the loaders refuse it and name the file, key and lines.
 - `dist/sccg.full.json` validates against [schemas/sccg.full.schema.json](schemas/sccg.full.schema.json), which reuses the authored files' schemas section by section.
 
+## Conformance fixtures
+
+[conformance/](conformance/) states what a tool must find when it runs the pre-checks and builds the structural data packages on concrete arguments, small and large. The tests check every fixture against a literal reading of the catalogue's `fires_when` sentences, package descriptions and marker lists, so a change to any of those that alters a result fails until its fixtures are updated in the same pull request. Name the changed fixtures in the changelog entry; a tool that runs them sees the change there.
+
+- A new pre-check needs a positive, a negative, a boundary and an ambiguous case, and the tests enforce it.
+- When the catalogue does not decide a case, mark it `ambiguous` with the reason, or record it under `contract_gaps` with its issue; never assert a result the catalogue's words do not give.
+- After changing [conformance/generate.py](conformance/generate.py), run `python conformance/generate.py` and commit the regenerated files.
+
 ## Versioning
 
 `schema_version` is the version of the published contract: the file names under `dist/`, their top-level keys, and their field names. Bump the major when a consumer may need to change code, and the minor when the contract only gains keys or fields. Either way, update the `const` in every schema plus the `schema_version` in every authored file in the same change. Do not change the shape of an existing field in a minor, for example from a list of strings to a list of objects; add a new field alongside it instead.

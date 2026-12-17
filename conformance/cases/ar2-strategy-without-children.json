@@ -1,0 +1,36 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ar2-strategy-without-children",
+  "description": "A strategy with no children is a different defect: the claim above it does not fire.",
+  "covers": [
+    "check-explicit-strategy"
+  ],
+  "tags": [
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "All hazards are mitigated.",
+        "undeveloped": false
+      },
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "Argument over each identified hazard"
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "S1",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev8-version-only-in-the-item",
+  "description": "The item carries a version, and the text names no fixing marker.",
+  "covers": [
+    "check-evidence-state-fixed"
+  ],
+  "tags": [
+    "ambiguous"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Brake requirements on the team wiki",
+        "evidence_item": {
+          "location": "https://wiki.example.com/brake/requirements",
+          "version": "12"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [],
+    "ambiguous": [
+      {
+        "check": "check-evidence-state-fixed",
+        "element": "Sn1",
+        "reason": "fires_when says the reference carries no fixing marker such as a version; it does not say whether the item's version field is part of the reference. Assurance Forge counts it."
+      }
+    ]
+  }
+}

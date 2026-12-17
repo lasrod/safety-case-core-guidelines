@@ -1,0 +1,33 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-marker-inside-a-word",
+  "description": "Markers match whole words: 'itemised' and 'sections' do not locate anything.",
+  "covers": [
+    "check-evidence-citation-precision"
+  ],
+  "tags": [
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Itemised findings of the review, all sections",
+        "evidence_item": {
+          "location": "docs/RV-1.pdf",
+          "version": "1"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "Sn1"
+      }
+    ]
+  }
+}

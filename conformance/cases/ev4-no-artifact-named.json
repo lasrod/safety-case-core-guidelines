@@ -1,0 +1,37 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-no-artifact-named",
+  "description": "Evidence citing no item names no artifact; whether its text alone names one is not decided.",
+  "covers": [
+    "check-evidence-citation-precision",
+    "check-evidence-control-attributes"
+  ],
+  "tags": [
+    "ambiguous"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "See the hazard analysis."
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [],
+    "ambiguous": [
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "Sn1",
+        "reason": "fires_when says the element names an artifact; a tool may read that from the text as well as from what the element cites."
+      },
+      {
+        "check": "check-evidence-control-attributes",
+        "element": "Sn1",
+        "reason": "fires_when speaks of the evidence item; with no item cited, whether the check applies is not decided."
+      }
+    ]
+  }
+}

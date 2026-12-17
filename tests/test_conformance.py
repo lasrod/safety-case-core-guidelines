@@ -1,0 +1,215 @@
+"""The conformance fixtures: well formed, consistent with the catalogue, and complete.
+
+conformance/ states what a tool implementing SCCG's pre-checks and structural
+packages must find in a set of small and large arguments. These tests make
+sure each fixture is valid, that a literal reading of the catalogue (oracle.py)
+agrees with every expectation it states, that every pre-check and profile is
+covered, and that the same holds for cases far larger than those committed.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import time
+from typing import Any
+
+import pytest
+from jsonschema import Draft7Validator
+
+from conftest import ROOT
+from oracle import Case, Gap
+
+CONFORMANCE = ROOT / "conformance"
+CATALOGUE = json.loads((ROOT / "dist" / "sccg.full.json").read_text(encoding="utf-8"))
+FILES = sorted((CONFORMANCE / "cases").glob("*.json")) + sorted((CONFORMANCE / "generated").glob("*.json"))
+FIXTURES = {path.name: json.loads(path.read_text(encoding="utf-8")) for path in FILES}
+PRECHECK_IDS = [precheck["id"] for precheck in CATALOGUE["prechecks"]]
+PACKAGE_IDS = {package["id"] for package in CATALOGUE["data_packages"]}
+
+
+def _generator():
+    spec = importlib.util.spec_from_file_location("sccg_conformance_generate", CONFORMANCE / "generate.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _key(entry: dict[str, Any]) -> tuple:
+    return (entry["check"], entry["element"], tuple(entry.get("missing", [])))
+
+
+def check_fixture(fixture: dict[str, Any]) -> list[str]:
+    """Every way the fixture disagrees with the literal reading of the catalogue."""
+    problems: list[str] = []
+    case = Case.load(fixture["case"], CATALOGUE)
+    expect = fixture["expect"]
+    covers = set(fixture["covers"])
+    ambiguous = {(entry["check"], entry["element"]) for entry in expect.get("ambiguous", [])}
+
+    found = {_key(entry) for entry in case.prechecks() if entry["check"] in covers}
+    found = {entry for entry in found if (entry[0], entry[1]) not in ambiguous}
+    expected = {_key(entry) for entry in expect.get("prechecks", [])}
+    for entry in sorted(expected - found):
+        problems.append(f"expected {entry[0]} on {entry[1]}, which the catalogue's reading does not give")
+    for entry in sorted(found - expected):
+        problems.append(f"{entry[0]} fires on {entry[1]}, which the fixture does not expect")
+    recorded = {(gap["issue"], gap.get("check"), gap["element"]) for gap in expect.get("contract_gaps", [])}
+    for gap in case.gaps:
+        if gap["check"] in covers and (gap["issue"], gap["check"], gap["element"]) not in recorded:
+            problems.append(f"{gap['check']} on {gap['element']} is the contract gap {gap['issue']}, which the fixture does not record")
+
+    for entry in expect.get("packets", []):
+        where = f"{entry['package']} of {entry['element']}"
+        try:
+            built = case.package(entry["element"], entry["package"])
+        except Gap as gap:
+            problems.append(f"{where}: is the contract gap {gap.issue}, but the fixture states it")
+            continue
+        state = "available" if any(built.values()) else "empty"
+        if state != entry["state"]:
+            problems.append(f"{where}: state {state}, expected {entry['state']}")
+        for name, ids in entry.get("ids", {}).items():
+            actual = built.get(name)
+            if actual is None:
+                problems.append(f"{where}: has no field {name}")
+            elif (actual if entry.get("order") == "exact" else sorted(actual)) != (
+                ids if entry.get("order") == "exact" else sorted(ids)
+            ):
+                problems.append(f"{where}.{name}: {actual}, expected {ids}")
+        for name, count in entry.get("count", {}).items():
+            if len(built.get(name, [])) != count:
+                problems.append(f"{where}.{name}: {len(built.get(name, []))} elements, expected {count}")
+
+    for gap in expect.get("contract_gaps", []):
+        try:
+            if "package" in gap:
+                case.package(gap["element"], gap["package"])
+            else:
+                case.evidence_trace(gap["element"])
+        except Gap as raised:
+            if raised.issue != gap["issue"]:
+                problems.append(f"gap on {gap['element']}: the reading gives {raised.issue}, the fixture {gap['issue']}")
+        else:
+            problems.append(f"gap {gap['issue']} on {gap['element']}: the catalogue's reading decides it")
+    return problems
+
+
+def test_there_are_fixtures() -> None:
+    assert len([name for name in FIXTURES if not name.startswith("scale-")]) >= 25
+    assert len([name for name in FIXTURES if name.startswith("scale-")]) == 5
+
+
+@pytest.mark.parametrize("name", sorted(FIXTURES))
+def test_fixture_is_well_formed(name: str) -> None:
+    fixture = FIXTURES[name]
+    schema = json.loads((CONFORMANCE / "fixture.schema.json").read_text(encoding="utf-8"))
+    errors = [error.message for error in Draft7Validator(schema).iter_errors(fixture)]
+    assert errors == []
+    assert name == f"{fixture['id']}.json"
+
+    nodes = {node["id"]: node for node in fixture["case"]["nodes"]}
+    assert len(nodes) == len(fixture["case"]["nodes"]), "node ids repeat"
+    elements = {entry["element"] for entry in CATALOGUE["selectable_elements"]}
+    for node in nodes.values():
+        assert node["type"] in elements, f"{node['id']}: {node['type']} is not a selectable element"
+        if "cites" in node:
+            cited = nodes.get(node["cites"])
+            assert cited is not None and cited.get("module") != node.get("module"), f"{node['id']} cites within its module"
+    for link in fixture["case"]["links"]:
+        assert link["from"] in nodes and link["to"] in nodes, f"link {link} names a node that is not there"
+
+    expect = fixture["expect"]
+    assert set(fixture["covers"]) <= set(PRECHECK_IDS)
+    for entry in expect.get("prechecks", []) + expect.get("ambiguous", []):
+        assert entry["check"] in fixture["covers"], f"{entry['check']} is expected but not covered"
+        assert entry["element"] in nodes
+    for entry in expect.get("packets", []) + [gap for gap in expect.get("contract_gaps", []) if "package" in gap]:
+        assert entry["package"] in PACKAGE_IDS
+        assert entry["element"] in nodes
+
+
+@pytest.mark.parametrize("name", sorted(FIXTURES))
+def test_fixture_agrees_with_the_catalogue(name: str) -> None:
+    assert check_fixture(FIXTURES[name]) == []
+
+
+def _fixtures_with(tag: str) -> list[dict[str, Any]]:
+    return [fixture for fixture in FIXTURES.values() if tag in fixture["tags"]]
+
+
+@pytest.mark.parametrize("check", PRECHECK_IDS)
+def test_every_precheck_has_positive_negative_boundary_and_ambiguous_cases(check: str) -> None:
+    def fires(fixture: dict[str, Any]) -> bool:
+        return any(entry["check"] == check for entry in fixture["expect"].get("prechecks", []))
+
+    covering = [fixture for fixture in FIXTURES.values() if check in fixture["covers"]]
+    assert any("positive" in f["tags"] and fires(f) for f in covering), "no positive case"
+    assert any("negative" in f["tags"] and not fires(f) for f in covering), "no negative case"
+    assert any("boundary" in f["tags"] for f in covering), "no boundary case"
+    assert any(
+        entry["check"] == check for f in _fixtures_with("ambiguous") for entry in f["expect"].get("ambiguous", [])
+    ), "no ambiguous case"
+
+
+@pytest.mark.parametrize("profile", CATALOGUE["review_profiles"], ids=lambda profile: profile["id"])
+def test_every_profile_has_packet_expectations(profile: dict[str, Any]) -> None:
+    """Each profile's selected-element package is stated for a node of its role."""
+    selected = [package for package in profile["required_data"] if package.startswith("SELECTED_")]
+    stated = {entry["package"] for fixture in _fixtures_with("profiles") for entry in fixture["expect"].get("packets", [])}
+    assert selected and set(selected) <= stated
+
+
+def _edited(name: str, edit) -> dict[str, Any]:
+    fixture = json.loads(json.dumps(FIXTURES[name]))
+    edit(fixture["expect"])
+    return fixture
+
+
+@pytest.mark.parametrize(
+    ("name", "edit", "problem"),
+    [
+        ("ar2-claim-to-sub-claim.json", lambda e: e["prechecks"].pop(), "fires on C1, which the fixture does not expect"),
+        ("ar2-direct-evidence-only.json", lambda e: e["prechecks"].append({"check": "check-explicit-strategy", "element": "G1"}), "expected check-explicit-strategy on G1"),
+        ("ev7-uncontrolled-reference.json", lambda e: e["prechecks"][0].__setitem__("missing", ["owner"]), "expected check-evidence-control-attributes on Sn1"),
+        ("profiles-structural-packages.json", lambda e: e["packets"][3].__setitem__("state", "available"), "state empty, expected available"),
+        ("profiles-structural-packages.json", lambda e: e["packets"][12]["ids"].__setitem__("child_elements", ["G3", "G2"]), "child_elements"),
+        ("shared-evidence-two-scopes.json", lambda e: e["contract_gaps"].append({"issue": "#28", "element": "G2", "package": "PARENT", "reason": "x"}), "the catalogue's reading decides it"),
+        ("ev1-evidence-in-another-module.json", lambda e: e.__setitem__("contract_gaps", []), "check-evidence-trace"),
+    ],
+    ids=["missing-candidate", "extra-candidate", "missing-fields", "package-state", "child-order", "false-gap", "unrecorded-gap"],
+)
+def test_the_checker_catches_a_wrong_expectation(name: str, edit, problem: str) -> None:
+    problems = check_fixture(_edited(name, edit))
+    assert any(problem in each for each in problems), problems
+
+
+def test_the_generated_cases_are_current() -> None:
+    generator = _generator()
+    for path, text in generator.outputs().items():
+        assert path.exists(), f"{path.name} is missing; run python conformance/generate.py"
+        assert path.read_text(encoding="utf-8") == text, f"{path.name} is out of date; run python conformance/generate.py"
+
+
+# Far larger than the committed cases: every pre-check result is still exactly
+# where it was planted, every walk ends, and the packages grow as stated.
+LARGE = [("deep_chain", 5000), ("wide", 10000), ("shared", 2000), ("cycles", 5000), ("modules", 500)]
+
+
+@pytest.mark.parametrize(("shape", "size"), LARGE, ids=[f"{shape}-{size}" for shape, size in LARGE])
+def test_large_cases_keep_their_planted_results(shape: str, size: int) -> None:
+    fixture = getattr(_generator(), shape)(size)
+    started = time.perf_counter()
+    assert check_fixture(fixture) == []
+    assert time.perf_counter() - started < 30, "a linear reading of the catalogue should not take this long"
+
+
+def test_packages_grow_with_the_case() -> None:
+    """What a tool sends for one node grows with the case: a reason for the size limits proposed for 4.0."""
+    generator = _generator()
+    for depth in (10, 100, 1000):
+        case = Case.load(generator.deep_chain(depth)["case"], CATALOGUE)
+        assert len(case.package(f"G{depth}", "INHERITED_CONTEXT")["ancestor_context"]) == depth
+    for width in (10, 100, 1000):
+        case = Case.load(generator.wide(width)["case"], CATALOGUE)
+        assert len(case.package("S0", "CHILDREN")["child_elements"]) == width
+        assert len(case.package("G0", "EVIDENCE_PATH")["evidence_items"]) == width

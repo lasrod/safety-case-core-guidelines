@@ -1,0 +1,27 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev8-snapshot",
+  "description": "A snapshot fixes the reference.",
+  "covers": [
+    "check-evidence-state-fixed"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Brake requirements, wiki snapshot of 1 March 2026",
+        "evidence_item": {
+          "location": "https://wiki.example.com/brake/requirements"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}
