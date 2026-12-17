@@ -157,7 +157,7 @@
         "package": "PARENT",
         "state": "available",
         "ids": {
-          "element_id": [
+          "parent_elements": [
             "S1"
           ]
         },
@@ -197,14 +197,32 @@
             "A1"
           ]
         },
-        "order": "exact"
+        "order": "exact",
+        "details": {
+          "ancestor_context": {
+            "C1": {
+              "distance": 2,
+              "through": [
+                "S1"
+              ]
+            }
+          },
+          "ancestor_assumptions": {
+            "A1": {
+              "distance": 2,
+              "through": [
+                "S1"
+              ]
+            }
+          }
+        }
       },
       {
         "element": "G2",
         "package": "STRATEGY",
         "state": "empty",
         "ids": {
-          "element_id": []
+          "strategy_elements": []
         },
         "order": "any"
       },
@@ -237,7 +255,7 @@
         "package": "STRATEGY",
         "state": "available",
         "ids": {
-          "element_id": [
+          "strategy_elements": [
             "S1"
           ]
         },
@@ -271,7 +289,7 @@
         "package": "PARENT",
         "state": "available",
         "ids": {
-          "element_id": [
+          "parent_elements": [
             "G1"
           ]
         },
@@ -343,7 +361,7 @@
         "package": "PARENT",
         "state": "available",
         "ids": {
-          "element_id": [
+          "parent_elements": [
             "G2"
           ]
         },
@@ -379,7 +397,7 @@
         "package": "PARENT",
         "state": "available",
         "ids": {
-          "element_id": [
+          "parent_elements": [
             "G1"
           ]
         },
@@ -401,7 +419,7 @@
         "package": "PARENT",
         "state": "available",
         "ids": {
-          "element_id": [
+          "parent_elements": [
             "G1"
           ]
         },
@@ -446,7 +464,7 @@
         "package": "PARENT",
         "state": "available",
         "ids": {
-          "element_id": [
+          "parent_elements": [
             "S1"
           ]
         },
@@ -462,6 +480,17 @@
           ]
         },
         "order": "any"
+      },
+      {
+        "element": "CC1",
+        "package": "PARENT",
+        "state": "available",
+        "ids": {
+          "parent_elements": [
+            "G2"
+          ]
+        },
+        "order": "exact"
       }
     ]
   }

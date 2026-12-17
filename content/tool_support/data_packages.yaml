@@ -1,4 +1,4 @@
-schema_version: 3.1.0
+schema_version: 4.0.0
 availability_states:
 - id: available
   display_name: Available
@@ -164,19 +164,13 @@ data_packages:
     notes: Free-text notes attached to the element that are not part of its text.
 - id: PARENT
   role: supporting
-  display_name: Parent element
-  description: The immediate parent claim, goal, strategy, or reasoning element of the selected element.
+  display_name: Parent elements
+  description: Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns.
   required_fields:
-  - element_id
-  - element_type
-  - text
-  optional_fields:
-  - relationship_type
+  - parent_elements
+  optional_fields: []
   field_meanings:
-    element_id: The identifier of the immediate parent of the selected element.
-    element_type: The notation element type of the parent, named as in selectable_elements.
-    text: The full text of the parent.
-    relationship_type: The kind of link from the parent to the selected element, such as supported by or in context of.
+    parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument.
 - id: CHILDREN
   role: supporting
   display_name: Child elements
@@ -204,29 +198,24 @@ data_packages:
 - id: INHERITED_CONTEXT
   role: supporting
   display_name: Inherited context
-  description: Context and assumptions inherited from ancestor elements.
+  description: Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. Following parents upward visits each element once, so a cycle ends, and the selected element is never its own ancestor.
   required_fields:
   - ancestor_context
   - ancestor_assumptions
   optional_fields: []
   field_meanings:
-    ancestor_context: Each context element attached to an ancestor of the selected element, as element_id, element_type, and text, nearest ancestor first.
-    ancestor_assumptions: Each assumption attached to an ancestor of the selected element, in the same shape, nearest ancestor first.
+    ancestor_context: Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited.
+    ancestor_assumptions: Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context.
 - id: STRATEGY
   role: supporting
-  display_name: Connecting strategy
-  description: The strategy or reasoning element connecting a parent claim to supporting claims. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed.
+  display_name: Connecting strategies
+  description: The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed.
   required_fields:
-  - element_id
-  - element_type
-  - text
-  optional_fields:
-  - strategy_context
+  - strategy_elements
+  optional_fields: []
   field_meanings:
-    element_id: The identifier of the strategy or reasoning element connecting the parent claim to its supporting claims.
-    element_type: The notation element type of that strategy, named as in selectable_elements.
-    text: The full text of that strategy.
-    strategy_context: Context, assumptions, and justifications attached to that strategy, as element_id, element_type, and text.
+    strategy_elements: Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence.
+
 - id: EVIDENCE_ITEM
   role: supporting
   display_name: Evidence item

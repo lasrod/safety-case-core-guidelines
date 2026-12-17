@@ -158,19 +158,24 @@ def shared(claims: int) -> dict[str, Any]:
         b.support(name, "GShared")
     b.goal("GShared", "The brake actuator responds within 100 ms.")
     b.support("GShared", b.evidence("SnActuator", "Actuator test report AT-1, table 1"))
-    gap = "two or more parents, and the package carries one"
     return b.fixture(
         f"scale-shared-{claims}",
         f"One report supports {claims} claims with different scopes, and one sub-claim sits under two strategies. "
-        "Every claim reaches evidence; the shared nodes are the 3.x contract's gap (#28).",
+        "Every claim reaches evidence; the report lists every claim as a parent, and each claim's context comes through that claim alone (#28).",
         [AR2, EV1],
         prechecks=[],
-        packets=[_count("G0", "EVIDENCE_PATH", "available", evidence_items=2)],
-        contract_gaps=[
-            {"issue": "#28", "element": "SnShared", "package": "PARENT", "reason": f"{claims} parents; PARENT carries one."},
-            {"issue": "#28", "element": "SnShared", "package": "INHERITED_CONTEXT", "reason": f"The contexts of {claims} claims apply, each through its own branch."},
-            {"issue": "#28", "element": "GShared", "package": "PARENT", "reason": f"SA and SB: {gap}."},
-            {"issue": "#28", "element": "G0", "package": "STRATEGY", "reason": "S0, SA and SB: three strategies, and the package carries one."},
+        packets=[
+            _count("G0", "EVIDENCE_PATH", "available", evidence_items=2),
+            _count("SnShared", "PARENT", "available", parent_elements=claims),
+            _count("SnShared", "INHERITED_CONTEXT", "available", ancestor_context=claims, ancestor_assumptions=0),
+            {"element": "GShared", "package": "PARENT", "state": "available", "ids": {"parent_elements": ["SA", "SB"]}, "order": "exact"},
+            {"element": "G0", "package": "STRATEGY", "state": "available", "ids": {"strategy_elements": ["S0", "SA", "SB"]}, "order": "exact"},
+            {
+                "element": "SnShared",
+                "package": "INHERITED_CONTEXT",
+                "state": "available",
+                "details": {"ancestor_context": {f"C{index}": {"distance": 1, "through": [f"G{index}"]} for index in (1, claims)}},
+            },
         ],
     )
 

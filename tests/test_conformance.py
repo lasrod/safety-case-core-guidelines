@@ -76,6 +76,13 @@ def check_fixture(fixture: dict[str, Any]) -> list[str]:
                 ids if entry.get("order") == "exact" else sorted(ids)
             ):
                 problems.append(f"{where}.{name}: {actual}, expected {ids}")
+        if entry.get("details"):
+            inherited = case.inherited(entry["element"])
+            for name, items in entry["details"].items():
+                actual_items = {item["id"]: {"distance": item["distance"], "through": item["through"]} for item in inherited.get(name, [])}
+                for element, stated in items.items():
+                    if actual_items.get(element) != stated:
+                        problems.append(f"{where}.{name}: {element} is {actual_items.get(element)}, expected {stated}")
         for name, count in entry.get("count", {}).items():
             if len(built.get(name, [])) != count:
                 problems.append(f"{where}.{name}: {len(built.get(name, []))} elements, expected {count}")
@@ -173,10 +180,11 @@ def _edited(name: str, edit) -> dict[str, Any]:
         ("ev7-uncontrolled-reference.json", lambda e: e["prechecks"][0].__setitem__("missing", ["owner"]), "expected check-evidence-control-attributes on Sn1"),
         ("profiles-structural-packages.json", lambda e: e["packets"][3].__setitem__("state", "available"), "state empty, expected available"),
         ("profiles-structural-packages.json", lambda e: e["packets"][12]["ids"].__setitem__("child_elements", ["G3", "G2"]), "child_elements"),
-        ("shared-evidence-two-scopes.json", lambda e: e["contract_gaps"].append({"issue": "#28", "element": "G2", "package": "PARENT", "reason": "x"}), "the catalogue's reading decides it"),
+        ("shared-evidence-two-scopes.json", lambda e: e.setdefault("contract_gaps", []).append({"issue": "#28", "element": "Sn1", "package": "PARENT", "reason": "x"}), "the catalogue's reading decides it"),
         ("ev1-evidence-in-another-module.json", lambda e: e.__setitem__("contract_gaps", []), "check-evidence-trace"),
+        ("shared-evidence-two-scopes.json", lambda e: e["packets"][4]["details"]["ancestor_context"]["C2"].__setitem__("through", ["G2", "G3"]), "C2 is"),
     ],
-    ids=["missing-candidate", "extra-candidate", "missing-fields", "package-state", "child-order", "false-gap", "unrecorded-gap"],
+    ids=["missing-candidate", "extra-candidate", "missing-fields", "package-state", "child-order", "false-gap", "unrecorded-gap", "wrong-branch"],
 )
 def test_the_checker_catches_a_wrong_expectation(name: str, edit, problem: str) -> None:
     problems = check_fixture(_edited(name, edit))

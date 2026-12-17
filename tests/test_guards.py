@@ -87,11 +87,14 @@ def test_change_the_changelog_entry_does_not_name_is_rejected(repo: Repo) -> Non
 
 
 def test_contract_change_needs_a_contract_changelog_entry(repo: Repo) -> None:
+    old = repo.schema_version()
+    major, minor, _ = old.split(".")
+    new = f"{major}.{int(minor) + 1}.0"
     for path in sorted((repo.path / "schemas").glob("*.json")) + sorted((repo.path / "content").rglob("*.yaml")):
         text = path.read_text(encoding="utf-8")
-        path.write_text(text.replace("3.1.0", "3.2.0"), encoding="utf-8")
+        path.write_text(text.replace(f"schema_version: {old}", f"schema_version: {new}").replace(f'"const": "{old}"', f'"const": "{new}"'), encoding="utf-8")
     repo.build()
-    assert_rejected(repo, "no changelog entry starting \"Changes in contract `3.2.0`")
+    assert_rejected(repo, f"no changelog entry starting \"Changes in contract `{new}`")
 
 
 def test_version_may_not_go_backwards(repo: Repo) -> None:

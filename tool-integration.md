@@ -153,21 +153,15 @@ What each field of each package carries. Availability is judged by whether these
 | `SELECTED_CHALLENGE` | `undeveloped` | no | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_CHALLENGE` | `tags` | no | Labels the tool or the author attached to the element. |
 | `SELECTED_CHALLENGE` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
-| `PARENT` | `element_id` | yes | The identifier of the immediate parent of the selected element. |
-| `PARENT` | `element_type` | yes | The notation element type of the parent, named as in selectable_elements. |
-| `PARENT` | `text` | yes | The full text of the parent. |
-| `PARENT` | `relationship_type` | no | The kind of link from the parent to the selected element, such as supported by or in context of. |
+| `PARENT` | `parent_elements` | yes | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument. |
 | `CHILDREN` | `child_elements` | yes | Each element directly below the selected element in the argument, as element_id, element_type, and text. |
 | `CHILDREN` | `relationship_types` | no | The kind of link from the selected element to each child, in the same order as child_elements. |
 | `DIRECT_CONTEXT` | `context_elements` | yes | Each context element attached directly to the selected element, as element_id, element_type, and text. |
 | `DIRECT_CONTEXT` | `assumptions` | yes | Each assumption attached directly to the selected element, in the same shape. |
 | `DIRECT_CONTEXT` | `justifications` | yes | Each justification, warrant, or rationale element attached directly to the selected element, in the same shape. |
-| `INHERITED_CONTEXT` | `ancestor_context` | yes | Each context element attached to an ancestor of the selected element, as element_id, element_type, and text, nearest ancestor first. |
-| `INHERITED_CONTEXT` | `ancestor_assumptions` | yes | Each assumption attached to an ancestor of the selected element, in the same shape, nearest ancestor first. |
-| `STRATEGY` | `element_id` | yes | The identifier of the strategy or reasoning element connecting the parent claim to its supporting claims. |
-| `STRATEGY` | `element_type` | yes | The notation element type of that strategy, named as in selectable_elements. |
-| `STRATEGY` | `text` | yes | The full text of that strategy. |
-| `STRATEGY` | `strategy_context` | no | Context, assumptions, and justifications attached to that strategy, as element_id, element_type, and text. |
+| `INHERITED_CONTEXT` | `ancestor_context` | yes | Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited. |
+| `INHERITED_CONTEXT` | `ancestor_assumptions` | yes | Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context. |
+| `STRATEGY` | `strategy_elements` | yes | Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence. |
 | `EVIDENCE_ITEM` | `element_id` | yes | The identifier of the evidence element that cites the artifact. |
 | `EVIDENCE_ITEM` | `element_type` | yes | The notation element type of that evidence element, named as in selectable_elements. |
 | `EVIDENCE_ITEM` | `text` | yes | The full text of that evidence element. |
@@ -309,6 +303,18 @@ What a tool may rely on being stable within a `schema_version` major:
 
 A tool should check the major of `schema_version` only. A minor version adds to the contract without changing what a tool already reads.
 
+Changes in contract `4.0.0`, from `3.1.0`, which a tool must change code for (issue #28). An argument is not always a tree: a sub-claim shared by two strategies, or one report supporting two claims, has several parents, and a claim may be developed through several strategies. The 3.x packages carried one of each, so a tool had to drop all but one or refuse.
+
+- **`PARENT` carries every parent.** Its fields `element_id`, `element_type`, `text` and `relationship_type` are replaced by one required field, `parent_elements`: each element the selected element is directly attached to, once, in argument order, each with `element_id`, `element_type`, `text`, `relationship_type` and, where the tool has modules, `module`. A challenge's parent is the element it challenges. The list is empty at the top of the argument, so the package's availability is `empty` there, as before. A guideline judged against the parent is judged against each parent, and a finding says which parent it concerns.
+- **`STRATEGY` carries every connecting strategy.** Its fields `element_id`, `element_type`, `text` and `strategy_context` are replaced by one required field, `strategy_elements`, each item with `element_id`, `element_type`, `text` and `strategy_context`. For a selected claim or challenge these are the strategies directly below it; for any other element, those directly above it.
+- **`INHERITED_CONTEXT` says where each item comes from.** Its fields keep their names, and each item gains `distance`, the fewest links up to the ancestor it is attached to (1 for a parent), and `through`, the ids of the selected element's parents whose upward paths reach that ancestor. Ancestors are found along every upward path, each item is listed once, nearest first by distance and then in argument order, a cycle ends the walk, and the selected element is never its own ancestor. Where branches with different scopes meet, as when one report supports a dry-road claim and a wet-road claim, `through` keeps the scopes apart.
+
+Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
+
+- **`PARENT`, `STRATEGY` and `INHERITED_CONTEXT`**: descriptions, display names and field meanings rewritten for the several-parent shapes above.
+- **`claim_review`**: the rationales for `PARENT` and `INHERITED_CONTEXT` now say that a claim in several branches must preserve the scope of each, and that each inherited element names its branch.
+- **`evidence_review`**: the rationale for `PARENT` now asks for relevance to each claim the evidence supports, since a shared item may be relevant to one and not another.
+
 Changes in contract `3.1.0`, from `3.0.0`, all additive:
 
 - **One sufficient file.** `dist/sccg.full.json` carries every top-level key of the per-concern JSON files with the same content, which validation enforces. The keys of `dist/authoring_guidance.json` sit under `authoring_guidance` in the whole file, because their names, such as `description` and `usage`, would be ambiguous at its root; every other per-concern file's keys sit at the root. The whole file's `authoring_guidance` is now the resolved form, with `short_rule`, `statement`, and `category` on each core rule and with `element_rules`, and its `document` block now also carries `sccg_version` and `schema_version`, so every per-concern `document` block is a subset of it. `dist/review_profiles.json` also carries `retired_guidelines`.
@@ -375,7 +381,7 @@ Merging the passes: A finding counts only for the pass that carries its guidelin
 Required data:
 - `SELECTED_CLAIM`: The selected claim is the subject of the whole review. Its wording drives CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, RD.2, RD.4, and LF.6, and its scope drives every structural, evidential, and sufficiency check applied to the claim.
 
-- `PARENT`: The parent claim or reasoning step is needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1).
+- `PARENT`: The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them.
 
 - `CHILDREN`: Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level.
 
@@ -383,7 +389,7 @@ Required data:
 
 - `DIRECT_CONTEXT`: Context, assumptions, and justifications attached to the claim determine whether scope, definitions, and dependencies are externalized rather than hidden in the claim text (CL.3, AR.6, AR.7, RD.1), whether the conditions the claim depends on are stated where they constrain it (SU.2), and whether known limitations are visible where the claim is read (RD.3).
 
-- `INHERITED_CONTEXT`: Scope and assumptions carried down from ancestors bound how broad or absolute the claim may be (CL.5, AR.5, RD.3) and show whether a dependency is stated where it constrains this claim or only higher up (SU.2).
+- `INHERITED_CONTEXT`: Scope and assumptions carried down from ancestors bound how broad or absolute the claim may be (CL.5, AR.5, RD.3) and show whether a dependency is stated where it constrains this claim or only higher up (SU.2). Where the claim sits in several branches, each inherited element says which branch it comes through.
 
 - `EVIDENCE_PATH`: The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8).
 
@@ -457,7 +463,7 @@ Required data:
 
 - `EVIDENCE_ITEM`: Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8).
 
-- `PARENT`: The claim the evidence supports is required to judge relevance to the immediate claim (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link is explained (EV.6).
+- `PARENT`: The claims the evidence supports are required to judge its relevance to each of them (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link to each is explained (EV.6). Evidence shared by claims with different scopes may be relevant to one and not to another.
 
 
 Optional data:

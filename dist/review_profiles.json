@@ -6,8 +6,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.11.0",
-    "schema_version": "3.1.0",
+    "sccg_version": "0.12.0",
+    "schema_version": "4.0.0",
     "title": "Safety Case Core Guidelines"
   },
   "retired_guidelines": [
@@ -79,7 +79,7 @@
           },
           {
             "id": "PARENT",
-            "rationale": "The parent claim or reasoning step is needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1)."
+            "rationale": "The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them."
           },
           {
             "id": "CHILDREN",
@@ -95,7 +95,7 @@
           },
           {
             "id": "INHERITED_CONTEXT",
-            "rationale": "Scope and assumptions carried down from ancestors bound how broad or absolute the claim may be (CL.5, AR.5, RD.3) and show whether a dependency is stated where it constrains this claim or only higher up (SU.2)."
+            "rationale": "Scope and assumptions carried down from ancestors bound how broad or absolute the claim may be (CL.5, AR.5, RD.3) and show whether a dependency is stated where it constrains this claim or only higher up (SU.2). Where the claim sits in several branches, each inherited element says which branch it comes through."
           },
           {
             "id": "EVIDENCE_PATH",
@@ -336,7 +336,7 @@
           },
           {
             "id": "PARENT",
-            "rationale": "The claim the evidence supports is required to judge relevance to the immediate claim (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link is explained (EV.6)."
+            "rationale": "The claims the evidence supports are required to judge its relevance to each of them (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link to each is explained (EV.6). Evidence shared by claims with different scopes may be relevant to one and not to another."
           }
         ]
       },
@@ -606,8 +606,8 @@
       ]
     }
   ],
-  "sccg_version": "0.11.0",
-  "schema_version": "3.1.0",
+  "sccg_version": "0.12.0",
+  "schema_version": "4.0.0",
   "selectable_elements": [
     {
       "basis": "GSN Community Standard v3 core element (Goal).",
