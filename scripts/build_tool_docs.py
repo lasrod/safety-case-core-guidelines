@@ -89,6 +89,7 @@ def _tool_assets() -> list[dict[str, str]]:
     return [
         {"path": "dist/sccg.full.json", "description": "The catalogue: guidelines, retired guidelines, review profiles and the pass instruction and merge rule, data packages with their field and item types, pre-checks, and the resolved authoring guidance. It is the one file a tool loads, for review, authoring and retirement alike. Each section's keys sit at its root, except authoring guidance, which sits under authoring_guidance. schemas/sccg.full.schema.json validates it."},
         {"path": "dist/data_package_payloads.schema.json", "description": "JSON Schema, generated from the catalogue, for the content a tool sends in each data package: definitions/<package id> for a package, such as definitions/PARENT, and definitions/<item type> for an item. A tool can check what it sends against it."},
+        {"path": "dist/review_result.schema.json", "description": "JSON Schema, generated from the catalogue's review_result and review profiles, for what a review returns: one assessment for every guideline of each pass, with its code, findings that cite one guideline each, and the pass and review states. A completed pass is checked to assess each of its guidelines exactly once."},
         {"path": "schemas/sccg.full.schema.json", "description": "JSON Schema contract for dist/sccg.full.json. It reuses the authored files' schemas below, section by section."},
         {"path": "schemas/sccg.schema.json", "description": "JSON Schema contract for the canonical document metadata model."},
         {"path": "schemas/guideline_category.schema.json", "description": "JSON Schema contract for authored guideline category files."},
@@ -135,6 +136,7 @@ def _render_tool_sections(model: dict) -> tuple[str, str, str, str]:
         ],
         review_pass_instruction=model["review_pass_instruction"],
         review_pass_merge=model["review_pass_merge"],
+        review_result=model["review_result"],
         authoring=build_authoring_guidance(model),
     )
     sections = {

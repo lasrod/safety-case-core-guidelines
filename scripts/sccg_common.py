@@ -185,6 +185,7 @@ def load_content_model() -> dict[str, Any]:
         "selectable_elements": review_profiles["selectable_elements"],
         "review_pass_instruction": review_profiles["review_pass_instruction"],
         "review_pass_merge": review_profiles["review_pass_merge"],
+        "review_result": review_profiles["review_result"],
         "data_packages": data_packages["data_packages"],
         "availability_states": data_packages["availability_states"],
         "when_unavailable": data_packages["when_unavailable"],
@@ -309,5 +310,173 @@ def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
         ),
         "schema_version": model["schema_version"],
         "sccg_version": model["sccg_version"],
+        "definitions": definitions,
+    }
+
+
+# The codes and states whose meaning the generated result schema encodes.
+RESULT_VOCABULARY = {
+    "assessment_codes": ("finding", "no_finding", "not_applicable", "cannot_judge"),
+    "pass_states": ("completed", "failed"),
+    "review_states": ("complete", "incomplete", "not_performed"),
+}
+
+
+def _ids(entries: list[dict[str, Any]]) -> list[str]:
+    return [entry["id"] for entry in entries]
+
+
+def review_passes_of(profile: dict[str, Any]) -> list[tuple[str | None, list[str]]]:
+    """(pass id, guideline ids) for each pass; a profile without passes is one pass with no id."""
+    if profile.get("review_passes"):
+        return [(item["id"], list(item["guideline_ids"])) for item in profile["review_passes"]]
+    return [(None, list(profile["guideline_ids"]))]
+
+
+def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
+    """dist/review_result.schema.json: what a review returns, as JSON Schema.
+
+    The root is one review of one element under one profile. A completed
+    pass has exactly one assessment for each guideline it carries: a
+    maxItems of the pass's size and a contains for each of its guidelines.
+    """
+    result = model["review_result"]
+    meanings = {
+        key: "; ".join(f"{entry['id']}: {entry['meaning']}" for entry in result[key])
+        for key in RESULT_VOCABULARY
+    }
+    guideline_ids = [guideline["id"] for guideline in model["guidelines"]]
+    definitions: dict[str, Any] = {
+        "finding": {
+            "description": "One defect under one guideline. It cites the guideline by id and does not restate its text.",
+            "type": "object",
+            "required": ["problem", "why_it_matters"],
+            "properties": {
+                "problem": {"description": "What is wrong with the element.", "type": "string", "minLength": 1},
+                "why_it_matters": {"description": "Why it matters for this element.", "type": "string", "minLength": 1},
+                "repair": {"description": "A suggested repair, using the guideline's repair where it has one.", "type": "string", "minLength": 1},
+                "concerns": {
+                    "description": "Ids of elements other than the selected one that the finding is about, such as the parent it is judged against.",
+                    "type": "array",
+                    "items": {"type": "string", "minLength": 1},
+                },
+            },
+        },
+        "assessment": {
+            "description": "The result for one guideline. " + meanings["assessment_codes"],
+            "type": "object",
+            "required": ["guideline_id", "code"],
+            "properties": {
+                "guideline_id": {"type": "string", "enum": guideline_ids},
+                "code": {"type": "string", "enum": _ids(result["assessment_codes"])},
+                "findings": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/finding"}},
+                "cannot_judge": {
+                    "description": "The data package that stopped the assessment, and its availability state.",
+                    "type": "object",
+                    "required": ["package", "state"],
+                    "properties": {
+                        "package": {"type": "string", "enum": [package["id"] for package in model["data_packages"]]},
+                        "state": {"type": "string", "enum": _ids(model["availability_states"])},
+                        "reason": {"type": "string", "minLength": 1},
+                    },
+                },
+            },
+            "allOf": [
+                {
+                    "if": {"properties": {"code": {"const": "finding"}}},
+                    "then": {"required": ["findings"]},
+                    "else": {"not": {"required": ["findings"]}},
+                },
+                {
+                    "if": {"properties": {"code": {"const": "cannot_judge"}}},
+                    "then": {"required": ["cannot_judge"]},
+                    "else": {"not": {"required": ["cannot_judge"]}},
+                },
+            ],
+        },
+    }
+    passes = []
+    for profile in model["review_profiles"]:
+        for pass_id, ids in review_passes_of(profile):
+            name = profile["id"] if pass_id is None else f"{profile['id']}.{pass_id}"
+            passes.append({"$ref": f"#/definitions/{name}"})
+            definitions[name] = {
+                "description": f"A pass of {profile['id']}" + (f", {pass_id}" if pass_id else ", which has no passes")
+                + f": {len(ids)} guidelines, each assessed once when the pass completed.",
+                "properties": {
+                    "profile_id": {"const": profile["id"]},
+                    "pass_id": {"const": pass_id},
+                    "assessments": {
+                        "maxItems": len(ids),
+                        "items": {"properties": {"guideline_id": {"enum": ids}}},
+                    },
+                },
+                "if": {"properties": {"status": {"const": "completed"}}},
+                "then": {
+                    "properties": {
+                        "assessments": {
+                            "minItems": len(ids),
+                            "allOf": [
+                                {"contains": {"required": ["guideline_id"], "properties": {"guideline_id": {"const": each}}}}
+                                for each in ids
+                            ],
+                        }
+                    }
+                },
+            }
+    definitions["pass_result"] = {
+        "description": "The result of one pass. " + meanings["pass_states"],
+        "type": "object",
+        "required": ["profile_id", "pass_id", "status", "assessments"],
+        "properties": {
+            "profile_id": {"type": "string"},
+            "pass_id": {"description": "The pass's id, or null for a profile without passes.", "type": ["string", "null"]},
+            "status": {"type": "string", "enum": _ids(result["pass_states"])},
+            "reason": {"description": "Why a failed pass failed.", "type": "string", "minLength": 1},
+            "assessments": {"type": "array", "items": {"$ref": "#/definitions/assessment"}},
+        },
+        "if": {"properties": {"status": {"const": "failed"}}},
+        "then": {"required": ["reason"]},
+        "anyOf": passes,
+    }
+    return {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "SCCG review result",
+        "description": (
+            "What a review of one element under one profile returns, generated from the catalogue's review_result "
+            "and review_profiles. Send review_result.instruction with every review request. " + meanings["review_states"]
+        ),
+        "schema_version": model["schema_version"],
+        "sccg_version": model["sccg_version"],
+        "type": "object",
+        "required": ["sccg_version", "profile_id", "element_id", "element_type", "status", "passes"],
+        "properties": {
+            "sccg_version": {"description": "The catalogue version the review applied.", "const": model["sccg_version"]},
+            "profile_id": {"type": "string", "enum": [profile["id"] for profile in model["review_profiles"]]},
+            "element_id": {"type": "string", "minLength": 1},
+            "element_type": {"type": "string", "enum": [entry["element"] for entry in model["selectable_elements"]]},
+            "status": {"type": "string", "enum": _ids(result["review_states"])},
+            "reason": {"description": "Why the review was not performed.", "type": "string", "minLength": 1},
+            "performed_by": {
+                "description": "Who or what performed the review, so a person can tell an independent review from one by the argument's author.",
+                "type": "string",
+                "minLength": 1,
+            },
+            "passes": {"type": "array", "items": {"$ref": "#/definitions/pass_result"}},
+        },
+        "allOf": [
+            {
+                "if": {"properties": {"status": {"const": "not_performed"}}},
+                "then": {"required": ["reason"], "properties": {"passes": {"maxItems": 0}}},
+            },
+            {
+                "if": {"properties": {"status": {"const": "complete"}}},
+                "then": {"properties": {"passes": {"minItems": 1, "items": {"properties": {"status": {"const": "completed"}}}}}},
+            },
+            {
+                "if": {"properties": {"status": {"const": "incomplete"}}},
+                "then": {"properties": {"passes": {"contains": {"properties": {"status": {"const": "failed"}}}}}},
+            },
+        ],
         "definitions": definitions,
     }

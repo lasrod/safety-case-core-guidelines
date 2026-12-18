@@ -1,0 +1,2013 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "not_performed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "passes": {
+            "maxItems": 0
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "complete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "passes": {
+            "items": {
+              "properties": {
+                "status": {
+                  "const": "completed"
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "incomplete"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "passes": {
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "failed"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "assessment": {
+      "allOf": [
+        {
+          "else": {
+            "not": {
+              "required": [
+                "findings"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "code": {
+                "const": "finding"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "findings"
+            ]
+          }
+        },
+        {
+          "else": {
+            "not": {
+              "required": [
+                "cannot_judge"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "code": {
+                "const": "cannot_judge"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cannot_judge"
+            ]
+          }
+        }
+      ],
+      "description": "The result for one guideline. finding: The guideline was assessed against the element and is not met. The assessment carries at least one finding.; no_finding: The guideline was assessed against the element and no defect was found. It is not a statement that the element conforms; it says that this review, on the data it was given, found nothing under this guideline.; not_applicable: The guideline does not apply to this element as written, for example a guideline about decomposition on a claim that has no sub-claims. It is a judgment of the review, not of the profile, which already applies the guideline to this kind of element.; cannot_judge: The guideline could not be assessed on the data supplied. The assessment names the data package that stopped it and that package's availability state, so a person can tell missing data from a clean result.",
+      "properties": {
+        "cannot_judge": {
+          "description": "The data package that stopped the assessment, and its availability state.",
+          "properties": {
+            "package": {
+              "enum": [
+                "SELECTED_CLAIM",
+                "SELECTED_STRATEGY",
+                "SELECTED_EVIDENCE",
+                "SELECTED_CONTEXT",
+                "SELECTED_ASSUMPTION",
+                "SELECTED_JUSTIFICATION",
+                "SELECTED_CHALLENGE",
+                "PARENT",
+                "CHILDREN",
+                "DIRECT_CONTEXT",
+                "INHERITED_CONTEXT",
+                "CONFIDENCE_OF",
+                "STRATEGY",
+                "EVIDENCE_ITEM",
+                "EVIDENCE_PATH",
+                "EVIDENCE_BASIS",
+                "PROJECT_GLOSSARY",
+                "STANDARD_LINKS",
+                "CHANGE_HISTORY",
+                "USER_REVIEW_INTENT"
+              ],
+              "type": "string"
+            },
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "package",
+            "state"
+          ],
+          "type": "object"
+        },
+        "code": {
+          "enum": [
+            "finding",
+            "no_finding",
+            "not_applicable",
+            "cannot_judge"
+          ],
+          "type": "string"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/definitions/finding"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "guideline_id": {
+          "enum": [
+            "CL.1",
+            "CL.2",
+            "CL.3",
+            "CL.4",
+            "CL.5",
+            "CL.6",
+            "AR.1",
+            "AR.2",
+            "AR.4",
+            "AR.5",
+            "AR.6",
+            "AR.7",
+            "AR.8",
+            "AR.9",
+            "EV.1",
+            "EV.2",
+            "EV.3",
+            "EV.4",
+            "EV.5",
+            "EV.6",
+            "EV.7",
+            "EV.8",
+            "EV.9",
+            "EV.10",
+            "SU.1",
+            "SU.2",
+            "SU.3",
+            "SU.4",
+            "SU.5",
+            "SU.6",
+            "SU.7",
+            "SU.8",
+            "SU.10",
+            "SU.11",
+            "LF.1",
+            "LF.2",
+            "LF.3",
+            "LF.4",
+            "LF.5",
+            "LF.6",
+            "LF.7",
+            "RD.1",
+            "RD.2",
+            "RD.3",
+            "RD.4",
+            "RD.5"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "guideline_id",
+        "code"
+      ],
+      "type": "object"
+    },
+    "assumption_review": {
+      "description": "A pass of assumption_review, which has no passes: 7 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "AR.1",
+                  "AR.7",
+                  "SU.1",
+                  "SU.2",
+                  "SU.4",
+                  "SU.10",
+                  "RD.1"
+                ]
+              }
+            }
+          },
+          "maxItems": 7
+        },
+        "pass_id": {
+          "const": null
+        },
+        "profile_id": {
+          "const": "assumption_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.7"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.2"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.4"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.10"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 7
+          }
+        }
+      }
+    },
+    "challenge_review": {
+      "description": "A pass of challenge_review, which has no passes: 4 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "CL.1",
+                  "CL.4",
+                  "AR.1",
+                  "SU.11"
+                ]
+              }
+            }
+          },
+          "maxItems": 4
+        },
+        "pass_id": {
+          "const": null
+        },
+        "profile_id": {
+          "const": "challenge_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "CL.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "CL.4"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.11"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 4
+          }
+        }
+      }
+    },
+    "claim_review.reasoning": {
+      "description": "A pass of claim_review, reasoning: 8 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "LF.1",
+                  "LF.2",
+                  "LF.3",
+                  "LF.4",
+                  "LF.5",
+                  "LF.6",
+                  "LF.7",
+                  "RD.1"
+                ]
+              }
+            }
+          },
+          "maxItems": 8
+        },
+        "pass_id": {
+          "const": "reasoning"
+        },
+        "profile_id": {
+          "const": "claim_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.2"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.3"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.4"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.6"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.7"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 8
+          }
+        }
+      }
+    },
+    "claim_review.structure": {
+      "description": "A pass of claim_review, structure: 9 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "AR.1",
+                  "AR.4",
+                  "AR.5",
+                  "AR.6",
+                  "AR.7",
+                  "EV.1",
+                  "EV.3",
+                  "EV.9",
+                  "EV.10"
+                ]
+              }
+            }
+          },
+          "maxItems": 9
+        },
+        "pass_id": {
+          "const": "structure"
+        },
+        "profile_id": {
+          "const": "claim_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.4"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.6"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.7"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.3"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.9"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.10"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 9
+          }
+        }
+      }
+    },
+    "claim_review.sufficiency": {
+      "description": "A pass of claim_review, sufficiency: 9 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "SU.1",
+                  "SU.2",
+                  "SU.4",
+                  "SU.5",
+                  "SU.6",
+                  "SU.7",
+                  "SU.8",
+                  "SU.11",
+                  "RD.3"
+                ]
+              }
+            }
+          },
+          "maxItems": 9
+        },
+        "pass_id": {
+          "const": "sufficiency"
+        },
+        "profile_id": {
+          "const": "claim_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.2"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.4"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.6"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.7"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.8"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.11"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.3"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 9
+          }
+        }
+      }
+    },
+    "claim_review.wording": {
+      "description": "A pass of claim_review, wording: 9 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "CL.1",
+                  "CL.2",
+                  "CL.3",
+                  "CL.4",
+                  "CL.5",
+                  "CL.6",
+                  "RD.2",
+                  "RD.4",
+                  "RD.5"
+                ]
+              }
+            }
+          },
+          "maxItems": 9
+        },
+        "pass_id": {
+          "const": "wording"
+        },
+        "profile_id": {
+          "const": "claim_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "CL.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "CL.2"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "CL.3"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "CL.4"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "CL.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "CL.6"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.2"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.4"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 9
+          }
+        }
+      }
+    },
+    "context_review": {
+      "description": "A pass of context_review, which has no passes: 8 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "CL.5",
+                  "AR.1",
+                  "AR.5",
+                  "AR.6",
+                  "AR.7",
+                  "SU.1",
+                  "RD.1",
+                  "RD.3"
+                ]
+              }
+            }
+          },
+          "maxItems": 8
+        },
+        "pass_id": {
+          "const": null
+        },
+        "profile_id": {
+          "const": "context_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "CL.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.6"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.7"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.3"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 8
+          }
+        }
+      }
+    },
+    "evidence_review": {
+      "description": "A pass of evidence_review, which has no passes: 18 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "AR.1",
+                  "EV.1",
+                  "EV.2",
+                  "EV.4",
+                  "EV.5",
+                  "EV.6",
+                  "EV.7",
+                  "EV.8",
+                  "EV.10",
+                  "SU.1",
+                  "SU.3",
+                  "SU.6",
+                  "SU.7",
+                  "SU.8",
+                  "LF.2",
+                  "LF.5",
+                  "LF.7",
+                  "RD.1"
+                ]
+              }
+            }
+          },
+          "maxItems": 18
+        },
+        "pass_id": {
+          "const": null
+        },
+        "profile_id": {
+          "const": "evidence_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.2"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.4"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.6"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.7"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.8"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.10"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.3"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.6"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.7"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.8"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.2"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.7"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 18
+          }
+        }
+      }
+    },
+    "finding": {
+      "description": "One defect under one guideline. It cites the guideline by id and does not restate its text.",
+      "properties": {
+        "concerns": {
+          "description": "Ids of elements other than the selected one that the finding is about, such as the parent it is judged against.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "problem": {
+          "description": "What is wrong with the element.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "repair": {
+          "description": "A suggested repair, using the guideline's repair where it has one.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "why_it_matters": {
+          "description": "Why it matters for this element.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "problem",
+        "why_it_matters"
+      ],
+      "type": "object"
+    },
+    "justification_review": {
+      "description": "A pass of justification_review, which has no passes: 12 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "AR.1",
+                  "AR.8",
+                  "AR.9",
+                  "EV.5",
+                  "SU.1",
+                  "SU.3",
+                  "SU.5",
+                  "SU.7",
+                  "LF.3",
+                  "LF.4",
+                  "RD.1",
+                  "RD.5"
+                ]
+              }
+            }
+          },
+          "maxItems": 12
+        },
+        "pass_id": {
+          "const": null
+        },
+        "profile_id": {
+          "const": "justification_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.8"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.9"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.3"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.7"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.3"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.4"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "RD.5"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 12
+          }
+        }
+      }
+    },
+    "pass_result": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/claim_review.wording"
+        },
+        {
+          "$ref": "#/definitions/claim_review.structure"
+        },
+        {
+          "$ref": "#/definitions/claim_review.sufficiency"
+        },
+        {
+          "$ref": "#/definitions/claim_review.reasoning"
+        },
+        {
+          "$ref": "#/definitions/strategy_review"
+        },
+        {
+          "$ref": "#/definitions/evidence_review"
+        },
+        {
+          "$ref": "#/definitions/assumption_review"
+        },
+        {
+          "$ref": "#/definitions/justification_review"
+        },
+        {
+          "$ref": "#/definitions/context_review"
+        },
+        {
+          "$ref": "#/definitions/challenge_review"
+        }
+      ],
+      "description": "The result of one pass. completed: The pass returned an assessment for every guideline it carries, and nothing for any other guideline.; failed: The pass did not return an assessment for every guideline it carries, for example because the request failed or the answer was cut off. Its assessments are kept, but its guidelines are not counted as reviewed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "$ref": "#/definitions/assessment"
+          },
+          "type": "array"
+        },
+        "pass_id": {
+          "description": "The pass's id, or null for a profile without passes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "profile_id": {
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why a failed pass failed.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile_id",
+        "pass_id",
+        "status",
+        "assessments"
+      ],
+      "then": {
+        "required": [
+          "reason"
+        ]
+      },
+      "type": "object"
+    },
+    "strategy_review": {
+      "description": "A pass of strategy_review, which has no passes: 7 guidelines, each assessed once when the pass completed.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "properties": {
+        "assessments": {
+          "items": {
+            "properties": {
+              "guideline_id": {
+                "enum": [
+                  "AR.1",
+                  "AR.2",
+                  "EV.9",
+                  "EV.10",
+                  "SU.1",
+                  "SU.2",
+                  "LF.1"
+                ]
+              }
+            }
+          },
+          "maxItems": 7
+        },
+        "pass_id": {
+          "const": null
+        },
+        "profile_id": {
+          "const": "strategy_review"
+        }
+      },
+      "then": {
+        "properties": {
+          "assessments": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.2"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.9"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "EV.10"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "SU.2"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "LF.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              }
+            ],
+            "minItems": 7
+          }
+        }
+      }
+    }
+  },
+  "description": "What a review of one element under one profile returns, generated from the catalogue's review_result and review_profiles. Send review_result.instruction with every review request. complete: Every pass of the review completed, so every guideline of the profile has an assessment. A profile without passes is one pass.; incomplete: At least one pass failed. The review is not one that found nothing in the failed passes, and its result says which passes failed.; not_performed: No review was performed, because the selected-element package was not available. The result says why and carries no passes.",
+  "document": {
+    "license": {
+      "id": "CC-BY-4.0",
+      "name": "Creative Commons Attribution 4.0 International License",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
+    "sccg_version": "0.12.0",
+    "schema_version": "4.0.0",
+    "title": "Safety Case Core Guidelines"
+  },
+  "properties": {
+    "element_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "element_type": {
+      "enum": [
+        "GSN Goal",
+        "GSN Strategy",
+        "GSN Solution",
+        "GSN Context",
+        "GSN Assumption",
+        "GSN Justification",
+        "GSN Confidence Argument",
+        "GSN Counter Claim",
+        "CAE Claim",
+        "CAE Argument",
+        "CAE Evidence",
+        "CAE Context",
+        "CAE Assumption",
+        "CAE Warrant",
+        "CAE Side-warrant",
+        "CAE Side-claim",
+        "CAE Defeater"
+      ],
+      "type": "string"
+    },
+    "passes": {
+      "items": {
+        "$ref": "#/definitions/pass_result"
+      },
+      "type": "array"
+    },
+    "performed_by": {
+      "description": "Who or what performed the review, so a person can tell an independent review from one by the argument's author.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "profile_id": {
+      "enum": [
+        "claim_review",
+        "strategy_review",
+        "evidence_review",
+        "assumption_review",
+        "justification_review",
+        "context_review",
+        "challenge_review"
+      ],
+      "type": "string"
+    },
+    "reason": {
+      "description": "Why the review was not performed.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "sccg_version": {
+      "const": "0.12.0",
+      "description": "The catalogue version the review applied."
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "incomplete",
+        "not_performed"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "sccg_version",
+    "profile_id",
+    "element_id",
+    "element_type",
+    "status",
+    "passes"
+  ],
+  "sccg_version": "0.12.0",
+  "schema_version": "4.0.0",
+  "title": "SCCG review result",
+  "type": "object"
+}

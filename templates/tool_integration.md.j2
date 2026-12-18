@@ -83,6 +83,28 @@ What a tool sends for one element would otherwise grow with the case: a claim ma
 
 When a package is partial: {{ when_partial }}
 
+### Review results
+
+SCCG publishes what a review returns as well as what goes into it, so that coverage means the same in every tool: an element whose review says nothing about a guideline is not the same as one whose review found nothing. [dist/review_result.schema.json](dist/review_result.schema.json) is the result as JSON Schema, generated from the codes and states below and from the review profiles. A tool can ask a model for structured output against it, and check what comes back.
+
+With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "{{ review_result.instruction }}"
+
+Each guideline of a pass gets one assessment, with one of these codes:
+
+{% for code in review_result.assessment_codes -%}
+- `{{ code.id }}`: {{ code.meaning }}
+{% endfor %}
+A pass is:
+
+{% for state in review_result.pass_states -%}
+- `{{ state.id }}`: {{ state.meaning }}
+{% endfor %}
+A review is:
+
+{% for state in review_result.review_states -%}
+- `{{ state.id }}`: {{ state.meaning }}
+{% endfor %}
+
 ## Authoring-time guidance
 
 {{ authoring.description }}
