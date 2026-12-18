@@ -42,6 +42,7 @@ guidelines:
     - CAE Claim
     detection_hints:
     - Look for claims with no traceable path to evidence.
+    - In a modular argument, follow support into the module where it is developed. A claim supported by an away claim, away evidence, or a reference to a module or contract has a path to evidence when what it stands for does.
     - Look for solutions linked to claims without intermediate sub-claims when needed.
     suggested_checks:
     - id: check-evidence-trace

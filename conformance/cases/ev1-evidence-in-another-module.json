@@ -1,12 +1,12 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "ev1-evidence-in-another-module",
-  "description": "A claim supported by an away goal whose evidence is in another module (issue #29).",
+  "description": "A claim supported by an away goal whose cited goal reaches evidence in its own module. The trace follows the citation, so the claim reaches evidence (#29).",
   "covers": [
     "check-evidence-trace"
   ],
   "tags": [
-    "contract-gap"
+    "negative"
   ],
   "case": {
     "nodes": [
@@ -56,12 +56,17 @@
   },
   "expect": {
     "prechecks": [],
-    "contract_gaps": [
+    "packets": [
       {
-        "issue": "#29",
         "element": "G1",
-        "check": "check-evidence-trace",
-        "reason": "Whether evidence reached through an away goal counts is not decided; Assurance Forge counts it."
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "ids": {
+          "evidence_items": [
+            "Sn9"
+          ]
+        },
+        "order": "exact"
       }
     ]
   }

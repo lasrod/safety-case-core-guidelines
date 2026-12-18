@@ -50,6 +50,7 @@ class Case:
     attached: dict[str, list[str]] = field(default_factory=dict)
     order: dict[str, int] = field(default_factory=dict)  # argument order: as the case lists its nodes
     limits: dict[str, dict[str, int]] = field(default_factory=dict)  # max_items, by package and field
+    interfaces: dict[str, list[str]] = field(default_factory=dict)  # module: the claims its interface publishes
 
     @classmethod
     def load(cls, case: dict[str, Any], catalogue: dict[str, Any]) -> "Case":
@@ -62,6 +63,7 @@ class Case:
         built = cls({node["id"]: node for node in case["nodes"]}, case["links"], roles, markers)
         built.order = {node["id"]: index for index, node in enumerate(case["nodes"])}
         built.limits = {package["id"]: package.get("max_items", {}) for package in catalogue["data_packages"]}
+        built.interfaces = {module["id"]: module["interface"] for module in case.get("modules", []) if "interface" in module}
         for link in case["links"]:
             if link["type"] == SUPPORT:
                 built.children.setdefault(link["from"], []).append(link["to"])
@@ -93,44 +95,72 @@ class Case:
             self.role(child) == "claim" for child in self.children.get(node_id, [])
         )
 
-    def _upward(self, starts: list[str], through_away: bool) -> set[str]:
-        """Every node that reaches one of `starts` by support links, in one walk up."""
-        up: dict[str, list[str]] = {}
-        for link in self.links:
-            if link["type"] == SUPPORT:
-                up.setdefault(link["to"], []).append(link["from"])
-        reached: set[str] = set()
-        stack = list(starts)
-        while stack:
-            at = stack.pop()
-            for parent in up.get(at, []):
-                if parent in reached:
-                    continue
-                if self.nodes[parent].get("cites") and not through_away:
-                    continue
-                reached.add(parent)
-                stack.append(parent)
-        return reached
+    def base_role(self, node_id: str) -> str | None:
+        """The role of the element's type, away or not; None for a module or contract reference."""
+        return self.roles.get(self.nodes[node_id]["type"])
+
+    def module_entries(self, module: str) -> list[str] | None:
+        """Where support continues in a module: the claims its interface publishes, or else its top claims."""
+        if module in self.interfaces:
+            return list(self.interfaces[module])
+        members = [n for n in self.nodes if self.nodes[n].get("module") == module]
+        if not members:
+            return None  # a module the tool does not have
+        supported = {child for n in members for child in self.children.get(n, []) if self.nodes[child].get("module") == module}
+        return [n for n in members if self.base_role(n) == "claim" and n not in supported]
+
+    def onward(self, node_id: str) -> list[str] | None:
+        """Where support goes on in another module, or None when the tool cannot follow it.
+
+        An away claim leads to the claim it repeats; a module or contract
+        reference to the module's entry claims. Away evidence is evidence
+        reached, and leads nowhere further.
+        """
+        node = self.nodes[node_id]
+        if self.base_role(node_id) == "evidence":
+            return []
+        if node.get("cites"):
+            return [node["cites"]] if node["cites"] in self.nodes else None
+        if node.get("cites_module"):
+            return self.module_entries(node["cites_module"])
+        return []
+
+    def below(self, node_id: str) -> list[str]:
+        """The next elements down: supporting children, then where a citation leads."""
+        return list(self.children.get(node_id, [])) + (self.onward(node_id) or [])
+
+    def _trace_sets(self) -> tuple[set[str], set[str]]:
+        """In one walk up each: the elements that reach evidence, and those that reach a citation not followed."""
+        if not hasattr(self, "_traced"):
+            up: dict[str, list[str]] = {}
+            for node_id in self.nodes:
+                for each in self.below(node_id):
+                    up.setdefault(each, []).append(node_id)
+
+            def upward(starts: list[str]) -> set[str]:
+                reached, stack = set(starts), list(starts)
+                while stack:
+                    for parent in up.get(stack.pop(), []):
+                        if parent not in reached:
+                            reached.add(parent)
+                            stack.append(parent)
+                return reached
+
+            evidence = [n for n in self.nodes if self.base_role(n) == "evidence"]
+            unresolved = [n for n in self.nodes if self.onward(n) is None]
+            self._traced = (upward(evidence), upward(unresolved))
+        return self._traced
 
     def reaches_evidence(self, node_id: str) -> bool:
-        if not hasattr(self, "_reached"):
-            evidence = [i for i in self.nodes if self.role(i) == "evidence" and not self.nodes[i].get("cites")]
-            away = [i for i in self.nodes if self.nodes[i].get("cites")]
-            # An away element does not carry the evidence of its own module upward.
-            self._reached = self._upward(evidence, through_away=False)
-            self._reaches_away = self._upward(away, through_away=True)
-        if node_id in self._reached:
-            return True
-        if node_id in self._reaches_away:
-            # Evidence reached only through another module may or may not count.
-            raise Gap("#29", f"{node_id}'s only possible evidence is through an away element")
-        return False
+        return node_id in self._trace_sets()[0]
 
     def evidence_trace(self, node_id: str) -> bool:
         """No descendant is an evidence element, and the claim is not marked undeveloped."""
         if self.role(node_id) != "claim" or self.nodes[node_id].get("undeveloped"):
             return False
-        return not self.reaches_evidence(node_id)
+        reaches_evidence, reaches_unresolved = self._trace_sets()
+        # A trace that needs a module the tool does not have is not completed, so not a candidate.
+        return node_id not in reaches_evidence and node_id not in reaches_unresolved
 
     def _item(self, node_id: str) -> dict[str, Any] | None:
         return self.nodes[node_id].get("evidence_item") if self.role(node_id) == "evidence" else None
@@ -259,19 +289,16 @@ class Case:
             return {"strategy_elements": sorted(dict.fromkeys(candidates), key=self.order.__getitem__)}
         if package == "EVIDENCE_PATH":
             depth, frontier, level = {node_id: 0}, [node_id], 0
-            while frontier:  # breadth first: each element at its fewest links down
+            while frontier:  # breadth first, across modules: each element at its fewest links down
                 level += 1
                 following = []
                 for at in frontier:
-                    for below in self.children.get(at, []):
-                        if below in depth:
-                            continue
-                        if self.nodes[below].get("cites"):
-                            raise Gap("#29", f"EVIDENCE_PATH: {node_id}'s support reaches away element {below}")
-                        depth[below] = level
-                        following.append(below)
+                    for each in self.below(at):
+                        if each not in depth:
+                            depth[each] = level
+                            following.append(each)
                 frontier = following
-            evidence = [each for each in depth if each != node_id and self.role(each) == "evidence"]
+            evidence = [each for each in depth if each != node_id and self.base_role(each) == "evidence"]
             return {"evidence_items": sorted(evidence, key=lambda each: (depth[each], self.order[each]))}
         if package == "EVIDENCE_ITEM":
             return {"element_id": [node_id] if self.role(node_id) == "evidence" else []}

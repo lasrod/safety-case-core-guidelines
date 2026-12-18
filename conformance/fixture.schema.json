@@ -26,6 +26,19 @@
       "additionalProperties": false,
       "required": ["nodes", "links"],
       "properties": {
+        "modules": {
+          "description": "Modules that publish an interface. A module not listed here enters at its top claims.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "interface"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "interface": { "description": "The claims the module's interface publishes.", "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
         "nodes": {
           "type": "array",
           "minItems": 1,
@@ -35,11 +48,12 @@
             "required": ["id", "type", "text"],
             "properties": {
               "id": { "type": "string", "minLength": 1 },
-              "type": { "description": "A selectable element name from the catalogue, such as GSN Goal or CAE Evidence.", "type": "string", "minLength": 1 },
+              "type": { "description": "A selectable element name from the catalogue, such as GSN Goal or CAE Evidence. A module or contract reference, which is not selectable, carries cites_module and may have any type.", "type": "string", "minLength": 1 },
               "text": { "type": "string" },
               "module": { "type": "string", "minLength": 1 },
               "undeveloped": { "type": "boolean" },
-              "cites": { "description": "For an away element: the id of the element it stands for, in another module.", "type": "string", "minLength": 1 },
+              "cites": { "description": "For an away element: the id of the element it stands for, in another module. An id the case does not hold is a module the tool does not have.", "type": "string", "minLength": 1 },
+              "cites_module": { "description": "For a module or contract reference: the module it stands for.", "type": "string", "minLength": 1 },
               "evidence_item": {
                 "description": "What an evidence element cites, in EVIDENCE_ITEM's optional fields. Present means the element names an artifact.",
                 "type": "object",

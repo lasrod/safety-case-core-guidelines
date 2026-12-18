@@ -28,13 +28,13 @@
       "result_type": "boolean_candidate"
     },
     {
-      "description": "Detects candidate cases where a claim has no path to evidence and is not intentionally undeveloped.",
+      "description": "Detects candidate cases where a claim has no path to evidence and is not intentionally undeveloped. The path is followed across modules.",
       "display_name": "Claim has no evidence path",
       "expected_data": [
         "SELECTED_CLAIM",
         "EVIDENCE_PATH"
       ],
-      "fires_when": "No descendant of the selected claim is an evidence element, and the claim is not marked undeveloped.",
+      "fires_when": "No evidence element is reached from the selected claim by following supported-by links down, and the claim is not marked undeveloped. Where support is developed in another module, the trace goes on there: from an away claim to the claim it repeats; from a reference to a module, or to a contract module, to the claims its interface publishes or, where it has no interface, to its top claims, those no element of that module supports. Away evidence repeats evidence of another module and counts as evidence reached. Each element is visited once, so a cycle ends. When the trace needs an element of a module the tool does not have, the trace cannot be completed and the claim is not a candidate.",
       "id": "check-evidence-trace",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [

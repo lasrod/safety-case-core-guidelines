@@ -1,0 +1,84 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-module-reference-interface-without-evidence",
+  "description": "A claim supported by a reference to a module whose interface publishes a claim with no evidence. A top claim outside the interface does reach evidence, but the trace enters at the interface only, so the referencing claim is a candidate.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "positive",
+    "boundary"
+  ],
+  "case": {
+    "modules": [
+      {
+        "id": "brake",
+        "interface": [
+          "G5"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The vehicle is acceptably safe.",
+        "module": "system"
+      },
+      {
+        "id": "M1",
+        "type": "GSN Module Reference",
+        "text": "Brake module",
+        "module": "system",
+        "cites_module": "brake"
+      },
+      {
+        "id": "G5",
+        "type": "GSN Goal",
+        "text": "The brake controller is acceptably safe.",
+        "module": "brake"
+      },
+      {
+        "id": "G6",
+        "type": "GSN Goal",
+        "text": "The brake pedal feel is acceptable.",
+        "module": "brake"
+      },
+      {
+        "id": "Sn6",
+        "type": "GSN Solution",
+        "text": "Pedal feel study PF-1, table 2",
+        "module": "brake",
+        "evidence_item": {
+          "location": "docs/Sn6.pdf",
+          "version": "2",
+          "cited_section": "Table 1"
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "M1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G6",
+        "to": "Sn6",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-trace",
+        "element": "G1"
+      },
+      {
+        "check": "check-evidence-trace",
+        "element": "G5"
+      }
+    ]
+  }
+}

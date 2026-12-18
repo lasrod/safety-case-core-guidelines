@@ -1,0 +1,84 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-module-reference-top-claims",
+  "description": "A claim supported by a reference to a module without an interface. The trace enters at the module's top claims, the claims no element of the module supports; one of them reaches evidence, so the referencing claim does.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The vehicle is acceptably safe.",
+        "module": "system"
+      },
+      {
+        "id": "M1",
+        "type": "GSN Module Reference",
+        "text": "Brake module",
+        "module": "system",
+        "cites_module": "brake"
+      },
+      {
+        "id": "G5",
+        "type": "GSN Goal",
+        "text": "The brake controller is acceptably safe.",
+        "module": "brake"
+      },
+      {
+        "id": "G7",
+        "type": "GSN Goal",
+        "text": "The brake actuator responds within 100 ms.",
+        "module": "brake"
+      },
+      {
+        "id": "Sn7",
+        "type": "GSN Solution",
+        "text": "Actuator test report AT-1, table 1",
+        "module": "brake",
+        "evidence_item": {
+          "location": "docs/Sn7.pdf",
+          "version": "2",
+          "cited_section": "Table 1"
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "M1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G5",
+        "to": "G7",
+        "type": "supported_by"
+      },
+      {
+        "from": "G7",
+        "to": "Sn7",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "G1",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "ids": {
+          "evidence_items": [
+            "Sn7"
+          ]
+        },
+        "order": "exact"
+      }
+    ]
+  }
+}

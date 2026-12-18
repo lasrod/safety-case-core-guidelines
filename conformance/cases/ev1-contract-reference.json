@@ -1,0 +1,67 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-contract-reference",
+  "description": "A claim supported by a reference to a contract module. The contract's top claims are away goals, and the trace follows each to the claim it cites in a participant module, where the evidence is.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The brake and steering functions together are acceptably safe.",
+        "module": "system"
+      },
+      {
+        "id": "K1",
+        "type": "GSN Contract Reference",
+        "text": "Brake-steering contract",
+        "module": "system",
+        "cites_module": "contract"
+      },
+      {
+        "id": "AG2",
+        "type": "GSN Goal",
+        "text": "The brake controller meets the steering module's demand.",
+        "module": "contract",
+        "cites": "G2"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "The brake controller meets the steering module's demand.",
+        "module": "brake"
+      },
+      {
+        "id": "Sn2",
+        "type": "GSN Solution",
+        "text": "Integration test report IT-4, table 3",
+        "module": "brake",
+        "evidence_item": {
+          "location": "docs/Sn2.pdf",
+          "version": "2",
+          "cited_section": "Table 1"
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "K1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "Sn2",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

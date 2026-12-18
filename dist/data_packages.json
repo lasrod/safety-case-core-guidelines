@@ -230,7 +230,7 @@
       "description": "Immediate supporting claims, strategies, solutions, or evidence links below the selected element.",
       "display_name": "Child elements",
       "field_meanings": {
-        "child_elements": "Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, and text.",
+        "child_elements": "Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere).",
         "relationship_types": "The kind of link from the selected element to each child, in the same order as child_elements, and cut with it."
       },
       "id": "CHILDREN",
@@ -336,11 +336,11 @@
       "role": "supporting"
     },
     {
-      "description": "The support below a selected claim, down to the evidence it reaches by supported-by links at any depth.",
+      "description": "The support below a selected claim, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path.",
       "display_name": "Evidence path",
       "field_meanings": {
         "evidence_items": "The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.",
-        "path_elements": "The elements between the selected claim and its evidence, once, as element_id, element_type, and text, nearest the claim first by the fewest links down, then in argument order."
+        "path_elements": "The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link."
       },
       "id": "EVIDENCE_PATH",
       "max_items": {

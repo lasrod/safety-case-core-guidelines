@@ -1,0 +1,66 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev1-citation-cycle",
+  "description": "Two modules whose away goals cite each other, with no evidence anywhere. The trace visits each element once and ends, and every claim is a candidate.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "positive",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "GA",
+        "type": "GSN Goal",
+        "text": "Module A's function is safe.",
+        "module": "a"
+      },
+      {
+        "id": "AGB",
+        "type": "GSN Goal",
+        "text": "Module B's function is safe.",
+        "module": "a",
+        "cites": "GB"
+      },
+      {
+        "id": "GB",
+        "type": "GSN Goal",
+        "text": "Module B's function is safe.",
+        "module": "b"
+      },
+      {
+        "id": "AGA",
+        "type": "GSN Goal",
+        "text": "Module A's function is safe.",
+        "module": "b",
+        "cites": "GA"
+      }
+    ],
+    "links": [
+      {
+        "from": "GA",
+        "to": "AGB",
+        "type": "supported_by"
+      },
+      {
+        "from": "GB",
+        "to": "AGA",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-trace",
+        "element": "GA"
+      },
+      {
+        "check": "check-evidence-trace",
+        "element": "GB"
+      }
+    ]
+  }
+}

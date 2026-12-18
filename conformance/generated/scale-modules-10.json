@@ -1,14 +1,13 @@
 {
  "$schema": "../fixture.schema.json",
  "id": "scale-modules-10",
- "description": "A system argument over 10 modules, each through an away goal. Within each module every claim reaches evidence; across modules the contract does not decide (#29).",
+ "description": "A system argument over 10 modules, through away goals and one module reference. The trace follows each across modules: the top claim reaches evidence, the one cited goal without evidence is a candidate, and a claim resting on a module the tool does not have is not, because its trace cannot be completed.",
  "covers": [
   "check-explicit-strategy",
   "check-evidence-trace"
  ],
  "tags": [
-  "scale",
-  "contract-gap"
+  "scale"
  ],
  "case": {
   "nodes": [
@@ -73,11 +72,11 @@
     "module": "subsystem-2"
    },
    {
-    "id": "AG3",
-    "type": "GSN Goal",
-    "text": "Subsystem 3 is acceptably safe.",
+    "id": "R3",
+    "type": "GSN Module Reference",
+    "text": "Subsystem 3 module",
     "module": "system",
-    "cites": "M3G"
+    "cites_module": "subsystem-3"
    },
    {
     "id": "M3G",
@@ -131,17 +130,6 @@
     "id": "M5G",
     "type": "GSN Goal",
     "text": "Subsystem 5 is acceptably safe.",
-    "module": "subsystem-5"
-   },
-   {
-    "id": "M5Sn",
-    "type": "GSN Solution",
-    "text": "Subsystem 5 test report, table 1",
-    "evidence_item": {
-     "location": "docs/TR.pdf",
-     "version": "1",
-     "cited_section": "Table 1"
-    },
     "module": "subsystem-5"
    },
    {
@@ -263,6 +251,25 @@
      "cited_section": "Table 1"
     },
     "module": "subsystem-10"
+   },
+   {
+    "id": "SMissing",
+    "type": "GSN Strategy",
+    "text": "Argument over the supplier's part",
+    "module": "system"
+   },
+   {
+    "id": "GSupplier",
+    "type": "GSN Goal",
+    "text": "The supplier's part meets its safety requirements.",
+    "module": "system"
+   },
+   {
+    "id": "AGMissing",
+    "type": "GSN Goal",
+    "text": "The supplier's part is acceptably safe.",
+    "module": "system",
+    "cites": "SupplierG1"
    }
   ],
   "links": [
@@ -293,7 +300,7 @@
    },
    {
     "from": "S0",
-    "to": "AG3",
+    "to": "R3",
     "type": "supported_by"
    },
    {
@@ -314,11 +321,6 @@
    {
     "from": "S0",
     "to": "AG5",
-    "type": "supported_by"
-   },
-   {
-    "from": "M5G",
-    "to": "M5Sn",
     "type": "supported_by"
    },
    {
@@ -370,23 +372,40 @@
     "from": "M10G",
     "to": "M10Sn",
     "type": "supported_by"
+   },
+   {
+    "from": "G0",
+    "to": "SMissing",
+    "type": "supported_by"
+   },
+   {
+    "from": "SMissing",
+    "to": "GSupplier",
+    "type": "supported_by"
+   },
+   {
+    "from": "GSupplier",
+    "to": "AGMissing",
+    "type": "supported_by"
    }
   ]
  },
  "expect": {
-  "prechecks": [],
-  "contract_gaps": [
+  "prechecks": [
    {
-    "issue": "#29",
-    "element": "G0",
     "check": "check-evidence-trace",
-    "reason": "All of its evidence is in other modules, reached through away goals."
-   },
+    "element": "M5G"
+   }
+  ],
+  "packets": [
    {
-    "issue": "#29",
     "element": "G0",
     "package": "EVIDENCE_PATH",
-    "reason": "The path leaves the module at each away goal."
+    "state": "available",
+    "count": {
+     "evidence_items": 9
+    },
+    "omitted": {}
    }
   ]
  }

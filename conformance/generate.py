@@ -236,27 +236,38 @@ def cycles(length: int) -> dict[str, Any]:
 
 
 def modules(count: int) -> dict[str, Any]:
-    """A system argument over `count` modules, each reached through an away goal (#29)."""
+    """A system argument over `count` modules, reached by away goals and module references (#29)."""
     b = Builder()
     b.goal("G0", "The system is acceptably safe.", module="system")
     b.node("S0", STRATEGY, "Argument over each subsystem", module="system")
     b.support("G0", "S0")
-    gaps = []
+    bare, by_reference = count // 2, count // 3 or 1
     for index in range(1, count + 1):
         module = f"subsystem-{index}"
-        b.support("S0", b.goal(f"AG{index}", f"Subsystem {index} is acceptably safe.", module="system", cites=f"M{index}G"))
+        if index == by_reference:
+            # Reached by a reference to the whole module: the trace enters at its top claim.
+            b.support("S0", b.node(f"R{index}", "GSN Module Reference", f"Subsystem {index} module", module="system", cites_module=module))
+        else:
+            b.support("S0", b.goal(f"AG{index}", f"Subsystem {index} is acceptably safe.", module="system", cites=f"M{index}G"))
         b.goal(f"M{index}G", f"Subsystem {index} is acceptably safe.", module=module)
+        if index == bare:
+            continue  # planted EV.1: the cited goal reaches no evidence
         b.support(f"M{index}G", b.evidence(f"M{index}Sn", f"Subsystem {index} test report, table 1"))
         b.nodes[-1]["module"] = module
-    gaps.append({"issue": "#29", "element": "G0", "check": EV1, "reason": "All of its evidence is in other modules, reached through away goals."})
-    gaps.append({"issue": "#29", "element": "G0", "package": "EVIDENCE_PATH", "reason": "The path leaves the module at each away goal."})
+    # An away goal citing a module the tool does not have: its trace is not completed.
+    b.node("SMissing", STRATEGY, "Argument over the supplier's part", module="system")
+    b.support("G0", "SMissing")
+    b.support("SMissing", b.goal("GSupplier", "The supplier's part meets its safety requirements.", module="system"))
+    b.support("GSupplier", b.goal("AGMissing", "The supplier's part is acceptably safe.", module="system", cites="SupplierG1"))
+    evidence = count - 1
     return b.fixture(
         f"scale-modules-{count}",
-        f"A system argument over {count} modules, each through an away goal. Within each module every claim "
-        "reaches evidence; across modules the contract does not decide (#29).",
+        f"A system argument over {count} modules, through away goals and one module reference. The trace follows "
+        "each across modules: the top claim reaches evidence, the one cited goal without evidence is a candidate, "
+        "and a claim resting on a module the tool does not have is not, because its trace cannot be completed.",
         [AR2, EV1],
-        prechecks=[],
-        contract_gaps=gaps,
+        prechecks=[{"check": EV1, "element": f"M{bare}G"}],
+        packets=[_sent("G0", "EVIDENCE_PATH", evidence_items=evidence)],
     )
 
 

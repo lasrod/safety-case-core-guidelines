@@ -124,10 +124,12 @@ def test_fixture_is_well_formed(name: str) -> None:
     assert len(nodes) == len(fixture["case"]["nodes"]), "node ids repeat"
     elements = {entry["element"] for entry in CATALOGUE["selectable_elements"]}
     for node in nodes.values():
-        assert node["type"] in elements, f"{node['id']}: {node['type']} is not a selectable element"
-        if "cites" in node:
-            cited = nodes.get(node["cites"])
-            assert cited is not None and cited.get("module") != node.get("module"), f"{node['id']} cites within its module"
+        assert node["type"] in elements or "cites_module" in node, f"{node['id']}: {node['type']} is not a selectable element"
+        if "cites" in node and node["cites"] in nodes:
+            assert nodes[node["cites"]].get("module") != node.get("module"), f"{node['id']} cites within its module"
+    for module in fixture["case"].get("modules", []):
+        for claim in module["interface"]:
+            assert nodes[claim].get("module") == module["id"], f"{claim} is not in module {module['id']}"
     for link in fixture["case"]["links"]:
         assert link["from"] in nodes and link["to"] in nodes, f"link {link} names a node that is not there"
 
@@ -187,11 +189,11 @@ def _edited(name: str, edit) -> dict[str, Any]:
         ("profiles-structural-packages.json", lambda e: e["packets"][3].__setitem__("state", "available"), "state empty, expected available"),
         ("profiles-structural-packages.json", lambda e: e["packets"][12]["ids"].__setitem__("child_elements", ["G3", "G2"]), "child_elements"),
         ("shared-evidence-two-scopes.json", lambda e: e.setdefault("contract_gaps", []).append({"issue": "#28", "element": "Sn1", "package": "PARENT", "reason": "x"}), "the catalogue's reading decides it"),
-        ("ev1-evidence-in-another-module.json", lambda e: e.__setitem__("contract_gaps", []), "check-evidence-trace"),
+        ("ev1-evidence-in-another-module.json", lambda e: e["prechecks"].append({"check": "check-evidence-trace", "element": "G1"}), "does not give"),
         ("shared-evidence-two-scopes.json", lambda e: e["packets"][4]["details"]["ancestor_context"]["C2"].__setitem__("through", ["G2", "G3"]), "C2 is"),
         ("scale-wide-300.json", lambda e: e["packets"][1]["omitted"].__setitem__("evidence_items", 199), "left out"),
     ],
-    ids=["missing-candidate", "extra-candidate", "missing-fields", "package-state", "child-order", "false-gap", "unrecorded-gap", "wrong-branch", "wrong-omitted"],
+    ids=["missing-candidate", "extra-candidate", "missing-fields", "package-state", "child-order", "false-gap", "cross-module", "wrong-branch", "wrong-omitted"],
 )
 def test_the_checker_catches_a_wrong_expectation(name: str, edit, problem: str) -> None:
     problems = check_fixture(_edited(name, edit))
