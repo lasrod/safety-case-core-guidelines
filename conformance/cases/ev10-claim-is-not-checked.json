@@ -1,0 +1,25 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-claim-is-not-checked",
+  "description": "The pre-check reads evidence elements only: a claim carrying the same detail is left to the review.",
+  "covers": [
+    "check-evidence-restated"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "W3C XML Conformance Test Suite 20130923 in CI: each of the 1,017 selected not-well-formed cases of XML 1.0 (fifth edition) and Namespaces 1.0 is refused without a panic; 484 are excluded by name: 309 for earlier editions only, 172 for XML 1.1 or Namespaces 1.1, and 3 Namespaces 1.0 cases, each with its reason (LIB-SEC-006, crates/sacm/tests/w3c_xml_conformance.rs). Hostile input that ends in a refusal, for G6.",
+        "undeveloped": true
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

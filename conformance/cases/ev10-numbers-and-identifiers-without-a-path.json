@@ -1,0 +1,30 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-numbers-and-identifiers-without-a-path",
+  "description": "Four numbers and two identifiers are two signals without any path.",
+  "covers": [
+    "check-evidence-restated"
+  ],
+  "tags": [
+    "boundary",
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Requirements SR-12 and SR-14 verified on 3 rigs over 120 runs with 2 faults injected and 0 failures"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-restated",
+        "element": "Sn1"
+      }
+    ]
+  }
+}

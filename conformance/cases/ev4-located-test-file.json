@@ -1,0 +1,28 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-located-test-file",
+  "description": "A location that is a test file, not a document, is itself the supporting portion.",
+  "covers": [
+    "check-evidence-citation-precision"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Parser fuzz tests",
+        "evidence_item": {
+          "location": "crates/sacm/tests/fuzz.rs",
+          "version": "2"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

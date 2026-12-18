@@ -1,0 +1,25 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-digits-in-identifiers-paths-and-words",
+  "description": "Digits inside an identifier, a path or a word such as W3C or G6 are not numbers: a path and three numbers are one signal.",
+  "covers": [
+    "check-evidence-restated"
+  ],
+  "tags": [
+    "boundary",
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Hazard log HA-2024-01 rows 12, 14 and 15 (docs/HA-2024-01.pdf#rows-12-15), W3C cases for G6"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

@@ -34,6 +34,40 @@ def _populated(value: Any) -> bool:
     return value not in (None, "", [], {})
 
 
+DOCUMENT_EXTENSIONS = {"pdf", "doc", "docx", "odt", "rtf", "md", "txt", "html", "htm", "ppt", "pptx"}
+_TOKEN_EDGE = "()[]{}<>\"'`,;:"
+_EXTENSION = re.compile(r"\.([A-Za-z][A-Za-z0-9]{0,4})$")
+_IDENTIFIER = re.compile(r"(?<![A-Za-z0-9-])[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-[0-9]+(?![A-Za-z0-9-])")
+_NUMBER = re.compile(r"(?<![A-Za-z0-9-])[0-9]+(?:[.,][0-9]+)*(?![A-Za-z0-9-])")
+
+
+def tokens(text: str) -> list[str]:
+    """check-evidence-restated's tokens: split on spaces, edge punctuation and a final full stop removed."""
+    found = []
+    for raw in text.split():
+        token = raw.strip(_TOKEN_EDGE)
+        if token.endswith("."):
+            token = token[:-1].strip(_TOKEN_EDGE)
+        if token:
+            found.append(token)
+    return found
+
+
+def file_extension(path: str, need_separator: bool = True) -> tuple[str, bool] | None:
+    """(lower-case extension, has a fragment) when `path` is a file path, else None."""
+    if need_separator and "/" not in path and "\\" not in path:
+        return None
+    body, _, fragment = path.partition("#")
+    match = _EXTENSION.search(re.split(r"[/\\]", body)[-1])
+    return (match.group(1).lower(), bool(fragment)) if match else None
+
+
+def locates_portion(path: str, need_separator: bool = True) -> bool:
+    """A non-document file, or a document with a fragment, is the supporting portion (EV.4)."""
+    found = file_extension(path, need_separator)
+    return found is not None and (found[0] not in DOCUMENT_EXTENSIONS or found[1])
+
+
 def matches_any(terms: list[str], text: str) -> bool:
     """Word-boundary, case-insensitive, as tool-integration.md tells a tool to match markers."""
     return any(re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, flags=re.IGNORECASE) for term in terms)
@@ -45,6 +79,7 @@ class Case:
     links: list[dict[str, str]]
     roles: dict[str, str]
     markers: dict[tuple[str, str], list[str]]
+    thresholds: dict[tuple[str, str], float] = field(default_factory=dict)
     children: dict[str, list[str]] = field(default_factory=dict)
     parents: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     attached: dict[str, list[str]] = field(default_factory=dict)
@@ -61,6 +96,11 @@ class Case:
             for marker in guideline.get("tool", {}).get("markers", [])
         }
         built = cls({node["id"]: node for node in case["nodes"]}, case["links"], roles, markers)
+        built.thresholds = {
+            (guideline["id"], threshold["id"]): threshold["value"]
+            for guideline in catalogue["guidelines"]
+            for threshold in guideline.get("tool", {}).get("thresholds", [])
+        }
         built.order = {node["id"]: index for index, node in enumerate(case["nodes"])}
         built.limits = {package["id"]: package.get("max_items", {}) for package in catalogue["data_packages"]}
         built.interfaces = {module["id"]: module["interface"] for module in case.get("modules", []) if "interface" in module}
@@ -174,7 +214,32 @@ class Case:
         if item is None:
             return False
         terms = self.markers[("EV.4", "citation_precision_marker")]
-        return not _populated(item.get("cited_section")) and not matches_any(terms, self.text(node_id))
+        if _populated(item.get("cited_section")) or matches_any(terms, self.text(node_id)):
+            return False
+        if any(locates_portion(token) for token in tokens(self.text(node_id))):
+            return False
+        location = item.get("location")
+        return not (_populated(location) and locates_portion(str(location).strip(), need_separator=False))
+
+    def restated(self, node_id: str) -> bool:
+        """At least signal_count of: identifiers, a file path, numbers (EV.10's thresholds)."""
+        if self.role(node_id) != "evidence":
+            return False
+        text = self.text(node_id)
+        paths = [token for token in tokens(text) if file_extension(token) is not None]
+        rest = text
+        for path in paths:
+            rest = rest.replace(path, " ")
+        identifiers = set(_IDENTIFIER.findall(rest))
+        rest = _IDENTIFIER.sub(" ", rest)
+        numbers = _NUMBER.findall(rest)
+        limit = lambda name: self.thresholds[("EV.10", name)]  # noqa: E731
+        signals = [
+            len(identifiers) >= limit("requirement_identifier_count"),
+            bool(paths),
+            len(numbers) >= limit("number_count"),
+        ]
+        return sum(signals) >= limit("signal_count")
 
     def control_attributes(self, node_id: str) -> list[str] | None:
         """None of the five carried or stated, citing nothing included: the fields missing, or None when it does not fire."""
@@ -216,6 +281,8 @@ class Case:
                 found.append({"check": "check-evidence-control-attributes", "element": node_id, "missing": missing})
             if self.state_fixed(node_id):
                 found.append({"check": "check-evidence-state-fixed", "element": node_id})
+            if self.restated(node_id):
+                found.append({"check": "check-evidence-restated", "element": node_id})
         return found
 
     # Structural packages ------------------------------------------------

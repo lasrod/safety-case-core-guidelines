@@ -94,6 +94,10 @@
 
 - None
 
+### EV.10
+
+- check-evidence-restated
+
 ### SU.1
 
 - None
@@ -203,6 +207,10 @@
 ### Live mutable evidence reference (`check-evidence-state-fixed`)
 
 - EV.8
+
+### Evidence element restates its work product (`check-evidence-restated`)
+
+- EV.10
 
 ## Pre-checks not referenced by guideline tool metadata
 

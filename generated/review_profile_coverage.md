@@ -18,6 +18,7 @@
 - EV.1
 - EV.3
 - EV.9
+- EV.10
 - SU.1
 - SU.2
 - SU.4
@@ -44,6 +45,7 @@
 - AR.1
 - AR.2
 - EV.9
+- EV.10
 - SU.1
 - SU.2
 - LF.1
@@ -58,6 +60,7 @@
 - EV.6
 - EV.7
 - EV.8
+- EV.10
 - SU.1
 - SU.3
 - SU.6
@@ -220,6 +223,12 @@
 
 - claim_review
 - strategy_review
+
+### EV.10
+
+- claim_review
+- strategy_review
+- evidence_review
 
 ### SU.1
 

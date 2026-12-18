@@ -1,0 +1,30 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-two-identifiers-and-a-path",
+  "description": "Two distinct requirement identifiers and a path are two signals, the least that makes a candidate.",
+  "covers": [
+    "check-evidence-restated"
+  ],
+  "tags": [
+    "boundary",
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Tests of LIB-EDIT-002 and LIB-EDIT-003 (crates/sacm/tests/edit.rs)"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-restated",
+        "element": "Sn1"
+      }
+    ]
+  }
+}

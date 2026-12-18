@@ -1,0 +1,24 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-path-in-text",
+  "description": "A path to a test file in the element's text is the supporting portion.",
+  "covers": [
+    "check-evidence-citation-precision"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Parser fuzz tests (crates/sacm/tests/fuzz.rs)"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

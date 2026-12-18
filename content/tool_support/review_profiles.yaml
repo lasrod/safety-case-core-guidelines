@@ -88,6 +88,7 @@ review_profiles:
   - EV.1
   - EV.3
   - EV.9
+  - EV.10
   - SU.1
   - SU.2
   - SU.4
@@ -134,6 +135,7 @@ review_profiles:
     - EV.1
     - EV.3
     - EV.9
+    - EV.10
   - id: sufficiency
     display_name: Sufficiency
     question: Is the claim's support good enough, and are its assumptions, limitations, and challenges visible?
@@ -222,6 +224,7 @@ review_profiles:
   - AR.1
   - AR.2
   - EV.9
+  - EV.10
   - SU.1
   - SU.2
   - LF.1
@@ -281,6 +284,7 @@ review_profiles:
   - EV.6
   - EV.7
   - EV.8
+  - EV.10
   - SU.1
   - SU.3
   - SU.6

@@ -1,0 +1,29 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-document-fragment",
+  "description": "A document's location with a fragment identifies a part of it.",
+  "covers": [
+    "check-evidence-citation-precision"
+  ],
+  "tags": [
+    "boundary",
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Hazard analysis report HA-01",
+        "evidence_item": {
+          "location": "docs/HA-01.html#hazard-h3",
+          "version": "2"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}
