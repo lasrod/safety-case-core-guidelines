@@ -1,0 +1,30 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-file-name-without-separator-in-text",
+  "description": "In the text, a file name with no slash or backslash is not a file path, so it does not locate the support. The evidence item's location needs no separator.",
+  "covers": [
+    "check-evidence-citation-precision"
+  ],
+  "tags": [
+    "boundary",
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Parser fuzz tests in fuzz.rs"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "Sn1"
+      }
+    ]
+  }
+}

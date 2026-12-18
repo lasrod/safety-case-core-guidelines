@@ -1,0 +1,24 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-named-and-located",
+  "description": "An evidence element that names its work product and gives its path: one signal.",
+  "covers": [
+    "check-evidence-restated"
+  ],
+  "tags": [
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "W3C XML conformance tests: every selected not-well-formed case is refused (crates/sacm/tests/w3c_xml_conformance.rs)."
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

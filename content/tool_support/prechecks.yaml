@@ -32,7 +32,7 @@ prechecks:
   - EVIDENCE_ITEM
   result_type: boolean_candidate
   description: Detects candidate cases where an evidence element cites a broad artifact without a precise location.
-  fires_when: Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers). Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than "see the hazard analysis" is a candidate.
+  fires_when: Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers), and neither a file path in the text nor the evidence item's location names a file that is itself the supporting portion. A file that is not a document, such as a test, a source file, or a dataset, is that portion. A document is a file whose extension is one of pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, or pptx, and its path cites the whole document unless a fragment after a '#' identifies a part of it. A file path in the text is as check-evidence-restated defines it; the location is read as a path whether or not it has a separator. Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than "see the hazard analysis" is a candidate.
   interpretation: Candidate finding only; reviewer or AI judgment is still required.
 - id: check-evidence-control-attributes
   display_name: Evidence missing control attributes
@@ -56,3 +56,13 @@ prechecks:
   description: Detects evidence references that appear to point to mutable live documents without a fixed version.
   fires_when: The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.
   interpretation: Candidate finding only; reviewer or AI judgment is still required.
+- id: check-evidence-restated
+  display_name: Evidence element restates its work product
+  related_guideline_ids:
+  - EV.10
+  expected_data:
+  - SELECTED_EVIDENCE
+  result_type: boolean_candidate
+  description: Detects candidate cases where an evidence element carries the content of its work product, such as identifiers, paths, and counts, instead of naming and locating it.
+  fires_when: "The selected evidence element's text holds at least signal_count of three signals (see the EV.10 thresholds). The signals are at least requirement_identifier_count distinct requirement-style identifiers; a file path; and at least number_count numbers. A token is a run of characters between spaces, with surrounding brackets, quotes, backticks, commas, semicolons, colons, and a final full stop removed. A file path is a token that contains a slash or a backslash and whose last part, after the last slash or backslash and before any fragment after a '#', ends in a full stop followed by a letter and up to four further letters or digits, such as tests/parser.rs or docs/HA-01.pdf. A requirement-style identifier, outside a file path, is an upper-case letter followed by upper-case letters or digits, then one or more hyphen-joined parts of upper-case letters or digits of which the last is all digits, such as ABC-12 or LIB-SEC-006, not joined to a further letter, digit, or hyphen; each distinct identifier counts once. A number, outside a file path or an identifier, is a run of digits, with a comma or a full stop allowed between digits, that is not joined to a letter, digit, or hyphen before it or a letter, digit, or hyphen after it, so 1,017 and 1.0 are one number each and the digits of W3C or G6 are none."
+  interpretation: Candidate finding only; reviewer or AI judgment is still required. Restated detail is a matter of judgment; the signals only point at where to look.

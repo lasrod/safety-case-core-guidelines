@@ -1,0 +1,25 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-one-identifier-and-a-path",
+  "description": "One requirement identifier and a path are one signal: ordinary citation, not a candidate.",
+  "covers": [
+    "check-evidence-restated"
+  ],
+  "tags": [
+    "boundary",
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Tests of LIB-EDIT-002 (crates/sacm/tests/edit.rs)"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

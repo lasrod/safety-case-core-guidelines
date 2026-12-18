@@ -207,7 +207,7 @@ guidelines:
       - item
     suggested_checks:
     - id: check-evidence-citation-precision
-      description: Check whether evidence references are specific enough to be quickly verified. Candidate when an evidence reference names an artifact and carries no citation precision marker.
+      description: Check whether evidence references are specific enough to be quickly verified. Candidate when an evidence reference names an artifact, carries no citation precision marker, and names no file that is itself the supporting portion, such as a test or a dataset, rather than a document.
     repair:
     - action: reword_element
       statement: Add the section, table, figure, dataset, or test identifier that carries the support.
@@ -503,3 +503,56 @@ guidelines:
       element_role: context
       attach_to: selected
       statement: Identify the specification or interface definition as context.
+- id: EV.10
+  category: EV
+  title: Name and locate the evidence; do not restate it
+  statement: Keep each element at the level of the argument. A claim states what is true, a strategy states how the claim is broken down, and an evidence element names its work product and where it is. Counts, file lists, requirement identifiers, and mechanisms stay in the work product, where a reader who needs them goes.
+  short_rule: Name and locate the evidence; do not restate its content in the node.
+  rationale: An element that carries its work product's content is hard to read and to review. The detail then exists twice and goes stale when the work product changes, and the reader has to find the argument among the numbers. A precise location is what lets a reader check the detail (EV.4), not more text in the node. Detail a reader needs to read a claim correctly, such as a known limitation, belongs where the claim is read (RD.3), not in the evidence element.
+  review_prompts:
+  - Does the element restate its work product's content, such as counts, file lists, several requirement identifiers, or mechanisms, instead of naming and locating it?
+  - Could the detail be removed from the element without changing what the argument says?
+  - Would a precise location in the work product serve the reader better than the detail in the element?
+  examples:
+    bad: 'W3C XML Conformance Test Suite 20130923 in CI: each of the 1,017 selected not-well-formed cases of XML 1.0 (fifth edition) and Namespaces 1.0 is refused without a panic; 484 are excluded by name: 309 for earlier editions only, 172 for XML 1.1 or Namespaces 1.1, and 3 Namespaces 1.0 cases, each with its reason (LIB-SEC-006, crates/sacm/tests/w3c_xml_conformance.rs). Hostile input that ends in a refusal, for G6.'
+    problem: The evidence element restates its test suite's selection, exclusions and counts. At the level of the argument it says that every selected not-well-formed case is refused; the selection and the exclusions are in the test file, where a reader who needs them goes, and the copy in the element goes stale when the suite changes.
+    good: 'W3C XML conformance tests: every selected not-well-formed case is refused (crates/sacm/tests/w3c_xml_conformance.rs).'
+  references:
+  - source_id: GSN-v3
+  - source_id: Hawkins
+  distinguish_from:
+  - id: EV.4
+    note: Cite EV.4 when the element does not say where in the work product the support is. Cite EV.10 when the element carries the work product's content; a precise location is the remedy for both, more text is the remedy for neither.
+  - id: RD.3
+    note: Cite RD.3 when a known limitation of the support is not visible where the claim is read. A limitation stays visible even when it is a number; EV.10 is about detail the argument does not need.
+  - id: CL.3
+    note: Cite CL.3 when a claim is too long because it packs scope, reasoning, or several topics into one statement. Cite EV.10 when an element carries the content of its work product, whatever its length.
+  tool:
+    applicable_elements:
+    - GSN Goal
+    - GSN Strategy
+    - GSN Solution
+    - CAE Claim
+    - CAE Argument
+    - CAE Evidence
+    detection_hints:
+    - Look for elements that list counts, file paths, several requirement identifiers, or mechanisms of the work product they cite.
+    thresholds:
+    - id: requirement_identifier_count
+      value: 2
+      unit: identifiers
+      note: At least this many distinct requirement-style identifiers in an evidence element's text is one signal of restated content.
+    - id: number_count
+      value: 4
+      unit: numbers
+      note: At least this many numbers, not counting those inside an identifier, a file path, or a word, is one signal of restated content.
+    - id: signal_count
+      value: 2
+      unit: signals
+      note: An evidence element is a candidate when its text holds at least this many of the three signals, the identifiers, a file path, and the numbers. One signal alone, such as a single file path, is ordinary citation.
+    suggested_checks:
+    - id: check-evidence-restated
+      description: Check whether an evidence element restates its work product. Candidate when its text holds at least signal_count of three signals, requirement identifiers, a file path, and numbers (see the thresholds).
+    repair:
+    - action: reword_element
+      statement: Name the work product and where it is, and leave its counts, file lists, identifiers, and mechanisms in the work product.

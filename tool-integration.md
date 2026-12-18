@@ -337,9 +337,9 @@ An element written now is reviewed later under one profile. A tool delivering au
 
 | Element role | Elements | Review profile | Guidelines |
 | --- | --- | --- | --- |
-| `claim` | GSN Goal, CAE Claim | `claim_review` | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5 |
-| `strategy` | GSN Strategy, CAE Argument | `strategy_review` | AR.1, AR.2, EV.9, SU.1, SU.2, LF.1 |
-| `evidence` | GSN Solution, CAE Evidence | `evidence_review` | AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1 |
+| `claim` | GSN Goal, CAE Claim | `claim_review` | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5 |
+| `strategy` | GSN Strategy, CAE Argument | `strategy_review` | AR.1, AR.2, EV.9, EV.10, SU.1, SU.2, LF.1 |
+| `evidence` | GSN Solution, CAE Evidence | `evidence_review` | AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1 |
 | `assumption` | GSN Assumption, CAE Assumption | `assumption_review` | AR.1, AR.7, SU.1, SU.2, SU.4, SU.10, RD.1 |
 | `justification` | GSN Justification, CAE Warrant, CAE Side-warrant, CAE Side-claim | `justification_review` | AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5 |
 | `context` | GSN Context, CAE Context | `context_review` | CL.5, AR.1, AR.5, AR.6, AR.7, SU.1, RD.1, RD.3 |
@@ -442,8 +442,11 @@ Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 - **`evidence_review`**: the rationale for `PARENT` now asks for relevance to each claim the evidence supports, since a shared item may be relevant to one and not another.
 - **Three changes tested against review results (issue #21)**, none of which needs tool code:
   - **RD.2 and CL.5**: RD.2's bad example is now *"The item is proven to be completely safe."*, because the old one, *"The item is safe."*, was a CL.5 case. RD.2's `absolute_confidence_marker` gains `completely`, `guaranteed` and `proven`, so its own bad example is a candidate. Each guideline's `distinguish_from` now names the other: CL.5 for an unbounded evaluative or universal term, RD.2 for wording that asserts more certainty than the support gives; one claim can have both. A tool that matches RD.2's markers in code should add the three terms.
-  - **SU.7 in `claim_review`**: added to the profile and to its `sufficiency` pass, and SU.7's `applicable_elements` gain GSN Goal and CAE Claim. A claim whose only support is operational history shows the inference to low risk only at the claim, which no profile carrying SU.7 reviewed. `claim_review` now applies 34 guidelines, 9 in its sufficiency pass, and the authoring guidance's claim rule, resolved from the profiles, lists SU.7 too.
+  - **SU.7 in `claim_review`**: added to the profile and to its `sufficiency` pass, and SU.7's `applicable_elements` gain GSN Goal and CAE Claim. A claim whose only support is operational history shows the inference to low risk only at the claim, which no profile carrying SU.7 reviewed. Its sufficiency pass now has 9 guidelines, and the authoring guidance's claim rule, resolved from the profiles, lists SU.7 too.
   - **SU.4**: its statement, rationale and first review prompt now limit "behaviour over the service life" to behaviour no design-time test can reproduce. Where ageing or life testing could reproduce it, more design-time evidence closes the gap, which is LF.5, as SU.4's `distinguish_from` note already said.
+- **New guideline EV.10, "Name and locate the evidence; do not restate it" (issue #32).** An element stays at the level of the argument: an evidence element names its work product and where it is, and counts, file lists, requirement identifiers and mechanisms stay in the work product. It applies to GSN Goal, Strategy and Solution and CAE Claim, Argument and Evidence, and is added to `claim_review` (its `structure` pass, which already asks about level of detail), `strategy_review` and `evidence_review`. `claim_review` now applies 35 guidelines. Its `distinguish_from` separates it from EV.4 (where the support is), RD.3 (a limitation stays visible even as a number) and CL.3 (claim length). A tool that sends the catalogue as published picks it up; a tool with its own guideline list should add it.
+- **New pre-check `check-evidence-restated`**, for EV.10, on evidence elements: a candidate when the element's text holds at least two of three signals, two or more distinct requirement-style identifiers, a file path, and four or more numbers. The counts are EV.10's new `thresholds` (`requirement_identifier_count`, `number_count`, `signal_count`), and `fires_when` defines token, file path, identifier and number exactly, so tools agree on the result. The rule was measured before it was proposed: on 1,267 sample statements it fires on none, and on a 52-statement security case on the 6 Solutions that list tests, files and requirement identifiers. A tool that implements pre-checks in code, as Assurance Forge does, should add it, following `fires_when` and the conformance cases `ev10-*`.
+- **`check-evidence-citation-precision` (EV.4) counts a located file as precise.** A file that is not a document, such as a test, a source file or a dataset, is itself the supporting portion, whether its path is in the element's text or is the evidence item's `location`. A document (pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, pptx) still cites the whole document unless a fragment after `#` names a part of it. Without this, the cheapest way to clear EV.4 was to add detail to the element, which EV.10 now asks against. EV.4's suggested check says the same. A tool that implements this pre-check in code has to add the file rule; the conformance cases `ev4-located-test-file`, `ev4-path-in-text`, `ev4-document-fragment` and `ev4-file-name-without-separator-in-text` pin it down.
 
 Changes in contract `3.1.0`, from `3.0.0`, all additive:
 
@@ -487,7 +490,7 @@ Complete review of a selected claim (goal), covering wording, context, decomposi
 - Selected element package: `SELECTED_CLAIM`
 - Required data: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH
 - Optional data: EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
-- Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
+- Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/claim_review.svg)
 
 #### Review passes
@@ -501,7 +504,7 @@ Merging the passes: A finding counts only for the pass that carries its guidelin
 | Pass | Question | Guidelines |
 | --- | --- | --- |
 | Wording (`wording`) | Is the claim stated well, as one falsifiable and unambiguous proposition, bounded, plainly worded, and no more confident than its support? | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, RD.2, RD.4, RD.5 |
-| Structure (`structure`) | Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence? | AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9 |
+| Structure (`structure`) | Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence? | AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10 |
 | Sufficiency (`sufficiency`) | Is the claim's support good enough, and are its assumptions, limitations, and challenges visible? | SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, RD.3 |
 | Reasoning (`reasoning`) | Is the reasoning from support to claim sound, free of fallacies, and signposted? | LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1 |
 
@@ -546,7 +549,7 @@ Complete review of a selected strategy or reasoning step, covering whether the i
 - Selected element package: `SELECTED_STRATEGY`
 - Required data: SELECTED_STRATEGY, PARENT, CHILDREN, DIRECT_CONTEXT
 - Optional data: INHERITED_CONTEXT, EVIDENCE_PATH, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
-- Guidelines: AR.1, AR.2, EV.9, SU.1, SU.2, LF.1
+- Guidelines: AR.1, AR.2, EV.9, EV.10, SU.1, SU.2, LF.1
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/strategy_review.svg)
 
 #### Data package rationale
@@ -583,7 +586,7 @@ Complete review of a selected evidence item (solution), covering reviewability, 
 - Selected element package: `SELECTED_EVIDENCE`
 - Required data: SELECTED_EVIDENCE, EVIDENCE_ITEM, PARENT
 - Optional data: EVIDENCE_BASIS, DIRECT_CONTEXT, EVIDENCE_PATH, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
-- Guidelines: AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1
+- Guidelines: AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/evidence_review.svg)
 
 #### Data package rationale
@@ -767,7 +770,7 @@ Detects candidate cases where an evidence element cites a broad artifact without
 - Expected data: SELECTED_EVIDENCE, EVIDENCE_ITEM
 - Related guidelines: EV.4
 - Result type: `boolean_candidate`
-- Fires when: Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers). Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than "see the hazard analysis" is a candidate.
+- Fires when: Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers), and neither a file path in the text nor the evidence item's location names a file that is itself the supporting portion. A file that is not a document, such as a test, a source file, or a dataset, is that portion. A document is a file whose extension is one of pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, or pptx, and its path cites the whole document unless a fragment after a '#' identifies a part of it. A file path in the text is as check-evidence-restated defines it; the location is read as a path whether or not it has a separator. Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than "see the hazard analysis" is a candidate.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 
 
@@ -793,4 +796,16 @@ Detects evidence references that appear to point to mutable live documents witho
 - Result type: `boolean_candidate`
 - Fires when: The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
+
+
+### Evidence element restates its work product
+
+Detects candidate cases where an evidence element carries the content of its work product, such as identifiers, paths, and counts, instead of naming and locating it.
+
+- Pre-check ID: `check-evidence-restated`
+- Expected data: SELECTED_EVIDENCE
+- Related guidelines: EV.10
+- Result type: `boolean_candidate`
+- Fires when: The selected evidence element's text holds at least signal_count of three signals (see the EV.10 thresholds). The signals are at least requirement_identifier_count distinct requirement-style identifiers; a file path; and at least number_count numbers. A token is a run of characters between spaces, with surrounding brackets, quotes, backticks, commas, semicolons, colons, and a final full stop removed. A file path is a token that contains a slash or a backslash and whose last part, after the last slash or backslash and before any fragment after a '#', ends in a full stop followed by a letter and up to four further letters or digits, such as tests/parser.rs or docs/HA-01.pdf. A requirement-style identifier, outside a file path, is an upper-case letter followed by upper-case letters or digits, then one or more hyphen-joined parts of upper-case letters or digits of which the last is all digits, such as ABC-12 or LIB-SEC-006, not joined to a further letter, digit, or hyphen; each distinct identifier counts once. A number, outside a file path or an identifier, is a run of digits, with a comma or a full stop allowed between digits, that is not joined to a letter, digit, or hyphen before it or a letter, digit, or hyphen after it, so 1,017 and 1.0 are one number each and the digits of W3C or G6 are none.
+- Interpretation: Candidate finding only; reviewer or AI judgment is still required. Restated detail is a matter of judgment; the signals only point at where to look.
 <!-- END GENERATED: prechecks -->

@@ -85,7 +85,7 @@ categories:
 - id: EV
   title: EV. Evidence rules
   anchor: ev-evidence-rules
-  count: 9
+  count: 10
   guidelines:
   - id: EV.1
     title: Make the evidence-support path explicit for every claim
@@ -123,6 +123,10 @@ categories:
     title: Do not argue directly from undocumented system knowledge
     anchor: ev9
     short_rule: Argue from cited documentation, not from undocumented engineering knowledge.
+  - id: EV.10
+    title: Name and locate the evidence; do not restate it
+    anchor: ev10
+    short_rule: Name and locate the evidence; do not restate its content in the node.
 - id: SU
   title: SU. Sufficiency, uncertainty, and pitfall rules
   anchor: su-sufficiency-uncertainty-and-pitfall-rules

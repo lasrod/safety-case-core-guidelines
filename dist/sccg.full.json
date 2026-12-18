@@ -144,6 +144,7 @@
           "EV.1",
           "EV.3",
           "EV.9",
+          "EV.10",
           "SU.1",
           "SU.2",
           "SU.4",
@@ -177,6 +178,7 @@
           "AR.1",
           "AR.2",
           "EV.9",
+          "EV.10",
           "SU.1",
           "SU.2",
           "LF.1"
@@ -198,6 +200,7 @@
           "EV.6",
           "EV.7",
           "EV.8",
+          "EV.10",
           "SU.1",
           "SU.3",
           "SU.6",
@@ -2410,7 +2413,7 @@
         ],
         "suggested_checks": [
           {
-            "description": "Check whether evidence references are specific enough to be quickly verified. Candidate when an evidence reference names an artifact and carries no citation precision marker.",
+            "description": "Check whether evidence references are specific enough to be quickly verified. Candidate when an evidence reference names an artifact, carries no citation precision marker, and names no file that is itself the supporting portion, such as a test or a dataset, rather than a document.",
             "id": "check-evidence-citation-precision"
           }
         ]
@@ -2824,6 +2827,91 @@
           {
             "description": "Check whether the argument relies on undocumented system knowledge rather than cited artifacts.",
             "id": "check-undocumented-knowledge"
+          }
+        ]
+      }
+    },
+    {
+      "category": "EV",
+      "distinguish_from": [
+        {
+          "id": "EV.4",
+          "note": "Cite EV.4 when the element does not say where in the work product the support is. Cite EV.10 when the element carries the work product's content; a precise location is the remedy for both, more text is the remedy for neither."
+        },
+        {
+          "id": "RD.3",
+          "note": "Cite RD.3 when a known limitation of the support is not visible where the claim is read. A limitation stays visible even when it is a number; EV.10 is about detail the argument does not need."
+        },
+        {
+          "id": "CL.3",
+          "note": "Cite CL.3 when a claim is too long because it packs scope, reasoning, or several topics into one statement. Cite EV.10 when an element carries the content of its work product, whatever its length."
+        }
+      ],
+      "examples": {
+        "bad": "W3C XML Conformance Test Suite 20130923 in CI: each of the 1,017 selected not-well-formed cases of XML 1.0 (fifth edition) and Namespaces 1.0 is refused without a panic; 484 are excluded by name: 309 for earlier editions only, 172 for XML 1.1 or Namespaces 1.1, and 3 Namespaces 1.0 cases, each with its reason (LIB-SEC-006, crates/sacm/tests/w3c_xml_conformance.rs). Hostile input that ends in a refusal, for G6.",
+        "good": "W3C XML conformance tests: every selected not-well-formed case is refused (crates/sacm/tests/w3c_xml_conformance.rs).",
+        "problem": "The evidence element restates its test suite's selection, exclusions and counts. At the level of the argument it says that every selected not-well-formed case is refused; the selection and the exclusions are in the test file, where a reader who needs them goes, and the copy in the element goes stale when the suite changes."
+      },
+      "id": "EV.10",
+      "rationale": "An element that carries its work product's content is hard to read and to review. The detail then exists twice and goes stale when the work product changes, and the reader has to find the argument among the numbers. A precise location is what lets a reader check the detail (EV.4), not more text in the node. Detail a reader needs to read a claim correctly, such as a known limitation, belongs where the claim is read (RD.3), not in the evidence element.",
+      "references": [
+        {
+          "source_id": "GSN-v3"
+        },
+        {
+          "source_id": "Hawkins"
+        }
+      ],
+      "review_prompts": [
+        "Does the element restate its work product's content, such as counts, file lists, several requirement identifiers, or mechanisms, instead of naming and locating it?",
+        "Could the detail be removed from the element without changing what the argument says?",
+        "Would a precise location in the work product serve the reader better than the detail in the element?"
+      ],
+      "short_rule": "Name and locate the evidence; do not restate its content in the node.",
+      "statement": "Keep each element at the level of the argument. A claim states what is true, a strategy states how the claim is broken down, and an evidence element names its work product and where it is. Counts, file lists, requirement identifiers, and mechanisms stay in the work product, where a reader who needs them goes.",
+      "title": "Name and locate the evidence; do not restate it",
+      "tool": {
+        "applicable_elements": [
+          "GSN Goal",
+          "GSN Strategy",
+          "GSN Solution",
+          "CAE Claim",
+          "CAE Argument",
+          "CAE Evidence"
+        ],
+        "detection_hints": [
+          "Look for elements that list counts, file paths, several requirement identifiers, or mechanisms of the work product they cite."
+        ],
+        "repair": [
+          {
+            "action": "reword_element",
+            "statement": "Name the work product and where it is, and leave its counts, file lists, identifiers, and mechanisms in the work product."
+          }
+        ],
+        "suggested_checks": [
+          {
+            "description": "Check whether an evidence element restates its work product. Candidate when its text holds at least signal_count of three signals, requirement identifiers, a file path, and numbers (see the thresholds).",
+            "id": "check-evidence-restated"
+          }
+        ],
+        "thresholds": [
+          {
+            "id": "requirement_identifier_count",
+            "note": "At least this many distinct requirement-style identifiers in an evidence element's text is one signal of restated content.",
+            "unit": "identifiers",
+            "value": 2
+          },
+          {
+            "id": "number_count",
+            "note": "At least this many numbers, not counting those inside an identifier, a file path, or a word, is one signal of restated content.",
+            "unit": "numbers",
+            "value": 4
+          },
+          {
+            "id": "signal_count",
+            "note": "An evidence element is a candidate when its text holds at least this many of the three signals, the identifiers, a file path, and the numbers. One signal alone, such as a single file path, is ordinary citation.",
+            "unit": "signals",
+            "value": 2
           }
         ]
       }
@@ -4799,7 +4887,7 @@
         "SELECTED_EVIDENCE",
         "EVIDENCE_ITEM"
       ],
-      "fires_when": "Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers). Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than \"see the hazard analysis\" is a candidate.",
+      "fires_when": "Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers), and neither a file path in the text nor the evidence item's location names a file that is itself the supporting portion. A file that is not a document, such as a test, a source file, or a dataset, is that portion. A document is a file whose extension is one of pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, or pptx, and its path cites the whole document unless a fragment after a '#' identifies a part of it. A file path in the text is as check-evidence-restated defines it; the location is read as a path whether or not it has a separator. Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than \"see the hazard analysis\" is a candidate.",
       "id": "check-evidence-citation-precision",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [
@@ -4834,6 +4922,20 @@
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [
         "EV.8"
+      ],
+      "result_type": "boolean_candidate"
+    },
+    {
+      "description": "Detects candidate cases where an evidence element carries the content of its work product, such as identifiers, paths, and counts, instead of naming and locating it.",
+      "display_name": "Evidence element restates its work product",
+      "expected_data": [
+        "SELECTED_EVIDENCE"
+      ],
+      "fires_when": "The selected evidence element's text holds at least signal_count of three signals (see the EV.10 thresholds). The signals are at least requirement_identifier_count distinct requirement-style identifiers; a file path; and at least number_count numbers. A token is a run of characters between spaces, with surrounding brackets, quotes, backticks, commas, semicolons, colons, and a final full stop removed. A file path is a token that contains a slash or a backslash and whose last part, after the last slash or backslash and before any fragment after a '#', ends in a full stop followed by a letter and up to four further letters or digits, such as tests/parser.rs or docs/HA-01.pdf. A requirement-style identifier, outside a file path, is an upper-case letter followed by upper-case letters or digits, then one or more hyphen-joined parts of upper-case letters or digits of which the last is all digits, such as ABC-12 or LIB-SEC-006, not joined to a further letter, digit, or hyphen; each distinct identifier counts once. A number, outside a file path or an identifier, is a run of digits, with a comma or a full stop allowed between digits, that is not joined to a letter, digit, or hyphen before it or a letter, digit, or hyphen after it, so 1,017 and 1.0 are one number each and the digits of W3C or G6 are none.",
+      "id": "check-evidence-restated",
+      "interpretation": "Candidate finding only; reviewer or AI judgment is still required. Restated detail is a matter of judgment; the signals only point at where to look.",
+      "related_guideline_ids": [
+        "EV.10"
       ],
       "result_type": "boolean_candidate"
     }
@@ -5116,6 +5218,7 @@
         "EV.1",
         "EV.3",
         "EV.9",
+        "EV.10",
         "SU.1",
         "SU.2",
         "SU.4",
@@ -5181,7 +5284,8 @@
             "AR.7",
             "EV.1",
             "EV.3",
-            "EV.9"
+            "EV.9",
+            "EV.10"
           ],
           "id": "structure",
           "question": "Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence?"
@@ -5272,6 +5376,7 @@
         "AR.1",
         "AR.2",
         "EV.9",
+        "EV.10",
         "SU.1",
         "SU.2",
         "LF.1"
@@ -5349,6 +5454,7 @@
         "EV.6",
         "EV.7",
         "EV.8",
+        "EV.10",
         "SU.1",
         "SU.3",
         "SU.6",

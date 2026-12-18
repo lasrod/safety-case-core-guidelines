@@ -181,6 +181,8 @@ Engineers integrating SCCG into tools should use the generated [tool integration
 
 - `EV.9` [Do not argue directly from undocumented system knowledge](#ev9)
 
+- `EV.10` [Name and locate the evidence; do not restate it](#ev10)
+
 
 
 ### SU. Sufficiency, uncertainty, and pitfall guidance
@@ -1187,6 +1189,46 @@ Evidence: Verification report VFR-11 shows that the specified behavior is implem
 **References**
 
 UL 4600 5.1.1.2(e); 5.3.2.1(a)(2); 5.7.1.6.1, GSN v3 2:3.7.3, CAE guidance
+
+<a id="ev10"></a>
+
+### EV.10: Name and locate the evidence; do not restate it
+
+**Guideline**
+
+Keep each element at the level of the argument. A claim states what is true, a strategy states how the claim is broken down, and an evidence element names its work product and where it is. Counts, file lists, requirement identifiers, and mechanisms stay in the work product, where a reader who needs them goes.
+
+**Why**
+
+An element that carries its work product's content is hard to read and to review. The detail then exists twice and goes stale when the work product changes, and the reader has to find the argument among the numbers. A precise location is what lets a reader check the detail (EV.4), not more text in the node. Detail a reader needs to read a claim correctly, such as a known limitation, belongs where the claim is read (RD.3), not in the evidence element.
+
+**Review prompts**
+- Does the element restate its work product's content, such as counts, file lists, several requirement identifiers, or mechanisms, instead of naming and locating it?
+- Could the detail be removed from the element without changing what the argument says?
+- Would a precise location in the work product serve the reader better than the detail in the element?
+
+**Not to be confused with**
+- [EV.4](#ev4): Cite EV.4 when the element does not say where in the work product the support is. Cite EV.10 when the element carries the work product's content; a precise location is the remedy for both, more text is the remedy for neither.
+- [RD.3](#rd3): Cite RD.3 when a known limitation of the support is not visible where the claim is read. A limitation stays visible even when it is a number; EV.10 is about detail the argument does not need.
+- [CL.3](#cl3): Cite CL.3 when a claim is too long because it packs scope, reasoning, or several topics into one statement. Cite EV.10 when an element carries the content of its work product, whatever its length.
+
+**Example**
+
+*Bad*
+
+W3C XML Conformance Test Suite 20130923 in CI: each of the 1,017 selected not-well-formed cases of XML 1.0 (fifth edition) and Namespaces 1.0 is refused without a panic; 484 are excluded by name: 309 for earlier editions only, 172 for XML 1.1 or Namespaces 1.1, and 3 Namespaces 1.0 cases, each with its reason (LIB-SEC-006, crates/sacm/tests/w3c_xml_conformance.rs). Hostile input that ends in a refusal, for G6.
+
+*Problem*
+
+The evidence element restates its test suite's selection, exclusions and counts. At the level of the argument it says that every selected not-well-formed case is refused; the selection and the exclusions are in the test file, where a reader who needs them goes, and the copy in the element goes stale when the suite changes.
+
+*Good*
+
+W3C XML conformance tests: every selected not-well-formed case is refused (crates/sacm/tests/w3c_xml_conformance.rs).
+
+**References**
+
+GSN v3, Hawkins et al.
 
 ## SU. Sufficiency, uncertainty, and pitfall rules
 

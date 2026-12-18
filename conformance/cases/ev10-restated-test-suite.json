@@ -1,0 +1,29 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-restated-test-suite",
+  "description": "An evidence element that restates its test suite's counts and cites its file: a path and more than four numbers, two signals.",
+  "covers": [
+    "check-evidence-restated"
+  ],
+  "tags": [
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "W3C XML Conformance Test Suite 20130923 in CI: each of the 1,017 selected not-well-formed cases of XML 1.0 (fifth edition) and Namespaces 1.0 is refused without a panic; 484 are excluded by name: 309 for earlier editions only, 172 for XML 1.1 or Namespaces 1.1, and 3 Namespaces 1.0 cases, each with its reason (LIB-SEC-006, crates/sacm/tests/w3c_xml_conformance.rs). Hostile input that ends in a refusal, for G6."
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-restated",
+        "element": "Sn1"
+      }
+    ]
+  }
+}
