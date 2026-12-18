@@ -124,6 +124,8 @@ guidelines:
     - GSN Justification
     - CAE Claim
     - CAE Warrant
+    - CAE Side-warrant
+    - CAE Side-claim
     detection_hints:
     - Look for completeness or absence claims justified only by absence-of-finding.
     markers:
@@ -186,6 +188,8 @@ guidelines:
     - GSN Justification
     - CAE Claim
     - CAE Warrant
+    - CAE Side-warrant
+    - CAE Side-claim
     detection_hints:
     - Look for safer-than or different-from claims without an explicit basis of comparison.
     markers:

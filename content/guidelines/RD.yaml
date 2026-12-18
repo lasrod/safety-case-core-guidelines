@@ -45,6 +45,8 @@ guidelines:
     - CAE Assumption
     - CAE Evidence
     - CAE Warrant
+    - CAE Side-warrant
+    - CAE Side-claim
     detection_hints:
     - Look for prose statements that mix claim, context, assumption, and evidence in one sentence.
     markers:
@@ -250,6 +252,8 @@ guidelines:
     - GSN Justification
     - CAE Claim
     - CAE Warrant
+    - CAE Side-warrant
+    - CAE Side-claim
     detection_hints:
     - Look for it was determined / has been reviewed / is considered without a named actor.
     markers:
