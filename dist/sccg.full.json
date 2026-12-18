@@ -149,6 +149,7 @@
           "SU.4",
           "SU.5",
           "SU.6",
+          "SU.7",
           "SU.8",
           "SU.11",
           "LF.1",
@@ -1272,6 +1273,10 @@
         {
           "id": "CL.4",
           "note": "Cite CL.4 when the subject or the property of the claim could be read as different things altogether. Cite CL.5 when one evaluative or universal word is left unbounded."
+        },
+        {
+          "id": "RD.2",
+          "note": "Cite CL.5 when an evaluative or universal term, such as safe or all, is left without a bound. Cite RD.2 when the wording asserts more certainty than the support gives, such as completely, proven, guaranteed or no risk. One claim can have both."
         }
       ],
       "examples": {
@@ -3084,7 +3089,7 @@
         "problem": "The available data does not fully establish the operational frequency of object class X, but the remaining uncertainty is not made explicit and no lifecycle monitoring is defined to confirm or challenge the claim during operation."
       },
       "id": "SU.4",
-      "rationale": "Some claims depend partly on assumptions, limited evidence, or expected field behavior. The recognisable shape is a claim about operational frequency, exposure, or service life whose evidence is analysis, test, or simulation done before operation. In such cases, the safety case should not hide the remaining uncertainty. It should explain it and define how operation will provide feedback.",
+      "rationale": "Some claims depend partly on assumptions, limited evidence, or expected field behavior. The recognisable shape is a claim about operational frequency, exposure, or service-life behaviour that no design-time test can reproduce, whose evidence is analysis, test, or simulation done before operation. Where ageing or life testing could reproduce the service-life behaviour, more design-time evidence can close the gap, and that is LF.5. In such cases, the safety case should not hide the remaining uncertainty. It should explain it and define how operation will provide feedback.",
       "references": [
         {
           "clauses": [
@@ -3102,14 +3107,14 @@
         }
       ],
       "review_prompts": [
-        "Does the claim state a rate, a rarity, or behaviour over a service life that only operation can confirm?",
+        "Does the claim state a rate, a rarity, or behaviour over a service life that only operation can confirm, because no design-time test, such as accelerated ageing or life testing, can reproduce it?",
         "What part of this claim is not fully supported at design time?",
         "Can that remaining uncertainty only be reduced through operational or field data?",
         "Is lifecycle monitoring defined for that uncertainty?",
         "Are reassessment triggers identified?"
       ],
       "short_rule": "Where design-time support is partial, say so and define monitoring and re-assessment triggers.",
-      "statement": "When a claim asserts something only operation can confirm, such as a rate, a rarity, or behaviour over the service life, and its support is design-time evidence, state the uncertainty that remains and define lifecycle monitoring and re-assessment triggers that can confirm or challenge the claim during operation.",
+      "statement": "When a claim asserts something only operation can confirm, such as a rate, a rarity, or behaviour over the service life that no design-time test can reproduce, and its support is design-time evidence, state the uncertainty that remains and define lifecycle monitoring and re-assessment triggers that can confirm or challenge the claim during operation.",
       "title": "Monitor claims that cannot be fully supported at design time",
       "tool": {
         "applicable_elements": [
@@ -3359,8 +3364,10 @@
       "title": "Do not argue low risk from operational experience or unvalidated simulation alone",
       "tool": {
         "applicable_elements": [
+          "GSN Goal",
           "GSN Solution",
           "GSN Justification",
+          "CAE Claim",
           "CAE Evidence",
           "CAE Warrant",
           "CAE Side-warrant",
@@ -4191,12 +4198,16 @@
         {
           "id": "AR.6",
           "note": "Cite AR.6 when the branch states the claim's scope nowhere, neither in the claim nor in its context. Cite RD.2 when the wording claims more certainty than the support gives, wherever the scope is stated."
+        },
+        {
+          "id": "CL.5",
+          "note": "Cite CL.5 when an evaluative or universal term, such as safe or all, is left without a bound. Cite RD.2 when the wording asserts more certainty than the support gives, such as completely, proven, guaranteed or no risk. One claim can have both."
         }
       ],
       "examples": {
-        "bad": "The item is safe.",
+        "bad": "The item is proven to be completely safe.",
         "good": "Claim: The item is acceptably safe.\nContext: Daytime urban operation in ODD-A; acceptably safe means residual risk meets acceptance criterion AC-01.\nAssumptions: A1-A4.\nOpen issue: OI-03, night rain behaviour, is not yet closed.",
-        "problem": "The claim uses absolute confidence language; it overstates closure and hides any unresolved uncertainty."
+        "problem": "\"Proven\" and \"completely\" claim a certainty the support cannot give: the wording overstates closure and hides any unresolved uncertainty."
       },
       "id": "RD.2",
       "rationale": "Safety cases should communicate justified confidence, not absolute assurance when support is partial, bounded, or still open in some respects. This guideline is about how confident the wording is; a claim whose scope is stated nowhere in the branch, neither in the claim nor in its context, is AR.6, and scope written into the claim text is AR.7.",
@@ -4236,9 +4247,12 @@
               "is complete",
               "fully",
               "entirely",
+              "completely",
               "guarantees",
+              "guaranteed",
               "ensures",
               "proves",
+              "proven",
               "no risk"
             ]
           }
@@ -5107,6 +5121,7 @@
         "SU.4",
         "SU.5",
         "SU.6",
+        "SU.7",
         "SU.8",
         "SU.11",
         "LF.1",
@@ -5179,6 +5194,7 @@
             "SU.4",
             "SU.5",
             "SU.6",
+            "SU.7",
             "SU.8",
             "SU.11",
             "RD.3"

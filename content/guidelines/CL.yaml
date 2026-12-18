@@ -290,6 +290,8 @@ guidelines:
   distinguish_from:
   - id: CL.4
     note: Cite CL.4 when the subject or the property of the claim could be read as different things altogether. Cite CL.5 when one evaluative or universal word is left unbounded.
+  - id: RD.2
+    note: Cite CL.5 when an evaluative or universal term, such as safe or all, is left without a bound. Cite RD.2 when the wording asserts more certainty than the support gives, such as completely, proven, guaranteed or no risk. One claim can have both.
   tool:
     applicable_elements:
     - GSN Goal

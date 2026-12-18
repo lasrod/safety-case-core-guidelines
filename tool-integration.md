@@ -337,7 +337,7 @@ An element written now is reviewed later under one profile. A tool delivering au
 
 | Element role | Elements | Review profile | Guidelines |
 | --- | --- | --- | --- |
-| `claim` | GSN Goal, CAE Claim | `claim_review` | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, SU.1, SU.2, SU.4, SU.5, SU.6, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5 |
+| `claim` | GSN Goal, CAE Claim | `claim_review` | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5 |
 | `strategy` | GSN Strategy, CAE Argument | `strategy_review` | AR.1, AR.2, EV.9, SU.1, SU.2, LF.1 |
 | `evidence` | GSN Solution, CAE Evidence | `evidence_review` | AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1 |
 | `assumption` | GSN Assumption, CAE Assumption | `assumption_review` | AR.1, AR.7, SU.1, SU.2, SU.4, SU.10, RD.1 |
@@ -440,6 +440,10 @@ Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 - **`review_profile_diagram_layout`** is no longer published in the catalogue, as the contract entry above says. The site still draws the profile diagrams from it.
 - **Field types for every package**: `SELECTED_CLAIM`, `SELECTED_STRATEGY`, `SELECTED_EVIDENCE`, `SELECTED_CONTEXT`, `SELECTED_ASSUMPTION`, `SELECTED_JUSTIFICATION`, `SELECTED_CHALLENGE`, `PARENT`, `CHILDREN`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_ITEM`, `EVIDENCE_PATH`, `EVIDENCE_BASIS`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY` and `USER_REVIEW_INTENT` each gained `field_types`, and the registry gained `item_types` and `value_types`, as the contract entry above says. `CHANGE_HISTORY`'s `prior_findings` meaning now names the fields each finding carries.
 - **`evidence_review`**: the rationale for `PARENT` now asks for relevance to each claim the evidence supports, since a shared item may be relevant to one and not another.
+- **Three changes tested against review results (issue #21)**, none of which needs tool code:
+  - **RD.2 and CL.5**: RD.2's bad example is now *"The item is proven to be completely safe."*, because the old one, *"The item is safe."*, was a CL.5 case. RD.2's `absolute_confidence_marker` gains `completely`, `guaranteed` and `proven`, so its own bad example is a candidate. Each guideline's `distinguish_from` now names the other: CL.5 for an unbounded evaluative or universal term, RD.2 for wording that asserts more certainty than the support gives; one claim can have both. A tool that matches RD.2's markers in code should add the three terms.
+  - **SU.7 in `claim_review`**: added to the profile and to its `sufficiency` pass, and SU.7's `applicable_elements` gain GSN Goal and CAE Claim. A claim whose only support is operational history shows the inference to low risk only at the claim, which no profile carrying SU.7 reviewed. `claim_review` now applies 34 guidelines, 9 in its sufficiency pass, and the authoring guidance's claim rule, resolved from the profiles, lists SU.7 too.
+  - **SU.4**: its statement, rationale and first review prompt now limit "behaviour over the service life" to behaviour no design-time test can reproduce. Where ageing or life testing could reproduce it, more design-time evidence closes the gap, which is LF.5, as SU.4's `distinguish_from` note already said.
 
 Changes in contract `3.1.0`, from `3.0.0`, all additive:
 
@@ -483,7 +487,7 @@ Complete review of a selected claim (goal), covering wording, context, decomposi
 - Selected element package: `SELECTED_CLAIM`
 - Required data: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH
 - Optional data: EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
-- Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, SU.1, SU.2, SU.4, SU.5, SU.6, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
+- Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/claim_review.svg)
 
 #### Review passes
@@ -498,7 +502,7 @@ Merging the passes: A finding counts only for the pass that carries its guidelin
 | --- | --- | --- |
 | Wording (`wording`) | Is the claim stated well, as one falsifiable and unambiguous proposition, bounded, plainly worded, and no more confident than its support? | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, RD.2, RD.4, RD.5 |
 | Structure (`structure`) | Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence? | AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9 |
-| Sufficiency (`sufficiency`) | Is the claim's support good enough, and are its assumptions, limitations, and challenges visible? | SU.1, SU.2, SU.4, SU.5, SU.6, SU.8, SU.11, RD.3 |
+| Sufficiency (`sufficiency`) | Is the claim's support good enough, and are its assumptions, limitations, and challenges visible? | SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, RD.3 |
 | Reasoning (`reasoning`) | Is the reasoning from support to claim sound, free of fallacies, and signposted? | LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1 |
 
 
