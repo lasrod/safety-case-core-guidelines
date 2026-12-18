@@ -1,0 +1,25 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-url-host-is-no-path",
+  "description": "A URL's host is not a file path, so numbers and a site address are one signal (#60).",
+  "covers": [
+    "check-evidence-restated"
+  ],
+  "tags": [
+    "boundary",
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Braking runs 12, 14, 15 and 18 at https://www.example.org"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

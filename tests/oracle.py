@@ -53,10 +53,27 @@ def tokens(text: str) -> list[str]:
     return found
 
 
+HOST_ENDINGS = {"com", "org", "net", "edu", "gov", "int", "mil"}
+
+
+def _after_host(path: str) -> str:
+    """What follows a URL's host: after '//', the host up to the next slash or backslash is no part of the path."""
+    if "//" not in path:
+        return path
+    rest = path.split("//", 1)[1]
+    cut = min((at for at in (rest.find("/"), rest.find("\\")) if at >= 0), default=-1)
+    return rest[cut:] if cut >= 0 else ""
+
+
 def file_extension(path: str, need_separator: bool = True) -> tuple[str, bool] | None:
     """(lower-case extension, has a fragment) when `path` is a file path, else None."""
-    if need_separator and "/" not in path and "\\" not in path:
-        return None
+    path = _after_host(path)
+    if "/" not in path and "\\" not in path:
+        if need_separator:
+            return None
+        labels = path.partition("#")[0].lower().split(".")
+        if len(labels) > 1 and (labels[0] == "www" or labels[-1] in HOST_ENDINGS):
+            return None  # a bare host name, such as intranet.example.com, names no file
     body, _, fragment = path.partition("#")
     match = _EXTENSION.search(re.split(r"[/\\]", body)[-1])
     return (match.group(1).lower(), bool(fragment)) if match else None

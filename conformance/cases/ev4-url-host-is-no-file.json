@@ -1,0 +1,63 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev4-url-host-is-no-file",
+  "description": "A URL's host is not a file, in the text or in the location, and a bare host name in the location names no file either. A URL whose path ends in a test file locates the support (#60).",
+  "covers": [
+    "check-evidence-citation-precision"
+  ],
+  "tags": [
+    "boundary",
+    "positive",
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Brake standard at https://www.iso.org"
+      },
+      {
+        "id": "Sn2",
+        "type": "GSN Solution",
+        "text": "Brake test records",
+        "evidence_item": {
+          "location": "intranet.example.com"
+        }
+      },
+      {
+        "id": "Sn3",
+        "type": "GSN Solution",
+        "text": "Brake test records",
+        "evidence_item": {
+          "location": "https://www.example.org"
+        }
+      },
+      {
+        "id": "Sn4",
+        "type": "GSN Solution",
+        "text": "Brake tests",
+        "evidence_item": {
+          "location": "https://example.com/tests/brake_test.py"
+        }
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "Sn1"
+      },
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "Sn2"
+      },
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "Sn3"
+      }
+    ]
+  }
+}
