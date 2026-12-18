@@ -1,0 +1,201 @@
+name: Release
+
+# A pushed version tag (x.y.z, no "v", the catalogue's sccg_version) is built
+# from a clean checkout of the tag: every generated output is rebuilt and must
+# match what is committed, validation and the tests run, and the release's
+# files are assembled by scripts/release.py: the catalogue, the payload schema,
+# the schemas that validate the catalogue, manifest.json and SHA256SUMS. Each
+# file gets a GitHub artifact attestation (build provenance, signed with this
+# workflow's identity through Sigstore), and a DRAFT release is made with
+# them, which the maintainer reads and publishes.
+#
+# A pull request that changes this workflow or the release script, or a run by
+# hand, is a dry run: everything is checked and assembled for the version the
+# branch would release, with no release, no attestation and no write
+# permission. Its files are the run's artifacts.
+#
+# No caches: a release is built from nothing a pull request could have left
+# behind.
+
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - scripts/release.py
+      - tests/test_release.py
+  workflow_dispatch:
+
+permissions: {}
+
+# A pull request's run gives way to the next push to it; a tag's never.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # What is released, checked and assembled. No write permission.
+  build:
+    name: Check and assemble
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      # Full history and tags: the tag must be on main, and validation compares
+      # the catalogue with the previous release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install pinned dependencies
+        run: python -m pip install --require-hashes --no-deps -r requirements-dev.txt
+
+      - name: The tag is on main
+        if: github.event_name == 'push'
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main ||
+            { echo "::error::the tag's commit $GITHUB_SHA is not on main"; exit 1; }
+
+      - id: check
+        name: The version, the changelog and the notes
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          tag=()
+          if [ "$EVENT" = push ]; then tag=(--tag "$REF_NAME"); fi
+          python scripts/release.py check "${tag[@]}" --notes "$RUNNER_TEMP/notes.md" --github-output "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Rebuild every generated output
+        run: |
+          python scripts/build_dist.py
+          python scripts/build_tool_docs.py
+          python scripts/build_site.py
+          python scripts/check_coverage.py
+
+      # Against the release before this one: the tag itself is the nearest tag
+      # reachable from a tag's commit.
+      - name: Validate, against the previous release
+        env:
+          PREVIOUS: ${{ steps.check.outputs.previous-release }}
+        run: |
+          if [ -n "$PREVIOUS" ]; then
+            python scripts/validate.py --release-ref "$PREVIOUS"
+          else
+            python scripts/validate.py --no-release-check
+          fi
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: The released files are the committed ones
+        run: |
+          untracked_files="$(git ls-files --others --exclude-standard)"
+          if ! git diff --exit-code || [ -n "$untracked_files" ]; then
+            printf '%s\n' "$untracked_files"
+            echo "::error::a rebuild from the tag's authored content differs from its committed outputs"
+            exit 1
+          fi
+
+      - name: Assemble the release's files
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          tag=()
+          if [ "$EVENT" = push ]; then tag=(--tag "$REF_NAME"); fi
+          python scripts/release.py assemble --out "$RUNNER_TEMP/release" --commit "$COMMIT" "${tag[@]}"
+
+      - name: SHA256SUMS read back
+        working-directory: ${{ runner.temp }}/release
+        run: |
+          sha256sum --strict -c SHA256SUMS
+          {
+            echo "### The release's files"
+            echo '```'
+            ls -l
+            echo
+            cat SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ steps.check.outputs.version }}
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/notes.md
+          if-no-files-found: error
+          retention-days: 14
+
+  # Only for a pushed tag: every file attested, and the draft release made
+  # with them. The only job with write permissions; it checks out nothing and
+  # builds nothing.
+  release:
+    name: Attest and draft the release
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to create the draft release and upload its files
+      id-token: write # to sign the attestations with the workflow's identity (Sigstore)
+      attestations: write # to store the attestations in the repository
+    env:
+      TAG: ${{ github.ref_name }}
+      VERSION: ${{ needs.build.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ needs.build.outputs.version }}
+          path: ${{ runner.temp }}/release
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/notes
+
+      # Before anything is attested: a run that would be refused leaves no
+      # attestation of files that are never released.
+      - name: No release of the tag yet
+        run: |
+          if [ "$TAG" != "$VERSION" ]; then echo "::error::tag $TAG, version $VERSION"; exit 1; fi
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::error::a release of $TAG is there already: delete the draft to make it again"
+            exit 1
+          fi
+
+      - name: SHA256SUMS read back
+        working-directory: ${{ runner.temp }}/release
+        run: sha256sum --strict -c SHA256SUMS
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/release/*
+
+      - name: The draft release
+        run: |
+          gh release create "$TAG" --draft --verify-tag \
+            --title "Safety Case Core Guidelines $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes/notes.md" \
+            "$RUNNER_TEMP"/release/*
+          gh release view "$TAG" --json isDraft,assets \
+            --jq '"draft: \(.isDraft)", (.assets[] | "\(.name) \(.size)")'

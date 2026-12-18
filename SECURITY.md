@@ -87,7 +87,8 @@ a tool loads is the one that was released.
 
 ## How security is checked
 
-Every change and a weekly run are checked by two workflows:
+Every change and a weekly run are checked by two workflows, and a third makes
+each release:
 
 - **Validate** (`.github/workflows/validate-and-sync.yml`) validates the
   authored content and every generated output, and compares the catalogue with
@@ -97,9 +98,16 @@ Every change and a weekly run are checked by two workflows:
 - **Security** (`.github/workflows/security.yml`) runs osv-scanner on the
   pinned dependencies, gitleaks on the history, CodeQL on the Python and the
   workflows, and OpenSSF Scorecard.
+- **Release** (`.github/workflows/release.yml`) runs only for a pushed version
+  tag on `main`. It rebuilds the catalogue from the tag, requires it to match
+  what is committed, validates it, and publishes each file with a GitHub
+  build provenance attestation and a `SHA256SUMS`, as a draft the maintainer
+  publishes. `gh attestation verify` checks that a file came from this
+  workflow and that tag; the release notes give the command.
 
-Workflows are read-only by default. Only the Pages deployment job can publish,
-and it runs no repository code.
+Workflows are read-only by default. Only two jobs can publish, and neither runs
+repository code: the Pages deployment, and the release job that attests the
+files and drafts the release.
 
 ## What this policy does not claim
 

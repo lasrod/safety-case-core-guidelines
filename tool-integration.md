@@ -362,6 +362,16 @@ What a tool may rely on being stable within a `schema_version` major:
 
 A tool should check the major of `schema_version` only. A minor version adds to the contract without changing what a tool already reads.
 
+Releases from `0.12.0` on are made by the [Release workflow](.github/workflows/release.yml) from a version tag on `main`. Each GitHub release carries `sccg.full.json`, `data_package_payloads.schema.json`, the schemas that validate the catalogue, `manifest.json` (the versions, the commit and each file's SHA-256) and `SHA256SUMS`, and each file has a build provenance attestation. A tool that vendors the catalogue can check where a file came from before loading it:
+
+```
+gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
+  --signer-workflow lasrod/safety-case-core-guidelines/.github/workflows/release.yml \
+  --source-ref refs/tags/<version>
+```
+
+A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
+
 Changes in contract `4.0.0`, from `3.1.0`, which a tool must change code for (issue #28). An argument is not always a tree: a sub-claim shared by two strategies, or one report supporting two claims, has several parents, and a claim may be developed through several strategies. The 3.x packages carried one of each, so a tool had to drop all but one or refuse.
 
 - **`PARENT` carries every parent.** Its fields `element_id`, `element_type`, `text` and `relationship_type` are replaced by one required field, `parent_elements`: each element the selected element is directly attached to, once, in argument order, each with `element_id`, `element_type`, `text`, `relationship_type` and, where the tool has modules, `module`. A challenge's parent is the element it challenges. The list is empty at the top of the argument, so the package's availability is `empty` there, as before. A guideline judged against the parent is judged against each parent, and a finding says which parent it concerns.
