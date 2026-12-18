@@ -358,8 +358,9 @@ class Case:
             return {"element_id": [node_id]}
         if package == "PARENT":
             return {"parent_elements": self.parent_ids(node_id)}
-        if package == "CHILDREN":
-            return {"child_elements": list(self.children.get(node_id, []))}
+        if package == "CHILDREN":  # supported-by children only: context and challenges are not children
+            children = list(self.children.get(node_id, []))
+            return {"child_elements": children, "relationship_types": [SUPPORT] * len(children)}
         if package == "DIRECT_CONTEXT":
             contexts, assumptions, justifications = self._context_of(node_id)
             return {"context_elements": contexts, "assumptions": assumptions, "justifications": justifications}
@@ -372,23 +373,31 @@ class Case:
                 candidates = [parent for parent, _ in self.parents.get(node_id, []) if self.role(parent) == "strategy"]
             return {"strategy_elements": sorted(dict.fromkeys(candidates), key=self.order.__getitem__)}
         if package == "EVIDENCE_PATH":
-            depth, frontier, level = {node_id: 0}, [node_id], 0
-            while frontier:  # breadth first, across modules: each element at its fewest links down
-                level += 1
-                following = []
-                for at in frontier:
-                    for each in self.below(at):
-                        if each not in depth:
-                            depth[each] = level
-                            following.append(each)
-                frontier = following
-            evidence = [each for each in depth if each != node_id and self.base_role(each) == "evidence"]
-            return {"evidence_items": sorted(evidence, key=lambda each: (depth[each], self.order[each]))}
+            depth = self._depths_below(node_id)
+            nearest = sorted((each for each in depth if each != node_id), key=lambda each: (depth[each], self.order[each]))
+            return {
+                "path_elements": [each for each in nearest if self.base_role(each) != "evidence" and self.reaches_evidence(each)],
+                "evidence_items": [each for each in nearest if self.base_role(each) == "evidence"],
+            }
         if package == "EVIDENCE_ITEM":
             return {"element_id": [node_id] if self.role(node_id) == "evidence" else []}
         if package == "CONFIDENCE_OF":
             return {"assurance_claim_points": [acp["to"] for acp in self.points_naming(node_id)]}
         raise KeyError(f"{package} is not a structural package the oracle builds")
+
+    def _depths_below(self, node_id: str) -> dict[str, int]:
+        """Each element below, across modules, at its fewest links down (breadth first)."""
+        depth, frontier, level = {node_id: 0}, [node_id], 0
+        while frontier:
+            level += 1
+            following = []
+            for at in frontier:
+                for each in self.below(at):
+                    if each not in depth:
+                        depth[each] = level
+                        following.append(each)
+            frontier = following
+        return depth
 
     def sent(self, node_id: str, package: str) -> tuple[dict[str, list[str]], dict[str, int]]:
         """What a tool sends: each limited field cut to its max_items, and how many items each cut left out."""
@@ -439,7 +448,7 @@ class Case:
                 if self.nodes[child].get("cites") or self.nodes[child].get("cites_module"):
                     item["cites"] = self.nodes[child].get("cites") or self.nodes[child]["cites_module"]
                 children.append(item)
-            return {"child_elements": children, "relationship_types": [SUPPORT] * len(children)}
+            return {"child_elements": children, "relationship_types": sent["relationship_types"]}
         if package == "DIRECT_CONTEXT":
             return {name: [self.element(each) for each in ids] for name, ids in sent.items()}
         if package == "INHERITED_CONTEXT":
@@ -468,22 +477,8 @@ class Case:
                 points.append(item)
             return {"assurance_claim_points": points}
         if package == "EVIDENCE_PATH":
-            depth, frontier, level = {node_id: 0}, [node_id], 0
-            while frontier:
-                level += 1
-                following = []
-                for at in frontier:
-                    for each in self.below(at):
-                        if each not in depth:
-                            depth[each] = level
-                            following.append(each)
-                frontier = following
-            between = sorted(
-                (each for each in depth if each != node_id and self.base_role(each) != "evidence" and self.reaches_evidence(each)),
-                key=lambda each: (depth[each], self.order[each]),
-            )[: self.limits["EVIDENCE_PATH"].get("path_elements")]
             return {
-                "path_elements": [self._with_location(each) for each in between],
+                "path_elements": [self._with_location(each) for each in sent["path_elements"]],
                 "evidence_items": [self._with_location(each) for each in sent["evidence_items"]],
             }
         if package == "EVIDENCE_ITEM":

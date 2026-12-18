@@ -25,6 +25,12 @@ FILES = sorted((CONFORMANCE / "cases").glob("*.json")) + sorted((CONFORMANCE / "
 FIXTURES = {path.name: json.loads(path.read_text(encoding="utf-8")) for path in FILES}
 PRECHECK_IDS = [precheck["id"] for precheck in CATALOGUE["prechecks"]]
 PACKAGE_IDS = {package["id"] for package in CATALOGUE["data_packages"]}
+# The packages a review of each element type is sent: its profile's required and optional data.
+SENT_FOR = {
+    element: set(profile["required_data"]) | set(profile.get("optional_data", []))
+    for profile in CATALOGUE["review_profiles"]
+    for element in profile["applies_to"]
+}
 
 
 def _generator():
@@ -141,6 +147,12 @@ def test_fixture_is_well_formed(name: str) -> None:
     for entry in expect.get("packets", []) + [gap for gap in expect.get("contract_gaps", []) if "package" in gap]:
         assert entry["package"] in PACKAGE_IDS
         assert entry["element"] in nodes
+    for entry in expect.get("packets", []):
+        # A case states a package only where a conforming tool sends it (#55).
+        node = nodes[entry["element"]]
+        assert entry["package"] in SENT_FOR.get(node["type"], set()), (
+            f"{entry['package']} of {entry['element']}: no profile for {node['type']} sends it"
+        )
 
 
 @pytest.mark.parametrize("name", sorted(FIXTURES))
@@ -229,7 +241,8 @@ def test_packages_grow_with_the_case() -> None:
         assert len(case.package("G0", "EVIDENCE_PATH")["evidence_items"]) == width
     case = Case.load(generator.wide(1000)["case"], CATALOGUE)
     sent, omitted = case.sent("G0", "EVIDENCE_PATH")
-    assert len(sent["evidence_items"]) == 100 and omitted == {"evidence_items": 900}
+    # Every list is cut at its own limit: 1000 sub-claims, the strategy and the direct sub-claim are on the path.
+    assert len(sent["evidence_items"]) == 100 and omitted == {"evidence_items": 900, "path_elements": 801}
 
 
 STRUCTURAL = ["PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_ITEM", "CONFIDENCE_OF"]

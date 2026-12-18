@@ -397,7 +397,8 @@ data_packages:
 - id: CHILDREN
   role: supporting
   display_name: Child elements
-  description: Immediate supporting claims, strategies, solutions, or evidence links below the selected element.
+  description: >-
+    Immediate supporting claims, strategies, solutions, or evidence links below the selected element. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.
   required_fields:
   - child_elements
   optional_fields:

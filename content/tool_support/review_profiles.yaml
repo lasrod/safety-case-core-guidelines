@@ -339,6 +339,7 @@ review_profiles:
   - SELECTED_EVIDENCE
   - EVIDENCE_ITEM
   - PARENT
+  - INHERITED_CONTEXT
   optional_data:
   - EVIDENCE_BASIS
   - DIRECT_CONTEXT
@@ -357,13 +358,16 @@ review_profiles:
     - id: PARENT
       rationale: >-
         The claims the evidence supports are required to judge its relevance to each of them (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link to each is explained (EV.6). Evidence shared by claims with different scopes may be relevant to one and not to another.
+    - id: INHERITED_CONTEXT
+      rationale: >-
+        The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
     optional:
     - id: EVIDENCE_BASIS
       rationale: >-
         Scope, coverage, thresholds, scenarios, configurations, and limitations let the review judge whether the evidence is actually adequate for the claim, not only whether the argument states a basis (LF.5, SU.7, SU.8), and expose unfavourable results the argument must answer (LF.7). Many tools cannot build it, because the data lives in test reports and evidence registers rather than in the argument. Without it every guideline is still assessed from the argument: a missing sufficiency basis is reported under EV.5, and coverage or representativeness is judged only as far as the argument itself states it.
     - id: DIRECT_CONTEXT
       rationale: >-
-        The claim's local scope and assumptions define what the evidence must cover and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5).
+        Context and assumptions attached to the evidence itself, such as the configuration it was produced on, define what the evidence covers and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5).
     - id: EVIDENCE_PATH
       rationale: >-
         The path from claim to this evidence helps confirm traceable support and correct attachment level, especially where intermediate claims are skipped (EV.1, LF.2).
@@ -446,6 +450,7 @@ review_profiles:
   - PARENT
   - CONFIDENCE_OF
   optional_data:
+  - INHERITED_CONTEXT
   - STRATEGY
   - EVIDENCE_PATH
   - EVIDENCE_ITEM
@@ -463,6 +468,9 @@ review_profiles:
       rationale: >-
         A confidence argument written as text gives the reasons for confidence in the relationship or artefact its assurance claim point marks. That is what it is judged against: whether its reasons replace evidence the argument needs (AR.8), are about that relationship or artefact and not another (AR.9), rest on opinion or prior use (SU.3, SU.5), and could be false or beside the point (SU.1). Empty for any other justification.
     optional:
+    - id: INHERITED_CONTEXT
+      rationale: >-
+        The scope and assumptions in force where the justification is attached show whether its rationale holds within them, or relies on conditions the argument above does not state or contradicts (SU.1, SU.3). For a confidence argument written as text, the context comes through its assurance claim point, so it is judged within the scope of what it is about.
     - id: STRATEGY
       rationale: >-
         When the justification explains a decomposition or inference choice, the strategy shows whether it is local rationale for that step or is trying to carry the argument itself (AR.8, AR.9).

@@ -619,7 +619,7 @@
       "role": "supporting"
     },
     {
-      "description": "Immediate supporting claims, strategies, solutions, or evidence links below the selected element.",
+      "description": "Immediate supporting claims, strategies, solutions, or evidence links below the selected element. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.",
       "display_name": "Child elements",
       "field_meanings": {
         "child_elements": "Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere).",
@@ -910,7 +910,7 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.12.0",
+    "sccg_version": "0.12.1",
     "schema_version": "4.0.0",
     "title": "Safety Case Core Guidelines"
   },
@@ -5467,7 +5467,7 @@
           },
           {
             "id": "DIRECT_CONTEXT",
-            "rationale": "The claim's local scope and assumptions define what the evidence must cover and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5)."
+            "rationale": "Context and assumptions attached to the evidence itself, such as the configuration it was produced on, define what the evidence covers and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5)."
           },
           {
             "id": "EVIDENCE_PATH",
@@ -5498,6 +5498,10 @@
           {
             "id": "PARENT",
             "rationale": "The claims the evidence supports are required to judge its relevance to each of them (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link to each is explained (EV.6). Evidence shared by claims with different scopes may be relevant to one and not to another."
+          },
+          {
+            "id": "INHERITED_CONTEXT",
+            "rationale": "The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads."
           }
         ]
       },
@@ -5535,7 +5539,8 @@
       "required_data": [
         "SELECTED_EVIDENCE",
         "EVIDENCE_ITEM",
-        "PARENT"
+        "PARENT",
+        "INHERITED_CONTEXT"
       ]
     },
     {
@@ -5607,6 +5612,10 @@
       "data_rationale": {
         "optional": [
           {
+            "id": "INHERITED_CONTEXT",
+            "rationale": "The scope and assumptions in force where the justification is attached show whether its rationale holds within them, or relies on conditions the argument above does not state or contradicts (SU.1, SU.3). For a confidence argument written as text, the context comes through its assurance claim point, so it is judged within the scope of what it is about."
+          },
+          {
             "id": "STRATEGY",
             "rationale": "When the justification explains a decomposition or inference choice, the strategy shows whether it is local rationale for that step or is trying to carry the argument itself (AR.8, AR.9)."
           },
@@ -5660,6 +5669,7 @@
       ],
       "id": "justification_review",
       "optional_data": [
+        "INHERITED_CONTEXT",
         "STRATEGY",
         "EVIDENCE_PATH",
         "EVIDENCE_ITEM",
@@ -5827,7 +5837,7 @@
       }
     ]
   },
-  "sccg_version": "0.12.0",
+  "sccg_version": "0.12.1",
   "schema_version": "4.0.0",
   "selectable_elements": [
     {

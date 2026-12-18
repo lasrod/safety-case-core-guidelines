@@ -72,6 +72,12 @@
     "module": "subsystem-2"
    },
    {
+    "id": "G3",
+    "type": "GSN Goal",
+    "text": "Subsystem 3 is acceptably safe.",
+    "module": "system"
+   },
+   {
     "id": "R3",
     "type": "GSN Module Reference",
     "text": "Subsystem 3 module",
@@ -300,6 +306,11 @@
    },
    {
     "from": "S0",
+    "to": "G3",
+    "type": "supported_by"
+   },
+   {
+    "from": "G3",
     "to": "R3",
     "type": "supported_by"
    },
@@ -403,6 +414,7 @@
     "package": "EVIDENCE_PATH",
     "state": "available",
     "count": {
+     "path_elements": 20,
      "evidence_items": 9
     },
     "omitted": {}

@@ -42,15 +42,13 @@ def test_the_tag_being_released_is_not_its_own_previous_release(repo: Repo) -> N
     assert check(repo.path, repo.sccg_version())["previous_release"] is None
 
 
-def test_notes_carry_the_contract_entry_when_the_contract_changed_since_the_last_release() -> None:
-    try:
-        git(ROOT, "rev-parse", "--verify", "--quiet", "0.11.0^{commit}")
-    except Exception:
-        pytest.skip("the 0.11.0 tag is not in this clone (git fetch --tags)")
+def test_notes_carry_the_contract_entry_only_when_the_contract_changed_since_the_last_release() -> None:
     result = check(ROOT)
-    if result["previous_release"] != "0.11.0":
-        pytest.skip("this test describes the 0.12.0 release, made after 0.11.0")
-    assert f"Changes in contract `{result['schema_version']}`" in result["notes"]
+    if result["previous_release"] is None:
+        pytest.skip("no release tag is in this clone (git fetch --tags)")
+    released = json.loads(git(ROOT, "show", f"{result['previous_release']}:dist/sccg.full.json"))
+    contract_entry = f"Changes in contract `{result['schema_version']}`" in result["notes"]
+    assert contract_entry == (released["schema_version"] != result["schema_version"])
     assert f"Changes in content `{result['sccg_version']}`" in result["notes"]
     assert "gh attestation verify" in result["notes"]
 

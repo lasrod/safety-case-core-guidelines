@@ -112,7 +112,9 @@ def deep_chain(depth: int) -> dict[str, Any]:
         [AR2, EV1],
         prechecks=[{"check": AR2, "element": f"G{direct_at}"}, {"check": EV1, "element": "GOrphan"}],
         packets=[
-            _count("G0", "EVIDENCE_PATH", "available", evidence_items=2),
+            # Every strategy and claim of the chain is on the top claim's path, and the direct sub-claim:
+            # past the path limit, the package is partial though its evidence fits.
+            _sent("G0", "EVIDENCE_PATH", path_elements=2 * depth + 1, evidence_items=2),
             _sent(f"G{depth}", "INHERITED_CONTEXT", ancestor_context=depth, ancestor_assumptions=0),
             _sent("SnEnd", "INHERITED_CONTEXT", ancestor_context=depth + 1, ancestor_assumptions=0),
             # The nearest are kept: the parent strategy's claim, two links up.
@@ -157,8 +159,10 @@ def wide(width: int) -> dict[str, Any]:
             {"check": EV4, "element": f"Sn{broad}"},
         ],
         packets=[
-            _sent("S0", "CHILDREN", child_elements=width),
-            _sent("G0", "EVIDENCE_PATH", evidence_items=width),
+            # relationship_types runs beside child_elements and is cut with it.
+            _sent("S0", "CHILDREN", child_elements=width, relationship_types=width),
+            # On the path: the strategy, each sub-claim that reaches evidence, and the direct sub-claim.
+            _sent("G0", "EVIDENCE_PATH", path_elements=width + 1, evidence_items=width),
             # The nearest evidence comes first: the direct sub-claim's report, two links down.
             {"element": "G0", "package": "EVIDENCE_PATH", "state": "partial" if width > LIMITS["EVIDENCE_PATH"]["evidence_items"] else "available",
              "ids": {"evidence_items": ["SnDirect"] + [f"Sn{index}" for index in range(1, width + 1) if index != orphan][: LIMITS["EVIDENCE_PATH"]["evidence_items"] - 1]},
@@ -193,7 +197,8 @@ def shared(claims: int) -> dict[str, Any]:
         [AR2, EV1],
         prechecks=[],
         packets=[
-            _count("G0", "EVIDENCE_PATH", "available", evidence_items=2),
+            # On the path: S0, every surface claim, SA, SB and the shared sub-claim.
+            _sent("G0", "EVIDENCE_PATH", path_elements=claims + 4, evidence_items=2),
             _sent("SnShared", "PARENT", parent_elements=claims),
             _sent("SnShared", "INHERITED_CONTEXT", ancestor_context=claims, ancestor_assumptions=0),
             {"element": "GShared", "package": "PARENT", "state": "available", "ids": {"parent_elements": ["SA", "SB"]}, "order": "exact"},
@@ -231,7 +236,8 @@ def cycles(length: int) -> dict[str, Any]:
         "and every claim of the other ring is one.",
         [AR2, EV1],
         prechecks=[{"check": EV1, "element": f"BG{index}"} for index in range(length)],
-        packets=[_count("AG0", "EVIDENCE_PATH", "available", evidence_items=1)],
+        # Every other claim and every strategy of ring A is on AG0's path, which ends at the ring's evidence.
+        packets=[_sent("AG0", "EVIDENCE_PATH", path_elements=2 * length - 1, evidence_items=1)],
     )
 
 
@@ -245,8 +251,9 @@ def modules(count: int) -> dict[str, Any]:
     for index in range(1, count + 1):
         module = f"subsystem-{index}"
         if index == by_reference:
-            # Reached by a reference to the whole module: the trace enters at its top claim.
-            b.support("S0", b.node(f"R{index}", "GSN Module Reference", f"Subsystem {index} module", module="system", cites_module=module))
+            # Reached by a reference to the whole module, under a goal as GSN allows: the trace enters at its top claim.
+            b.support("S0", b.goal(f"G{index}", f"Subsystem {index} is acceptably safe.", module="system"))
+            b.support(f"G{index}", b.node(f"R{index}", "GSN Module Reference", f"Subsystem {index} module", module="system", cites_module=module))
         else:
             b.support("S0", b.goal(f"AG{index}", f"Subsystem {index} is acceptably safe.", module="system", cites=f"M{index}G"))
         b.goal(f"M{index}G", f"Subsystem {index} is acceptably safe.", module=module)
@@ -260,6 +267,8 @@ def modules(count: int) -> dict[str, Any]:
     b.support("SMissing", b.goal("GSupplier", "The supplier's part meets its safety requirements.", module="system"))
     b.support("GSupplier", b.goal("AGMissing", "The supplier's part is acceptably safe.", module="system", cites="SupplierG1"))
     evidence = count - 1
+    # On the path: S0, then for each subsystem with evidence its away goal (or goal and reference) and cited goal.
+    path = 1 + 2 * evidence + (1 if by_reference != bare else 0)
     return b.fixture(
         f"scale-modules-{count}",
         f"A system argument over {count} modules, through away goals and one module reference. The trace follows "
@@ -267,7 +276,7 @@ def modules(count: int) -> dict[str, Any]:
         "and a claim resting on a module the tool does not have is not, because its trace cannot be completed.",
         [AR2, EV1],
         prechecks=[{"check": EV1, "element": f"M{bare}G"}],
-        packets=[_sent("G0", "EVIDENCE_PATH", evidence_items=evidence)],
+        packets=[_sent("G0", "EVIDENCE_PATH", path_elements=path, evidence_items=evidence)],
     )
 
 
