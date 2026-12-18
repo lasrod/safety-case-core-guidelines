@@ -24,6 +24,8 @@
     "availability_states",
     "when_unavailable",
     "when_partial",
+    "value_types",
+    "item_types",
     "review_profile_diagram_layout",
     "prechecks",
     "authoring_guidance"
@@ -69,6 +71,8 @@
     "availability_states": { "$ref": "data_packages.schema.json#/properties/availability_states" },
     "when_unavailable": { "$ref": "data_packages.schema.json#/properties/when_unavailable" },
     "when_partial": { "$ref": "data_packages.schema.json#/properties/when_partial" },
+    "value_types": { "$ref": "data_packages.schema.json#/properties/value_types" },
+    "item_types": { "$ref": "data_packages.schema.json#/properties/item_types" },
     "review_profile_diagram_layout": { "$ref": "data_package_diagram_layout.schema.json#/properties/review_profile_diagram_layout" },
     "prechecks": { "$ref": "prechecks.schema.json#/properties/prechecks" },
     "authoring_guidance": {

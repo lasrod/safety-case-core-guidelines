@@ -119,7 +119,8 @@ Rules that validation enforces, because tools rely on them:
 - A `when_absent` entry may only name a required package of that profile, and may only list guidelines that profile applies. Publish one only where a package's absence leaves guidelines with nothing to judge; otherwise the registry's `when_unavailable` rule already says what a review does.
 - A profile's `review_passes`, where present, list every guideline of the profile exactly once and nothing else, so a tool fanning out over them applies exactly the profile.
 - `distinguish_from`, profiles, pre-checks, and the authoring guidance set may only name active guidelines, never retired ones.
-- Every data package field has a `field_meanings` entry, and no entry names a field the package does not have. Add the meaning in the same change as the field.
+- Every data package field has a `field_meanings` entry and a `field_types` entry, and neither names a field the package does not have. Add both in the same change as the field.
+- Every type names `string`, `boolean`, `positive integer` or a defined item type, alone or as `list of` one; `max_items` is only set on a list. An item type does not extend itself or repeat a field of the type it extends, and every item type is used.
 - `review_pass_instruction` contains `{question}` exactly once and no other placeholder.
 - `dist/sccg.full.json` carries every top-level key of the per-concern files in `dist/` with the same content, because tools may load it alone. A new per-concern key must also appear in the whole-catalogue file.
 - Every guideline category is represented in the authoring guidance set, so a tool carrying only that set never hides a whole family.

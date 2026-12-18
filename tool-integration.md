@@ -30,6 +30,8 @@ Tools should normally consume generated files in `dist/` rather than authored YA
 
 - [dist/data_packages.json](dist/data_packages.json): Data package registry describing the context a tool may provide to a review workflow.
 
+- [dist/data_package_payloads.schema.json](dist/data_package_payloads.schema.json): JSON Schema, generated from the catalogue, for the content a tool sends in each data package: definitions/<package id> for a package, such as definitions/PARENT, and definitions/<item type> for an item. A tool can check what it sends against it.
+
 - [dist/data_package_diagram_layout.json](dist/data_package_diagram_layout.json): Fixed diagram layout for review-profile visualizations, with the selected-element package centered and all other package types pinned to stable positions.
 
 - [dist/prechecks.json](dist/prechecks.json): Deterministic candidate checks that a tool can run before human or AI judgment.
@@ -105,88 +107,138 @@ A review profile applies to notation elements. `element_role` is the notation-ne
 
 What each field of each package carries. Availability is judged by whether these fields are populated, so a tool maps its own data onto these names; a field under any other name is not seen by the review.
 
-| Package | Field | Required | Meaning |
-| --- | --- | --- | --- |
-| `SELECTED_CLAIM` | `element_id` | yes | The identifier of the selected element in the tool's model. |
-| `SELECTED_CLAIM` | `element_type` | yes | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
-| `SELECTED_CLAIM` | `text` | yes | The full text of the selected element as the author wrote it. |
-| `SELECTED_CLAIM` | `status` | no | The element's lifecycle status in the tool, such as draft, in review, or approved. |
-| `SELECTED_CLAIM` | `undeveloped` | no | Whether the element is deliberately marked undeveloped, as true or false. |
-| `SELECTED_CLAIM` | `tags` | no | Labels the tool or the author attached to the element. |
-| `SELECTED_CLAIM` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
-| `SELECTED_STRATEGY` | `element_id` | yes | The identifier of the selected element in the tool's model. |
-| `SELECTED_STRATEGY` | `element_type` | yes | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
-| `SELECTED_STRATEGY` | `text` | yes | The full text of the selected element as the author wrote it. |
-| `SELECTED_STRATEGY` | `status` | no | The element's lifecycle status in the tool, such as draft, in review, or approved. |
-| `SELECTED_STRATEGY` | `undeveloped` | no | Whether the element is deliberately marked undeveloped, as true or false. |
-| `SELECTED_STRATEGY` | `tags` | no | Labels the tool or the author attached to the element. |
-| `SELECTED_STRATEGY` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
-| `SELECTED_EVIDENCE` | `element_id` | yes | The identifier of the selected element in the tool's model. |
-| `SELECTED_EVIDENCE` | `element_type` | yes | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
-| `SELECTED_EVIDENCE` | `text` | yes | The full text of the selected element as the author wrote it. |
-| `SELECTED_EVIDENCE` | `status` | no | The element's lifecycle status in the tool, such as draft, in review, or approved. |
-| `SELECTED_EVIDENCE` | `undeveloped` | no | Whether the element is deliberately marked undeveloped, as true or false. |
-| `SELECTED_EVIDENCE` | `tags` | no | Labels the tool or the author attached to the element. |
-| `SELECTED_EVIDENCE` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
-| `SELECTED_CONTEXT` | `element_id` | yes | The identifier of the selected element in the tool's model. |
-| `SELECTED_CONTEXT` | `element_type` | yes | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
-| `SELECTED_CONTEXT` | `text` | yes | The full text of the selected element as the author wrote it. |
-| `SELECTED_CONTEXT` | `status` | no | The element's lifecycle status in the tool, such as draft, in review, or approved. |
-| `SELECTED_CONTEXT` | `tags` | no | Labels the tool or the author attached to the element. |
-| `SELECTED_CONTEXT` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
-| `SELECTED_ASSUMPTION` | `element_id` | yes | The identifier of the selected element in the tool's model. |
-| `SELECTED_ASSUMPTION` | `element_type` | yes | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
-| `SELECTED_ASSUMPTION` | `text` | yes | The full text of the selected element as the author wrote it. |
-| `SELECTED_ASSUMPTION` | `status` | no | The element's lifecycle status in the tool, such as draft, in review, or approved. |
-| `SELECTED_ASSUMPTION` | `tags` | no | Labels the tool or the author attached to the element. |
-| `SELECTED_ASSUMPTION` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
-| `SELECTED_JUSTIFICATION` | `element_id` | yes | The identifier of the selected element in the tool's model. |
-| `SELECTED_JUSTIFICATION` | `element_type` | yes | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
-| `SELECTED_JUSTIFICATION` | `text` | yes | The full text of the selected element as the author wrote it. |
-| `SELECTED_JUSTIFICATION` | `status` | no | The element's lifecycle status in the tool, such as draft, in review, or approved. |
-| `SELECTED_JUSTIFICATION` | `tags` | no | Labels the tool or the author attached to the element. |
-| `SELECTED_JUSTIFICATION` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
-| `SELECTED_CHALLENGE` | `element_id` | yes | The identifier of the selected element in the tool's model. |
-| `SELECTED_CHALLENGE` | `element_type` | yes | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
-| `SELECTED_CHALLENGE` | `text` | yes | The full text of the selected element as the author wrote it. |
-| `SELECTED_CHALLENGE` | `status` | no | The element's lifecycle status in the tool, such as draft, in review, or approved. |
-| `SELECTED_CHALLENGE` | `undeveloped` | no | Whether the element is deliberately marked undeveloped, as true or false. |
-| `SELECTED_CHALLENGE` | `tags` | no | Labels the tool or the author attached to the element. |
-| `SELECTED_CHALLENGE` | `notes` | no | Free-text notes attached to the element that are not part of its text. |
-| `PARENT` | `parent_elements` | yes | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument. |
-| `CHILDREN` | `child_elements` | yes | Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere). |
-| `CHILDREN` | `relationship_types` | no | The kind of link from the selected element to each child, in the same order as child_elements, and cut with it. |
-| `DIRECT_CONTEXT` | `context_elements` | yes | Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text. |
-| `DIRECT_CONTEXT` | `assumptions` | yes | Each assumption attached directly to the selected element, in the same shape and order. |
-| `DIRECT_CONTEXT` | `justifications` | yes | Each justification, warrant, or rationale element attached directly to the selected element, in the same shape and order. |
-| `INHERITED_CONTEXT` | `ancestor_context` | yes | Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited. |
-| `INHERITED_CONTEXT` | `ancestor_assumptions` | yes | Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context. |
-| `STRATEGY` | `strategy_elements` | yes | Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence. |
-| `EVIDENCE_ITEM` | `element_id` | yes | The identifier of the evidence element that cites the artifact. |
-| `EVIDENCE_ITEM` | `element_type` | yes | The notation element type of that evidence element, named as in selectable_elements. |
-| `EVIDENCE_ITEM` | `text` | yes | The full text of that evidence element. |
-| `EVIDENCE_ITEM` | `artifact_type` | no | The kind of artifact cited, such as test report, analysis, or review record. |
-| `EVIDENCE_ITEM` | `owner` | no | The person or team responsible for the artifact. |
-| `EVIDENCE_ITEM` | `version` | no | The version, revision, or issue of the artifact that is cited. |
-| `EVIDENCE_ITEM` | `status` | no | The approval status of the cited artifact, such as draft, in review, approved, or released. |
-| `EVIDENCE_ITEM` | `date` | no | The date of the cited version, such as its approval or release date. |
-| `EVIDENCE_ITEM` | `location` | no | Where the cited version can be retrieved, such as a repository path or a document-control identifier. |
-| `EVIDENCE_ITEM` | `cited_section` | no | The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier. |
-| `EVIDENCE_PATH` | `path_elements` | yes | The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link. |
-| `EVIDENCE_PATH` | `evidence_items` | yes | The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order. |
-| `EVIDENCE_BASIS` | `acceptance_criteria` | no | The criteria the evidence has to meet for the claim, such as pass conditions or required results. |
-| `EVIDENCE_BASIS` | `coverage` | no | What the evidence covers and what it does not, such as conditions, functions, or hazards. |
-| `EVIDENCE_BASIS` | `thresholds` | no | The numeric limits the results are judged against. |
-| `EVIDENCE_BASIS` | `scenario_set` | no | The scenarios, test cases, or data set the evidence was produced from, and where they came from. |
-| `EVIDENCE_BASIS` | `configuration` | no | The system, software, and sensor configuration the evidence applies to. |
-| `EVIDENCE_BASIS` | `limitations` | no | Known limitations, exclusions, and unfavourable results recorded for the evidence. |
-| `PROJECT_GLOSSARY` | `terms` | yes | Each project term used in the reviewed elements, with its definition. |
-| `STANDARD_LINKS` | `linked_requirements` | yes | Each external standard requirement or guidance clause linked to the reviewed elements, with its identifier and, where available, its text. |
-| `CHANGE_HISTORY` | `review_comments` | no | Remarks a person recorded against the reviewed elements, with author and date where known. |
-| `CHANGE_HISTORY` | `prior_findings` | no | Findings an earlier review, by a person or a tool, raised against the reviewed elements, each with its guideline id and status. |
-| `CHANGE_HISTORY` | `proposal_history` | no | Changes proposed to the reviewed elements, and whether each was accepted, rejected, or is still pending. |
-| `CHANGE_HISTORY` | `baseline` | no | The baseline, version, or snapshot of the case the elements are reviewed in, and whether they changed since the last reviewed baseline. |
-| `USER_REVIEW_INTENT` | `review_intent` | yes | The concern or question the user asked the review to focus on, in the user's words. |
+| Package | Field | Required | Type | Meaning |
+| --- | --- | --- | --- | --- |
+| `SELECTED_CLAIM` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
+| `SELECTED_CLAIM` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_CLAIM` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_CLAIM` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
+| `SELECTED_CLAIM` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
+| `SELECTED_CLAIM` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
+| `SELECTED_CLAIM` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
+| `SELECTED_STRATEGY` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
+| `SELECTED_STRATEGY` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_STRATEGY` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_STRATEGY` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
+| `SELECTED_STRATEGY` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
+| `SELECTED_STRATEGY` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
+| `SELECTED_STRATEGY` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
+| `SELECTED_EVIDENCE` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
+| `SELECTED_EVIDENCE` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_EVIDENCE` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_EVIDENCE` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
+| `SELECTED_EVIDENCE` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
+| `SELECTED_EVIDENCE` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
+| `SELECTED_EVIDENCE` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
+| `SELECTED_CONTEXT` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
+| `SELECTED_CONTEXT` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_CONTEXT` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_CONTEXT` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
+| `SELECTED_CONTEXT` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
+| `SELECTED_CONTEXT` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
+| `SELECTED_ASSUMPTION` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
+| `SELECTED_ASSUMPTION` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_ASSUMPTION` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_ASSUMPTION` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
+| `SELECTED_ASSUMPTION` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
+| `SELECTED_ASSUMPTION` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
+| `SELECTED_JUSTIFICATION` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
+| `SELECTED_JUSTIFICATION` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_JUSTIFICATION` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_JUSTIFICATION` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
+| `SELECTED_JUSTIFICATION` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
+| `SELECTED_JUSTIFICATION` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
+| `SELECTED_CHALLENGE` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
+| `SELECTED_CHALLENGE` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_CHALLENGE` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_CHALLENGE` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
+| `SELECTED_CHALLENGE` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
+| `SELECTED_CHALLENGE` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
+| `SELECTED_CHALLENGE` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
+| `PARENT` | `parent_elements` | yes | list of parent_element | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument. |
+| `CHILDREN` | `child_elements` | yes | list of child_element | Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere). |
+| `CHILDREN` | `relationship_types` | no | list of string | The kind of link from the selected element to each child, in the same order as child_elements, and cut with it. |
+| `DIRECT_CONTEXT` | `context_elements` | yes | list of element | Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text. |
+| `DIRECT_CONTEXT` | `assumptions` | yes | list of element | Each assumption attached directly to the selected element, in the same shape and order. |
+| `DIRECT_CONTEXT` | `justifications` | yes | list of element | Each justification, warrant, or rationale element attached directly to the selected element, in the same shape and order. |
+| `INHERITED_CONTEXT` | `ancestor_context` | yes | list of inherited_element | Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited. |
+| `INHERITED_CONTEXT` | `ancestor_assumptions` | yes | list of inherited_element | Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context. |
+| `STRATEGY` | `strategy_elements` | yes | list of strategy_element | Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence. |
+| `EVIDENCE_ITEM` | `element_id` | yes | string | The identifier of the evidence element that cites the artifact. |
+| `EVIDENCE_ITEM` | `element_type` | yes | string | The notation element type of that evidence element, named as in selectable_elements. |
+| `EVIDENCE_ITEM` | `text` | yes | string | The full text of that evidence element. |
+| `EVIDENCE_ITEM` | `artifact_type` | no | string | The kind of artifact cited, such as test report, analysis, or review record. |
+| `EVIDENCE_ITEM` | `owner` | no | string | The person or team responsible for the artifact. |
+| `EVIDENCE_ITEM` | `version` | no | string | The version, revision, or issue of the artifact that is cited. |
+| `EVIDENCE_ITEM` | `status` | no | string | The approval status of the cited artifact, such as draft, in review, approved, or released. |
+| `EVIDENCE_ITEM` | `date` | no | string | The date of the cited version, such as its approval or release date. |
+| `EVIDENCE_ITEM` | `location` | no | string | Where the cited version can be retrieved, such as a repository path or a document-control identifier. |
+| `EVIDENCE_ITEM` | `cited_section` | no | string | The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier. |
+| `EVIDENCE_PATH` | `path_elements` | yes | list of path_element | The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link. |
+| `EVIDENCE_PATH` | `evidence_items` | yes | list of path_element | The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order. |
+| `EVIDENCE_BASIS` | `acceptance_criteria` | no | string | The criteria the evidence has to meet for the claim, such as pass conditions or required results. |
+| `EVIDENCE_BASIS` | `coverage` | no | string | What the evidence covers and what it does not, such as conditions, functions, or hazards. |
+| `EVIDENCE_BASIS` | `thresholds` | no | string | The numeric limits the results are judged against. |
+| `EVIDENCE_BASIS` | `scenario_set` | no | string | The scenarios, test cases, or data set the evidence was produced from, and where they came from. |
+| `EVIDENCE_BASIS` | `configuration` | no | string | The system, software, and sensor configuration the evidence applies to. |
+| `EVIDENCE_BASIS` | `limitations` | no | string | Known limitations, exclusions, and unfavourable results recorded for the evidence. |
+| `PROJECT_GLOSSARY` | `terms` | yes | list of term | Each project term used in the reviewed elements, with its definition. |
+| `STANDARD_LINKS` | `linked_requirements` | yes | list of linked_requirement | Each external standard requirement or guidance clause linked to the reviewed elements, with its identifier and, where available, its text. |
+| `CHANGE_HISTORY` | `review_comments` | no | list of review_comment | Remarks a person recorded against the reviewed elements, with author and date where known. |
+| `CHANGE_HISTORY` | `prior_findings` | no | list of prior_finding | Findings an earlier review, by a person or a tool, raised against the reviewed elements, each with the ids of the guidelines it cites, its status, and the problem it states. |
+| `CHANGE_HISTORY` | `proposal_history` | no | list of proposal | Changes proposed to the reviewed elements, and whether each was accepted, rejected, or is still pending. |
+| `CHANGE_HISTORY` | `baseline` | no | baseline | The baseline, version, or snapshot of the case the elements are reviewed in, and whether they changed since the last reviewed baseline. |
+| `USER_REVIEW_INTENT` | `review_intent` | yes | string | The concern or question the user asked the review to focus on, in the user's words. |
+
+### Item types
+
+The shape of each object a package field carries. A field typed `list of parent_element` is a list of objects with the fields below; a type that extends another carries that type's fields too. `dist/data_package_payloads.schema.json` gives the same types as JSON Schema.
+
+A field's type in field_types, and a field's type in an item type, is string, boolean, positive integer (a whole number of 1 or more), the id of an item type, or list of any of these, such as list of element. A list is a JSON array, and an item type is a JSON object. A package or an item may carry fields the catalogue does not name, for a tool's own use; a review is not required to read them, and they do not count towards whether a package is populated.
+
+| Item type | Field | Required | Type | Meaning |
+| --- | --- | --- | --- | --- |
+| `element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
+| `element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `parent_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
+| `parent_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `parent_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `parent_element` | `relationship_type` | yes | string | The kind of link from this parent to the selected element, such as supported by, in context of, or challenges. |
+| `parent_element` | `module` | no | string | The module the parent is in, where the tool has modules. |
+| `child_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
+| `child_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `child_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `child_element` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
+| `inherited_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
+| `inherited_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `inherited_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `inherited_element` | `distance` | yes | positive integer | The fewest links from the selected element up to the ancestor this element is attached to, 1 for a parent. |
+| `inherited_element` | `through` | yes | list of string | The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements. |
+| `strategy_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
+| `strategy_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `strategy_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `strategy_element` | `strategy_context` | yes | list of element | The context, assumptions, and justifications attached to the strategy, in argument order; empty when it has none. |
+| `path_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
+| `path_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `path_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `path_element` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
+| `path_element` | `module` | no | string | The module the element is in, where the tool has modules. |
+| `term` | `definition` | yes | string | The project's definition of the term. |
+| `term` | `term` | yes | string | The term as the project writes it. |
+| `linked_requirement` | `requirement_id` | yes | string | The identifier of the requirement or clause, with its standard, such as ISO 26262-8:2018 clause 9.4. |
+| `linked_requirement` | `text` | no | string | The text of the requirement or clause, where the tool has it. |
+| `review_comment` | `text` | yes | string | The remark as written. |
+| `review_comment` | `author` | no | string | Who wrote it, where known. |
+| `review_comment` | `date` | no | string | When it was written, where known. |
+| `prior_finding` | `guideline_ids` | yes | list of string | The ids of the guidelines the finding cites. |
+| `prior_finding` | `problem` | yes | string | The problem the finding states. |
+| `prior_finding` | `status` | yes | string | Where the finding stands, such as open, resolved, or rejected. |
+| `prior_finding` | `element_id` | no | string | The element the finding was raised against, where the review covers more than one. |
+| `proposal` | `status` | yes | string | Whether the change was accepted, rejected, or is still pending. |
+| `proposal` | `summary` | yes | string | What the change proposed. |
+| `baseline` | `baseline_id` | yes | string | The baseline, version, or snapshot of the case. |
+| `baseline` | `changed_since_last_review` | no | boolean | Whether the reviewed elements changed since the last reviewed baseline, where the tool knows. |
 
 
 ### Data package availability
@@ -331,6 +383,7 @@ Changes in contract `4.0.0`, from `3.1.0`, which a tool must change code for (is
 - **`STRATEGY` carries every connecting strategy.** Its fields `element_id`, `element_type`, `text` and `strategy_context` are replaced by one required field, `strategy_elements`, each item with `element_id`, `element_type`, `text` and `strategy_context`. For a selected claim or challenge these are the strategies directly below it; for any other element, those directly above it.
 - **`INHERITED_CONTEXT` says where each item comes from.** Its fields keep their names, and each item gains `distance`, the fewest links up to the ancestor it is attached to (1 for a parent), and `through`, the ids of the selected element's parents whose upward paths reach that ancestor. Ancestors are found along every upward path, each item is listed once, nearest first by distance and then in argument order, a cycle ends the walk, and the selected element is never its own ancestor. Where branches with different scopes meet, as when one report supports a dry-road claim and a wet-road claim, `through` keeps the scopes apart.
 - **Size limits and a `partial` state.** What a tool sends for one element no longer grows with the case. Data packages gained `max_items`, the most items a tool may send in each list field; `PARENT`, `CHILDREN`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `STRATEGY` and `EVIDENCE_PATH` publish one for every list field. A tool that holds more sends the first items in the field's published order, reports the package with the new availability state `partial`, and says for each cut field how many items it left out. The data package registry gained `when_partial`, the rule a review follows for a partial package, carried into the review verbatim like `when_unavailable`. Pre-checks are not limited.
+- **Typed fields.** The shape of what a tool sends was prose in `field_meanings`; it is now data. Every data package gained `field_types`, the type of each field: `string`, `boolean`, `positive integer`, an item type, or a list of one, such as `list of parent_element`. The data package registry gained `item_types`, the named shapes of the objects a field carries (`element`, and `parent_element`, `child_element`, `inherited_element`, `strategy_element` and `path_element`, which extend it, then `term`, `linked_requirement`, `review_comment`, `prior_finding`, `proposal` and `baseline`), and `value_types`, which says how a type is written and that a tool may add fields of its own, which a review need not read. The new `dist/data_package_payloads.schema.json` is the same as JSON Schema, generated from the catalogue: a tool checks a package it sends against `definitions/<package id>`, including the `max_items` limits. Where 3.x left the shape open, a tool now has to send: `strategy_context` on every strategy element, empty when there is none; `term` and `definition` for each glossary term; `requirement_id` for each linked requirement; `text` for each review comment; `guideline_ids`, `status` and `problem` for each prior finding; `summary` and `status` for each proposal; and `baseline` as an object with `baseline_id`.
 
 Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 
@@ -339,6 +392,7 @@ Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 - **`check-evidence-trace` follows support across modules (issue #29).** Its `fires_when` read "no descendant is an evidence element", which fired on every claim whose only support is developed in another module, even where that support reaches evidence. The trace now goes on in the other module: an away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence counts as evidence reached. A claim whose trace needs a module the tool does not have is not a candidate. A tool that stopped at the module boundary must follow citations to keep reporting this pre-check's id; one that already does, as Assurance Forge does, needs no change. `EVIDENCE_PATH` is followed the same way, and its path elements and `CHILDREN`'s child elements carry `cites` for an element that stands for support developed elsewhere. EV.1 gained a detection hint to follow support into the module where it is developed.
 - **`partial` and `when_partial`**: a package cut at its limits is `partial`. Under `when_partial` the review judges what was sent, never concludes from a partial list that something is missing from the case, such as a case left out of a decomposition, a claim with no path to evidence, or unfavourable evidence not cited, and says that a judgment needing the whole list could not be made on the data supplied.
 - **`claim_review`**: the rationales for `PARENT` and `INHERITED_CONTEXT` now say that a claim in several branches must preserve the scope of each, and that each inherited element names its branch.
+- **Field types for every package**: `SELECTED_CLAIM`, `SELECTED_STRATEGY`, `SELECTED_EVIDENCE`, `SELECTED_CONTEXT`, `SELECTED_ASSUMPTION`, `SELECTED_JUSTIFICATION`, `SELECTED_CHALLENGE`, `PARENT`, `CHILDREN`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_ITEM`, `EVIDENCE_PATH`, `EVIDENCE_BASIS`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY` and `USER_REVIEW_INTENT` each gained `field_types`, and the registry gained `item_types` and `value_types`, as the contract entry above says. `CHANGE_HISTORY`'s `prior_findings` meaning now names the fields each finding carries.
 - **`evidence_review`**: the rationale for `PARENT` now asks for relevance to each claim the evidence supports, since a shared item may be relevant to one and not another.
 
 Changes in contract `3.1.0`, from `3.0.0`, all additive:

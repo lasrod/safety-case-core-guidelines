@@ -31,11 +31,16 @@ from sccg_common import (
     TOC,
     TOOL_SUPPORT_DIR,
     ID_RE,
+    LIST_PREFIX,
+    SCALAR_TYPES,
+    FieldTypeError,
+    item_type_fields,
     load_content_model,
     load_json,
     load_yaml,
     parse_json,
     slugify_anchor,
+    value_schema,
 )
 
 
@@ -371,6 +376,51 @@ def _validate_tool_contract(model: dict[str, Any]) -> list[str]:
                 errors.append(
                     f"[data_packages] {package['id']}: field_meanings names {field!r}, which is not one of its fields"
                 )
+
+    # A tool checks what it sends against the published types, so every
+    # field needs one, and every type has to name something defined.
+    for duplicate_id in _duplicates([item["id"] for item in model["item_types"]]):
+        errors.append(f"[item_types] duplicate item type id {duplicate_id!r}")
+    used_item_types: set[str] = set()
+
+    def check_type(label: str, type_name: str, max_items: int | None = None) -> None:
+        try:
+            value_schema(model, type_name, max_items)
+        except FieldTypeError as error:
+            errors.append(f"{label}: {error}")
+            return
+        base = type_name.removeprefix(LIST_PREFIX)
+        if base not in SCALAR_TYPES:
+            used_item_types.add(base)
+
+    for item in model["item_types"]:
+        try:
+            own = item_type_fields(model, item["id"])
+        except FieldTypeError as error:
+            errors.append(f"[item_types] {item['id']}: {error}")
+            continue
+        if item.get("extends"):
+            used_item_types.add(item["extends"])
+            inherited = item_type_fields(model, item["extends"])
+            for name in item["fields"]:
+                if name in inherited:
+                    errors.append(f"[item_types] {item['id']}: field {name!r} is already a field of {item['extends']!r}")
+        for name, spec in own.items():
+            check_type(f"[item_types] {item['id']}.{name}", spec["type"])
+    for package in model["data_packages"]:
+        fields = package["required_fields"] + package["optional_fields"]
+        types = package.get("field_types", {})
+        for field in fields:
+            if field not in types:
+                errors.append(f"[data_packages] {package['id']}: field {field!r} has no field_types entry")
+        for field, type_name in types.items():
+            if field not in fields:
+                errors.append(f"[data_packages] {package['id']}: field_types names {field!r}, which is not one of its fields")
+                continue
+            check_type(f"[data_packages] {package['id']}.{field}", type_name, package.get("max_items", {}).get(field))
+    for item in model["item_types"]:
+        if item["id"] not in used_item_types:
+            errors.append(f"[item_types] {item['id']}: no package field or item type uses it")
 
     # A tool replaces {question} and sends the rest verbatim, so any other
     # brace, such as {{question}} or a stray }, would reach the model.

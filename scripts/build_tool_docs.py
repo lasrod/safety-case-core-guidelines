@@ -8,7 +8,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from build_dist import build_authoring_guidance
-from sccg_common import ROOT, TEMPLATES, load_content_model, write_if_changed
+from sccg_common import ROOT, TEMPLATES, item_type_fields, load_content_model, write_if_changed
 
 
 TOOL_PAGE = ROOT / "tool-integration.md"
@@ -90,6 +90,7 @@ def _tool_assets() -> list[dict[str, str]]:
         {"path": "dist/sccg.full.json", "description": "Complete normalized SCCG model, including guidelines, retired guidelines, review profiles, data packages, pre-checks, and authoring guidance. A tool may load this file alone, for review, authoring, and retirement alike: it carries every top-level key of the per-concern JSON files below with the same content, which validation enforces. Those keys sit at its root, except that the keys of dist/authoring_guidance.json sit under authoring_guidance. The per-concern files are conveniences."},
         {"path": "dist/review_profiles.json", "description": "Review profile registry for selecting review intent and expected tool context, with the review pass instruction and merge rule, and the retired guideline ids a review must not cite."},
         {"path": "dist/data_packages.json", "description": "Data package registry describing the context a tool may provide to a review workflow."},
+        {"path": "dist/data_package_payloads.schema.json", "description": "JSON Schema, generated from the catalogue, for the content a tool sends in each data package: definitions/<package id> for a package, such as definitions/PARENT, and definitions/<item type> for an item. A tool can check what it sends against it."},
         {"path": "dist/data_package_diagram_layout.json", "description": "Fixed diagram layout for review-profile visualizations, with the selected-element package centered and all other package types pinned to stable positions."},
         {"path": "dist/prechecks.json", "description": "Deterministic candidate checks that a tool can run before human or AI judgment."},
         {"path": "dist/authoring_guidance.json", "description": "Authoring-time delivery set: the condensed core rules, and the review profile each element role will be judged under."},
@@ -136,6 +137,10 @@ def _render_tool_sections(model: dict) -> tuple[str, str, str, str]:
         when_unavailable=model["when_unavailable"],
         when_partial=model["when_partial"],
         data_packages=model["data_packages"],
+        value_types=model["value_types"],
+        item_types=[
+            {**item, "all_fields": item_type_fields(model, item["id"])} for item in model["item_types"]
+        ],
         review_pass_instruction=model["review_pass_instruction"],
         review_pass_merge=model["review_pass_merge"],
         authoring=build_authoring_guidance(model),

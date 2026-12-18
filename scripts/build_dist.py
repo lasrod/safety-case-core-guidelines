@@ -4,7 +4,16 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from sccg_common import DIST, json_text, jsonl_text, load_content_model, public_model, write_if_changed, yaml_text
+from sccg_common import (
+    DIST,
+    json_text,
+    jsonl_text,
+    load_content_model,
+    payload_schema,
+    public_model,
+    write_if_changed,
+    yaml_text,
+)
 
 
 def _document_block(model: dict[str, Any]) -> dict[str, Any]:
@@ -180,6 +189,7 @@ def build_outputs(model: dict[str, Any] | None = None) -> dict[Path, str]:
         "dist/ai_rule_export.jsonl",
         "dist/review_profiles.json",
         "dist/data_packages.json",
+        "dist/data_package_payloads.schema.json",
         "dist/data_package_diagram_layout.json",
         "dist/prechecks.json",
         "dist/authoring_guidance.json",
@@ -263,8 +273,13 @@ def build_outputs(model: dict[str, Any] | None = None) -> dict[Path, str]:
                 "availability_states": model["availability_states"],
                 "when_unavailable": model["when_unavailable"],
                 "when_partial": model["when_partial"],
+                "value_types": model["value_types"],
+                "item_types": model["item_types"],
                 "data_packages": model["data_packages"],
             }
+        ),
+        DIST / "data_package_payloads.schema.json": json_text(
+            {**payload_schema(model), "document": _document_block(model)}
         ),
         DIST / "data_package_diagram_layout.json": json_text(
             {
