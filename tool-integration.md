@@ -340,9 +340,9 @@ An element written now is reviewed later under one profile. A tool delivering au
 | `claim` | GSN Goal, CAE Claim | `claim_review` | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, SU.1, SU.2, SU.4, SU.5, SU.6, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5 |
 | `strategy` | GSN Strategy, CAE Argument | `strategy_review` | AR.1, AR.2, EV.9, SU.1, SU.2, LF.1 |
 | `evidence` | GSN Solution, CAE Evidence | `evidence_review` | AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1 |
-| `assumption` | GSN Assumption, CAE Assumption | `assumption_review` | AR.1, AR.7, SU.2, SU.4, SU.10, RD.1 |
-| `justification` | GSN Justification, CAE Warrant, CAE Side-warrant, CAE Side-claim | `justification_review` | AR.1, AR.8, AR.9, EV.5, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5 |
-| `context` | GSN Context, CAE Context | `context_review` | CL.5, AR.1, AR.5, AR.6, AR.7, RD.1, RD.3 |
+| `assumption` | GSN Assumption, CAE Assumption | `assumption_review` | AR.1, AR.7, SU.1, SU.2, SU.4, SU.10, RD.1 |
+| `justification` | GSN Justification, CAE Warrant, CAE Side-warrant, CAE Side-claim | `justification_review` | AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5 |
+| `context` | GSN Context, CAE Context | `context_review` | CL.5, AR.1, AR.5, AR.6, AR.7, SU.1, RD.1, RD.3 |
 | `challenge` | GSN Counter Claim, CAE Defeater | `challenge_review` | CL.1, CL.4, AR.1, SU.11 |
 <!-- END GENERATED: authoring-guidance -->
 
@@ -398,6 +398,13 @@ Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
   - **`EV.8`**: `page` is no longer a mutable-source marker, because a page of a fixed report is not a live page and `page` is also an EV.4 precision marker. It is replaced by `web page` and `team page`. `wiki`, `confluence` and the other terms are unchanged, so EV.8's bad example still fires.
 
   A tool that implemented an earlier reading must change to keep reporting these pre-check ids; the fixtures named in `conformance/README.md` give each answer. A test now checks that each evidence pre-check fires on its guideline's bad example and not on its good one.
+- **`SU.1` reaches assumptions, contexts and justifications (issue #33).** SU.1's statement already asks for plausible challenges to an assumption or a stated scope, and GSN lets a challenge target any element, but only the claim, strategy and evidence profiles applied it. A doubt about an assumption could be raised only on the goal it sits on. `assumption_review`, `justification_review` and `context_review` now apply SU.1, and its `applicable_elements` include those profiles' elements. SU.1 gained a review prompt and a detection hint for what a challenge to each can be:
+  - an assumption that may not hold where the claim relies on it;
+  - a context that is wrong, or too narrow for the claim it scopes;
+  - a justification whose rationale may be false or, though true, may not be a reason for what it justifies.
+
+  The three profiles' descriptions and their `PARENT` rationales say so. `authoring_guidance`'s element rules follow the profiles, so they list SU.1 for those roles. A tool that hard-coded these profiles' guideline lists, or added SU.1 itself as a stopgap, should read them from the catalogue.
+- **`context_review` names `CHANGE_HISTORY` (issue #31).** It was the only profile without it. As with the other profiles, it is optional, so a context's packet can carry the earlier findings on it and the review neither raises one again nor misses one still open. A tool that adds the package to every packet as a stopgap can rely on the profile instead.
 - **`partial` and `when_partial`**: a package cut at its limits is `partial`. Under `when_partial` the review judges what was sent, never concludes from a partial list that something is missing from the case, such as a case left out of a decomposition, a claim with no path to evidence, or unfavourable evidence not cited, and says that a judgment needing the whole list could not be made on the data supplied.
 - **`claim_review`**: the rationales for `PARENT` and `INHERITED_CONTEXT` now say that a claim in several branches must preserve the scope of each, and that each inherited element names its branch.
 - **`review_profile_diagram_layout`** is no longer published in the catalogue, as the contract entry above says. The site still draws the profile diagrams from it.
@@ -572,14 +579,14 @@ Optional data:
 
 ### Assumption review
 
-Complete review of a selected assumption, covering whether it is explicit, bounded, correctly placed, monitorable, and not hiding an unsupported claim.
+Complete review of a selected assumption, covering whether it is explicit, bounded, correctly placed, monitorable, not hiding an unsupported claim, and whether a plausible doubt that it holds is raised and addressed.
 
 - Profile ID: `assumption_review`
 - Applies to: GSN Assumption, CAE Assumption
 - Selected element package: `SELECTED_ASSUMPTION`
 - Required data: SELECTED_ASSUMPTION, DIRECT_CONTEXT, INHERITED_CONTEXT
 - Optional data: PARENT, CHANGE_HISTORY, PROJECT_GLOSSARY
-- Guidelines: AR.1, AR.7, SU.2, SU.4, SU.10, RD.1
+- Guidelines: AR.1, AR.7, SU.1, SU.2, SU.4, SU.10, RD.1
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/assumption_review.svg)
 
 #### Data package rationale
@@ -593,9 +600,9 @@ Required data:
 
 
 Optional data:
-- `PARENT`: The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2).
+- `PARENT`: The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2), and whether it may fail to hold where each claim it qualifies relies on it (SU.1).
 
-- `CHANGE_HISTORY`: Prior findings and baseline state show whether the assumption is monitored, has been challenged, or needs a defined re-assessment trigger (SU.2, SU.4).
+- `CHANGE_HISTORY`: Prior findings and baseline state show whether the assumption is monitored, has been challenged, or needs a defined re-assessment trigger (SU.1, SU.2, SU.4).
 
 - `PROJECT_GLOSSARY`: Controlled definitions help judge whether the assumption is specific enough to be checked, challenged, and monitored (SU.10).
 
@@ -603,14 +610,14 @@ Optional data:
 
 ### Justification review
 
-Complete review of a selected justification or warrant, covering whether it explains local rationale without replacing needed argument or evidence.
+Complete review of a selected justification or warrant, covering whether it explains local rationale without replacing needed argument or evidence, and whether a plausible doubt about that rationale is raised and addressed.
 
 - Profile ID: `justification_review`
 - Applies to: GSN Justification, CAE Warrant, CAE Side-warrant, CAE Side-claim
 - Selected element package: `SELECTED_JUSTIFICATION`
 - Required data: SELECTED_JUSTIFICATION, PARENT
 - Optional data: STRATEGY, EVIDENCE_PATH, EVIDENCE_ITEM, EVIDENCE_BASIS, CHANGE_HISTORY
-- Guidelines: AR.1, AR.8, AR.9, EV.5, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5
+- Guidelines: AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/justification_review.svg)
 
 #### Data package rationale
@@ -618,7 +625,7 @@ Complete review of a selected justification or warrant, covering whether it expl
 Required data:
 - `SELECTED_JUSTIFICATION`: The selected justification or warrant is the object of review. AR.8, AR.9, EV.5, SU.3, SU.5, LF.3, LF.4, RD.1, and RD.5 all require inspecting what the rationale actually says and whether it names the responsible actor.
 
-- `PARENT`: A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, and AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch.
+- `PARENT`: A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies.
 
 
 Optional data:
@@ -636,14 +643,14 @@ Optional data:
 
 ### Context review
 
-Complete review of a selected context element, covering whether it gives the claim it qualifies bounded, consistent scope and definitions, and whether it carries the claim's known limitations.
+Complete review of a selected context element, covering whether it gives the claim it qualifies bounded, consistent scope and definitions, whether it carries the claim's known limitations, and whether a plausible doubt about what it states is raised and addressed.
 
 - Profile ID: `context_review`
 - Applies to: GSN Context, CAE Context
 - Selected element package: `SELECTED_CONTEXT`
 - Required data: SELECTED_CONTEXT, PARENT, INHERITED_CONTEXT
-- Optional data: PROJECT_GLOSSARY, STANDARD_LINKS
-- Guidelines: CL.5, AR.1, AR.5, AR.6, AR.7, RD.1, RD.3
+- Optional data: PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
+- Guidelines: CL.5, AR.1, AR.5, AR.6, AR.7, SU.1, RD.1, RD.3
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/context_review.svg)
 
 #### Data package rationale
@@ -651,7 +658,7 @@ Complete review of a selected context element, covering whether it gives the cla
 Required data:
 - `SELECTED_CONTEXT`: The selected context element is the object of review. AR.1 and RD.1 check that it is used and signposted as context, CL.5 that its evaluative terms are bounded, AR.6 that it supplies the scope and definitions the claim needs, and RD.3 that it carries the claim's known limitations.
 
-- `PARENT`: The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), and whether the claim's known limitations are visible where it is read (RD.3).
+- `PARENT`: The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), whether the claim's known limitations are visible where it is read (RD.3), and whether what the context states may be wrong or too narrow for each claim it scopes (SU.1).
 
 - `INHERITED_CONTEXT`: Ancestor context is required to check whether this context restates, silently narrows, redefines, or contradicts what the branch already inherits (AR.5).
 
@@ -660,6 +667,8 @@ Optional data:
 - `PROJECT_GLOSSARY`: Controlled definitions confirm that terms introduced or relied on by the context are bounded and used consistently across the branch (CL.5, AR.5, AR.6).
 
 - `STANDARD_LINKS`: When the context cites external standards or operating constraints, standard links help verify that the reference is relevant and defines what the context says it does (AR.6).
+
+- `CHANGE_HISTORY`: Earlier findings on the context, and whether they were dealt with, let the review neither raise one again nor miss one that is still open. Scope and definitions are what a later revision of the case most often changes (AR.5, AR.6, AR.7, RD.3, SU.1).
 
 
 

@@ -218,6 +218,7 @@
         "guideline_ids": [
           "AR.1",
           "AR.7",
+          "SU.1",
           "SU.2",
           "SU.4",
           "SU.10",
@@ -238,6 +239,7 @@
           "AR.8",
           "AR.9",
           "EV.5",
+          "SU.1",
           "SU.3",
           "SU.5",
           "SU.7",
@@ -260,6 +262,7 @@
           "AR.5",
           "AR.6",
           "AR.7",
+          "SU.1",
           "RD.1",
           "RD.3"
         ],
@@ -2862,7 +2865,8 @@
         "What assumptions, confounders, uncertainties, or biases are relevant here?",
         "Could this evidence be incomplete, misleading, or outside the supported scope?",
         "Is the challenge really against the claim, the reasoning, the evidence, an assumption, or the stated scope?",
-        "Are important doubts visible in the argument, or left unstated?"
+        "Are important doubts visible in the argument, or left unstated?",
+        "For an assumption, context, or justification, could it fail to hold, be wrong or too narrow for the claim it qualifies, or, though true, not be a reason for what it justifies?"
       ],
       "short_rule": "Make plausible challenges to the claim, reasoning, or evidence visible, and address them.",
       "statement": "Where a reviewer could reasonably question whether a claim, reasoning step, evidence item, assumption, or stated scope is valid, complete, applicable, or sufficiently reliable, make that challenge explicit and address it where needed.",
@@ -2872,12 +2876,21 @@
           "GSN Goal",
           "GSN Strategy",
           "GSN Solution",
+          "GSN Assumption",
+          "GSN Justification",
+          "GSN Context",
           "CAE Claim",
           "CAE Argument",
-          "CAE Evidence"
+          "CAE Evidence",
+          "CAE Assumption",
+          "CAE Warrant",
+          "CAE Side-warrant",
+          "CAE Side-claim",
+          "CAE Context"
         ],
         "detection_hints": [
-          "Look for branches presenting only supporting material with no challenges or responses."
+          "Look for branches presenting only supporting material with no challenges or responses.",
+          "A challenge can target the assumption, context, or justification itself: an assumption that may not hold where the claim relies on it, a context that is wrong or too narrow for the claim it scopes, or a justification whose rationale may be false or, though true, may not be a reason for what it justifies. Such an element has no evidence of its own beneath it, so a doubt about the evidence elsewhere belongs on that evidence."
         ],
         "repair": [
           {
@@ -2889,7 +2902,7 @@
         ],
         "suggested_checks": [
           {
-            "description": "Check whether plausible reviewer challenges to the claim, reasoning, or evidence are visible and addressed.",
+            "description": "Check whether plausible reviewer challenges to the claim, reasoning, evidence, assumptions, context, or justifications are visible and addressed.",
             "id": "check-plausible-challenges-addressed"
           }
         ]
@@ -5280,11 +5293,11 @@
         "optional": [
           {
             "id": "PARENT",
-            "rationale": "The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2)."
+            "rationale": "The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2), and whether it may fail to hold where each claim it qualifies relies on it (SU.1)."
           },
           {
             "id": "CHANGE_HISTORY",
-            "rationale": "Prior findings and baseline state show whether the assumption is monitored, has been challenged, or needs a defined re-assessment trigger (SU.2, SU.4)."
+            "rationale": "Prior findings and baseline state show whether the assumption is monitored, has been challenged, or needs a defined re-assessment trigger (SU.1, SU.2, SU.4)."
           },
           {
             "id": "PROJECT_GLOSSARY",
@@ -5306,11 +5319,12 @@
           }
         ]
       },
-      "description": "Complete review of a selected assumption, covering whether it is explicit, bounded, correctly placed, monitorable, and not hiding an unsupported claim.",
+      "description": "Complete review of a selected assumption, covering whether it is explicit, bounded, correctly placed, monitorable, not hiding an unsupported claim, and whether a plausible doubt that it holds is raised and addressed.",
       "display_name": "Assumption review",
       "guideline_ids": [
         "AR.1",
         "AR.7",
+        "SU.1",
         "SU.2",
         "SU.4",
         "SU.10",
@@ -5365,17 +5379,18 @@
           },
           {
             "id": "PARENT",
-            "rationale": "A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, and AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch."
+            "rationale": "A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies."
           }
         ]
       },
-      "description": "Complete review of a selected justification or warrant, covering whether it explains local rationale without replacing needed argument or evidence.",
+      "description": "Complete review of a selected justification or warrant, covering whether it explains local rationale without replacing needed argument or evidence, and whether a plausible doubt about that rationale is raised and addressed.",
       "display_name": "Justification review",
       "guideline_ids": [
         "AR.1",
         "AR.8",
         "AR.9",
         "EV.5",
+        "SU.1",
         "SU.3",
         "SU.5",
         "SU.7",
@@ -5411,6 +5426,10 @@
           {
             "id": "STANDARD_LINKS",
             "rationale": "When the context cites external standards or operating constraints, standard links help verify that the reference is relevant and defines what the context says it does (AR.6)."
+          },
+          {
+            "id": "CHANGE_HISTORY",
+            "rationale": "Earlier findings on the context, and whether they were dealt with, let the review neither raise one again nor miss one that is still open. Scope and definitions are what a later revision of the case most often changes (AR.5, AR.6, AR.7, RD.3, SU.1)."
           }
         ],
         "required": [
@@ -5420,7 +5439,7 @@
           },
           {
             "id": "PARENT",
-            "rationale": "The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), and whether the claim's known limitations are visible where it is read (RD.3)."
+            "rationale": "The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), whether the claim's known limitations are visible where it is read (RD.3), and whether what the context states may be wrong or too narrow for each claim it scopes (SU.1)."
           },
           {
             "id": "INHERITED_CONTEXT",
@@ -5428,7 +5447,7 @@
           }
         ]
       },
-      "description": "Complete review of a selected context element, covering whether it gives the claim it qualifies bounded, consistent scope and definitions, and whether it carries the claim's known limitations.",
+      "description": "Complete review of a selected context element, covering whether it gives the claim it qualifies bounded, consistent scope and definitions, whether it carries the claim's known limitations, and whether a plausible doubt about what it states is raised and addressed.",
       "display_name": "Context review",
       "guideline_ids": [
         "CL.5",
@@ -5436,13 +5455,15 @@
         "AR.5",
         "AR.6",
         "AR.7",
+        "SU.1",
         "RD.1",
         "RD.3"
       ],
       "id": "context_review",
       "optional_data": [
         "PROJECT_GLOSSARY",
-        "STANDARD_LINKS"
+        "STANDARD_LINKS",
+        "CHANGE_HISTORY"
       ],
       "required_data": [
         "SELECTED_CONTEXT",

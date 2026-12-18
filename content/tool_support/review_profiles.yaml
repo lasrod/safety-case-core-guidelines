@@ -331,13 +331,14 @@ review_profiles:
         Prior findings, review comments, and baseline state identify unstable, challenged, stale, or dismissed evidence (EV.7, EV.8, SU.1, SU.6).
 - id: assumption_review
   display_name: Assumption review
-  description: Complete review of a selected assumption, covering whether it is explicit, bounded, correctly placed, monitorable, and not hiding an unsupported claim.
+  description: Complete review of a selected assumption, covering whether it is explicit, bounded, correctly placed, monitorable, not hiding an unsupported claim, and whether a plausible doubt that it holds is raised and addressed.
   applies_to:
   - GSN Assumption
   - CAE Assumption
   guideline_ids:
   - AR.1
   - AR.7
+  - SU.1
   - SU.2
   - SU.4
   - SU.10
@@ -364,16 +365,16 @@ review_profiles:
     optional:
     - id: PARENT
       rationale: >-
-        The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2).
+        The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2), and whether it may fail to hold where each claim it qualifies relies on it (SU.1).
     - id: CHANGE_HISTORY
       rationale: >-
-        Prior findings and baseline state show whether the assumption is monitored, has been challenged, or needs a defined re-assessment trigger (SU.2, SU.4).
+        Prior findings and baseline state show whether the assumption is monitored, has been challenged, or needs a defined re-assessment trigger (SU.1, SU.2, SU.4).
     - id: PROJECT_GLOSSARY
       rationale: >-
         Controlled definitions help judge whether the assumption is specific enough to be checked, challenged, and monitored (SU.10).
 - id: justification_review
   display_name: Justification review
-  description: Complete review of a selected justification or warrant, covering whether it explains local rationale without replacing needed argument or evidence.
+  description: Complete review of a selected justification or warrant, covering whether it explains local rationale without replacing needed argument or evidence, and whether a plausible doubt about that rationale is raised and addressed.
   applies_to:
   - GSN Justification
   - CAE Warrant
@@ -384,6 +385,7 @@ review_profiles:
   - AR.8
   - AR.9
   - EV.5
+  - SU.1
   - SU.3
   - SU.5
   - SU.7
@@ -407,7 +409,7 @@ review_profiles:
         The selected justification or warrant is the object of review. AR.8, AR.9, EV.5, SU.3, SU.5, LF.3, LF.4, RD.1, and RD.5 all require inspecting what the rationale actually says and whether it names the responsible actor.
     - id: PARENT
       rationale: >-
-        A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, and AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch.
+        A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies.
     optional:
     - id: STRATEGY
       rationale: >-
@@ -426,7 +428,7 @@ review_profiles:
         Prior review comments, unresolved findings, and baseline shifts show whether the justification has been challenged, whether agency is clear (RD.5), and whether reused safety credit still applies (SU.5).
 - id: context_review
   display_name: Context review
-  description: Complete review of a selected context element, covering whether it gives the claim it qualifies bounded, consistent scope and definitions, and whether it carries the claim's known limitations.
+  description: Complete review of a selected context element, covering whether it gives the claim it qualifies bounded, consistent scope and definitions, whether it carries the claim's known limitations, and whether a plausible doubt about what it states is raised and addressed.
   applies_to:
   - GSN Context
   - CAE Context
@@ -436,6 +438,7 @@ review_profiles:
   - AR.5
   - AR.6
   - AR.7
+  - SU.1
   - RD.1
   - RD.3
   required_data:
@@ -445,6 +448,7 @@ review_profiles:
   optional_data:
   - PROJECT_GLOSSARY
   - STANDARD_LINKS
+  - CHANGE_HISTORY
   data_rationale:
     required:
     - id: SELECTED_CONTEXT
@@ -452,7 +456,7 @@ review_profiles:
         The selected context element is the object of review. AR.1 and RD.1 check that it is used and signposted as context, CL.5 that its evaluative terms are bounded, AR.6 that it supplies the scope and definitions the claim needs, and RD.3 that it carries the claim's known limitations.
     - id: PARENT
       rationale: >-
-        The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), and whether the claim's known limitations are visible where it is read (RD.3).
+        The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), whether the claim's known limitations are visible where it is read (RD.3), and whether what the context states may be wrong or too narrow for each claim it scopes (SU.1).
     - id: INHERITED_CONTEXT
       rationale: >-
         Ancestor context is required to check whether this context restates, silently narrows, redefines, or contradicts what the branch already inherits (AR.5).
@@ -463,6 +467,9 @@ review_profiles:
     - id: STANDARD_LINKS
       rationale: >-
         When the context cites external standards or operating constraints, standard links help verify that the reference is relevant and defines what the context says it does (AR.6).
+    - id: CHANGE_HISTORY
+      rationale: >-
+        Earlier findings on the context, and whether they were dealt with, let the review neither raise one again nor miss one that is still open. Scope and definitions are what a later revision of the case most often changes (AR.5, AR.6, AR.7, RD.3, SU.1).
 - id: challenge_review
   display_name: Challenge review
   description: Complete review of a selected counter claim or defeater, covering whether the challenge is a clear, specific proposition used as a challenge, and whether it is carried to a visible resolution.

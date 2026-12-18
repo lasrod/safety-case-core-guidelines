@@ -17,6 +17,7 @@ guidelines:
   - Could this evidence be incomplete, misleading, or outside the supported scope?
   - Is the challenge really against the claim, the reasoning, the evidence, an assumption, or the stated scope?
   - Are important doubts visible in the argument, or left unstated?
+  - For an assumption, context, or justification, could it fail to hold, be wrong or too narrow for the claim it qualifies, or, though true, not be a reason for what it justifies?
   examples:
     bad: |-
       Claim: Hazard analysis is complete for the defined ODD.
@@ -48,14 +49,23 @@ guidelines:
     - GSN Goal
     - GSN Strategy
     - GSN Solution
+    - GSN Assumption
+    - GSN Justification
+    - GSN Context
     - CAE Claim
     - CAE Argument
     - CAE Evidence
+    - CAE Assumption
+    - CAE Warrant
+    - CAE Side-warrant
+    - CAE Side-claim
+    - CAE Context
     detection_hints:
     - Look for branches presenting only supporting material with no challenges or responses.
+    - 'A challenge can target the assumption, context, or justification itself: an assumption that may not hold where the claim relies on it, a context that is wrong or too narrow for the claim it scopes, or a justification whose rationale may be false or, though true, may not be a reason for what it justifies. Such an element has no evidence of its own beneath it, so a doubt about the evidence elsewhere belongs on that evidence.'
     suggested_checks:
     - id: check-plausible-challenges-addressed
-      description: Check whether plausible reviewer challenges to the claim, reasoning, or evidence are visible and addressed.
+      description: Check whether plausible reviewer challenges to the claim, reasoning, evidence, assumptions, context, or justifications are visible and addressed.
     repair:
     - action: add_element
       element_role: challenge

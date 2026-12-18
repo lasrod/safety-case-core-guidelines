@@ -1180,6 +1180,7 @@ A credible safety case should not only present supporting material. It should al
 - Could this evidence be incomplete, misleading, or outside the supported scope?
 - Is the challenge really against the claim, the reasoning, the evidence, an assumption, or the stated scope?
 - Are important doubts visible in the argument, or left unstated?
+- For an assumption, context, or justification, could it fail to hold, be wrong or too narrow for the claim it qualifies, or, though true, not be a reason for what it justifies?
 
 **Not to be confused with**
 - [SU.11](#su11): Cite SU.11 when a challenge has already been raised, in review or as a challenge element, and is not carried to a visible resolution. Cite SU.1 when a plausible doubt about the claim, reasoning, or evidence has not been raised in the argument at all.
