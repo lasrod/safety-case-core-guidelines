@@ -411,6 +411,20 @@ Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
   - **`AR.1`, `EV.5`, `SU.3`, `SU.5`, `SU.7`, `LF.3`, `LF.4`, `RD.1` and `RD.5`** now list CAE Side-warrant and CAE Side-claim, which `justification_review` already applied them to.
 
   No profile changed, so no review is given different guidelines. A tool that filtered guidelines by `applicable_elements` rather than by profile now gets the same answer either way.
+- **Reference editions.** Every reference source now states its full `title` and either the `edition` consulted, which the cited clause numbers refer to, or `edition_not_recorded`, saying what is known. A paper also gives its authors, where it appeared, and a DOI or URL; a standard or document its document number or URL where known. The site lists every source under Source policy.
+  - **Edition recorded:**
+    - `UL4600`: Edition 3 (2023);
+    - `ISO-IEC-IEEE-15026-2` and `ISO-21448`: 2022;
+    - `OMG-SACM`: version 2.3;
+    - `GSN-v3`: version 3 (2021), SCSC-141C;
+    - `RA1205`: Issue 8;
+    - `AVSC-CSE`: AVSC-D-04-2025;
+    - `Greenwell-2006`: ISSC 2006;
+    - `Weaver`: ISSC 2002;
+    - `Hawkins`: SSS 2011, doi:10.1007/978-0-85729-133-2_1.
+  - **Edition not recorded:** `UNECE-ADS`, `CAE`, `CAE-Concepts`, `CAE-Defeaters`, `CAE-Review`, `ONR`, `ONR-SAPs`, `EASA`, `NPSA-CAE` and `HSE`.
+
+  Guideline text and clause references are unchanged.
 - **`partial` and `when_partial`**: a package cut at its limits is `partial`. Under `when_partial` the review judges what was sent, never concludes from a partial list that something is missing from the case, such as a case left out of a decomposition, a claim with no path to evidence, or unfavourable evidence not cited, and says that a judgment needing the whole list could not be made on the data supplied.
 - **`claim_review`**: the rationales for `PARENT` and `INHERITED_CONTEXT` now say that a claim in several branches must preserve the scope of each, and that each inherited element names its branch.
 - **`review_profile_diagram_layout`** is no longer published in the catalogue, as the contract entry above says. The site still draws the profile diagrams from it.

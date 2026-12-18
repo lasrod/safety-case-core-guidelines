@@ -1,0 +1,7 @@
+### Reference sources
+
+The edition each source was consulted in, which the clause numbers cited in the guidelines refer to. Where it is not recorded, the entry says so.
+
+{% for source in sources -%}
+- **{{ source.display_name }}**: {% if source.get("authors") %}{{ source["authors"] }}, {% endif %}*{{ source.title }}*{% if source.get("published_in") %}, {{ source["published_in"] }}{% endif %}. {% if source.get("edition") %}Edition consulted: {{ source["edition"] }}.{% else %}{{ source.edition_not_recorded }}{% endif %}{% if source.get("document_number") %} {{ source["document_number"] }}.{% endif %}{% if source.get("doi") %} [doi:{{ source["doi"] }}](https://doi.org/{{ source["doi"] }}){% elif source.get("url") %} <{{ source["url"] }}>{% endif %}
+{% endfor %}

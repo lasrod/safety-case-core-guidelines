@@ -24,6 +24,8 @@ BEGIN_MARK = "<!-- BEGIN GENERATED: guidelines -->"
 END_MARK = "<!-- END GENERATED: guidelines -->"
 Q_BEGIN_MARK = "<!-- BEGIN GENERATED: quick-index -->"
 Q_END_MARK = "<!-- END GENERATED: quick-index -->"
+R_BEGIN_MARK = "<!-- BEGIN GENERATED: reference-sources -->"
+R_END_MARK = "<!-- END GENERATED: reference-sources -->"
 HEADING_RE = re.compile(r"^## +(?P<title>\S.*?)\s*$")
 FENCE_RE = re.compile(r"^\s*(?:```|~~~)")
 
@@ -63,6 +65,11 @@ def _render_quick_index(model: dict) -> str:
     return template.render(categories=model["categories"], by_cat=guidelines_by_category(model))
 
 
+def _render_reference_sources(model: dict) -> str:
+    template = _environment(trim_blocks=False, lstrip_blocks=False).get_template("reference_sources.md.j2")
+    return template.render(sources=model["reference_sources"])
+
+
 def _splice_between_markers(original: str, begin_mark: str, end_mark: str, generated: str) -> str:
     pattern = re.compile(rf"({re.escape(begin_mark)})(.*?)({re.escape(end_mark)})", re.DOTALL)
     if not pattern.search(original):
@@ -80,6 +87,7 @@ def render_index(original: str, model: dict | None = None) -> str:
     quick_index = _render_quick_index(model)
     guidelines = _render_guidelines(model)
     updated = _splice_between_markers(original, Q_BEGIN_MARK, Q_END_MARK, quick_index)
+    updated = _splice_between_markers(updated, R_BEGIN_MARK, R_END_MARK, _render_reference_sources(model))
     return _splice_between_markers(updated, BEGIN_MARK, END_MARK, guidelines)
 
 
