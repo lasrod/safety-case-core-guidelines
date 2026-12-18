@@ -85,6 +85,7 @@ Required data:
 Optional data:
 - PROJECT_GLOSSARY
 - STANDARD_LINKS
+- CHANGE_HISTORY
 
 ### Challenge review (`challenge_review`)
 
@@ -204,6 +205,7 @@ Optional data:
 - evidence_review
 - assumption_review
 - justification_review
+- context_review
 - challenge_review
 
 ### USER_REVIEW_INTENT

@@ -71,6 +71,7 @@
 
 - AR.1
 - AR.7
+- SU.1
 - SU.2
 - SU.4
 - SU.10
@@ -82,6 +83,7 @@
 - AR.8
 - AR.9
 - EV.5
+- SU.1
 - SU.3
 - SU.5
 - SU.7
@@ -97,6 +99,7 @@
 - AR.5
 - AR.6
 - AR.7
+- SU.1
 - RD.1
 - RD.3
 
@@ -222,6 +225,9 @@
 - claim_review
 - strategy_review
 - evidence_review
+- assumption_review
+- justification_review
+- context_review
 
 ### SU.2
 
