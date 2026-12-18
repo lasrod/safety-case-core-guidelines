@@ -38,11 +38,24 @@ A review profile applies to notation elements. `element_role` is the notation-ne
 
 What each field of each package carries. Availability is judged by whether these fields are populated, so a tool maps its own data onto these names; a field under any other name is not seen by the review.
 
-| Package | Field | Required | Meaning |
-| --- | --- | --- | --- |
+| Package | Field | Required | Type | Meaning |
+| --- | --- | --- | --- | --- |
 {% for package in data_packages -%}
 {% for field in package.required_fields + package.optional_fields -%}
-| `{{ package.id }}` | `{{ field }}` | {{ 'yes' if field in package.required_fields else 'no' }} | {{ package.field_meanings[field] }} |
+| `{{ package.id }}` | `{{ field }}` | {{ 'yes' if field in package.required_fields else 'no' }} | {{ package.field_types[field] }} | {{ package.field_meanings[field] }} |
+{% endfor -%}
+{% endfor %}
+### Item types
+
+The shape of each object a package field carries. A field typed `list of parent_element` is a list of objects with the fields below; a type that extends another carries that type's fields too. `dist/data_package_payloads.schema.json` gives the same types as JSON Schema.
+
+{{ value_types }}
+
+| Item type | Field | Required | Type | Meaning |
+| --- | --- | --- | --- | --- |
+{% for item in item_types -%}
+{% for name, spec in item.all_fields.items() -%}
+| `{{ item.id }}` | `{{ name }}` | {{ 'yes' if spec.required else 'no' }} | {{ spec.type }} | {{ spec.meaning }} |
 {% endfor -%}
 {% endfor %}
 

@@ -1,0 +1,909 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "CHANGE_HISTORY": {
+      "description": "Relevant review comments, prior findings, proposal history, and baseline or version state.",
+      "properties": {
+        "baseline": {
+          "$ref": "#/definitions/baseline",
+          "description": "The baseline, version, or snapshot of the case the elements are reviewed in, and whether they changed since the last reviewed baseline."
+        },
+        "prior_findings": {
+          "description": "Findings an earlier review, by a person or a tool, raised against the reviewed elements, each with the ids of the guidelines it cites, its status, and the problem it states.",
+          "items": {
+            "$ref": "#/definitions/prior_finding"
+          },
+          "type": "array"
+        },
+        "proposal_history": {
+          "description": "Changes proposed to the reviewed elements, and whether each was accepted, rejected, or is still pending.",
+          "items": {
+            "$ref": "#/definitions/proposal"
+          },
+          "type": "array"
+        },
+        "review_comments": {
+          "description": "Remarks a person recorded against the reviewed elements, with author and date where known.",
+          "items": {
+            "$ref": "#/definitions/review_comment"
+          },
+          "type": "array"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "CHILDREN": {
+      "description": "Immediate supporting claims, strategies, solutions, or evidence links below the selected element.",
+      "properties": {
+        "child_elements": {
+          "description": "Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere).",
+          "items": {
+            "$ref": "#/definitions/child_element"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "relationship_types": {
+          "description": "The kind of link from the selected element to each child, in the same order as child_elements, and cut with it.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "type": "array"
+        }
+      },
+      "required": [
+        "child_elements"
+      ],
+      "type": "object"
+    },
+    "DIRECT_CONTEXT": {
+      "description": "Context, assumptions, and justifications directly attached to the selected element.",
+      "properties": {
+        "assumptions": {
+          "description": "Each assumption attached directly to the selected element, in the same shape and order.",
+          "items": {
+            "$ref": "#/definitions/element"
+          },
+          "maxItems": 25,
+          "type": "array"
+        },
+        "context_elements": {
+          "description": "Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text.",
+          "items": {
+            "$ref": "#/definitions/element"
+          },
+          "maxItems": 25,
+          "type": "array"
+        },
+        "justifications": {
+          "description": "Each justification, warrant, or rationale element attached directly to the selected element, in the same shape and order.",
+          "items": {
+            "$ref": "#/definitions/element"
+          },
+          "maxItems": 25,
+          "type": "array"
+        }
+      },
+      "required": [
+        "context_elements",
+        "assumptions",
+        "justifications"
+      ],
+      "type": "object"
+    },
+    "EVIDENCE_BASIS": {
+      "description": "Information used to judge whether evidence is sufficient for the claim, rather than merely relevant to it.",
+      "properties": {
+        "acceptance_criteria": {
+          "description": "The criteria the evidence has to meet for the claim, such as pass conditions or required results.",
+          "type": "string"
+        },
+        "configuration": {
+          "description": "The system, software, and sensor configuration the evidence applies to.",
+          "type": "string"
+        },
+        "coverage": {
+          "description": "What the evidence covers and what it does not, such as conditions, functions, or hazards.",
+          "type": "string"
+        },
+        "limitations": {
+          "description": "Known limitations, exclusions, and unfavourable results recorded for the evidence.",
+          "type": "string"
+        },
+        "scenario_set": {
+          "description": "The scenarios, test cases, or data set the evidence was produced from, and where they came from.",
+          "type": "string"
+        },
+        "thresholds": {
+          "description": "The numeric limits the results are judged against.",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "EVIDENCE_ITEM": {
+      "description": "Control metadata for a cited evidence artifact or evidence reference.",
+      "properties": {
+        "artifact_type": {
+          "description": "The kind of artifact cited, such as test report, analysis, or review record.",
+          "type": "string"
+        },
+        "cited_section": {
+          "description": "The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier.",
+          "type": "string"
+        },
+        "date": {
+          "description": "The date of the cited version, such as its approval or release date.",
+          "type": "string"
+        },
+        "element_id": {
+          "description": "The identifier of the evidence element that cites the artifact.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of that evidence element, named as in selectable_elements.",
+          "type": "string"
+        },
+        "location": {
+          "description": "Where the cited version can be retrieved, such as a repository path or a document-control identifier.",
+          "type": "string"
+        },
+        "owner": {
+          "description": "The person or team responsible for the artifact.",
+          "type": "string"
+        },
+        "status": {
+          "description": "The approval status of the cited artifact, such as draft, in review, approved, or released.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The full text of that evidence element.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The version, revision, or issue of the artifact that is cited.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "EVIDENCE_PATH": {
+      "description": "The support below a selected claim, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path.",
+      "properties": {
+        "evidence_items": {
+          "description": "The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.",
+          "items": {
+            "$ref": "#/definitions/path_element"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "path_elements": {
+          "description": "The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link.",
+          "items": {
+            "$ref": "#/definitions/path_element"
+          },
+          "maxItems": 200,
+          "type": "array"
+        }
+      },
+      "required": [
+        "path_elements",
+        "evidence_items"
+      ],
+      "type": "object"
+    },
+    "INHERITED_CONTEXT": {
+      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. Following parents upward visits each element once, so a cycle ends, and the selected element is never its own ancestor.",
+      "properties": {
+        "ancestor_assumptions": {
+          "description": "Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context.",
+          "items": {
+            "$ref": "#/definitions/inherited_element"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "ancestor_context": {
+          "description": "Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited.",
+          "items": {
+            "$ref": "#/definitions/inherited_element"
+          },
+          "maxItems": 50,
+          "type": "array"
+        }
+      },
+      "required": [
+        "ancestor_context",
+        "ancestor_assumptions"
+      ],
+      "type": "object"
+    },
+    "PARENT": {
+      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns.",
+      "properties": {
+        "parent_elements": {
+          "description": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument.",
+          "items": {
+            "$ref": "#/definitions/parent_element"
+          },
+          "maxItems": 20,
+          "type": "array"
+        }
+      },
+      "required": [
+        "parent_elements"
+      ],
+      "type": "object"
+    },
+    "PROJECT_GLOSSARY": {
+      "description": "Relevant project terms and definitions.",
+      "properties": {
+        "terms": {
+          "description": "Each project term used in the reviewed elements, with its definition.",
+          "items": {
+            "$ref": "#/definitions/term"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "terms"
+      ],
+      "type": "object"
+    },
+    "SELECTED_ASSUMPTION": {
+      "description": "The assumption under review, as the selected element of an assumption review.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the selected element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Free-text notes attached to the element that are not part of its text.",
+          "type": "string"
+        },
+        "status": {
+          "description": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Labels the tool or the author attached to the element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The full text of the selected element as the author wrote it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "SELECTED_CHALLENGE": {
+      "description": "The counter claim, defeater, or other explicit challenge element under review, as the selected element of a challenge review.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the selected element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Free-text notes attached to the element that are not part of its text.",
+          "type": "string"
+        },
+        "status": {
+          "description": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Labels the tool or the author attached to the element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The full text of the selected element as the author wrote it.",
+          "type": "string"
+        },
+        "undeveloped": {
+          "description": "Whether the element is deliberately marked undeveloped, as true or false.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "SELECTED_CLAIM": {
+      "description": "The claim under review, as the selected element of a claim review.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the selected element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Free-text notes attached to the element that are not part of its text.",
+          "type": "string"
+        },
+        "status": {
+          "description": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Labels the tool or the author attached to the element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The full text of the selected element as the author wrote it.",
+          "type": "string"
+        },
+        "undeveloped": {
+          "description": "Whether the element is deliberately marked undeveloped, as true or false.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "SELECTED_CONTEXT": {
+      "description": "The context element under review, as the selected element of a context review.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the selected element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Free-text notes attached to the element that are not part of its text.",
+          "type": "string"
+        },
+        "status": {
+          "description": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Labels the tool or the author attached to the element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The full text of the selected element as the author wrote it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "SELECTED_EVIDENCE": {
+      "description": "The evidence element under review, as the selected element of an evidence review. Its control attributes are carried by EVIDENCE_ITEM.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the selected element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Free-text notes attached to the element that are not part of its text.",
+          "type": "string"
+        },
+        "status": {
+          "description": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Labels the tool or the author attached to the element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The full text of the selected element as the author wrote it.",
+          "type": "string"
+        },
+        "undeveloped": {
+          "description": "Whether the element is deliberately marked undeveloped, as true or false.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "SELECTED_JUSTIFICATION": {
+      "description": "The justification, warrant, or rationale element under review, as the selected element of a justification review.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the selected element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Free-text notes attached to the element that are not part of its text.",
+          "type": "string"
+        },
+        "status": {
+          "description": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Labels the tool or the author attached to the element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The full text of the selected element as the author wrote it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "SELECTED_STRATEGY": {
+      "description": "The strategy or reasoning element under review, as the selected element of a strategy review.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the selected element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Free-text notes attached to the element that are not part of its text.",
+          "type": "string"
+        },
+        "status": {
+          "description": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Labels the tool or the author attached to the element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The full text of the selected element as the author wrote it.",
+          "type": "string"
+        },
+        "undeveloped": {
+          "description": "Whether the element is deliberately marked undeveloped, as true or false.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "STANDARD_LINKS": {
+      "description": "Linked external standard requirements or guidance references.",
+      "properties": {
+        "linked_requirements": {
+          "description": "Each external standard requirement or guidance clause linked to the reviewed elements, with its identifier and, where available, its text.",
+          "items": {
+            "$ref": "#/definitions/linked_requirement"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "linked_requirements"
+      ],
+      "type": "object"
+    },
+    "STRATEGY": {
+      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed.",
+      "properties": {
+        "strategy_elements": {
+          "description": "Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence.",
+          "items": {
+            "$ref": "#/definitions/strategy_element"
+          },
+          "maxItems": 10,
+          "type": "array"
+        }
+      },
+      "required": [
+        "strategy_elements"
+      ],
+      "type": "object"
+    },
+    "USER_REVIEW_INTENT": {
+      "description": "A review concern or focus supplied by the user requesting the review.",
+      "properties": {
+        "review_intent": {
+          "description": "The concern or question the user asked the review to focus on, in the user's words.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "review_intent"
+      ],
+      "type": "object"
+    },
+    "baseline": {
+      "description": "The baseline the reviewed elements are reviewed in.",
+      "properties": {
+        "baseline_id": {
+          "description": "The baseline, version, or snapshot of the case.",
+          "type": "string"
+        },
+        "changed_since_last_review": {
+          "description": "Whether the reviewed elements changed since the last reviewed baseline, where the tool knows.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "baseline_id"
+      ],
+      "type": "object"
+    },
+    "child_element": {
+      "description": "An element directly below the selected element in the argument.",
+      "properties": {
+        "cites": {
+          "description": "For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere.",
+          "type": "string"
+        },
+        "element_id": {
+          "description": "The identifier of the element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The full text of the element as the author wrote it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "element": {
+      "description": "An element of the argument, named by the package that lists it.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The full text of the element as the author wrote it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "inherited_element": {
+      "description": "A context element or assumption attached to an ancestor of the selected element.",
+      "properties": {
+        "distance": {
+          "description": "The fewest links from the selected element up to the ancestor this element is attached to, 1 for a parent.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "element_id": {
+          "description": "The identifier of the element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The full text of the element as the author wrote it.",
+          "type": "string"
+        },
+        "through": {
+          "description": "The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text",
+        "distance",
+        "through"
+      ],
+      "type": "object"
+    },
+    "linked_requirement": {
+      "description": "An external standard requirement or guidance clause linked to the reviewed elements.",
+      "properties": {
+        "requirement_id": {
+          "description": "The identifier of the requirement or clause, with its standard, such as ISO 26262-8:2018 clause 9.4.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The text of the requirement or clause, where the tool has it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "requirement_id"
+      ],
+      "type": "object"
+    },
+    "parent_element": {
+      "description": "An element the selected element is directly attached to.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "module": {
+          "description": "The module the parent is in, where the tool has modules.",
+          "type": "string"
+        },
+        "relationship_type": {
+          "description": "The kind of link from this parent to the selected element, such as supported by, in context of, or challenges.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The full text of the element as the author wrote it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text",
+        "relationship_type"
+      ],
+      "type": "object"
+    },
+    "path_element": {
+      "description": "An element on the way from the selected claim to its evidence, or a piece of evidence it reaches.",
+      "properties": {
+        "cites": {
+          "description": "For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere.",
+          "type": "string"
+        },
+        "element_id": {
+          "description": "The identifier of the element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "module": {
+          "description": "The module the element is in, where the tool has modules.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The full text of the element as the author wrote it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "type": "object"
+    },
+    "prior_finding": {
+      "description": "A finding an earlier review, by a person or a tool, raised against a reviewed element.",
+      "properties": {
+        "element_id": {
+          "description": "The element the finding was raised against, where the review covers more than one.",
+          "type": "string"
+        },
+        "guideline_ids": {
+          "description": "The ids of the guidelines the finding cites.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "problem": {
+          "description": "The problem the finding states.",
+          "type": "string"
+        },
+        "status": {
+          "description": "Where the finding stands, such as open, resolved, or rejected.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "guideline_ids",
+        "problem",
+        "status"
+      ],
+      "type": "object"
+    },
+    "proposal": {
+      "description": "A change proposed to a reviewed element.",
+      "properties": {
+        "status": {
+          "description": "Whether the change was accepted, rejected, or is still pending.",
+          "type": "string"
+        },
+        "summary": {
+          "description": "What the change proposed.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "summary"
+      ],
+      "type": "object"
+    },
+    "review_comment": {
+      "description": "A remark a person recorded against a reviewed element.",
+      "properties": {
+        "author": {
+          "description": "Who wrote it, where known.",
+          "type": "string"
+        },
+        "date": {
+          "description": "When it was written, where known.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The remark as written.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "strategy_element": {
+      "description": "A strategy or reasoning element connected to the selected element.",
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "strategy_context": {
+          "description": "The context, assumptions, and justifications attached to the strategy, in argument order; empty when it has none.",
+          "items": {
+            "$ref": "#/definitions/element"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The full text of the element as the author wrote it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text",
+        "strategy_context"
+      ],
+      "type": "object"
+    },
+    "term": {
+      "description": "A project term and its definition.",
+      "properties": {
+        "definition": {
+          "description": "The project's definition of the term.",
+          "type": "string"
+        },
+        "term": {
+          "description": "The term as the project writes it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "definition",
+        "term"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "The content a tool sends for each data package, generated from the catalogue's field_types and item_types. Check a package's content against definitions/<package id>, for example definitions/PARENT. A list is never longer than the package's max_items; a tool that held more reports the package as partial. A field's type in field_types, and a field's type in an item type, is string, boolean, positive integer (a whole number of 1 or more), the id of an item type, or list of any of these, such as list of element. A list is a JSON array, and an item type is a JSON object. A package or an item may carry fields the catalogue does not name, for a tool's own use; a review is not required to read them, and they do not count towards whether a package is populated.",
+  "document": {
+    "license": {
+      "id": "CC-BY-4.0",
+      "name": "Creative Commons Attribution 4.0 International License",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
+    "sccg_version": "0.12.0",
+    "schema_version": "4.0.0",
+    "title": "Safety Case Core Guidelines"
+  },
+  "sccg_version": "0.12.0",
+  "schema_version": "4.0.0",
+  "title": "SCCG data package payloads"
+}

@@ -261,3 +261,33 @@ def test_every_list_field_of_a_structural_package_has_a_limit() -> None:
     for package_id in set(STRUCTURAL) - single:
         package = by_id[package_id]
         assert set(package["required_fields"]) <= set(package.get("max_items", {})), package_id
+
+
+PAYLOADS = json.loads((ROOT / "dist" / "data_package_payloads.schema.json").read_text(encoding="utf-8"))
+
+
+def payload_validator(package: str) -> Draft7Validator:
+    return Draft7Validator({**PAYLOADS, "$ref": f"#/definitions/{package}"})
+
+
+@pytest.mark.parametrize("name", sorted(FIXTURES))
+def test_every_package_sent_matches_the_published_types(name: str) -> None:
+    """What a tool sends for any node of any case, cut at the limits, is valid against the payload schema."""
+    case = Case.load(FIXTURES[name]["case"], CATALOGUE)
+    validators = {package: payload_validator(package) for package in STRUCTURAL}
+    selected = {
+        package["element_role"]: package["id"]
+        for package in CATALOGUE["data_packages"]
+        if package["role"] == "selected_element"
+    }
+    for node_id in case.nodes:
+        packages = list(STRUCTURAL)
+        if case.base_role(node_id) in selected:
+            packages.append(selected[case.base_role(node_id)])
+        for package in packages:
+            content = case.payload(node_id, package)
+            if not content:
+                continue  # EVIDENCE_ITEM of an element that is not evidence: not supplied
+            validator = validators.get(package) or payload_validator(package)
+            errors = [f"{'/'.join(map(str, e.absolute_path))}: {e.message}" for e in validator.iter_errors(content)]
+            assert not errors, f"{package} of {node_id}: {errors[:3]}"

@@ -3,7 +3,7 @@
   "title": "SCCG data package registry",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "availability_states", "when_unavailable", "when_partial", "data_packages"],
+  "required": ["schema_version", "availability_states", "when_unavailable", "when_partial", "value_types", "item_types", "data_packages"],
   "properties": {
     "schema_version": { "const": "4.0.0" },
     "when_unavailable": {
@@ -15,6 +15,44 @@
       "description": "What a review does with a package that is partial: some of its lists were cut at max_items.",
       "type": "string",
       "minLength": 1
+    },
+    "value_types": {
+      "description": "How a type in field_types or in an item type is written, and what a tool does with fields the catalogue does not name.",
+      "type": "string",
+      "minLength": 1
+    },
+    "item_types": {
+      "description": "The named shapes of the objects a package field carries, such as each element of a list. A field's type names one of these, or a list of one.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "fields"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "description": { "type": "string", "minLength": 1 },
+          "extends": {
+            "description": "Another item type whose fields this one also carries, ahead of its own.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "fields": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "required", "meaning"],
+              "properties": {
+                "type": { "type": "string", "pattern": "^(list of )?(string|boolean|positive integer|[a-z][a-z0-9_]*)$" },
+                "required": { "type": "boolean" },
+                "meaning": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
     },
     "availability_states": {
       "description": "The states a tool may report for a data package it was asked to supply. A review told nothing about a package cannot tell an absent package from an unimplemented one.",
@@ -36,7 +74,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "role", "display_name", "description", "required_fields", "optional_fields", "field_meanings"],
+        "required": ["id", "role", "display_name", "description", "required_fields", "optional_fields", "field_types", "field_meanings"],
         "properties": {
           "id": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
           "role": {
@@ -64,6 +102,11 @@
             "description": "The most items a tool may send in each list-valued field named. A tool that holds more sends the first items in the field's published order, reports the package as partial, and says how many it left out. Fields not named are not limited.",
             "type": "object",
             "additionalProperties": { "type": "integer", "minimum": 1 }
+          },
+          "field_types": {
+            "description": "The type of every required and optional field, keyed by field name, written as value_types says.",
+            "type": "object",
+            "additionalProperties": { "type": "string", "pattern": "^(list of )?(string|boolean|positive integer|[a-z][a-z0-9_]*)$" }
           },
           "field_meanings": {
             "description": "One line of meaning for every required and optional field, keyed by field name, so that tools map their own data onto the same fields. Availability is judged by whether these fields are populated.",

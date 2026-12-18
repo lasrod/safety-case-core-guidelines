@@ -17,6 +17,153 @@ availability_states:
   meaning: The package is supplied and populated, but at least one of its fields held more items than the package's max_items allows, so the tool sent the first items in that field's published order and left the rest out. With the state, the tool reports for each field it cut how many items it left out. A package is partial instead of available whenever a field was cut.
 when_unavailable: Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result.
 when_partial: Assess every guideline of the profile against the items that were supplied, and state in the result which packages were partial and how many items each left out. The omitted items exist in the case, so the review never concludes from a partial list that something is missing from the case, for example that a decomposition leaves a case out, that a claim has no path to evidence, or that unfavourable evidence was not cited. A judgment that needs the whole list is reported as not possible on the data supplied, with the reason, rather than as a finding or as nothing found. A finding about an item that was supplied stands as usual. The limits bound what a tool sends to a review; pre-checks run on the whole case.
+value_types: A field's type in field_types, and a field's type in an item type, is string, boolean, positive integer (a whole number of 1 or more), the id of an item type, or list of any of these, such as list of element. A list is a JSON array, and an item type is a JSON object. A package or an item may carry fields the catalogue does not name, for a tool's own use; a review is not required to read them, and they do not count towards whether a package is populated.
+item_types:
+- id: element
+  description: An element of the argument, named by the package that lists it.
+  fields:
+    element_id:
+      type: string
+      required: true
+      meaning: The identifier of the element in the tool's model.
+    element_type:
+      type: string
+      required: true
+      meaning: The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.
+    text:
+      type: string
+      required: true
+      meaning: The full text of the element as the author wrote it.
+- id: parent_element
+  description: An element the selected element is directly attached to.
+  extends: element
+  fields:
+    relationship_type:
+      type: string
+      required: true
+      meaning: The kind of link from this parent to the selected element, such as supported by, in context of, or challenges.
+    module:
+      type: string
+      required: false
+      meaning: The module the parent is in, where the tool has modules.
+- id: child_element
+  description: An element directly below the selected element in the argument.
+  extends: element
+  fields:
+    cites:
+      type: string
+      required: false
+      meaning: For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere.
+- id: inherited_element
+  description: A context element or assumption attached to an ancestor of the selected element.
+  extends: element
+  fields:
+    distance:
+      type: positive integer
+      required: true
+      meaning: The fewest links from the selected element up to the ancestor this element is attached to, 1 for a parent.
+    through:
+      type: list of string
+      required: true
+      meaning: The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements.
+- id: strategy_element
+  description: A strategy or reasoning element connected to the selected element.
+  extends: element
+  fields:
+    strategy_context:
+      type: list of element
+      required: true
+      meaning: The context, assumptions, and justifications attached to the strategy, in argument order; empty when it has none.
+- id: path_element
+  description: An element on the way from the selected claim to its evidence, or a piece of evidence it reaches.
+  extends: element
+  fields:
+    module:
+      type: string
+      required: false
+      meaning: The module the element is in, where the tool has modules.
+    cites:
+      type: string
+      required: false
+      meaning: For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere.
+- id: term
+  description: A project term and its definition.
+  fields:
+    term:
+      type: string
+      required: true
+      meaning: The term as the project writes it.
+    definition:
+      type: string
+      required: true
+      meaning: The project's definition of the term.
+- id: linked_requirement
+  description: An external standard requirement or guidance clause linked to the reviewed elements.
+  fields:
+    requirement_id:
+      type: string
+      required: true
+      meaning: The identifier of the requirement or clause, with its standard, such as ISO 26262-8:2018 clause 9.4.
+    text:
+      type: string
+      required: false
+      meaning: The text of the requirement or clause, where the tool has it.
+- id: review_comment
+  description: A remark a person recorded against a reviewed element.
+  fields:
+    text:
+      type: string
+      required: true
+      meaning: The remark as written.
+    author:
+      type: string
+      required: false
+      meaning: Who wrote it, where known.
+    date:
+      type: string
+      required: false
+      meaning: When it was written, where known.
+- id: prior_finding
+  description: A finding an earlier review, by a person or a tool, raised against a reviewed element.
+  fields:
+    guideline_ids:
+      type: list of string
+      required: true
+      meaning: The ids of the guidelines the finding cites.
+    status:
+      type: string
+      required: true
+      meaning: Where the finding stands, such as open, resolved, or rejected.
+    problem:
+      type: string
+      required: true
+      meaning: The problem the finding states.
+    element_id:
+      type: string
+      required: false
+      meaning: The element the finding was raised against, where the review covers more than one.
+- id: proposal
+  description: A change proposed to a reviewed element.
+  fields:
+    summary:
+      type: string
+      required: true
+      meaning: What the change proposed.
+    status:
+      type: string
+      required: true
+      meaning: Whether the change was accepted, rejected, or is still pending.
+- id: baseline
+  description: The baseline the reviewed elements are reviewed in.
+  fields:
+    baseline_id:
+      type: string
+      required: true
+      meaning: The baseline, version, or snapshot of the case.
+    changed_since_last_review:
+      type: boolean
+      required: false
+      meaning: Whether the reviewed elements changed since the last reviewed baseline, where the tool knows.
 data_packages:
 - id: SELECTED_CLAIM
   role: selected_element
@@ -32,6 +179,14 @@ data_packages:
   - undeveloped
   - tags
   - notes
+  field_types:
+    element_id: string
+    element_type: string
+    text: string
+    status: string
+    undeveloped: boolean
+    tags: list of string
+    notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
@@ -54,6 +209,14 @@ data_packages:
   - undeveloped
   - tags
   - notes
+  field_types:
+    element_id: string
+    element_type: string
+    text: string
+    status: string
+    undeveloped: boolean
+    tags: list of string
+    notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
@@ -76,6 +239,14 @@ data_packages:
   - undeveloped
   - tags
   - notes
+  field_types:
+    element_id: string
+    element_type: string
+    text: string
+    status: string
+    undeveloped: boolean
+    tags: list of string
+    notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
@@ -97,6 +268,13 @@ data_packages:
   - status
   - tags
   - notes
+  field_types:
+    element_id: string
+    element_type: string
+    text: string
+    status: string
+    tags: list of string
+    notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
@@ -117,6 +295,13 @@ data_packages:
   - status
   - tags
   - notes
+  field_types:
+    element_id: string
+    element_type: string
+    text: string
+    status: string
+    tags: list of string
+    notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
@@ -137,6 +322,13 @@ data_packages:
   - status
   - tags
   - notes
+  field_types:
+    element_id: string
+    element_type: string
+    text: string
+    status: string
+    tags: list of string
+    notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
@@ -158,6 +350,14 @@ data_packages:
   - undeveloped
   - tags
   - notes
+  field_types:
+    element_id: string
+    element_type: string
+    text: string
+    status: string
+    undeveloped: boolean
+    tags: list of string
+    notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
@@ -173,6 +373,8 @@ data_packages:
   required_fields:
   - parent_elements
   optional_fields: []
+  field_types:
+    parent_elements: list of parent_element
   field_meanings:
     parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument.
   max_items:
@@ -185,6 +387,9 @@ data_packages:
   - child_elements
   optional_fields:
   - relationship_types
+  field_types:
+    child_elements: list of child_element
+    relationship_types: list of string
   field_meanings:
     child_elements: Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere).
     relationship_types: The kind of link from the selected element to each child, in the same order as child_elements, and cut with it.
@@ -200,6 +405,10 @@ data_packages:
   - assumptions
   - justifications
   optional_fields: []
+  field_types:
+    context_elements: list of element
+    assumptions: list of element
+    justifications: list of element
   field_meanings:
     context_elements: Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text.
     assumptions: Each assumption attached directly to the selected element, in the same shape and order.
@@ -216,6 +425,9 @@ data_packages:
   - ancestor_context
   - ancestor_assumptions
   optional_fields: []
+  field_types:
+    ancestor_context: list of inherited_element
+    ancestor_assumptions: list of inherited_element
   field_meanings:
     ancestor_context: Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited.
     ancestor_assumptions: Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context.
@@ -229,6 +441,8 @@ data_packages:
   required_fields:
   - strategy_elements
   optional_fields: []
+  field_types:
+    strategy_elements: list of strategy_element
   field_meanings:
     strategy_elements: Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence.
   max_items:
@@ -249,6 +463,17 @@ data_packages:
   - date
   - location
   - cited_section
+  field_types:
+    element_id: string
+    element_type: string
+    text: string
+    artifact_type: string
+    owner: string
+    version: string
+    status: string
+    date: string
+    location: string
+    cited_section: string
   field_meanings:
     element_id: The identifier of the evidence element that cites the artifact.
     element_type: The notation element type of that evidence element, named as in selectable_elements.
@@ -268,6 +493,9 @@ data_packages:
   - path_elements
   - evidence_items
   optional_fields: []
+  field_types:
+    path_elements: list of path_element
+    evidence_items: list of path_element
   field_meanings:
     path_elements: The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link.
     evidence_items: The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.
@@ -286,6 +514,13 @@ data_packages:
   - scenario_set
   - configuration
   - limitations
+  field_types:
+    acceptance_criteria: string
+    coverage: string
+    thresholds: string
+    scenario_set: string
+    configuration: string
+    limitations: string
   field_meanings:
     acceptance_criteria: The criteria the evidence has to meet for the claim, such as pass conditions or required results.
     coverage: What the evidence covers and what it does not, such as conditions, functions, or hazards.
@@ -300,6 +535,8 @@ data_packages:
   required_fields:
   - terms
   optional_fields: []
+  field_types:
+    terms: list of term
   field_meanings:
     terms: Each project term used in the reviewed elements, with its definition.
 - id: STANDARD_LINKS
@@ -309,6 +546,8 @@ data_packages:
   required_fields:
   - linked_requirements
   optional_fields: []
+  field_types:
+    linked_requirements: list of linked_requirement
   field_meanings:
     linked_requirements: Each external standard requirement or guidance clause linked to the reviewed elements, with its identifier and, where available, its text.
 - id: CHANGE_HISTORY
@@ -321,9 +560,14 @@ data_packages:
   - prior_findings
   - proposal_history
   - baseline
+  field_types:
+    review_comments: list of review_comment
+    prior_findings: list of prior_finding
+    proposal_history: list of proposal
+    baseline: baseline
   field_meanings:
     review_comments: Remarks a person recorded against the reviewed elements, with author and date where known.
-    prior_findings: Findings an earlier review, by a person or a tool, raised against the reviewed elements, each with its guideline id and status.
+    prior_findings: Findings an earlier review, by a person or a tool, raised against the reviewed elements, each with the ids of the guidelines it cites, its status, and the problem it states.
     proposal_history: Changes proposed to the reviewed elements, and whether each was accepted, rejected, or is still pending.
     baseline: The baseline, version, or snapshot of the case the elements are reviewed in, and whether they changed since the last reviewed baseline.
 - id: USER_REVIEW_INTENT
@@ -333,5 +577,7 @@ data_packages:
   required_fields:
   - review_intent
   optional_fields: []
+  field_types:
+    review_intent: string
   field_meanings:
     review_intent: The concern or question the user asked the review to focus on, in the user's words.

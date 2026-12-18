@@ -311,6 +311,93 @@ class Case:
         omitted = {name: len(ids) - limits[name] for name, ids in built.items() if name in limits and len(ids) > limits[name]}
         return {name: ids[: limits[name]] if name in limits else ids for name, ids in built.items()}, omitted
 
+    def element(self, node_id: str) -> dict[str, Any]:
+        node = self.nodes[node_id]
+        return {"element_id": node_id, "element_type": node["type"], "text": node.get("text", "")}
+
+    def _with_location(self, node_id: str) -> dict[str, Any]:
+        node = self.nodes[node_id]
+        item = self.element(node_id)
+        if node.get("module"):
+            item["module"] = node["module"]
+        if node.get("cites") or node.get("cites_module"):
+            item["cites"] = node.get("cites") or node["cites_module"]
+        return item
+
+    def payload(self, node_id: str, package: str) -> dict[str, Any]:
+        """A structural package's content as a tool sends it, typed as the catalogue's field_types say.
+
+        Built from what sent() keeps, so it is cut at the same limits.
+        """
+        sent, _ = self.sent(node_id, package)
+        node = self.nodes[node_id]
+        if package.startswith("SELECTED_"):
+            selected = self.element(node_id)
+            if "undeveloped" in node:
+                selected["undeveloped"] = bool(node["undeveloped"])
+            return selected
+        if package == "PARENT":
+            kinds = {parent: kind for parent, kind in reversed(self.parents.get(node_id, []))}
+            parents = []
+            for parent in sent["parent_elements"]:
+                item = self.element(parent)
+                item["relationship_type"] = kinds[parent]
+                if self.nodes[parent].get("module"):
+                    item["module"] = self.nodes[parent]["module"]
+                parents.append(item)
+            return {"parent_elements": parents}
+        if package == "CHILDREN":
+            children = []
+            for child in sent["child_elements"]:
+                item = self.element(child)
+                if self.nodes[child].get("cites") or self.nodes[child].get("cites_module"):
+                    item["cites"] = self.nodes[child].get("cites") or self.nodes[child]["cites_module"]
+                children.append(item)
+            return {"child_elements": children, "relationship_types": [SUPPORT] * len(children)}
+        if package == "DIRECT_CONTEXT":
+            return {name: [self.element(each) for each in ids] for name, ids in sent.items()}
+        if package == "INHERITED_CONTEXT":
+            details = {name: {item["id"]: item for item in items} for name, items in self.inherited(node_id).items()}
+            return {
+                name: [
+                    {**self.element(each), "distance": details[name][each]["distance"], "through": details[name][each]["through"]}
+                    for each in ids
+                ]
+                for name, ids in sent.items()
+            }
+        if package == "STRATEGY":
+            return {
+                "strategy_elements": [
+                    {**self.element(each), "strategy_context": [self.element(c) for c in self.attached.get(each, [])]}
+                    for each in sent["strategy_elements"]
+                ]
+            }
+        if package == "EVIDENCE_PATH":
+            depth, frontier, level = {node_id: 0}, [node_id], 0
+            while frontier:
+                level += 1
+                following = []
+                for at in frontier:
+                    for each in self.below(at):
+                        if each not in depth:
+                            depth[each] = level
+                            following.append(each)
+                frontier = following
+            between = sorted(
+                (each for each in depth if each != node_id and self.base_role(each) != "evidence" and self.reaches_evidence(each)),
+                key=lambda each: (depth[each], self.order[each]),
+            )[: self.limits["EVIDENCE_PATH"].get("path_elements")]
+            return {
+                "path_elements": [self._with_location(each) for each in between],
+                "evidence_items": [self._with_location(each) for each in sent["evidence_items"]],
+            }
+        if package == "EVIDENCE_ITEM":
+            if not sent["element_id"]:
+                return {}
+            fields = {key: str(value) for key, value in node.get("evidence_item", {}).items()}
+            return {**self.element(node_id), **fields}
+        raise KeyError(f"{package} is not a structural package the oracle builds")
+
     def state(self, node_id: str, package: str) -> str:
         """partial when a field was cut, else available when any field is populated, else empty."""
         built, omitted = self.sent(node_id, package)

@@ -1,0 +1,133 @@
+"""Typed data packages: the catalogue's field_types and item_types, and the payload schema built from them.
+
+A tool checks what it sends against dist/data_package_payloads.schema.json.
+These tests show that the schema rejects what the types forbid, and that the
+validator rejects a catalogue whose types do not resolve.
+"""
+from __future__ import annotations
+
+import copy
+import json
+from typing import Any
+
+import pytest
+from jsonschema import Draft7Validator
+
+from conftest import ROOT
+from sccg_common import load_content_model, payload_schema
+from validate import _validate_tool_contract
+
+PAYLOADS = json.loads((ROOT / "dist" / "data_package_payloads.schema.json").read_text(encoding="utf-8"))
+MODEL = load_content_model()
+
+
+def errors_for(package: str, content: Any) -> list[str]:
+    validator = Draft7Validator({**PAYLOADS, "$ref": f"#/definitions/{package}"})
+    return [error.message for error in validator.iter_errors(content)]
+
+
+def element(element_id: str) -> dict[str, Any]:
+    return {"element_id": element_id, "element_type": "GSN Goal", "text": f"{element_id} holds."}
+
+
+def test_published_schema_is_built_from_the_catalogue() -> None:
+    assert PAYLOADS["definitions"] == payload_schema(MODEL)["definitions"]
+    Draft7Validator.check_schema(PAYLOADS)
+
+
+def test_every_package_and_item_type_has_a_definition() -> None:
+    names = {package["id"] for package in MODEL["data_packages"]} | {item["id"] for item in MODEL["item_types"]}
+    assert names == set(PAYLOADS["definitions"])
+
+
+GOOD_PARENT = {"parent_elements": [{**element("G1"), "relationship_type": "supported_by", "module": "system"}]}
+
+
+@pytest.mark.parametrize(
+    "package, content, problem",
+    [
+        ("PARENT", {}, "'parent_elements' is a required property"),
+        ("PARENT", {"parent_elements": [element("G1")]}, "'relationship_type' is a required property"),
+        ("PARENT", {"parent_elements": [{**element("G1"), "relationship_type": 3}]}, "3 is not of type 'string'"),
+        (
+            "PARENT",
+            {"parent_elements": [{**element(f"G{i}"), "relationship_type": "supported_by"} for i in range(21)]},
+            "is too long",
+        ),
+        (
+            "INHERITED_CONTEXT",
+            {"ancestor_context": [{**element("C1"), "distance": 0, "through": ["G1"]}], "ancestor_assumptions": []},
+            "0 is less than the minimum of 1",
+        ),
+        (
+            "INHERITED_CONTEXT",
+            {"ancestor_context": [{**element("C1"), "distance": 1, "through": "G1"}], "ancestor_assumptions": []},
+            "'G1' is not of type 'array'",
+        ),
+        ("STRATEGY", {"strategy_elements": [element("S1")]}, "'strategy_context' is a required property"),
+        ("SELECTED_CLAIM", {**element("G1"), "undeveloped": "yes"}, "'yes' is not of type 'boolean'"),
+        ("CHANGE_HISTORY", {"baseline": "v3"}, "'v3' is not of type 'object'"),
+        ("PROJECT_GLOSSARY", {"terms": [{"term": "ODD"}]}, "'definition' is a required property"),
+    ],
+)
+def test_the_schema_rejects_what_the_types_forbid(package: str, content: Any, problem: str) -> None:
+    errors = errors_for(package, content)
+    assert any(problem in error for error in errors), errors
+
+
+def test_a_tool_may_add_fields_of_its_own() -> None:
+    content = copy.deepcopy(GOOD_PARENT)
+    content["parent_elements"][0]["defeated"] = True
+    content["tool_note"] = "kept for the tool"
+    assert errors_for("PARENT", content) == []
+
+
+def _edited(edit) -> list[str]:
+    model = copy.deepcopy(MODEL)
+    edit(model)
+    return _validate_tool_contract(model)
+
+
+def _package(model: dict[str, Any], package_id: str) -> dict[str, Any]:
+    return next(package for package in model["data_packages"] if package["id"] == package_id)
+
+
+def _item(model: dict[str, Any], item_id: str) -> dict[str, Any]:
+    return next(item for item in model["item_types"] if item["id"] == item_id)
+
+
+def test_the_released_types_validate() -> None:
+    assert _validate_tool_contract(copy.deepcopy(MODEL)) == []
+
+
+@pytest.mark.parametrize(
+    "edit, problem",
+    [
+        (lambda m: _package(m, "PARENT")["field_types"].pop("parent_elements"), "has no field_types entry"),
+        (lambda m: _package(m, "PARENT")["field_types"].update(parents="list of element"), "field_types names 'parents'"),
+        (
+            lambda m: _package(m, "PARENT")["field_types"].update(parent_elements="list of parent"),
+            "item type 'parent' is not defined",
+        ),
+        (
+            lambda m: _package(m, "USER_REVIEW_INTENT").setdefault("max_items", {}).update(review_intent=5),
+            "which is not a list",
+        ),
+        (lambda m: _item(m, "element").update(extends="parent_element"), "extends itself"),
+        (
+            lambda m: _item(m, "parent_element")["fields"].update(
+                text={"type": "string", "required": True, "meaning": "Again."}
+            ),
+            "is already a field of 'element'",
+        ),
+        (
+            lambda m: m["item_types"].append(
+                {"id": "orphan", "description": "Unused.", "fields": {"x": {"type": "string", "required": True, "meaning": "X."}}}
+            ),
+            "no package field or item type uses it",
+        ),
+    ],
+)
+def test_the_validator_rejects_types_that_do_not_resolve(edit, problem: str) -> None:
+    errors = _edited(edit)
+    assert any(problem in error for error in errors), errors
