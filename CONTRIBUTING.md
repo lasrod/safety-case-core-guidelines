@@ -91,7 +91,7 @@ Add markers only where the signature is genuinely lexical. Where a guideline can
 
 ## Notation vocabulary
 
-SCCG names elements in GSN and CAE, because those are the notations authors and reviewers see. `selectable_elements` in [content/tool_support/review_profiles.yaml](content/tool_support/review_profiles.yaml) is the whole vocabulary, and `tool.applicable_elements` on a guideline may only use names from it; validation rejects anything else. Do not add a tool's or an interchange format's internal element names: a tool whose model is neither GSN nor CAE maps its own types onto `element_role`.
+SCCG names elements in GSN and CAE, because those are the notations authors and reviewers see. `selectable_elements` in [content/tool_support/review_profiles.yaml](content/tool_support/review_profiles.yaml) is the whole vocabulary, and `tool.applicable_elements` on a guideline may only use names from it; validation rejects anything else. `applicable_elements` lists exactly the elements whose review profile applies the guideline: add a guideline to a profile and its elements to the guideline together. A guideline that is only relevant around an element, as surrounding context, does not list it. Do not add a tool's or an interchange format's internal element names: a tool whose model is neither GSN nor CAE maps its own types onto `element_role`.
 
 ## ID stability
 

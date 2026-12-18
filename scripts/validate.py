@@ -533,6 +533,14 @@ def _validate_tool_contract(model: dict[str, Any]) -> list[str]:
                 f"so that the element the check runs on is unambiguous, found {sorted(selected_ids)!r}"
             )
 
+    # applicable_elements says which selected elements a guideline is judged
+    # on, and the profiles say the same thing from the other side, so the two
+    # must agree. A guideline that is only relevant around an element, as
+    # surrounding context, does not list it.
+    judged_on: dict[str, set[str]] = defaultdict(set)
+    for profile in model["review_profiles"]:
+        for guideline_id in profile["guideline_ids"]:
+            judged_on[guideline_id].update(profile.get("applies_to", []))
     for guideline in model["guidelines"]:
         guideline_id = guideline["id"]
         tool = guideline.get("tool", {})
@@ -541,6 +549,17 @@ def _validate_tool_contract(model: dict[str, Any]) -> list[str]:
                 errors.append(
                     f"[guidelines] {guideline_id}: applicable element {element!r} is not a declared selectable element"
                 )
+        listed = set(tool.get("applicable_elements", []))
+        for element in sorted(judged_on[guideline_id] - listed):
+            errors.append(
+                f"[guidelines] {guideline_id}: the profile for {element!r} applies it, but its applicable_elements "
+                "do not list that element"
+            )
+        for element in sorted((listed & selectable_names) - judged_on[guideline_id]):
+            errors.append(
+                f"[guidelines] {guideline_id}: applicable_elements lists {element!r}, but the profile for that "
+                "element does not apply it"
+            )
         for duplicate_kind in _duplicates([entry["kind"] for entry in tool.get("markers", [])]):
             errors.append(f"[guidelines] {guideline_id}: duplicate marker kind {duplicate_kind!r}")
         for entry in tool.get("markers", []):

@@ -250,6 +250,8 @@ guidelines:
     - GSN Justification
     - CAE Evidence
     - CAE Warrant
+    - CAE Side-warrant
+    - CAE Side-claim
     detection_hints:
     - Look for evidence cited without scope, threshold, or coverage justification.
     markers:

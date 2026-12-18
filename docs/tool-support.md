@@ -19,7 +19,7 @@ Validation ensures every review profile and pre-check references existing guidel
 
 `element_role` is the mapping point for a tool whose internal model is neither GSN nor CAE. Map the tool's own element types onto the role, present element names in the notation the user sees, and match profiles by those names. The same roles are used by selected-element data packages and by `tool.repair`, so one mapping serves element selection, profile selection, and repair rendering.
 
-A guideline's `tool.applicable_elements` may only use names from this vocabulary.
+A guideline's `tool.applicable_elements` may only use names from this vocabulary, and lists exactly the elements on which the guideline is judged when selected: those whose review profile applies it. A guideline that bears on an element only as surrounding context, such as SU.2 on the context a claim depends on, does not list it.
 
 ## Data packages
 

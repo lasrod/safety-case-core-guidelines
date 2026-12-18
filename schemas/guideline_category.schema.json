@@ -51,6 +51,7 @@
       "additionalProperties": false,
       "properties": {
         "applicable_elements": {
+          "description": "The selected elements this guideline is judged on: exactly the elements whose review profile applies it.",
           "type": "array",
           "items": { "type": "string", "minLength": 1 }
         },

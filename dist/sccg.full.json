@@ -1531,7 +1531,9 @@
           "CAE Evidence",
           "CAE Context",
           "CAE Assumption",
-          "CAE Defeater"
+          "CAE Defeater",
+          "CAE Side-warrant",
+          "CAE Side-claim"
         ],
         "detection_hints": [
           "Look for goals containing reasoning verbs (we argue that, by decomposing).",
@@ -1615,8 +1617,7 @@
       "tool": {
         "applicable_elements": [
           "GSN Strategy",
-          "CAE Argument",
-          "CAE Warrant"
+          "CAE Argument"
         ],
         "detection_hints": [
           "Look for branches with sub-claims but no strategy element explaining the decomposition rule.",
@@ -2458,7 +2459,9 @@
           "GSN Solution",
           "GSN Justification",
           "CAE Evidence",
-          "CAE Warrant"
+          "CAE Warrant",
+          "CAE Side-warrant",
+          "CAE Side-claim"
         ],
         "detection_hints": [
           "Look for evidence cited without scope, threshold, or coverage justification."
@@ -2954,11 +2957,9 @@
         "applicable_elements": [
           "GSN Goal",
           "GSN Strategy",
-          "GSN Context",
           "GSN Assumption",
           "CAE Claim",
           "CAE Argument",
-          "CAE Context",
           "CAE Assumption"
         ],
         "detection_hints": [
@@ -3030,7 +3031,9 @@
           "GSN Solution",
           "GSN Justification",
           "CAE Evidence",
-          "CAE Warrant"
+          "CAE Warrant",
+          "CAE Side-warrant",
+          "CAE Side-claim"
         ],
         "detection_hints": [
           "Look for evidence consisting only of expert statements without supporting analysis or data."
@@ -3200,7 +3203,9 @@
           "GSN Goal",
           "GSN Justification",
           "CAE Claim",
-          "CAE Warrant"
+          "CAE Warrant",
+          "CAE Side-warrant",
+          "CAE Side-claim"
         ],
         "detection_hints": [
           "Look for proven-in-use or legacy claims with no comparability argument."
@@ -3357,7 +3362,9 @@
           "GSN Solution",
           "GSN Justification",
           "CAE Evidence",
-          "CAE Warrant"
+          "CAE Warrant",
+          "CAE Side-warrant",
+          "CAE Side-claim"
         ],
         "detection_hints": [
           "Look for low-risk claims supported only by simulation or only by uneventful operational time."
@@ -3747,7 +3754,9 @@
           "GSN Goal",
           "GSN Justification",
           "CAE Claim",
-          "CAE Warrant"
+          "CAE Warrant",
+          "CAE Side-warrant",
+          "CAE Side-claim"
         ],
         "detection_hints": [
           "Look for completeness or absence claims justified only by absence-of-finding."
@@ -3824,7 +3833,9 @@
           "GSN Goal",
           "GSN Justification",
           "CAE Claim",
-          "CAE Warrant"
+          "CAE Warrant",
+          "CAE Side-warrant",
+          "CAE Side-claim"
         ],
         "detection_hints": [
           "Look for safer-than or different-from claims without an explicit basis of comparison."
@@ -4138,7 +4149,9 @@
           "CAE Context",
           "CAE Assumption",
           "CAE Evidence",
-          "CAE Warrant"
+          "CAE Warrant",
+          "CAE Side-warrant",
+          "CAE Side-claim"
         ],
         "detection_hints": [
           "Look for prose statements that mix claim, context, assumption, and evidence in one sentence."
@@ -4443,7 +4456,9 @@
           "GSN Goal",
           "GSN Justification",
           "CAE Claim",
-          "CAE Warrant"
+          "CAE Warrant",
+          "CAE Side-warrant",
+          "CAE Side-claim"
         ],
         "detection_hints": [
           "Look for it was determined / has been reviewed / is considered without a named actor."

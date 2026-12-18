@@ -110,11 +110,9 @@ guidelines:
     applicable_elements:
     - GSN Goal
     - GSN Strategy
-    - GSN Context
     - GSN Assumption
     - CAE Claim
     - CAE Argument
-    - CAE Context
     - CAE Assumption
     detection_hints:
     - Look for branches whose validity depends on a condition that is not stated as an assumption or context.
@@ -171,6 +169,8 @@ guidelines:
     - GSN Justification
     - CAE Evidence
     - CAE Warrant
+    - CAE Side-warrant
+    - CAE Side-claim
     detection_hints:
     - Look for evidence consisting only of expert statements without supporting analysis or data.
     markers:
@@ -306,6 +306,8 @@ guidelines:
     - GSN Justification
     - CAE Claim
     - CAE Warrant
+    - CAE Side-warrant
+    - CAE Side-claim
     detection_hints:
     - Look for proven-in-use or legacy claims with no comparability argument.
     markers:
@@ -426,6 +428,8 @@ guidelines:
     - GSN Justification
     - CAE Evidence
     - CAE Warrant
+    - CAE Side-warrant
+    - CAE Side-claim
     detection_hints:
     - Look for low-risk claims supported only by simulation or only by uneventful operational time.
     suggested_checks:

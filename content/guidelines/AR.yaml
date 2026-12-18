@@ -59,6 +59,8 @@ guidelines:
     - CAE Context
     - CAE Assumption
     - CAE Defeater
+    - CAE Side-warrant
+    - CAE Side-claim
     detection_hints:
     - Look for goals containing reasoning verbs (we argue that, by decomposing).
     - Look for solutions phrased as claims rather than evidence references.
@@ -122,7 +124,6 @@ guidelines:
     applicable_elements:
     - GSN Strategy
     - CAE Argument
-    - CAE Warrant
     detection_hints:
     - Look for branches with sub-claims but no strategy element explaining the decomposition rule.
     - Look for parent claims whose decomposition rule is implicit in the wording.
