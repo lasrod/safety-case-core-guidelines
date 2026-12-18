@@ -27,5 +27,4 @@ The catalogue carries a `document` block with the title, purpose, and licence, a
 - Report data package availability honestly, using the published states. A review told nothing assumes the data does not exist.
 - Use published `markers` and `thresholds` rather than inventing word lists. Where a guideline has none, treat it as judgment-level.
 - Record who performed a review. An agent reviewing argument it wrote itself has not produced an independent review.
-
-For retrieval, chunk JSONL files one guideline per line, and preserve `id`, `category`, `title`, `short_rule`, `statement`, `rationale`, `review_prompts`, `references`, and `tool` metadata so results stay traceable to guideline IDs.
+- Give a review every guideline of its profile. Selecting guidelines by similarity or keyword search drops ones the review needs.
