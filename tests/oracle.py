@@ -86,6 +86,7 @@ class Case:
     order: dict[str, int] = field(default_factory=dict)  # argument order: as the case lists its nodes
     limits: dict[str, dict[str, int]] = field(default_factory=dict)  # max_items, by package and field
     interfaces: dict[str, list[str]] = field(default_factory=dict)  # module: the claims its interface publishes
+    acps: list[dict[str, str]] = field(default_factory=list)  # assurance claim points: argument, to, and from for a relationship
 
     @classmethod
     def load(cls, case: dict[str, Any], catalogue: dict[str, Any]) -> "Case":
@@ -104,6 +105,7 @@ class Case:
         built.order = {node["id"]: index for index, node in enumerate(case["nodes"])}
         built.limits = {package["id"]: package.get("max_items", {}) for package in catalogue["data_packages"]}
         built.interfaces = {module["id"]: module["interface"] for module in case.get("modules", []) if "interface" in module}
+        built.acps = list(case.get("acps", []))
         for link in case["links"]:
             if link["type"] == SUPPORT:
                 built.children.setdefault(link["from"], []).append(link["to"])
@@ -291,9 +293,21 @@ class Case:
         """PARENT's parent_elements: each element the node is attached to, once, in argument order."""
         return sorted(dict.fromkeys(parent for parent, _ in self.parents.get(node_id, [])), key=self.order.__getitem__)
 
+    def points_naming(self, node_id: str) -> list[dict[str, str]]:
+        """CONFIDENCE_OF: the assurance claim points naming the node as their confidence argument, in argument order."""
+        named = [acp for acp in self.acps if acp["argument"] == node_id]
+        return sorted(named, key=lambda acp: (self.order[acp.get("from", acp["to"])], self.order[acp["to"]]))
+
+    def upward(self, node_id: str) -> list[str]:
+        """Parents, or at the top of a confidence argument the elements standing in for them."""
+        parents = self.parent_ids(node_id)
+        if parents:
+            return parents
+        return list(dict.fromkeys(acp.get("from", acp["to"]) for acp in self.points_naming(node_id)))
+
     def inherited(self, node_id: str) -> dict[str, list[dict[str, Any]]]:
         """INHERITED_CONTEXT with each item's distance and the parents it comes through."""
-        parents = self.parent_ids(node_id)
+        parents = self.upward(node_id)
         distance: dict[str, int] = {}
         through: dict[str, set[str]] = {}
         for parent in parents:
@@ -303,7 +317,7 @@ class Case:
                 for at in frontier:
                     distance[at] = min(distance.get(at, level), level)
                     through.setdefault(at, set()).add(parent)
-                    for up in self.parent_ids(at):
+                    for up in self.upward(at):
                         if up not in seen:
                             seen.add(up)
                             following.append(up)
@@ -372,6 +386,8 @@ class Case:
             return {"evidence_items": sorted(evidence, key=lambda each: (depth[each], self.order[each]))}
         if package == "EVIDENCE_ITEM":
             return {"element_id": [node_id] if self.role(node_id) == "evidence" else []}
+        if package == "CONFIDENCE_OF":
+            return {"assurance_claim_points": [acp["to"] for acp in self.points_naming(node_id)]}
         raise KeyError(f"{package} is not a structural package the oracle builds")
 
     def sent(self, node_id: str, package: str) -> tuple[dict[str, list[str]], dict[str, int]]:
@@ -442,6 +458,15 @@ class Case:
                     for each in sent["strategy_elements"]
                 ]
             }
+        if package == "CONFIDENCE_OF":
+            points = []
+            for acp in self.points_naming(node_id)[: len(sent["assurance_claim_points"])]:
+                item: dict[str, Any] = {"to": self.element(acp["to"])}
+                if "from" in acp:
+                    item["from"] = self.element(acp["from"])
+                    item["relationship_type"] = acp["relationship_type"]
+                points.append(item)
+            return {"assurance_claim_points": points}
         if package == "EVIDENCE_PATH":
             depth, frontier, level = {node_id: 0}, [node_id], 0
             while frontier:

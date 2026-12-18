@@ -1,0 +1,125 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "acp-two-points-two-scopes",
+  "description": "One confidence argument named by two assurance claim points, on G2 supported by Sn5 and on G3 supported by Sn5. Each stands-in parent's context comes through it alone, so the dry-road and wet-road scopes stay apart, as they do for a shared element's parents.",
+  "covers": [],
+  "tags": [
+    "structure",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Braking distance is within limits on dry roads."
+      },
+      {
+        "id": "C2",
+        "type": "GSN Context",
+        "text": "Dry asphalt, friction 0.8 or more."
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "Braking distance is within limits on wet roads."
+      },
+      {
+        "id": "C3",
+        "type": "GSN Context",
+        "text": "Wet asphalt, friction 0.5 or more."
+      },
+      {
+        "id": "Sn5",
+        "type": "GSN Solution",
+        "text": "Brake test report BT-3, table 2."
+      },
+      {
+        "id": "Gc",
+        "type": "GSN Goal",
+        "text": "BT-3 is trustworthy for both road conditions."
+      }
+    ],
+    "links": [
+      {
+        "from": "G2",
+        "to": "C2",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G3",
+        "to": "C3",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "Sn5",
+        "type": "supported_by"
+      },
+      {
+        "from": "G3",
+        "to": "Sn5",
+        "type": "supported_by"
+      }
+    ],
+    "acps": [
+      {
+        "argument": "Gc",
+        "from": "G3",
+        "to": "Sn5",
+        "relationship_type": "supported_by"
+      },
+      {
+        "argument": "Gc",
+        "from": "G2",
+        "to": "Sn5",
+        "relationship_type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "Gc",
+        "package": "CONFIDENCE_OF",
+        "state": "available",
+        "ids": {
+          "assurance_claim_points": [
+            "Sn5",
+            "Sn5"
+          ]
+        },
+        "order": "exact"
+      },
+      {
+        "element": "Gc",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "ids": {
+          "ancestor_context": [
+            "C2",
+            "C3"
+          ],
+          "ancestor_assumptions": []
+        },
+        "order": "exact",
+        "details": {
+          "ancestor_context": {
+            "C2": {
+              "distance": 1,
+              "through": [
+                "G2"
+              ]
+            },
+            "C3": {
+              "distance": 1,
+              "through": [
+                "G3"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

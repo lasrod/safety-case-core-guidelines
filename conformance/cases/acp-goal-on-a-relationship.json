@@ -1,0 +1,193 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "acp-goal-on-a-relationship",
+  "description": "A confidence argument written as a goal, Gc, about the relationship G2 supported by Sn3. It has no parent; CONFIDENCE_OF names the relationship, and G2 stands in for a parent, so Gc and the goal below it inherit G2's and G1's context. Its own argument reaches evidence, so it is not a candidate for check-evidence-trace.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "structure",
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The pump is acceptably safe."
+      },
+      {
+        "id": "C1",
+        "type": "GSN Context",
+        "text": "Domestic use, mains supply."
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Overpressure is prevented."
+      },
+      {
+        "id": "C2",
+        "type": "GSN Context",
+        "text": "Overpressure means more than 6 bar at the outlet."
+      },
+      {
+        "id": "Sn3",
+        "type": "GSN Solution",
+        "text": "Relief valve test report RV-01, section 3."
+      },
+      {
+        "id": "Gc",
+        "type": "GSN Goal",
+        "text": "RV-01 is trustworthy evidence that overpressure is prevented."
+      },
+      {
+        "id": "Gc1",
+        "type": "GSN Goal",
+        "text": "The RV-01 test rig was calibrated."
+      },
+      {
+        "id": "Sn9",
+        "type": "GSN Solution",
+        "text": "Calibration certificate CC-7, page 1."
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "C1",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "C2",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "Sn3",
+        "type": "supported_by"
+      },
+      {
+        "from": "Gc",
+        "to": "Gc1",
+        "type": "supported_by"
+      },
+      {
+        "from": "Gc1",
+        "to": "Sn9",
+        "type": "supported_by"
+      }
+    ],
+    "acps": [
+      {
+        "argument": "Gc",
+        "from": "G2",
+        "to": "Sn3",
+        "relationship_type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "Gc",
+        "package": "PARENT",
+        "state": "empty",
+        "ids": {
+          "parent_elements": []
+        }
+      },
+      {
+        "element": "Gc",
+        "package": "CONFIDENCE_OF",
+        "state": "available",
+        "ids": {
+          "assurance_claim_points": [
+            "Sn3"
+          ]
+        }
+      },
+      {
+        "element": "Gc",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "ids": {
+          "ancestor_context": [
+            "C2",
+            "C1"
+          ],
+          "ancestor_assumptions": []
+        },
+        "order": "exact",
+        "details": {
+          "ancestor_context": {
+            "C2": {
+              "distance": 1,
+              "through": [
+                "G2"
+              ]
+            },
+            "C1": {
+              "distance": 2,
+              "through": [
+                "G2"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "element": "Gc1",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "ids": {
+          "ancestor_context": [
+            "C2",
+            "C1"
+          ],
+          "ancestor_assumptions": []
+        },
+        "order": "exact",
+        "details": {
+          "ancestor_context": {
+            "C2": {
+              "distance": 2,
+              "through": [
+                "Gc"
+              ]
+            },
+            "C1": {
+              "distance": 3,
+              "through": [
+                "Gc"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "element": "G2",
+        "package": "CONFIDENCE_OF",
+        "state": "empty",
+        "ids": {
+          "assurance_claim_points": []
+        }
+      },
+      {
+        "element": "Gc1",
+        "package": "CONFIDENCE_OF",
+        "state": "empty",
+        "ids": {
+          "assurance_claim_points": []
+        }
+      }
+    ]
+  }
+}

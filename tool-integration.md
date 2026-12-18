@@ -75,6 +75,7 @@ A review profile applies to notation elements. `element_role` is the notation-ne
 | GSN Context | GSN | `context` |
 | GSN Assumption | GSN | `assumption` |
 | GSN Justification | GSN | `justification` |
+| GSN Confidence Argument | GSN | `justification` |
 | GSN Counter Claim | GSN | `challenge` |
 | CAE Claim | CAE | `claim` |
 | CAE Argument | CAE | `strategy` |
@@ -139,14 +140,15 @@ What each field of each package carries. Availability is judged by whether these
 | `SELECTED_CHALLENGE` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_CHALLENGE` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_CHALLENGE` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
-| `PARENT` | `parent_elements` | yes | list of parent_element | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument. |
+| `PARENT` | `parent_elements` | yes | list of parent_element | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead. |
 | `CHILDREN` | `child_elements` | yes | list of child_element | Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere). |
 | `CHILDREN` | `relationship_types` | no | list of string | The kind of link from the selected element to each child, in the same order as child_elements, and cut with it. |
 | `DIRECT_CONTEXT` | `context_elements` | yes | list of element | Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text. |
 | `DIRECT_CONTEXT` | `assumptions` | yes | list of element | Each assumption attached directly to the selected element, in the same shape and order. |
 | `DIRECT_CONTEXT` | `justifications` | yes | list of element | Each justification, warrant, or rationale element attached directly to the selected element, in the same shape and order. |
-| `INHERITED_CONTEXT` | `ancestor_context` | yes | list of inherited_element | Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited. |
+| `INHERITED_CONTEXT` | `ancestor_context` | yes | list of inherited_element | Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited. |
 | `INHERITED_CONTEXT` | `ancestor_assumptions` | yes | list of inherited_element | Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context. |
+| `CONFIDENCE_OF` | `assurance_claim_points` | yes | list of assurance_claim_point | Each assurance claim point that names the selected element as its confidence argument, once, in argument order, as relationship_type, from, and to. A confidence argument is judged as reasons for confidence in what each point marks, not as a claim that the argument has left unattached. |
 | `STRATEGY` | `strategy_elements` | yes | list of strategy_element | Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence. |
 | `EVIDENCE_ITEM` | `element_id` | yes | string | The identifier of the evidence element that cites the artifact. |
 | `EVIDENCE_ITEM` | `element_type` | yes | string | The notation element type of that evidence element, named as in selectable_elements. |
@@ -198,7 +200,10 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `inherited_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
 | `inherited_element` | `text` | yes | string | The full text of the element as the author wrote it. |
 | `inherited_element` | `distance` | yes | positive integer | The fewest links from the selected element up to the ancestor this element is attached to, 1 for a parent. |
-| `inherited_element` | `through` | yes | list of string | The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements. |
+| `inherited_element` | `through` | yes | list of string | The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points. |
+| `assurance_claim_point` | `to` | yes | element | For a point on a relationship, the element the relationship reaches, the supporting element or the context; for a point on an element, such as a solution or a context, that element. As element_id, element_type, and text. |
+| `assurance_claim_point` | `from` | no | element | For a point on a relationship, the element the relationship leaves, the claim supported or put in context, as element_id, element_type, and text. Absent for a point on an element. |
+| `assurance_claim_point` | `relationship_type` | no | string | For a point on a relationship, its kind, supported by or in context of; absent for a point on an element. |
 | `strategy_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `strategy_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
 | `strategy_element` | `text` | yes | string | The full text of the element as the author wrote it. |
@@ -252,6 +257,7 @@ What a tool sends for one element would otherwise grow with the case: a claim ma
 | `DIRECT_CONTEXT` | `justifications` | 25 |
 | `INHERITED_CONTEXT` | `ancestor_context` | 50 |
 | `INHERITED_CONTEXT` | `ancestor_assumptions` | 50 |
+| `CONFIDENCE_OF` | `assurance_claim_points` | 20 |
 | `STRATEGY` | `strategy_elements` | 10 |
 | `EVIDENCE_PATH` | `path_elements` | 200 |
 | `EVIDENCE_PATH` | `evidence_items` | 100 |
@@ -341,7 +347,7 @@ An element written now is reviewed later under one profile. A tool delivering au
 | `strategy` | GSN Strategy, CAE Argument | `strategy_review` | AR.1, AR.2, EV.9, EV.10, SU.1, SU.2, LF.1 |
 | `evidence` | GSN Solution, CAE Evidence | `evidence_review` | AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1 |
 | `assumption` | GSN Assumption, CAE Assumption | `assumption_review` | AR.1, AR.7, SU.1, SU.2, SU.4, SU.10, RD.1 |
-| `justification` | GSN Justification, CAE Warrant, CAE Side-warrant, CAE Side-claim | `justification_review` | AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5 |
+| `justification` | GSN Justification, GSN Confidence Argument, CAE Warrant, CAE Side-warrant, CAE Side-claim | `justification_review` | AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5 |
 | `context` | GSN Context, CAE Context | `context_review` | CL.5, AR.1, AR.5, AR.6, AR.7, SU.1, RD.1, RD.3 |
 | `challenge` | GSN Counter Claim, CAE Defeater | `challenge_review` | CL.1, CL.4, AR.1, SU.11 |
 <!-- END GENERATED: authoring-guidance -->
@@ -393,6 +399,8 @@ Changes in contract `4.0.0`, from `3.1.0`, which a tool must change code for (is
   | `vectorstore_manifest.json` | Retired without a replacement: SCCG does not recommend retrieval for reviews, which need every guideline of the profile. |
   | `data_package_diagram_layout.json` | Not published: the layout is an input to this repository's site, authored in `content/tool_support/data_package_diagram_layout.yaml`. `review_profile_diagram_layout` is no longer a key of the catalogue. |
   | `research_metadata.json` | Counts of guidelines, profiles, packages and pre-checks are the lengths of the catalogue's lists. |
+
+- **Confidence arguments (issue #30).** A GSN v3 assurance claim point marks a relationship or an element as having a confidence argument, written as text or as a goal, which no supported-by or in-context-of link attaches to the case. The new data package `CONFIDENCE_OF`, with the item type `assurance_claim_point` (`relationship_type`, `from` and `to`, `from` and `relationship_type` absent for a point on an element), says what the selected element is a confidence argument about; it is empty for any other element. `selectable_elements` gains `GSN Confidence Argument`, the text form, with element role `justification`. `PARENT` stays empty at the top of a confidence argument, and `INHERITED_CONTEXT` reads through its assurance claim points: the element each point marks, for a relationship the element it leaves, stands in for a parent, and `through` names it. A tool that sends its own field for this, as Assurance Forge sends `acp_of`, sends `CONFIDENCE_OF` instead.
 
 Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 
@@ -446,6 +454,7 @@ Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
   - **SU.4**: its statement, rationale and first review prompt now limit "behaviour over the service life" to behaviour no design-time test can reproduce. Where ageing or life testing could reproduce it, more design-time evidence closes the gap, which is LF.5, as SU.4's `distinguish_from` note already said.
 - **New guideline EV.10, "Name and locate the evidence; do not restate it" (issue #32).** An element stays at the level of the argument: an evidence element names its work product and where it is, and counts, file lists, requirement identifiers and mechanisms stay in the work product. It applies to GSN Goal, Strategy and Solution and CAE Claim, Argument and Evidence, and is added to `claim_review` (its `structure` pass, which already asks about level of detail), `strategy_review` and `evidence_review`. `claim_review` now applies 35 guidelines. Its `distinguish_from` separates it from EV.4 (where the support is), RD.3 (a limitation stays visible even as a number) and CL.3 (claim length). A tool that sends the catalogue as published picks it up; a tool with its own guideline list should add it.
 - **New pre-check `check-evidence-restated`**, for EV.10, on evidence elements: a candidate when the element's text holds at least two of three signals, two or more distinct requirement-style identifiers, a file path, and four or more numbers. The counts are EV.10's new `thresholds` (`requirement_identifier_count`, `number_count`, `signal_count`), and `fires_when` defines token, file path, identifier and number exactly, so tools agree on the result. The rule was measured before it was proposed: on 1,267 sample statements it fires on none, and on a 52-statement security case on the 6 Solutions that list tests, files and requirement identifiers. A tool that implements pre-checks in code, as Assurance Forge does, should add it, following `fires_when` and the conformance cases `ev10-*`.
+- **Confidence arguments (issue #30)**, the content side of the contract entry above. `GSN Confidence Argument` is reviewed under `justification_review`, as reasons for confidence, so its twelve guidelines (AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5) list it in `applicable_elements`. `CONFIDENCE_OF` is required data in `claim_review`, for a confidence argument written as a goal, and in `justification_review`, with a rationale in each: a confidence argument is judged against what its assurance claim point marks, not as an element left unattached and without scope. `PARENT`'s and `INHERITED_CONTEXT`'s field meanings, and `inherited_element`'s `through`, say how they read at the top of a confidence argument. The conformance cases `acp-goal-on-a-relationship`, `acp-text-on-an-element` and `acp-two-points-two-scopes` state the packages; fixtures gained `acps` to describe assurance claim points.
 - **`check-evidence-citation-precision` (EV.4) counts a located file as precise.** A file that is not a document, such as a test, a source file or a dataset, is itself the supporting portion, whether its path is in the element's text or is the evidence item's `location`. A document (pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, pptx) still cites the whole document unless a fragment after `#` names a part of it. Without this, the cheapest way to clear EV.4 was to add detail to the element, which EV.10 now asks against. EV.4's suggested check says the same. A tool that implements this pre-check in code has to add the file rule; the conformance cases `ev4-located-test-file`, `ev4-path-in-text`, `ev4-document-fragment` and `ev4-file-name-without-separator-in-text` pin it down.
 
 Changes in contract `3.1.0`, from `3.0.0`, all additive:
@@ -488,7 +497,7 @@ Complete review of a selected claim (goal), covering wording, context, decomposi
 - Profile ID: `claim_review`
 - Applies to: GSN Goal, CAE Claim
 - Selected element package: `SELECTED_CLAIM`
-- Required data: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH
+- Required data: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH, CONFIDENCE_OF
 - Optional data: EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/claim_review.svg)
@@ -525,6 +534,8 @@ Required data:
 - `INHERITED_CONTEXT`: Scope and assumptions carried down from ancestors bound how broad or absolute the claim may be (CL.5, AR.5, RD.3) and show whether a dependency is stated where it constrains this claim or only higher up (SU.2). Where the claim sits in several branches, each inherited element says which branch it comes through.
 
 - `EVIDENCE_PATH`: The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8).
+
+- `CONFIDENCE_OF`: A claim at the top of a confidence argument has no parent, and is about the relationship or artefact its assurance claim point marks. Without it, a review takes the claim for one left unattached and without scope (AR.5, AR.6); with it, the claim is judged as a reason for confidence in what the point marks, and its inherited context comes from there.
 
 
 Optional data:
@@ -650,9 +661,9 @@ Optional data:
 Complete review of a selected justification or warrant, covering whether it explains local rationale without replacing needed argument or evidence, and whether a plausible doubt about that rationale is raised and addressed.
 
 - Profile ID: `justification_review`
-- Applies to: GSN Justification, CAE Warrant, CAE Side-warrant, CAE Side-claim
+- Applies to: GSN Justification, GSN Confidence Argument, CAE Warrant, CAE Side-warrant, CAE Side-claim
 - Selected element package: `SELECTED_JUSTIFICATION`
-- Required data: SELECTED_JUSTIFICATION, PARENT
+- Required data: SELECTED_JUSTIFICATION, PARENT, CONFIDENCE_OF
 - Optional data: STRATEGY, EVIDENCE_PATH, EVIDENCE_ITEM, EVIDENCE_BASIS, CHANGE_HISTORY
 - Guidelines: AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/justification_review.svg)
@@ -662,7 +673,9 @@ Complete review of a selected justification or warrant, covering whether it expl
 Required data:
 - `SELECTED_JUSTIFICATION`: The selected justification or warrant is the object of review. AR.8, AR.9, EV.5, SU.3, SU.5, LF.3, LF.4, RD.1, and RD.5 all require inspecting what the rationale actually says and whether it names the responsible actor.
 
-- `PARENT`: A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies.
+- `PARENT`: A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies. A confidence argument written as text has no parent; CONFIDENCE_OF names what it justifies instead.
+
+- `CONFIDENCE_OF`: A confidence argument written as text gives the reasons for confidence in the relationship or artefact its assurance claim point marks. That is what it is judged against: whether its reasons replace evidence the argument needs (AR.8), are about that relationship or artefact and not another (AR.9), rest on opinion or prior use (SU.3, SU.5), and could be false or beside the point (SU.1). Empty for any other justification.
 
 
 Optional data:

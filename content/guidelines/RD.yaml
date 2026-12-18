@@ -40,6 +40,7 @@ guidelines:
     - GSN Assumption
     - GSN Solution
     - GSN Justification
+    - GSN Confidence Argument
     - CAE Claim
     - CAE Context
     - CAE Assumption
@@ -255,6 +256,7 @@ guidelines:
     applicable_elements:
     - GSN Goal
     - GSN Justification
+    - GSN Confidence Argument
     - CAE Claim
     - CAE Warrant
     - CAE Side-warrant

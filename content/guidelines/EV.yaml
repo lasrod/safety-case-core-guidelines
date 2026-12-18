@@ -248,6 +248,7 @@ guidelines:
     applicable_elements:
     - GSN Solution
     - GSN Justification
+    - GSN Confidence Argument
     - CAE Evidence
     - CAE Warrant
     - CAE Side-warrant

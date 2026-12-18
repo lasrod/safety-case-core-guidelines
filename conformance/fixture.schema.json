@@ -26,6 +26,22 @@
       "additionalProperties": false,
       "required": ["nodes", "links"],
       "properties": {
+        "acps": {
+          "description": "Assurance claim points (GSN v3, Part 1, section 5): each names a confidence argument, argument, and marks either a relationship, from its upper element from to its lower element to, or, with no from, the element to.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["argument", "to"],
+            "properties": {
+              "argument": { "type": "string", "minLength": 1 },
+              "from": { "type": "string", "minLength": 1 },
+              "to": { "type": "string", "minLength": 1 },
+              "relationship_type": { "enum": ["supported_by", "in_context_of"] }
+            },
+            "dependencies": { "from": ["relationship_type"], "relationship_type": ["from"] }
+          }
+        },
         "modules": {
           "description": "Modules that publish an interface. A module not listed here enters at its top claims.",
           "type": "array",

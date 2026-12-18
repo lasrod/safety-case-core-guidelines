@@ -122,6 +122,7 @@ guidelines:
     applicable_elements:
     - GSN Goal
     - GSN Justification
+    - GSN Confidence Argument
     - CAE Claim
     - CAE Warrant
     - CAE Side-warrant
@@ -186,6 +187,7 @@ guidelines:
     applicable_elements:
     - GSN Goal
     - GSN Justification
+    - GSN Confidence Argument
     - CAE Claim
     - CAE Warrant
     - CAE Side-warrant
