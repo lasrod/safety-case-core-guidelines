@@ -1,0 +1,30 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-number-before-a-letter-of-another-script",
+  "description": "A letter is A to Z or a to z, so a number written against a Japanese counter, as in 120回, is a number: four numbers and a path are two signals (#60).",
+  "covers": [
+    "check-evidence-restated"
+  ],
+  "tags": [
+    "boundary",
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "制動試験 120回、故障 3件、停止 2 と再試行 5 (tests/brake.rs)"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-restated",
+        "element": "Sn1"
+      }
+    ]
+  }
+}
