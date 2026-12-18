@@ -20,6 +20,7 @@ from build_tool_docs import MarkerError as ToolDocMarkerError, build_outputs as 
 from check_coverage import build_outputs as build_coverage_outputs
 from release_guard import ReleaseRefError, compare_with_release, find_release_ref
 from sccg_common import (
+    RESULT_VOCABULARY,
     CONTENT,
     DIST,
     ROOT,
@@ -339,6 +340,19 @@ def _matches_any(terms: list[str], text: str) -> bool:
         re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, flags=re.IGNORECASE)
         for term in terms
     )
+
+
+def _validate_review_result(model: dict[str, Any]) -> list[str]:
+    """The result vocabulary is the one dist/review_result.schema.json encodes, each id once."""
+    errors = []
+    for key, expected in RESULT_VOCABULARY.items():
+        ids = [entry["id"] for entry in model["review_result"][key]]
+        if sorted(ids) != sorted(expected) or len(set(ids)) != len(ids):
+            errors.append(
+                f"[review_profiles] review_result.{key} must be exactly {', '.join(expected)}, once each: "
+                f"the generated result schema gives each of them its meaning (got {', '.join(ids)})"
+            )
+    return errors
 
 
 def _validate_tool_contract(model: dict[str, Any]) -> list[str]:
@@ -756,6 +770,7 @@ def main(argv: list[str] | None = None) -> int:
     model = load_content_model()
     errors.extend(_validate_cross_references(model))
     errors.extend(_validate_tool_contract(model))
+    errors.extend(_validate_review_result(model))
     errors.extend(_validate_generated(model))
     if not args.no_release_check:
         errors.extend(_validate_against_release(model, args.release_ref))

@@ -4,7 +4,15 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from sccg_common import DIST, json_text, load_content_model, payload_schema, public_model, write_if_changed
+from sccg_common import (
+    DIST,
+    json_text,
+    load_content_model,
+    payload_schema,
+    public_model,
+    review_result_schema,
+    write_if_changed,
+)
 
 # Read by this repository's own site build only.
 SITE_ONLY_KEYS = ("review_profile_diagram_layout",)
@@ -113,6 +121,9 @@ def build_outputs(model: dict[str, Any] | None = None) -> dict[Path, str]:
         DIST / "sccg.full.json": json_text(build_full(model)),
         DIST / "data_package_payloads.schema.json": json_text(
             {**payload_schema(model), "document": _document_block(model)}
+        ),
+        DIST / "review_result.schema.json": json_text(
+            {**review_result_schema(model), "document": _document_block(model)}
         ),
     }
 

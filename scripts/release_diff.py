@@ -79,6 +79,7 @@ IMPACT_RULES: dict[str, list[tuple[str, str]]] = {
     "retired_guidelines": [("*", TOOL)],
     "review_pass_instruction": [("*", REVIEW)],
     "review_pass_merge": [("*", REVIEW)],
+    "review_result": [("instruction", REVIEW), ("*", TOOL)],
     "when_unavailable": [("*", REVIEW)],
     "when_partial": [("*", REVIEW)],
     "value_types": [("*", TOOL)],

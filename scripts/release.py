@@ -16,7 +16,7 @@ change, plus what only a release needs:
 - the notes are those entries, so a release says what it changed.
 
 `assemble` writes the release's files to DIR: the catalogue, the generated
-payload schema, the schemas that validate the catalogue (flat, as their
+payload and review result schemas, the schemas that validate the catalogue (flat, as their
 relative $refs expect), `manifest.json` and `SHA256SUMS`. The manifest has no
 time in it: assembling the same commit twice gives the same bytes.
 """
@@ -42,6 +42,7 @@ from sccg_common import parse_json  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = Path("dist/sccg.full.json")
 PAYLOAD_SCHEMA = Path("dist/data_package_payloads.schema.json")
+RESULT_SCHEMA = Path("dist/review_result.schema.json")
 CATALOGUE_SCHEMA = Path("schemas/sccg.full.schema.json")
 CHANGELOG = Path("tool-integration.md")
 REPOSITORY = "lasrod/safety-case-core-guidelines"
@@ -155,7 +156,7 @@ def assemble(root: Path, out: Path, commit: str, tag: str | None = None) -> dict
     versions = read_versions(root)
     if tag is not None and tag != versions["sccg_version"]:
         raise ReleaseError(f"the tag is {tag}, but the catalogue's sccg_version is {versions['sccg_version']}")
-    sources = [CATALOGUE, PAYLOAD_SCHEMA, *schema_closure(root)]
+    sources = [CATALOGUE, PAYLOAD_SCHEMA, RESULT_SCHEMA, *schema_closure(root)]
     names = [source.name for source in sources]
     duplicates = sorted({name for name in names if names.count(name) > 1})
     if duplicates:
