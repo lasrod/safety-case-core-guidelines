@@ -6116,9 +6116,13 @@
    {
     "element": "G0",
     "package": "EVIDENCE_PATH",
-    "state": "available",
+    "state": "partial",
     "count": {
+     "path_elements": 200,
      "evidence_items": 2
+    },
+    "omitted": {
+     "path_elements": 201
     }
    },
    {

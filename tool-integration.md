@@ -404,6 +404,13 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
 
+Changes in content `0.12.1`, from `0.12.0`, with contract `4.0.0` unchanged. They come from Assurance Forge's conformance run against 0.12.0 (issues #55 to #58), and from a new test those findings led to:
+
+- **`evidence_review` requires `INHERITED_CONTEXT`.** A claim's scope is usually context attached to that claim or above it, and it reached a piece of evidence only as inherited context, which the profile did not ask for. An evidence review could not tell that a braking report cited for dry and for wet roads covers only one of them. The `DIRECT_CONTEXT` rationale now says it is context attached to the evidence itself, which is what the package holds.
+- **`justification_review` may send `INHERITED_CONTEXT`.** #52 gave a confidence argument context through its assurance claim point so that it is reviewed within the scope of what it is about, but the profile for the text form did not list the package, so no tool sent it. It is optional, as in `strategy_review`, and applies to every justification.
+- **`CHILDREN` says what is not a child.** A child is reached by a supported-by link. Elements in context of the selected element are `DIRECT_CONTEXT`, and a challenge against it is not a child: it is reviewed under `challenge_review`, with the element it challenges as its `PARENT`. The package held only supported-by children before; the description now says so.
+- **Conformance cases** (no change to the catalogue's rules). `omitted` and the `partial` state count every list cut at its `max_items`, as the `partial` meaning says, including `CHILDREN`'s `relationship_types` and `EVIDENCE_PATH`'s `path_elements`. In `scale-deep-chain-200` the top claim's `EVIDENCE_PATH` is therefore `partial`. In `scale-modules-10` the module reference now supports a goal rather than a strategy, which GSN v3 does not allow. A new test checks that a case states a package only for an element whose profile sends it.
+
 Changes in contract `4.0.0`, from `3.1.0`, which a tool must change code for (issue #28). An argument is not always a tree: a sub-claim shared by two strategies, or one report supporting two claims, has several parents, and a claim may be developed through several strategies. The 3.x packages carried one of each, so a tool had to drop all but one or refuse.
 
 - **`PARENT` carries every parent.** Its fields `element_id`, `element_type`, `text` and `relationship_type` are replaced by one required field, `parent_elements`: each element the selected element is directly attached to, once, in argument order, each with `element_id`, `element_type`, `text`, `relationship_type` and, where the tool has modules, `module`. A challenge's parent is the element it challenges. The list is empty at the top of the argument, so the package's availability is `empty` there, as before. A guideline judged against the parent is judged against each parent, and a finding says which parent it concerns.
@@ -624,7 +631,7 @@ Complete review of a selected evidence item (solution), covering reviewability, 
 - Profile ID: `evidence_review`
 - Applies to: GSN Solution, CAE Evidence
 - Selected element package: `SELECTED_EVIDENCE`
-- Required data: SELECTED_EVIDENCE, EVIDENCE_ITEM, PARENT
+- Required data: SELECTED_EVIDENCE, EVIDENCE_ITEM, PARENT, INHERITED_CONTEXT
 - Optional data: EVIDENCE_BASIS, DIRECT_CONTEXT, EVIDENCE_PATH, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/evidence_review.svg)
@@ -638,11 +645,13 @@ Required data:
 
 - `PARENT`: The claims the evidence supports are required to judge its relevance to each of them (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link to each is explained (EV.6). Evidence shared by claims with different scopes may be relevant to one and not to another.
 
+- `INHERITED_CONTEXT`: The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
+
 
 Optional data:
 - `EVIDENCE_BASIS`: Scope, coverage, thresholds, scenarios, configurations, and limitations let the review judge whether the evidence is actually adequate for the claim, not only whether the argument states a basis (LF.5, SU.7, SU.8), and expose unfavourable results the argument must answer (LF.7). Many tools cannot build it, because the data lives in test reports and evidence registers rather than in the argument. Without it every guideline is still assessed from the argument: a missing sufficiency basis is reported under EV.5, and coverage or representativeness is judged only as far as the argument itself states it.
 
-- `DIRECT_CONTEXT`: The claim's local scope and assumptions define what the evidence must cover and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5).
+- `DIRECT_CONTEXT`: Context and assumptions attached to the evidence itself, such as the configuration it was produced on, define what the evidence covers and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5).
 
 - `EVIDENCE_PATH`: The path from claim to this evidence helps confirm traceable support and correct attachment level, especially where intermediate claims are skipped (EV.1, LF.2).
 
@@ -693,7 +702,7 @@ Complete review of a selected justification or warrant, covering whether it expl
 - Applies to: GSN Justification, GSN Confidence Argument, CAE Warrant, CAE Side-warrant, CAE Side-claim
 - Selected element package: `SELECTED_JUSTIFICATION`
 - Required data: SELECTED_JUSTIFICATION, PARENT, CONFIDENCE_OF
-- Optional data: STRATEGY, EVIDENCE_PATH, EVIDENCE_ITEM, EVIDENCE_BASIS, CHANGE_HISTORY
+- Optional data: INHERITED_CONTEXT, STRATEGY, EVIDENCE_PATH, EVIDENCE_ITEM, EVIDENCE_BASIS, CHANGE_HISTORY
 - Guidelines: AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/justification_review.svg)
 
@@ -708,6 +717,8 @@ Required data:
 
 
 Optional data:
+- `INHERITED_CONTEXT`: The scope and assumptions in force where the justification is attached show whether its rationale holds within them, or relies on conditions the argument above does not state or contradicts (SU.1, SU.3). For a confidence argument written as text, the context comes through its assurance claim point, so it is judged within the scope of what it is about.
+
 - `STRATEGY`: When the justification explains a decomposition or inference choice, the strategy shows whether it is local rationale for that step or is trying to carry the argument itself (AR.8, AR.9).
 
 - `EVIDENCE_PATH`: The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7).

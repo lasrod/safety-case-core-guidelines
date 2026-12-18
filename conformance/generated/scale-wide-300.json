@@ -7561,10 +7561,12 @@
     "package": "CHILDREN",
     "state": "partial",
     "count": {
-     "child_elements": 100
+     "child_elements": 100,
+     "relationship_types": 100
     },
     "omitted": {
-     "child_elements": 200
+     "child_elements": 200,
+     "relationship_types": 200
     }
    },
    {
@@ -7572,9 +7574,11 @@
     "package": "EVIDENCE_PATH",
     "state": "partial",
     "count": {
+     "path_elements": 200,
      "evidence_items": 100
     },
     "omitted": {
+     "path_elements": 101,
      "evidence_items": 200
     }
    },

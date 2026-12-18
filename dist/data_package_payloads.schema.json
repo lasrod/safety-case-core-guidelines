@@ -34,7 +34,7 @@
       "type": "object"
     },
     "CHILDREN": {
-      "description": "Immediate supporting claims, strategies, solutions, or evidence links below the selected element.",
+      "description": "Immediate supporting claims, strategies, solutions, or evidence links below the selected element. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.",
       "properties": {
         "child_elements": {
           "description": "Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere).",
@@ -937,11 +937,11 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.12.0",
+    "sccg_version": "0.12.1",
     "schema_version": "4.0.0",
     "title": "Safety Case Core Guidelines"
   },
-  "sccg_version": "0.12.0",
+  "sccg_version": "0.12.1",
   "schema_version": "4.0.0",
   "title": "SCCG data package payloads"
 }

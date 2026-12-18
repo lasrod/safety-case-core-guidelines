@@ -2239,8 +2239,10 @@
     "package": "EVIDENCE_PATH",
     "state": "available",
     "count": {
+     "path_elements": 99,
      "evidence_items": 1
-    }
+    },
+    "omitted": {}
    }
   ]
  }

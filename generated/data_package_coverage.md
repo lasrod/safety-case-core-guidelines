@@ -42,6 +42,7 @@ Required data:
 - SELECTED_EVIDENCE
 - EVIDENCE_ITEM
 - PARENT
+- INHERITED_CONTEXT
 
 Optional data:
 - EVIDENCE_BASIS
@@ -71,6 +72,7 @@ Required data:
 - CONFIDENCE_OF
 
 Optional data:
+- INHERITED_CONTEXT
 - STRATEGY
 - EVIDENCE_PATH
 - EVIDENCE_ITEM
@@ -158,7 +160,9 @@ Optional data:
 
 - claim_review
 - strategy_review
+- evidence_review
 - assumption_review
+- justification_review
 - context_review
 
 ### CONFIDENCE_OF

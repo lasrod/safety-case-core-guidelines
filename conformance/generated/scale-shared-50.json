@@ -1348,8 +1348,10 @@
     "package": "EVIDENCE_PATH",
     "state": "available",
     "count": {
+     "path_elements": 54,
      "evidence_items": 2
-    }
+    },
+    "omitted": {}
    },
    {
     "element": "SnShared",
