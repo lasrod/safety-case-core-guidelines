@@ -4827,102 +4827,161 @@
   "reference_sources": [
     {
       "display_name": "UL 4600",
+      "edition": "Edition 3 (2023)",
       "id": "UL4600",
-      "type": "standard"
+      "title": "UL 4600, Standard for Evaluation of Autonomous Products",
+      "type": "standard",
+      "url": "https://www.shopulstandards.com/ProductDetail.aspx?productid=UL4600"
     },
     {
       "display_name": "ISO/IEC/IEEE 15026-2:2022",
+      "document_number": "ISO/IEC/IEEE 15026-2:2022",
+      "edition": "2022",
       "id": "ISO-IEC-IEEE-15026-2",
+      "title": "Systems and software engineering — Systems and software assurance — Part 2: Assurance case",
       "type": "standard"
     },
     {
       "display_name": "ISO 21448:2022",
+      "document_number": "ISO 21448:2022",
+      "edition": "2022",
       "id": "ISO-21448",
+      "title": "Road vehicles — Safety of the intended functionality",
       "type": "standard"
     },
     {
       "display_name": "OMG SACM 2.3",
+      "edition": "Version 2.3",
       "id": "OMG-SACM",
-      "type": "standard"
+      "title": "Structured Assurance Case Metamodel (SACM)",
+      "type": "standard",
+      "url": "https://www.omg.org/spec/SACM/"
     },
     {
       "display_name": "GSN v3",
+      "document_number": "SCSC-141C",
+      "edition": "Version 3 (2021)",
       "id": "GSN-v3",
-      "type": "standard"
+      "title": "Goal Structuring Notation Community Standard",
+      "type": "standard",
+      "url": "https://scsc.uk/scsc-141c"
     },
     {
       "display_name": "UNECE ADS safety case clauses",
+      "edition_not_recorded": "The document and its version are not recorded. The ADS regulation, its global technical regulation and the GRVA guidance on safety cases have each been revised; the clauses cited are on safety cases, simulation credibility and assumptions.",
       "id": "UNECE-ADS",
+      "title": "UNECE WP.29 / GRVA requirements and guidance for automated driving systems",
       "type": "guidance"
     },
     {
       "display_name": "CAE guidance",
+      "edition_not_recorded": "A website, cited as a whole; the date consulted is not recorded.",
       "id": "CAE",
-      "type": "guidance"
+      "title": "Claims, Arguments and Evidence (CAE) framework",
+      "type": "guidance",
+      "url": "https://claimsargumentsevidence.org/"
     },
     {
       "display_name": "CAE Concepts / Building Blocks",
+      "edition_not_recorded": "The publisher, document and version are not recorded.",
       "id": "CAE-Concepts",
+      "title": "CAE concepts and building blocks",
       "type": "guidance"
     },
     {
       "display_name": "CAE Defeaters",
+      "edition_not_recorded": "The publisher, document and version are not recorded.",
       "id": "CAE-Defeaters",
+      "title": "CAE defeaters",
       "type": "guidance"
     },
     {
       "display_name": "CAE Review and Challenge",
+      "edition_not_recorded": "The publisher, document and version are not recorded.",
       "id": "CAE-Review",
+      "title": "CAE review and challenge",
       "type": "guidance"
     },
     {
       "display_name": "ONR",
+      "edition_not_recorded": "The guide and its issue are not recorded.",
       "id": "ONR",
+      "title": "Office for Nuclear Regulation guidance on safety cases: claims, arguments and evidence",
       "type": "guidance"
     },
     {
       "display_name": "ONR SAPs",
+      "edition_not_recorded": "The edition and revision are not recorded.",
       "id": "ONR-SAPs",
+      "title": "Office for Nuclear Regulation, Safety Assessment Principles for Nuclear Facilities",
       "type": "guidance"
     },
     {
       "display_name": "EASA guidance",
+      "edition_not_recorded": "The document and its issue are not recorded.",
       "id": "EASA",
+      "title": "EASA guidance on safety cases",
       "type": "guidance"
     },
     {
       "display_name": "NPSA CAE Concepts",
+      "edition_not_recorded": "The guide and its version are not recorded.",
       "id": "NPSA-CAE",
+      "title": "NPSA (formerly CPNI) guidance on Claims, Arguments and Evidence",
       "type": "guidance"
     },
     {
       "display_name": "RA 1205",
+      "edition": "Issue 8",
       "id": "RA1205",
-      "type": "guidance"
+      "title": "UK Military Aviation Authority, Regulatory Article 1205: Air System Safety Cases",
+      "type": "guidance",
+      "url": "https://www.gov.uk/government/publications/regulatory-article-ra-1205-air-system-safety-cases"
     },
     {
       "display_name": "AVSC CSE",
+      "document_number": "AVSC-D-04-2025",
+      "edition": "October 2025",
       "id": "AVSC-CSE",
-      "type": "guidance"
+      "title": "AVSC Best Practice for Assessment of Automated Driving System-Dedicated Vehicles (ADS-DVs) Safety Case Claims Supported by Evidence (CSE)",
+      "type": "guidance",
+      "url": "https://saemobilus.sae.org/reports/avsc-best-practice-assessment-automated-driving-system-dedicated-vehicles-ads-dvs-safety-case-claims-supported-evidence-cse-avsc-d-04-2025"
     },
     {
       "display_name": "HSE review guidance",
+      "edition_not_recorded": "The document and its version are not recorded.",
       "id": "HSE",
+      "title": "Health and Safety Executive guidance on reviewing safety cases",
       "type": "guidance"
     },
     {
+      "authors": "William S. Greenwell, John C. Knight, C. Michael Holloway, Jacob J. Pease",
       "display_name": "Greenwell et al. 2006",
+      "edition": "2006",
       "id": "Greenwell-2006",
-      "type": "research"
+      "published_in": "Proceedings of the 24th International System Safety Conference (ISSC 2006)",
+      "title": "A Taxonomy of Fallacies in System Safety Arguments",
+      "type": "research",
+      "url": "https://ntrs.nasa.gov/citations/20060027794"
     },
     {
+      "authors": "R. A. Weaver, J. A. McDermid, T. P. Kelly",
       "display_name": "Weaver et al.",
+      "edition": "2002",
       "id": "Weaver",
-      "type": "research"
+      "published_in": "Proceedings of the 20th International System Safety Conference (ISSC 2002)",
+      "title": "Software Safety Arguments: Towards a Systematic Categorisation of Evidence",
+      "type": "research",
+      "url": "https://www.scsc.uk/documents/acwg/tpk/Software_Safety_Arguments_Towards_a_Syst.pdf"
     },
     {
+      "authors": "Richard Hawkins, Tim Kelly, John Knight, Patrick Graydon",
       "display_name": "Hawkins et al.",
+      "doi": "10.1007/978-0-85729-133-2_1",
+      "edition": "2011",
       "id": "Hawkins",
+      "published_in": "Advances in Systems Safety: Proceedings of the Nineteenth Safety-Critical Systems Symposium (SSS 2011), Springer",
+      "title": "A New Approach to Creating Clear Safety Arguments",
       "type": "research"
     }
   ],

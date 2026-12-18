@@ -35,6 +35,33 @@ These guidelines draw on several source classes:
    Used where an item concerns common argument defects, evidence sufficiency, reusable argument patterns, confidence, or review methods.  
    Examples: Kelly & McDermid, Hawkins et al., Weaver et al., Greenwell et al.
 
+<!-- BEGIN GENERATED: reference-sources -->
+### Reference sources
+
+The edition each source was consulted in, which the clause numbers cited in the guidelines refer to. Where it is not recorded, the entry says so.
+
+- **UL 4600**: *UL 4600, Standard for Evaluation of Autonomous Products*. Edition consulted: Edition 3 (2023). <https://www.shopulstandards.com/ProductDetail.aspx?productid=UL4600>
+- **ISO/IEC/IEEE 15026-2:2022**: *Systems and software engineering — Systems and software assurance — Part 2: Assurance case*. Edition consulted: 2022. ISO/IEC/IEEE 15026-2:2022.
+- **ISO 21448:2022**: *Road vehicles — Safety of the intended functionality*. Edition consulted: 2022. ISO 21448:2022.
+- **OMG SACM 2.3**: *Structured Assurance Case Metamodel (SACM)*. Edition consulted: Version 2.3. <https://www.omg.org/spec/SACM/>
+- **GSN v3**: *Goal Structuring Notation Community Standard*. Edition consulted: Version 3 (2021). SCSC-141C. <https://scsc.uk/scsc-141c>
+- **UNECE ADS safety case clauses**: *UNECE WP.29 / GRVA requirements and guidance for automated driving systems*. The document and its version are not recorded. The ADS regulation, its global technical regulation and the GRVA guidance on safety cases have each been revised; the clauses cited are on safety cases, simulation credibility and assumptions.
+- **CAE guidance**: *Claims, Arguments and Evidence (CAE) framework*. A website, cited as a whole; the date consulted is not recorded. <https://claimsargumentsevidence.org/>
+- **CAE Concepts / Building Blocks**: *CAE concepts and building blocks*. The publisher, document and version are not recorded.
+- **CAE Defeaters**: *CAE defeaters*. The publisher, document and version are not recorded.
+- **CAE Review and Challenge**: *CAE review and challenge*. The publisher, document and version are not recorded.
+- **ONR**: *Office for Nuclear Regulation guidance on safety cases: claims, arguments and evidence*. The guide and its issue are not recorded.
+- **ONR SAPs**: *Office for Nuclear Regulation, Safety Assessment Principles for Nuclear Facilities*. The edition and revision are not recorded.
+- **EASA guidance**: *EASA guidance on safety cases*. The document and its issue are not recorded.
+- **NPSA CAE Concepts**: *NPSA (formerly CPNI) guidance on Claims, Arguments and Evidence*. The guide and its version are not recorded.
+- **RA 1205**: *UK Military Aviation Authority, Regulatory Article 1205: Air System Safety Cases*. Edition consulted: Issue 8. <https://www.gov.uk/government/publications/regulatory-article-ra-1205-air-system-safety-cases>
+- **AVSC CSE**: *AVSC Best Practice for Assessment of Automated Driving System-Dedicated Vehicles (ADS-DVs) Safety Case Claims Supported by Evidence (CSE)*. Edition consulted: October 2025. AVSC-D-04-2025. <https://saemobilus.sae.org/reports/avsc-best-practice-assessment-automated-driving-system-dedicated-vehicles-ads-dvs-safety-case-claims-supported-evidence-cse-avsc-d-04-2025>
+- **HSE review guidance**: *Health and Safety Executive guidance on reviewing safety cases*. The document and its version are not recorded.
+- **Greenwell et al. 2006**: William S. Greenwell, John C. Knight, C. Michael Holloway, Jacob J. Pease, *A Taxonomy of Fallacies in System Safety Arguments*, Proceedings of the 24th International System Safety Conference (ISSC 2006). Edition consulted: 2006. <https://ntrs.nasa.gov/citations/20060027794>
+- **Weaver et al.**: R. A. Weaver, J. A. McDermid, T. P. Kelly, *Software Safety Arguments: Towards a Systematic Categorisation of Evidence*, Proceedings of the 20th International System Safety Conference (ISSC 2002). Edition consulted: 2002. <https://www.scsc.uk/documents/acwg/tpk/Software_Safety_Arguments_Towards_a_Syst.pdf>
+- **Hawkins et al.**: Richard Hawkins, Tim Kelly, John Knight, Patrick Graydon, *A New Approach to Creating Clear Safety Arguments*, Advances in Systems Safety: Proceedings of the Nineteenth Safety-Critical Systems Symposium (SSS 2011), Springer. Edition consulted: 2011. [doi:10.1007/978-0-85729-133-2_1](https://doi.org/10.1007/978-0-85729-133-2_1)
+<!-- END GENERATED: reference-sources -->
+
 
 ## License
 

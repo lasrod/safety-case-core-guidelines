@@ -12,12 +12,31 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "display_name"],
+        "required": ["id", "display_name", "type", "title"],
         "properties": {
           "id": { "type": "string", "minLength": 1 },
           "display_name": { "type": "string", "minLength": 1 },
-          "type": { "type": "string", "minLength": 1 }
-        }
+          "type": { "type": "string", "enum": ["standard", "guidance", "research"] },
+          "title": { "description": "The source's full title.", "type": "string", "minLength": 1 },
+          "authors": { "type": "string", "minLength": 1 },
+          "published_in": { "description": "Where a paper appeared.", "type": "string", "minLength": 1 },
+          "edition": {
+            "description": "The edition, issue, version or year consulted, which the cited clause numbers refer to.",
+            "type": "string",
+            "minLength": 1
+          },
+          "edition_not_recorded": {
+            "description": "Where the edition consulted is not recorded: what is known, so that a reader can tell the gap from an oversight.",
+            "type": "string",
+            "minLength": 1
+          },
+          "document_number": { "type": "string", "minLength": 1 },
+          "doi": { "type": "string", "pattern": "^10\\.[0-9]{4,}/\\S+$" },
+          "url": { "type": "string", "pattern": "^https://" }
+        },
+        "oneOf": [{ "required": ["edition"] }, { "required": ["edition_not_recorded"] }],
+        "if": { "properties": { "type": { "const": "research" } } },
+        "then": { "anyOf": [{ "required": ["doi"] }, { "required": ["url"] }] }
       }
     }
   }

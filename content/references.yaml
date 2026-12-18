@@ -3,60 +3,119 @@ reference_sources:
 - id: UL4600
   display_name: UL 4600
   type: standard
+  title: UL 4600, Standard for Evaluation of Autonomous Products
+  edition: Edition 3 (2023)
+  url: https://www.shopulstandards.com/ProductDetail.aspx?productid=UL4600
 - id: ISO-IEC-IEEE-15026-2
   display_name: ISO/IEC/IEEE 15026-2:2022
   type: standard
+  title: 'Systems and software engineering — Systems and software assurance — Part 2: Assurance case'
+  edition: '2022'
+  document_number: ISO/IEC/IEEE 15026-2:2022
 - id: ISO-21448
   display_name: ISO 21448:2022
   type: standard
+  title: Road vehicles — Safety of the intended functionality
+  edition: '2022'
+  document_number: ISO 21448:2022
 - id: OMG-SACM
   display_name: OMG SACM 2.3
   type: standard
+  title: Structured Assurance Case Metamodel (SACM)
+  edition: Version 2.3
+  url: https://www.omg.org/spec/SACM/
 - id: GSN-v3
   display_name: GSN v3
   type: standard
+  title: Goal Structuring Notation Community Standard
+  edition: Version 3 (2021)
+  document_number: SCSC-141C
+  url: https://scsc.uk/scsc-141c
 - id: UNECE-ADS
   display_name: UNECE ADS safety case clauses
   type: guidance
+  title: UNECE WP.29 / GRVA requirements and guidance for automated driving systems
+  edition_not_recorded: The document and its version are not recorded. The ADS regulation, its global technical regulation and the GRVA guidance on safety cases have each been revised; the clauses cited are on safety cases, simulation credibility and assumptions.
 - id: CAE
   display_name: CAE guidance
   type: guidance
+  title: Claims, Arguments and Evidence (CAE) framework
+  edition_not_recorded: A website, cited as a whole; the date consulted is not recorded.
+  url: https://claimsargumentsevidence.org/
 - id: CAE-Concepts
   display_name: CAE Concepts / Building Blocks
   type: guidance
+  title: CAE concepts and building blocks
+  edition_not_recorded: The publisher, document and version are not recorded.
 - id: CAE-Defeaters
   display_name: CAE Defeaters
   type: guidance
+  title: CAE defeaters
+  edition_not_recorded: The publisher, document and version are not recorded.
 - id: CAE-Review
   display_name: CAE Review and Challenge
   type: guidance
+  title: CAE review and challenge
+  edition_not_recorded: The publisher, document and version are not recorded.
 - id: ONR
   display_name: ONR
   type: guidance
+  title: 'Office for Nuclear Regulation guidance on safety cases: claims, arguments and evidence'
+  edition_not_recorded: The guide and its issue are not recorded.
 - id: ONR-SAPs
   display_name: ONR SAPs
   type: guidance
+  title: Office for Nuclear Regulation, Safety Assessment Principles for Nuclear Facilities
+  edition_not_recorded: The edition and revision are not recorded.
 - id: EASA
   display_name: EASA guidance
   type: guidance
+  title: EASA guidance on safety cases
+  edition_not_recorded: The document and its issue are not recorded.
 - id: NPSA-CAE
   display_name: NPSA CAE Concepts
   type: guidance
+  title: NPSA (formerly CPNI) guidance on Claims, Arguments and Evidence
+  edition_not_recorded: The guide and its version are not recorded.
 - id: RA1205
   display_name: RA 1205
   type: guidance
+  title: 'UK Military Aviation Authority, Regulatory Article 1205: Air System Safety Cases'
+  edition: Issue 8
+  url: https://www.gov.uk/government/publications/regulatory-article-ra-1205-air-system-safety-cases
 - id: AVSC-CSE
   display_name: AVSC CSE
   type: guidance
+  title: AVSC Best Practice for Assessment of Automated Driving System-Dedicated Vehicles (ADS-DVs) Safety Case Claims Supported by Evidence (CSE)
+  edition: October 2025
+  document_number: AVSC-D-04-2025
+  url: https://saemobilus.sae.org/reports/avsc-best-practice-assessment-automated-driving-system-dedicated-vehicles-ads-dvs-safety-case-claims-supported-evidence-cse-avsc-d-04-2025
 - id: HSE
   display_name: HSE review guidance
   type: guidance
+  title: Health and Safety Executive guidance on reviewing safety cases
+  edition_not_recorded: The document and its version are not recorded.
 - id: Greenwell-2006
   display_name: Greenwell et al. 2006
   type: research
+  title: A Taxonomy of Fallacies in System Safety Arguments
+  authors: William S. Greenwell, John C. Knight, C. Michael Holloway, Jacob J. Pease
+  published_in: Proceedings of the 24th International System Safety Conference (ISSC 2006)
+  edition: '2006'
+  url: https://ntrs.nasa.gov/citations/20060027794
 - id: Weaver
   display_name: Weaver et al.
   type: research
+  title: 'Software Safety Arguments: Towards a Systematic Categorisation of Evidence'
+  authors: R. A. Weaver, J. A. McDermid, T. P. Kelly
+  published_in: Proceedings of the 20th International System Safety Conference (ISSC 2002)
+  edition: '2002'
+  url: https://www.scsc.uk/documents/acwg/tpk/Software_Safety_Arguments_Towards_a_Syst.pdf
 - id: Hawkins
   display_name: Hawkins et al.
   type: research
+  title: A New Approach to Creating Clear Safety Arguments
+  authors: Richard Hawkins, Tim Kelly, John Knight, Patrick Graydon
+  published_in: 'Advances in Systems Safety: Proceedings of the Nineteenth Safety-Critical Systems Symposium (SSS 2011), Springer'
+  edition: '2011'
+  doi: 10.1007/978-0-85729-133-2_1
