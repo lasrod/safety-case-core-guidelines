@@ -433,6 +433,7 @@ Terms such as safe, timely, effective, normal, robust, all, every, and never can
 
 **Not to be confused with**
 - [CL.4](#cl4): Cite CL.4 when the subject or the property of the claim could be read as different things altogether. Cite CL.5 when one evaluative or universal word is left unbounded.
+- [RD.2](#rd2): Cite CL.5 when an evaluative or universal term, such as safe or all, is left without a bound. Cite RD.2 when the wording asserts more certainty than the support gives, such as completely, proven, guaranteed or no risk. One claim can have both.
 
 **Example**
 
@@ -1327,14 +1328,14 @@ UL 4600 5.4.2.2(a)(1); 5.4.2.6.3, AVSC CSE 6.1-6.3
 
 **Guideline**
 
-When a claim asserts something only operation can confirm, such as a rate, a rarity, or behaviour over the service life, and its support is design-time evidence, state the uncertainty that remains and define lifecycle monitoring and re-assessment triggers that can confirm or challenge the claim during operation.
+When a claim asserts something only operation can confirm, such as a rate, a rarity, or behaviour over the service life that no design-time test can reproduce, and its support is design-time evidence, state the uncertainty that remains and define lifecycle monitoring and re-assessment triggers that can confirm or challenge the claim during operation.
 
 **Why**
 
-Some claims depend partly on assumptions, limited evidence, or expected field behavior. The recognisable shape is a claim about operational frequency, exposure, or service life whose evidence is analysis, test, or simulation done before operation. In such cases, the safety case should not hide the remaining uncertainty. It should explain it and define how operation will provide feedback.
+Some claims depend partly on assumptions, limited evidence, or expected field behavior. The recognisable shape is a claim about operational frequency, exposure, or service-life behaviour that no design-time test can reproduce, whose evidence is analysis, test, or simulation done before operation. Where ageing or life testing could reproduce the service-life behaviour, more design-time evidence can close the gap, and that is LF.5. In such cases, the safety case should not hide the remaining uncertainty. It should explain it and define how operation will provide feedback.
 
 **Review prompts**
-- Does the claim state a rate, a rarity, or behaviour over a service life that only operation can confirm?
+- Does the claim state a rate, a rarity, or behaviour over a service life that only operation can confirm, because no design-time test, such as accelerated ageing or life testing, can reproduce it?
 - What part of this claim is not fully supported at design time?
 - Can that remaining uncertainty only be reduced through operational or field data?
 - Is lifecycle monitoring defined for that uncertainty?
@@ -2012,16 +2013,17 @@ Safety cases should communicate justified confidence, not absolute assurance whe
 
 **Not to be confused with**
 - [AR.6](#ar6): Cite AR.6 when the branch states the claim's scope nowhere, neither in the claim nor in its context. Cite RD.2 when the wording claims more certainty than the support gives, wherever the scope is stated.
+- [CL.5](#cl5): Cite CL.5 when an evaluative or universal term, such as safe or all, is left without a bound. Cite RD.2 when the wording asserts more certainty than the support gives, such as completely, proven, guaranteed or no risk. One claim can have both.
 
 **Example**
 
 *Bad*
 
-The item is safe.
+The item is proven to be completely safe.
 
 *Problem*
 
-The claim uses absolute confidence language; it overstates closure and hides any unresolved uncertainty.
+"Proven" and "completely" claim a certainty the support cannot give: the wording overstates closure and hides any unresolved uncertainty.
 
 *Good*
 

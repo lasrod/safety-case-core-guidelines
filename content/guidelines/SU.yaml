@@ -196,11 +196,11 @@ guidelines:
 - id: SU.4
   category: SU
   title: Monitor claims that cannot be fully supported at design time
-  statement: When a claim asserts something only operation can confirm, such as a rate, a rarity, or behaviour over the service life, and its support is design-time evidence, state the uncertainty that remains and define lifecycle monitoring and re-assessment triggers that can confirm or challenge the claim during operation.
+  statement: When a claim asserts something only operation can confirm, such as a rate, a rarity, or behaviour over the service life that no design-time test can reproduce, and its support is design-time evidence, state the uncertainty that remains and define lifecycle monitoring and re-assessment triggers that can confirm or challenge the claim during operation.
   short_rule: Where design-time support is partial, say so and define monitoring and re-assessment triggers.
-  rationale: Some claims depend partly on assumptions, limited evidence, or expected field behavior. The recognisable shape is a claim about operational frequency, exposure, or service life whose evidence is analysis, test, or simulation done before operation. In such cases, the safety case should not hide the remaining uncertainty. It should explain it and define how operation will provide feedback.
+  rationale: Some claims depend partly on assumptions, limited evidence, or expected field behavior. The recognisable shape is a claim about operational frequency, exposure, or service-life behaviour that no design-time test can reproduce, whose evidence is analysis, test, or simulation done before operation. Where ageing or life testing could reproduce the service-life behaviour, more design-time evidence can close the gap, and that is LF.5. In such cases, the safety case should not hide the remaining uncertainty. It should explain it and define how operation will provide feedback.
   review_prompts:
-  - Does the claim state a rate, a rarity, or behaviour over a service life that only operation can confirm?
+  - Does the claim state a rate, a rarity, or behaviour over a service life that only operation can confirm, because no design-time test, such as accelerated ageing or life testing, can reproduce it?
   - What part of this claim is not fully supported at design time?
   - Can that remaining uncertainty only be reduced through operational or field data?
   - Is lifecycle monitoring defined for that uncertainty?
@@ -424,8 +424,10 @@ guidelines:
     - 5.4.2.1(c)
   tool:
     applicable_elements:
+    - GSN Goal
     - GSN Solution
     - GSN Justification
+    - CAE Claim
     - CAE Evidence
     - CAE Warrant
     - CAE Side-warrant

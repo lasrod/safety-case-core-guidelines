@@ -77,8 +77,8 @@ guidelines:
   - Does the wording overstate closure while issues remain open?
   - Does the confidence language match the actual support?
   examples:
-    bad: The item is safe.
-    problem: The claim uses absolute confidence language; it overstates closure and hides any unresolved uncertainty.
+    bad: The item is proven to be completely safe.
+    problem: '"Proven" and "completely" claim a certainty the support cannot give: the wording overstates closure and hides any unresolved uncertainty.'
     good: |-
       Claim: The item is acceptably safe.
       Context: Daytime urban operation in ODD-A; acceptably safe means residual risk meets acceptance criterion AC-01.
@@ -93,6 +93,8 @@ guidelines:
   distinguish_from:
   - id: AR.6
     note: Cite AR.6 when the branch states the claim's scope nowhere, neither in the claim nor in its context. Cite RD.2 when the wording claims more certainty than the support gives, wherever the scope is stated.
+  - id: CL.5
+    note: Cite CL.5 when an evaluative or universal term, such as safe or all, is left without a bound. Cite RD.2 when the wording asserts more certainty than the support gives, such as completely, proven, guaranteed or no risk. One claim can have both.
   tool:
     applicable_elements:
     - GSN Goal
@@ -108,9 +110,12 @@ guidelines:
       - is complete
       - fully
       - entirely
+      - completely
       - guarantees
+      - guaranteed
       - ensures
       - proves
+      - proven
       - no risk
     suggested_checks:
     - id: check-scope-and-confidence-language
