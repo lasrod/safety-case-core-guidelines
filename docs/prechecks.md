@@ -1,6 +1,6 @@
 # Pre-checks
 
-Pre-checks are authored in [content/tool_support/prechecks.yaml](../content/tool_support/prechecks.yaml) and generated into [dist/prechecks.json](../dist/prechecks.json).
+Pre-checks are authored in [content/tool_support/prechecks.yaml](../content/tool_support/prechecks.yaml) and published in [dist/sccg.full.json](../dist/sccg.full.json), under `prechecks`.
 
 A pre-check defines a deterministic candidate signal:
 

@@ -30,15 +30,12 @@ Guideline entries use the current field names `statement`, `short_rule`, `ration
 
 ## Generated outputs
 
-Tool-facing files are generated into [dist/](dist/):
+Two files are generated into [dist/](dist/):
 
-- `sccg.full.json` and `sccg.full.yaml` contain the complete normalized model.
-- `sccg.compact.json` contains a smaller guideline-focused model.
-- `sccg.rules.jsonl` and `ai_rule_export.jsonl` provide one guideline per JSONL line.
-- `review_profiles.json`, `data_packages.json`, `data_package_diagram_layout.json`, and `prechecks.json` expose tool-support registries.
-- `authoring_guidance.json` exposes the authoring-time delivery set for AI, agent, and MCP integrations.
-- `vectorstore_manifest.json` describes recommended files and chunking guidance.
-- `research_metadata.json` records deterministic counts and export metadata.
+- `sccg.full.json` is the catalogue: guidelines, review profiles, data packages, pre-checks, and the authoring guidance set. A tool loads this file alone.
+- `data_package_payloads.schema.json` is the JSON Schema for what a tool sends in each data package.
+
+Contract 4.0.0 retired the other files `dist/` used to carry. [tool-integration.md](tool-integration.md#versioning-and-compatibility) says where each one's content now sits.
 
 Coverage reports are generated into [generated/](generated/):
 

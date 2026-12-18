@@ -617,68 +617,6 @@ def _validate_dist_provenance(model: dict[str, Any], outputs: dict[Path, str]) -
                 )
             if "document" not in document:
                 errors.append(f"[dist] {path.name}: no document block, so a tool cannot say what it is quoting")
-        elif path.suffix == ".jsonl":
-            for line_number, line in enumerate(text.splitlines(), start=1):
-                if not line.strip():
-                    continue
-                row = json.loads(line)
-                if row.get("schema_version") != model["schema_version"]:
-                    errors.append(
-                        f"[dist] {path.name} line {line_number}: schema_version "
-                        f"{row.get('schema_version')!r} does not match the contract version "
-                        f"{model['schema_version']!r}"
-                    )
-                    break
-                if row.get("sccg_version") != model["sccg_version"]:
-                    errors.append(
-                        f"[dist] {path.name} line {line_number}: sccg_version {row.get('sccg_version')!r} "
-                        f"does not match {model['sccg_version']!r}"
-                    )
-                    break
-    return errors
-
-
-# Per-concern files, and where each one's content sits in sccg.full.json.
-SUPERSET_SECTIONS = {
-    "review_profiles.json": None,
-    "data_packages.json": None,
-    "data_package_diagram_layout.json": None,
-    "prechecks.json": None,
-    "authoring_guidance.json": "authoring_guidance",
-}
-PER_FILE_KEYS = {"schema_version", "sccg_version", "document"}
-# Every file carries these at its root; the whole-catalogue file must agree.
-SHARED_ROOT_KEYS = ("schema_version", "sccg_version")
-
-
-def _validate_full_is_superset(outputs: dict[Path, str]) -> list[str]:
-    """sccg.full.json is published as sufficient on its own.
-
-    A tool that loads only the whole-catalogue file must see everything a
-    per-concern file carries, with the same content, or the two ways of
-    loading SCCG would give a tool two different catalogues.
-    """
-    errors: list[str] = []
-    by_name = {path.name: text for path, text in outputs.items()}
-    full = json.loads(by_name["sccg.full.json"])
-    for name, section in SUPERSET_SECTIONS.items():
-        document = json.loads(by_name[name])
-        base = full if section is None else full.get(section, {})
-        where = "sccg.full.json" if section is None else f"sccg.full.json {section}"
-        for key in SHARED_ROOT_KEYS:
-            if document.get(key) != full.get(key):
-                errors.append(f"[dist] {name}: {key} differs from sccg.full.json")
-        # The per-file document block is a subset of the whole file's one.
-        for key, value in document.get("document", {}).items():
-            if full.get("document", {}).get(key) != value:
-                errors.append(f"[dist] {name}: document.{key} differs from sccg.full.json document")
-        for key, value in document.items():
-            if key in PER_FILE_KEYS:
-                continue
-            if key not in base:
-                errors.append(f"[dist] {name}: key {key!r} is missing from {where}")
-            elif base[key] != value:
-                errors.append(f"[dist] {name}: key {key!r} differs from {where}")
     return errors
 
 
@@ -711,32 +649,32 @@ def _validate_full_catalogue(label: str, text: str) -> list[str]:
     return errors
 
 
+def _validate_dist_contents(outputs: dict[Path, str]) -> list[str]:
+    """dist/ holds what the build publishes and nothing else.
+
+    A stale file left from an earlier contract would look published.
+    """
+    if not DIST.exists():
+        return []
+    expected = {path.name for path in outputs}
+    return [
+        f"[dist] {path.name} is not published by this contract; remove it (python scripts/build_dist.py does)"
+        for path in sorted(DIST.iterdir())
+        if path.name not in expected
+    ]
+
+
 def _validate_generated(model: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     dist_outputs = build_dist_outputs(model)
     errors.extend(_validate_dist_provenance(model, dist_outputs))
-    errors.extend(_validate_full_is_superset(dist_outputs))
+    errors.extend(_validate_dist_contents(dist_outputs))
     full_path = DIST / "sccg.full.json"
     errors.extend(_validate_full_catalogue("built sccg.full.json", dist_outputs[full_path]))
     if full_path.exists():
         errors.extend(_validate_full_catalogue("dist/sccg.full.json", full_path.read_text(encoding="utf-8")))
     for path, expected in dist_outputs.items():
         errors.extend(_check_file_current(path, expected, str(path)))
-    ai_export_schema = load_json(SCHEMAS / "ai_rule_export.schema.json")
-    ai_export_validator = Draft7Validator(ai_export_schema)
-    ai_export_path = DIST / "ai_rule_export.jsonl"
-    if ai_export_path.exists():
-        for line_number, line in enumerate(ai_export_path.read_text(encoding="utf-8").splitlines(), start=1):
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError as error:
-                errors.append(f"[schema] dist/ai_rule_export.jsonl line {line_number}: {error.msg}")
-                continue
-            for schema_error in sorted(ai_export_validator.iter_errors(row), key=lambda item: list(item.absolute_path)):
-                location = "/".join(str(part) for part in schema_error.absolute_path) or "<root>"
-                errors.append(
-                    f"[schema] dist/ai_rule_export.jsonl line {line_number} {location}: {schema_error.message}"
-                )
     original_index = INDEX.read_text(encoding="utf-8")
     try:
         expected_index = render_index(original_index, model)

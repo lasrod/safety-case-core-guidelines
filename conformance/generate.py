@@ -69,7 +69,7 @@ def _count(element: str, package: str, state: str, **count: int) -> dict[str, An
 # The published max_items, so that a changed limit makes these fixtures out of date.
 LIMITS = {
     package["id"]: package.get("max_items", {})
-    for package in json.loads((ROOT / "dist" / "data_packages.json").read_text(encoding="utf-8"))["data_packages"]
+    for package in json.loads((ROOT / "dist" / "sccg.full.json").read_text(encoding="utf-8"))["data_packages"]
 }
 
 

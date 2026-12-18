@@ -26,7 +26,6 @@
     "when_partial",
     "value_types",
     "item_types",
-    "review_profile_diagram_layout",
     "prechecks",
     "authoring_guidance"
   ],
@@ -73,7 +72,6 @@
     "when_partial": { "$ref": "data_packages.schema.json#/properties/when_partial" },
     "value_types": { "$ref": "data_packages.schema.json#/properties/value_types" },
     "item_types": { "$ref": "data_packages.schema.json#/properties/item_types" },
-    "review_profile_diagram_layout": { "$ref": "data_package_diagram_layout.schema.json#/properties/review_profile_diagram_layout" },
     "prechecks": { "$ref": "prechecks.schema.json#/properties/prechecks" },
     "authoring_guidance": {
       "description": "The authoring guidance set in resolved form, as in dist/authoring_guidance.json without its version and document keys.",
