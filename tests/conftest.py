@@ -35,6 +35,7 @@ REPO_ENTRIES = [
     "schemas",
     "scripts",
     "templates",
+    "requirements.txt",
     "tool-integration.md",
 ]
 BUILD_SCRIPTS = ["build_dist.py", "build_site.py", "check_coverage.py"]
