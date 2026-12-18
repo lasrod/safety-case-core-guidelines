@@ -2712,7 +2712,8 @@
               "current",
               "main branch",
               "trunk",
-              "page"
+              "web page",
+              "team page"
             ]
           },
           {
@@ -4726,7 +4727,7 @@
         "CHILDREN",
         "STRATEGY"
       ],
-      "fires_when": "The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.",
+      "fires_when": "The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. A sub-claim is a child whose element role is claim; a challenge element, such as a counter claim, linked by supported-by is not one, and is left to the review. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.",
       "id": "check-explicit-strategy",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [
@@ -4741,7 +4742,7 @@
         "SELECTED_CLAIM",
         "EVIDENCE_PATH"
       ],
-      "fires_when": "No evidence element is reached from the selected claim by following supported-by links down, and the claim is not marked undeveloped. Where support is developed in another module, the trace goes on there: from an away claim to the claim it repeats; from a reference to a module, or to a contract module, to the claims its interface publishes or, where it has no interface, to its top claims, those no element of that module supports. Away evidence repeats evidence of another module and counts as evidence reached. Each element is visited once, so a cycle ends. When the trace needs an element of a module the tool does not have, the trace cannot be completed and the claim is not a candidate.",
+      "fires_when": "No evidence element is reached from the selected claim by following supported-by links down, and the claim is not marked undeveloped. An evidence element attached by an in-context-of link is context, not support, and is not reached. Where support is developed in another module, the trace goes on there: from an away claim to the claim it repeats; from a reference to a module, or to a contract module, to the claims its interface publishes or, where it has no interface, to its top claims, those no element of that module supports. Away evidence repeats evidence of another module and counts as evidence reached. Each element is visited once, so a cycle ends. When the trace needs an element of a module the tool does not have, the trace cannot be completed and the claim is not a candidate.",
       "id": "check-evidence-trace",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [
@@ -4756,7 +4757,7 @@
         "SELECTED_EVIDENCE",
         "EVIDENCE_ITEM"
       ],
-      "fires_when": "The selected evidence element names an artifact but neither its text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within it.",
+      "fires_when": "Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers). Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than \"see the hazard analysis\" is a candidate.",
       "id": "check-evidence-citation-precision",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [
@@ -4771,7 +4772,7 @@
         "SELECTED_EVIDENCE",
         "EVIDENCE_ITEM"
       ],
-      "fires_when": "The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. The result names which of those fields are missing.",
+      "fires_when": "The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.",
       "id": "check-evidence-control-attributes",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [
@@ -4786,7 +4787,7 @@
         "SELECTED_EVIDENCE",
         "EVIDENCE_ITEM"
       ],
-      "fires_when": "The evidence reference carries a mutable-source marker (see the EV.8 markers) and carries no fixing marker such as a revision, version, snapshot, or capture date.",
+      "fires_when": "The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.",
       "id": "check-evidence-state-fixed",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [

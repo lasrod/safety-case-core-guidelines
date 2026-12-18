@@ -1,12 +1,12 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "ar2-supported-by-a-counter-claim",
-  "description": "A counter claim drawn as support under a claim: whether it is a supporting child claim is not decided.",
+  "description": "A counter claim drawn as support under a claim is not a sub-claim, so the claim does not fire.",
   "covers": [
     "check-explicit-strategy"
   ],
   "tags": [
-    "ambiguous"
+    "boundary"
   ],
   "case": {
     "nodes": [
@@ -45,13 +45,6 @@
     ]
   },
   "expect": {
-    "prechecks": [],
-    "ambiguous": [
-      {
-        "check": "check-explicit-strategy",
-        "element": "G1",
-        "reason": "fires_when says supporting child claim; a counter claim has the challenge role, and the catalogue does not say whether a challenge linked as support counts."
-      }
-    ]
+    "prechecks": []
   }
 }

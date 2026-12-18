@@ -389,6 +389,15 @@ Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 - **`PARENT`, `STRATEGY` and `INHERITED_CONTEXT`**: descriptions, display names and field meanings rewritten for the several-parent shapes above, and limits set: 20 parents, 10 strategies, 50 inherited context elements and 50 inherited assumptions.
 - **`CHILDREN`, `DIRECT_CONTEXT` and `EVIDENCE_PATH`**: each list field now states its order, which decides what a cut keeps, and has a limit. `CHILDREN` and `DIRECT_CONTEXT` are in argument order, with 100 children and 25 of each kind of direct context. `EVIDENCE_PATH` is nearest the claim first, with 100 evidence items and 200 path elements, and its description now says it is all the support below the claim, not one path. A strategy over 80 items, the widest in Assurance Forge's test cases, is still sent whole.
 - **`check-evidence-trace` follows support across modules (issue #29).** Its `fires_when` read "no descendant is an evidence element", which fired on every claim whose only support is developed in another module, even where that support reaches evidence. The trace now goes on in the other module: an away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence counts as evidence reached. A claim whose trace needs a module the tool does not have is not a candidate. A tool that stopped at the module boundary must follow citations to keep reporting this pre-check's id; one that already does, as Assurance Forge does, needs no change. `EVIDENCE_PATH` is followed the same way, and its path elements and `CHILDREN`'s child elements carry `cites` for an element that stands for support developed elsewhere. EV.1 gained a detection hint to follow support into the module where it is developed.
+- **Six pre-check readings settled.** The conformance fixtures had marked six results as not decided by the wording. Each `fires_when` now decides them, and the fixtures expect one answer:
+  - **`check-explicit-strategy`**: a sub-claim is a child whose element role is claim. A counter claim or other challenge linked by supported-by is not one, so it does not make the claim fire.
+  - **`check-evidence-trace`**: evidence attached only by in-context-of is context, not support, so a claim with no other support fires.
+  - **`check-evidence-citation-precision`**: every evidence element is taken to name an artifact, in its text or its evidence item. An element citing nothing more precise than "see the hazard analysis" is now a candidate; before, a tool could skip an element with no cited item. EV.4's own bad example, "See validation report.", is one.
+  - **`check-evidence-control-attributes`**: an evidence element that cites nothing has none of the five attributes, so it is a candidate when its text states none, as EV.7's bad example is. EV.7's uncontrolled-source markers, such as draft, do not decide this pre-check; they are a signal for the review. An item carrying a version is not a candidate even when its text says draft.
+  - **`check-evidence-state-fixed`**: the reference is the element's text and the evidence item's location, and a version or date in the evidence item fixes it.
+  - **`EV.8`**: `page` is no longer a mutable-source marker, because a page of a fixed report is not a live page and `page` is also an EV.4 precision marker. It is replaced by `web page` and `team page`. `wiki`, `confluence` and the other terms are unchanged, so EV.8's bad example still fires.
+
+  A tool that implemented an earlier reading must change to keep reporting these pre-check ids; the fixtures named in `conformance/README.md` give each answer. A test now checks that each evidence pre-check fires on its guideline's bad example and not on its good one.
 - **`partial` and `when_partial`**: a package cut at its limits is `partial`. Under `when_partial` the review judges what was sent, never concludes from a partial list that something is missing from the case, such as a case left out of a decomposition, a claim with no path to evidence, or unfavourable evidence not cited, and says that a judgment needing the whole list could not be made on the data supplied.
 - **`claim_review`**: the rationales for `PARENT` and `INHERITED_CONTEXT` now say that a claim in several branches must preserve the scope of each, and that each inherited element names its branch.
 - **`review_profile_diagram_layout`** is no longer published in the catalogue, as the contract entry above says. The site still draws the profile diagrams from it.
@@ -691,7 +700,7 @@ Detects candidate cases where a claim is decomposed without an explicit reasonin
 - Expected data: SELECTED_CLAIM, CHILDREN, STRATEGY
 - Related guidelines: AR.2
 - Result type: `boolean_candidate`
-- Fires when: The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.
+- Fires when: The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. A sub-claim is a child whose element role is claim; a challenge element, such as a counter claim, linked by supported-by is not one, and is left to the review. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 
 
@@ -703,7 +712,7 @@ Detects candidate cases where a claim has no path to evidence and is not intenti
 - Expected data: SELECTED_CLAIM, EVIDENCE_PATH
 - Related guidelines: EV.1
 - Result type: `boolean_candidate`
-- Fires when: No evidence element is reached from the selected claim by following supported-by links down, and the claim is not marked undeveloped. Where support is developed in another module, the trace goes on there: from an away claim to the claim it repeats; from a reference to a module, or to a contract module, to the claims its interface publishes or, where it has no interface, to its top claims, those no element of that module supports. Away evidence repeats evidence of another module and counts as evidence reached. Each element is visited once, so a cycle ends. When the trace needs an element of a module the tool does not have, the trace cannot be completed and the claim is not a candidate.
+- Fires when: No evidence element is reached from the selected claim by following supported-by links down, and the claim is not marked undeveloped. An evidence element attached by an in-context-of link is context, not support, and is not reached. Where support is developed in another module, the trace goes on there: from an away claim to the claim it repeats; from a reference to a module, or to a contract module, to the claims its interface publishes or, where it has no interface, to its top claims, those no element of that module supports. Away evidence repeats evidence of another module and counts as evidence reached. Each element is visited once, so a cycle ends. When the trace needs an element of a module the tool does not have, the trace cannot be completed and the claim is not a candidate.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 
 
@@ -715,7 +724,7 @@ Detects candidate cases where an evidence element cites a broad artifact without
 - Expected data: SELECTED_EVIDENCE, EVIDENCE_ITEM
 - Related guidelines: EV.4
 - Result type: `boolean_candidate`
-- Fires when: The selected evidence element names an artifact but neither its text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within it.
+- Fires when: Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers). Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than "see the hazard analysis" is a candidate.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 
 
@@ -727,7 +736,7 @@ Detects evidence references without useful control attributes such as owner, ver
 - Expected data: SELECTED_EVIDENCE, EVIDENCE_ITEM
 - Related guidelines: EV.7
 - Result type: `missing_fields`
-- Fires when: The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. The result names which of those fields are missing.
+- Fires when: The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 
 
@@ -739,6 +748,6 @@ Detects evidence references that appear to point to mutable live documents witho
 - Expected data: SELECTED_EVIDENCE, EVIDENCE_ITEM
 - Related guidelines: EV.8
 - Result type: `boolean_candidate`
-- Fires when: The evidence reference carries a mutable-source marker (see the EV.8 markers) and carries no fixing marker such as a revision, version, snapshot, or capture date.
+- Fires when: The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 <!-- END GENERATED: prechecks -->

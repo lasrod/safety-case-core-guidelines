@@ -4,7 +4,7 @@ Small and large arguments, and what a tool that implements SCCG's pre-checks and
 
 | Folder | What |
 | --- | --- |
-| [cases/](cases/) | Hand-written fixtures: for each pre-check a positive, a negative, a boundary and an ambiguous case; one argument with an element of every role, for the seven profiles' structural packages; and the shared-evidence case from issue #28. |
+| [cases/](cases/) | Hand-written fixtures: for each pre-check a positive, a negative and a boundary case; one argument with an element of every role, for the seven profiles' structural packages; and the shared-evidence case from issue #28. |
 | [generated/](generated/) | Large arguments with defects planted at known nodes, written by [generate.py](generate.py): a deep chain, a wide decomposition, shared nodes, cycles and modules. |
 | [fixture.schema.json](fixture.schema.json) | The format. |
 
@@ -26,7 +26,7 @@ A fixture has a `case` and an `expect`.
 **What to compare.** Expectations are of four kinds:
 
 - `prechecks`: for each check in `covers`, every candidate in the whole case. A tool must report exactly these for those checks: no fewer, and no other node. `missing` is the fields EV.7's result names. Checks not in `covers` are not stated.
-- `ambiguous`: results the catalogue does not decide. Either outcome is accepted; `reason` says what is unclear. Each of these is a question for the guidance, not for the tool.
+- `ambiguous`: results the catalogue does not decide. Either outcome is accepted; `reason` says what is unclear. Each of these is a question for the guidance, not for the tool. None is open now.
 - `packets`: a structural package as a tool sends it for one selected `element`, after its lists are cut at `max_items`. Its availability `state`, `omitted` (for a `partial` package, how many items each cut field left out), and for each field either the element `ids` it carries (in that order when `order` is `exact`, as a set otherwise) or their `count`. For `INHERITED_CONTEXT`, `details` gives an inherited element's `distance` and `through`. Only ids are compared, not texts. Whatever a tool sends should also validate against [dist/data_package_payloads.schema.json](../dist/data_package_payloads.schema.json); the tests check that every package built for every node of every fixture does.
 - `contract_gaps`: what the contract cannot express for this case. No fixture records one now: several parents (#28) and support across modules (#29) were the last, and 4.0.0 settles both. A tool may refuse the package or answer in its own way, but must not report its answer as SCCG's. A tool reporting a candidate for a gap's `check`, or building a gap's `package`, is outside these fixtures.
 
@@ -35,7 +35,6 @@ A fixture has a `case` and an `expect`.
 Where the catalogue's words allow more than one reading, the fixtures take the one below. Each is a candidate for clearer wording in the catalogue.
 
 - **Markers** match whole words, case-insensitively, as [tool-integration.md](../tool-integration.md) says: `sections` is not `section`, and `currently` is not `current`.
-- **EV.8's reference** is the element's text and the cited item's `location`.
 - **Argument order** is the order in which the case lists its nodes. `CHILDREN`, `DIRECT_CONTEXT`, `PARENT` and `STRATEGY` are in argument order; `INHERITED_CONTEXT` and `EVIDENCE_PATH` nearest first, then in argument order. A cut keeps the first items in that order.
 - **PARENT** of an element is every element it is attached to: those above it by `supported_by`, the one it is in the context of by `in_context_of`, and for a challenge the element it `challenges`.
 - **STRATEGY** for a selected claim is every strategy below it, between the claim and its sub-claims, which is what `check-explicit-strategy` needs. For any other element it is every strategy above it.
@@ -43,18 +42,20 @@ Where the catalogue's words allow more than one reading, the fixtures take the o
 - **Modules**: an away element `cites` an element of another module; a module or contract reference has `cites_module`, and enters that module at the claims of its `interface`, listed under the case's `modules`, or else at its top claims. A `cites` naming an element the case does not hold is a module the tool does not have.
 - **EVIDENCE_PATH**'s `evidence_items` is every evidence element reached by `supported_by` links at any depth, each once, nearest first by the fewest links down.
 
-## Ambiguities found
+## Ambiguities settled
 
-These cases are marked `ambiguous`, because the catalogue does not decide them. Each would be settled by a clearer `fires_when`.
+Six results were once marked `ambiguous`, because the wording did not decide them. Content 0.12.0 settled each in the pre-check's `fires_when`, and the fixtures now expect one answer:
 
-| Fixture | Question |
+| Fixture | Settled |
 | --- | --- |
-| `ar2-supported-by-a-counter-claim` | Does a counter claim linked as support count as a supporting child claim? |
-| `ev1-evidence-attached-as-context` | Does an `in_context_of` link make a descendant? |
-| `ev4-no-artifact-named` | Can the text alone name an artifact, with nothing cited? Does EV.7 apply with no item? |
-| `ev7-draft-with-version` | EV.7 publishes `draft` as a candidate marker, but `fires_when` does not use it. |
-| `ev8-version-only-in-the-item` | Is the cited item's `version` part of the reference that a fixing marker must be in? |
-| `ev8-page-of-a-report` | `page` is both an EV.4 precision marker and an EV.8 mutable-source marker, so a page of a fixed report reads as a live page. |
+| `ar2-supported-by-a-counter-claim` | A challenge linked as support is not a sub-claim: no candidate. |
+| `ev1-evidence-attached-as-context` | An in-context-of link is not support: the claim is a candidate. |
+| `ev4-no-artifact-named` | Every evidence element names an artifact, and one citing nothing carries no control attribute: a candidate for both. |
+| `ev7-draft-with-version` | Only control attributes decide EV.7's pre-check: no candidate. |
+| `ev8-version-only-in-the-item` | A version or date in the evidence item fixes the reference: no candidate. |
+| `ev8-page-of-a-report` | `page` is not a mutable-source marker: no candidate. |
+
+A new ambiguity is recorded the same way: an `ambiguous` expectation, which accepts either outcome, with its reason.
 
 ## Large cases
 
