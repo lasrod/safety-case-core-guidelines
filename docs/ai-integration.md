@@ -8,13 +8,13 @@ SCCG's review workflow assumes a tool asking for a judgment about an element tha
 
 ## Which file for which job
 
-- [dist/authoring_guidance.json](../dist/authoring_guidance.json) is the authoring-time set. `core_rules` is the condensation to carry in session or system instructions — one imperative line per guideline, each with its id, every guideline family represented. `element_rules` says which review profile an element of each role will be judged under, so the guidance a tool gives while writing is drawn from the criteria the review will apply.
-- [dist/ai_rule_export.jsonl](../dist/ai_rule_export.jsonl) and [dist/sccg.rules.jsonl](../dist/sccg.rules.jsonl) carry one guideline per line, for retrieval or for addressing a single rule by id.
-- [dist/sccg.compact.json](../dist/sccg.compact.json) is the whole catalog without the authoring-source detail, for a client that loads the rules once.
-- [dist/vectorstore_manifest.json](../dist/vectorstore_manifest.json) describes recommended files, metadata fields, and chunking.
-- [dist/sccg.full.json](../dist/sccg.full.json) is the complete normalized model, including review profiles, data packages, pre-checks, and the authoring set.
+Everything below is a section of [dist/sccg.full.json](../dist/sccg.full.json), the one published catalogue.
 
-Every tool-facing JSON file carries a `document` block with the title, purpose, and licence, alongside top-level `schema_version` and `sccg_version`, so a tool that loads only one registry can still say what it is quoting. The JSONL exports carry both versions on every row instead, since each row stands alone.
+- `authoring_guidance` is the authoring-time set. `core_rules` is the condensation to carry in session or system instructions — one imperative line per guideline, each with its id, every guideline family represented. `element_rules` says which review profile an element of each role will be judged under, so the guidance a tool gives while writing is drawn from the criteria the review will apply.
+- `guidelines` has one entry per guideline, addressed by its `id`, for a client that re-reads a single rule.
+- `review_profiles`, `data_packages` and `prechecks` are the review workflow model.
+
+The catalogue carries a `document` block with the title, purpose, and licence, alongside top-level `schema_version` and `sccg_version`, so a tool can say what it is quoting.
 
 ## Rules of the road
 

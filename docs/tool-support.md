@@ -9,13 +9,7 @@ The source files are:
 - [content/tool_support/prechecks.yaml](../content/tool_support/prechecks.yaml) defines deterministic candidate checks.
 - [content/tool_support/authoring_guidance.yaml](../content/tool_support/authoring_guidance.yaml) names the guidelines a tool should deliver while an author or an AI agent is writing.
 
-A consumer can read [dist/sccg.full.json](../dist/sccg.full.json) alone: it carries every top-level key of the per-concern files with the same content, which validation enforces. Those keys sit at its root, except that the keys of `dist/authoring_guidance.json` sit under `authoring_guidance`. The per-concern files are conveniences:
-
-- [dist/review_profiles.json](../dist/review_profiles.json)
-- [dist/data_packages.json](../dist/data_packages.json)
-- [dist/prechecks.json](../dist/prechecks.json)
-- [dist/authoring_guidance.json](../dist/authoring_guidance.json)
-- [dist/sccg.full.json](../dist/sccg.full.json)
+All of it is published in one file, [dist/sccg.full.json](../dist/sccg.full.json): review profiles, data packages and pre-checks at its root, the authoring set under `authoring_guidance`. The diagram layout in [content/tool_support/data_package_diagram_layout.yaml](../content/tool_support/data_package_diagram_layout.yaml) is an input to this site's profile diagrams and is not published.
 
 Validation ensures every review profile and pre-check references existing guideline IDs and data package IDs, and enforces the structural rules below.
 
@@ -48,7 +42,7 @@ Every package publishes `field_meanings`, one line per field, and `field_types`,
 
 A type is `string`, `boolean`, `positive integer`, one of the registry's `item_types`, or a list of one, such as `list of parent_element`. An item type is the shape of an object a field carries: `parent_element` is an `element` (`element_id`, `element_type`, `text`) with a `relationship_type` and, where the tool has modules, a `module`. [dist/data_package_payloads.schema.json](../dist/data_package_payloads.schema.json) is the same as JSON Schema, generated from the catalogue, so a tool can check each package it sends against `definitions/<package id>`, limits included. A tool may add fields of its own to a package or an item; a review is not required to read them.
 
-What the review then does is one rule for every profile, published as `when_unavailable` in [dist/data_packages.json](../dist/data_packages.json): assess every guideline against what was supplied, and say which packages were unavailable. An `empty` package is a fact about the case that a review may rely on, such as a claim with no path to evidence. A package that is `not_implemented` or `withheld` is never a finding and never a reason to skip a guideline. A profile's `when_absent` entry is the only exception, and no profile currently carries one. The rule covers the packages around the reviewed element: if the selected-element package itself is unavailable there is nothing to review, and the tool reports that no review was performed rather than an empty result.
+What the review then does is one rule for every profile, published as `when_unavailable` in [dist/sccg.full.json](../dist/sccg.full.json): assess every guideline against what was supplied, and say which packages were unavailable. An `empty` package is a fact about the case that a review may rely on, such as a claim with no path to evidence. A package that is `not_implemented` or `withheld` is never a finding and never a reason to skip a guideline. A profile's `when_absent` entry is the only exception, and no profile currently carries one. The rule covers the packages around the reviewed element: if the selected-element package itself is unavailable there is nothing to review, and the tool reports that no review was performed rather than an empty result.
 
 What a tool sends for one element is bounded. The packages that grow with the case (`PARENT`, `CHILDREN`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_PATH`) publish `max_items` for each list field. A tool that holds more sends the first items in the field's published order, which keeps the nearest or first-listed, reports the package as `partial`, and says how many items it left out. A review then follows `when_partial`: it judges what was sent, never concludes from a partial list that something is missing from the case, and says that a judgment needing the whole list could not be made on the data supplied. Pre-checks are not limited; a tool runs them on the whole case.
 

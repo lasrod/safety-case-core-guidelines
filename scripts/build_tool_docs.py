@@ -87,16 +87,9 @@ def _splice_between_markers(original: str, begin_mark: str, end_mark: str, gener
 
 def _tool_assets() -> list[dict[str, str]]:
     return [
-        {"path": "dist/sccg.full.json", "description": "Complete normalized SCCG model, including guidelines, retired guidelines, review profiles, data packages, pre-checks, and authoring guidance. A tool may load this file alone, for review, authoring, and retirement alike: it carries every top-level key of the per-concern JSON files below with the same content, which validation enforces. Those keys sit at its root, except that the keys of dist/authoring_guidance.json sit under authoring_guidance. The per-concern files are conveniences."},
-        {"path": "dist/review_profiles.json", "description": "Review profile registry for selecting review intent and expected tool context, with the review pass instruction and merge rule, and the retired guideline ids a review must not cite."},
-        {"path": "dist/data_packages.json", "description": "Data package registry describing the context a tool may provide to a review workflow."},
+        {"path": "dist/sccg.full.json", "description": "The catalogue: guidelines, retired guidelines, review profiles and the pass instruction and merge rule, data packages with their field and item types, pre-checks, and the resolved authoring guidance. It is the one file a tool loads, for review, authoring and retirement alike. Each section's keys sit at its root, except authoring guidance, which sits under authoring_guidance. schemas/sccg.full.schema.json validates it."},
         {"path": "dist/data_package_payloads.schema.json", "description": "JSON Schema, generated from the catalogue, for the content a tool sends in each data package: definitions/<package id> for a package, such as definitions/PARENT, and definitions/<item type> for an item. A tool can check what it sends against it."},
-        {"path": "dist/data_package_diagram_layout.json", "description": "Fixed diagram layout for review-profile visualizations, with the selected-element package centered and all other package types pinned to stable positions."},
-        {"path": "dist/prechecks.json", "description": "Deterministic candidate checks that a tool can run before human or AI judgment."},
-        {"path": "dist/authoring_guidance.json", "description": "Authoring-time delivery set: the condensed core rules, and the review profile each element role will be judged under."},
-        {"path": "dist/sccg.rules.jsonl", "description": "One guideline per JSONL line for retrieval or rule loading."},
-        {"path": "dist/ai_rule_export.jsonl", "description": "AI-oriented export with one SCCG guideline per line and tool-facing metadata."},
-        {"path": "dist/vectorstore_manifest.json", "description": "Recommended ingestion files and metadata fields for retrieval systems."},
+        {"path": "schemas/sccg.full.schema.json", "description": "JSON Schema contract for dist/sccg.full.json. It reuses the authored files' schemas below, section by section."},
         {"path": "schemas/sccg.schema.json", "description": "JSON Schema contract for the canonical document metadata model."},
         {"path": "schemas/guideline_category.schema.json", "description": "JSON Schema contract for authored guideline category files."},
         {"path": "schemas/references.schema.json", "description": "JSON Schema contract for the reference source registry."},
@@ -105,7 +98,6 @@ def _tool_assets() -> list[dict[str, str]]:
         {"path": "schemas/data_package_diagram_layout.schema.json", "description": "JSON Schema contract for review-profile diagram layout metadata."},
         {"path": "schemas/prechecks.schema.json", "description": "JSON Schema contract for deterministic pre-check metadata."},
         {"path": "schemas/authoring_guidance.schema.json", "description": "JSON Schema contract for the authoring-time guidance set."},
-        {"path": "schemas/ai_rule_export.schema.json", "description": "JSON Schema contract for AI rule export rows."},
     ]
 
 

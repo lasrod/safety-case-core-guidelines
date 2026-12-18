@@ -9,13 +9,11 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from build_tool_docs import MarkerError as ToolDocMarkerError, build_outputs as build_tool_doc_outputs
 from sccg_common import (
-    DIST,
     INDEX,
     TEMPLATES,
     TOC,
     guidelines_by_category,
     load_content_model,
-    load_json,
     slugify_anchor,
     write_if_changed,
     yaml_text,
@@ -35,9 +33,9 @@ class MarkerError(ValueError):
 
 
 def _load_model() -> dict:
-    full_json = DIST / "sccg.full.json"
-    if full_json.exists():
-        return load_json(full_json)
+    # The authored content, not dist/sccg.full.json: the site also needs the
+    # diagram layout, which is not published, and reading one source keeps
+    # the site and the tool documentation from disagreeing.
     return load_content_model()
 
 

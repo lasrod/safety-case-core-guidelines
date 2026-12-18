@@ -122,7 +122,7 @@ Rules that validation enforces, because tools rely on them:
 - Every data package field has a `field_meanings` entry and a `field_types` entry, and neither names a field the package does not have. Add both in the same change as the field.
 - Every type names `string`, `boolean`, `positive integer` or a defined item type, alone or as `list of` one; `max_items` is only set on a list. An item type does not extend itself or repeat a field of the type it extends, and every item type is used.
 - `review_pass_instruction` contains `{question}` exactly once and no other placeholder.
-- `dist/sccg.full.json` carries every top-level key of the per-concern files in `dist/` with the same content, because tools may load it alone. A new per-concern key must also appear in the whole-catalogue file.
+- `dist/` holds only `sccg.full.json` and `data_package_payloads.schema.json`. A stale file left from an earlier contract fails validation; `python scripts/build_dist.py` removes it.
 - Every guideline category is represented in the authoring guidance set, so a tool carrying only that set never hides a whole family.
 - Every active guideline is applied by at least one review profile; a guideline no profile applies is never checked by a review.
 - No authored YAML mapping, schema or published JSON object names a key twice. YAML keeps the last value without a word, so a second `sccg_version` would silently win; the loaders refuse it and name the file, key and lines.
@@ -138,7 +138,7 @@ Rules that validation enforces, because tools rely on them:
 
 ## Versioning
 
-`schema_version` is the version of the published contract: the file names under `dist/`, their top-level keys, and their field names. Bump the major when a consumer may need to change code, and the minor when the contract only gains keys or fields. Either way, update the `const` in every schema plus the `schema_version` in every authored file in the same change. Do not change the shape of an existing field in a minor, for example from a list of strings to a list of objects; add a new field alongside it instead.
+`schema_version` is the version of the published contract: the files under `dist/`, the catalogue's top-level keys, and their field names. Bump the major when a consumer may need to change code, and the minor when the contract only gains keys or fields. Either way, update the `const` in every schema plus the `schema_version` in every authored file in the same change. Do not change the shape of an existing field in a minor, for example from a list of strings to a list of objects; add a new field alongside it instead.
 
 `sccg_version` in [content/sccg.yaml](content/sccg.yaml) is the version of the guideline content, and moves whenever the guidelines, examples, profiles, or checks change. Text a tool uses as given, such as the availability state meanings, `when_unavailable`, and the review pass sentences, is content too: a change to what it means is a minor content version, recorded in the changelog with what a tool that re-implements it has to do. A wording change that keeps the meaning is a patch.
 

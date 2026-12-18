@@ -1,6 +1,6 @@
 # Review Profiles
 
-Review profiles are authored in [content/tool_support/review_profiles.yaml](../content/tool_support/review_profiles.yaml) and generated into [dist/review_profiles.json](../dist/review_profiles.json).
+Review profiles are authored in [content/tool_support/review_profiles.yaml](../content/tool_support/review_profiles.yaml) and published in [dist/sccg.full.json](../dist/sccg.full.json), under `review_profiles`.
 
 Each profile contains:
 

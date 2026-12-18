@@ -155,3 +155,12 @@ def test_clean_build_reproduces_tracked_outputs(repo: Repo) -> None:
         changed = sorted(str(relative) for relative in rebuilt if rebuilt[relative] != originals[relative])
         assert not missing and not changed, f"missing: {missing}, changed: {changed}"
     assert_accepted(repo)
+
+
+def test_a_file_left_in_dist_is_rejected(repo: Repo) -> None:
+    """dist/ holds only what the contract publishes; a stale per-concern file would look published."""
+    repo.write("dist/review_profiles.json", "{}\n")
+    assert_rejected(repo, "review_profiles.json is not published by this contract")
+    repo.run("build_dist.py")
+    assert not (repo.path / "dist" / "review_profiles.json").exists()
+    assert_accepted(repo)

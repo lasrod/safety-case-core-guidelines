@@ -19,30 +19,16 @@ This page is for engineers who want to integrate SCCG into a tool. The main guid
 <!-- BEGIN GENERATED: tool-overview -->
 ## Tool-facing assets
 
-Tools should normally consume generated files in `dist/` rather than authored YAML in `content/`.
+A tool loads one file, `dist/sccg.full.json`, rather than the authored YAML in `content/`. Contract 4.0.0 retired the other files `dist/` used to carry; the changelog under Versioning and compatibility says where each one's content now sits.
 
 ### Core files
 
 
-- [dist/sccg.full.json](dist/sccg.full.json): Complete normalized SCCG model, including guidelines, retired guidelines, review profiles, data packages, pre-checks, and authoring guidance. A tool may load this file alone, for review, authoring, and retirement alike: it carries every top-level key of the per-concern JSON files below with the same content, which validation enforces. Those keys sit at its root, except that the keys of dist/authoring_guidance.json sit under authoring_guidance. The per-concern files are conveniences.
-
-- [dist/review_profiles.json](dist/review_profiles.json): Review profile registry for selecting review intent and expected tool context, with the review pass instruction and merge rule, and the retired guideline ids a review must not cite.
-
-- [dist/data_packages.json](dist/data_packages.json): Data package registry describing the context a tool may provide to a review workflow.
+- [dist/sccg.full.json](dist/sccg.full.json): The catalogue: guidelines, retired guidelines, review profiles and the pass instruction and merge rule, data packages with their field and item types, pre-checks, and the resolved authoring guidance. It is the one file a tool loads, for review, authoring and retirement alike. Each section's keys sit at its root, except authoring guidance, which sits under authoring_guidance. schemas/sccg.full.schema.json validates it.
 
 - [dist/data_package_payloads.schema.json](dist/data_package_payloads.schema.json): JSON Schema, generated from the catalogue, for the content a tool sends in each data package: definitions/<package id> for a package, such as definitions/PARENT, and definitions/<item type> for an item. A tool can check what it sends against it.
 
-- [dist/data_package_diagram_layout.json](dist/data_package_diagram_layout.json): Fixed diagram layout for review-profile visualizations, with the selected-element package centered and all other package types pinned to stable positions.
-
-- [dist/prechecks.json](dist/prechecks.json): Deterministic candidate checks that a tool can run before human or AI judgment.
-
-- [dist/authoring_guidance.json](dist/authoring_guidance.json): Authoring-time delivery set: the condensed core rules, and the review profile each element role will be judged under.
-
-- [dist/sccg.rules.jsonl](dist/sccg.rules.jsonl): One guideline per JSONL line for retrieval or rule loading.
-
-- [dist/ai_rule_export.jsonl](dist/ai_rule_export.jsonl): AI-oriented export with one SCCG guideline per line and tool-facing metadata.
-
-- [dist/vectorstore_manifest.json](dist/vectorstore_manifest.json): Recommended ingestion files and metadata fields for retrieval systems.
+- [schemas/sccg.full.schema.json](schemas/sccg.full.schema.json): JSON Schema contract for dist/sccg.full.json. It reuses the authored files' schemas below, section by section.
 
 - [schemas/sccg.schema.json](schemas/sccg.schema.json): JSON Schema contract for the canonical document metadata model.
 
@@ -59,8 +45,6 @@ Tools should normally consume generated files in `dist/` rather than authored YA
 - [schemas/prechecks.schema.json](schemas/prechecks.schema.json): JSON Schema contract for deterministic pre-check metadata.
 
 - [schemas/authoring_guidance.schema.json](schemas/authoring_guidance.schema.json): JSON Schema contract for the authoring-time guidance set.
-
-- [schemas/ai_rule_export.schema.json](schemas/ai_rule_export.schema.json): JSON Schema contract for AI rule export rows.
 
 
 ### Review workflow model
@@ -284,14 +268,15 @@ Nothing in this section is a separate standard. It is guidance on which publishe
 
 ### Which asset serves which channel
 
-| Channel | Asset | Notes |
+Every asset is a section of `dist/sccg.full.json`.
+
+| Channel | Section | Notes |
 | --- | --- | --- |
-| Session or system instructions, including an MCP server's `initialize` instructions | `dist/authoring_guidance.json`, `core_rules` | One line per guideline, already condensed. Short enough to carry unprompted, and every guideline family is represented. |
-| A resource the client reads on demand, such as an MCP resource | `dist/sccg.compact.json`, or `dist/sccg.rules.jsonl` for one guideline per line | The full catalog. Address a single guideline by its id so a client can re-read one rule cheaply. |
-| Guidance for a specific authoring job | `dist/authoring_guidance.json`, `element_rules` | Names the review profile the written element will be judged under, and its guideline ids. Deriving the guidance from the profile is what stops writing criteria and review criteria drifting apart. |
-| Retrieval or vector store | `dist/vectorstore_manifest.json` | Recommended files, metadata fields, and chunking. |
+| Session or system instructions, including an MCP server's `initialize` instructions | `authoring_guidance.core_rules` | One line per guideline, already condensed. Short enough to carry unprompted, and every guideline family is represented. |
+| A resource the client reads on demand, such as an MCP resource | `guidelines`, one entry per guideline | The full catalog. Address a single guideline by its id so a client can re-read one rule cheaply. |
+| Guidance for a specific authoring job | `authoring_guidance.element_rules` | Names the review profile the written element will be judged under, and its guideline ids. Deriving the guidance from the profile is what stops writing criteria and review criteria drifting apart. |
 | The result of a write, staging, or save call | `tool.markers`, `tool.thresholds`, `tool.suggested_checks`, `tool.repair` | Mechanical signals a tool can decide, and the repair SCCG prescribes for each. |
-| A review | `dist/sccg.full.json` alone, or `dist/review_profiles.json`, `dist/data_packages.json`, `dist/prechecks.json` | The review workflow model above. `dist/sccg.full.json` carries everything the per-concern files do, with the same content, so one loader serves review, authoring, and retirement. `dist/review_profiles.json` also carries `retired_guidelines`, so a tool loading only the per-concern files still sees retirements. |
+| A review | `review_profiles`, `data_packages`, `prechecks` and `retired_guidelines` | The review workflow model above. One loader serves review, authoring, and retirement. |
 
 ### What an AI or agent integration should do
 
@@ -305,7 +290,7 @@ Nothing in this section is a separate standard. It is guidance on which publishe
 8. **Do not invent word lists or thresholds.** Where a guideline publishes `markers` or `thresholds`, use them; where it does not, the guideline is judgment-level for now. Propose an addition here rather than inventing a private list, so that two tools do not enforce two different rules under the same guideline id.
 9. **Record who performed a review.** An agent that reviews argument it wrote itself has not produced an independent review, and a clean result from such a review should be marked as such wherever a person decides on it.
 10. **Deliver the neighbour notes with the guidelines.** Where a guideline carries `distinguish_from`, send the notes with it. They say which of two confusable guidelines to cite for a defect, so that two tools, or two runs of one tool, cite the same id for the same finding. Send them in a pass request too, including notes that name a guideline of another pass: `review_pass_instruction` relies on them to leave that defect to the other pass.
-11. **Consider fanning out over review passes.** Where a profile publishes `review_passes`, a tool can send one request per pass and merge the findings under the one profile. Guidelines that answer the same kind of question are cited in each other's place more often when many arrive in one request; the passes keep such guidelines together and separate the rest. Send `review_pass_instruction` with each pass request, and merge by `review_pass_merge`, both in `dist/review_profiles.json`, so that two tools given the same model responses report the same result. Passes cost input: the data packages and the tool's own instructions are repeated in every request, and one vendor measured four `claim_review` passes at about 47% more prompt than one request (issue #17). Choose knowingly.
+11. **Consider fanning out over review passes.** Where a profile publishes `review_passes`, a tool can send one request per pass and merge the findings under the one profile. Guidelines that answer the same kind of question are cited in each other's place more often when many arrive in one request; the passes keep such guidelines together and separate the rest. Send `review_pass_instruction` with each pass request, and merge by `review_pass_merge`, both in the catalogue, so that two tools given the same model responses report the same result. Passes cost input: the data packages and the tool's own instructions are repeated in every request, and one vendor measured four `claim_review` passes at about 47% more prompt than one request (issue #17). Choose knowingly.
 12. **Rank findings yourself, and say how.** SCCG publishes no severity, priority, or weight for its guidelines, and does not intend to: how much a finding matters depends on where it sits in the argument and what the claim carries, not on which guideline it cites. A tool that ranks findings should state its own basis, and must not present that ranking as SCCG's.
 
 ### Mapping SCCG element names onto a tool's own model
@@ -365,12 +350,12 @@ An element written now is reviewed later under one profile. A tool delivering au
 
 Two version numbers are published, and they answer different questions.
 
-- `schema_version` is the version of the published contract: the file names in `dist/`, the top-level keys in each file, and the field names within them. A major change means a consumer may need to change code. It appears in every tool-facing file and in every rule row.
+- `schema_version` is the version of the published contract: the files in `dist/`, the top-level keys of the catalogue, and the field names within them. A major change means a consumer may need to change code. It appears at the root of both published files.
 - `sccg_version` is the version of the guideline content: the guidelines, their wording, examples, profiles, and checks. It moves whenever the content changes, including when the contract does not. The text SCCG publishes for a tool to use as given, such as the availability state meanings, `when_unavailable`, `review_pass_instruction`, and `review_pass_merge`, is content: its meaning can change in a minor content version. A tool that sends it verbatim picks the change up without code changes, and a tool that has re-implemented it in code should check the content changelog.
 
 What a tool may rely on being stable within a `schema_version` major:
 
-- The file names under `dist/` and the top-level keys in each of them.
+- The file names under `dist/` and the top-level keys of `dist/sccg.full.json`.
 - Guideline ids, review profile ids, data package ids, pre-check ids, and check ids.
 - The meaning of a published pre-check, as stated by its `fires_when` sentence. A tool that answers a different question must not report that pre-check's id.
 - The `examples.bad` and `examples.good` of each guideline, as described above.
@@ -384,6 +369,20 @@ Changes in contract `4.0.0`, from `3.1.0`, which a tool must change code for (is
 - **`INHERITED_CONTEXT` says where each item comes from.** Its fields keep their names, and each item gains `distance`, the fewest links up to the ancestor it is attached to (1 for a parent), and `through`, the ids of the selected element's parents whose upward paths reach that ancestor. Ancestors are found along every upward path, each item is listed once, nearest first by distance and then in argument order, a cycle ends the walk, and the selected element is never its own ancestor. Where branches with different scopes meet, as when one report supports a dry-road claim and a wet-road claim, `through` keeps the scopes apart.
 - **Size limits and a `partial` state.** What a tool sends for one element no longer grows with the case. Data packages gained `max_items`, the most items a tool may send in each list field; `PARENT`, `CHILDREN`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `STRATEGY` and `EVIDENCE_PATH` publish one for every list field. A tool that holds more sends the first items in the field's published order, reports the package with the new availability state `partial`, and says for each cut field how many items it left out. The data package registry gained `when_partial`, the rule a review follows for a partial package, carried into the review verbatim like `when_unavailable`. Pre-checks are not limited.
 - **Typed fields.** The shape of what a tool sends was prose in `field_meanings`; it is now data. Every data package gained `field_types`, the type of each field: `string`, `boolean`, `positive integer`, an item type, or a list of one, such as `list of parent_element`. The data package registry gained `item_types`, the named shapes of the objects a field carries (`element`, and `parent_element`, `child_element`, `inherited_element`, `strategy_element` and `path_element`, which extend it, then `term`, `linked_requirement`, `review_comment`, `prior_finding`, `proposal` and `baseline`), and `value_types`, which says how a type is written and that a tool may add fields of its own, which a review need not read. The new `dist/data_package_payloads.schema.json` is the same as JSON Schema, generated from the catalogue: a tool checks a package it sends against `definitions/<package id>`, including the `max_items` limits. Where 3.x left the shape open, a tool now has to send: `strategy_context` on every strategy element, empty when there is none; `term` and `definition` for each glossary term; `requirement_id` for each linked requirement; `text` for each review comment; `guideline_ids`, `status` and `problem` for each prior finding; `summary` and `status` for each proposal; and `baseline` as an object with `baseline_id`.
+- **One published catalogue.** `dist/` now holds two files: `dist/sccg.full.json`, the catalogue, at the same path as before, and `dist/data_package_payloads.schema.json`. Every other file is retired. Each carried a copy of part of the catalogue, or a projection of it, under its own shape; validation had to hold them all to the same content, and a tool reading two of them could still read two versions. Assurance Forge already reads `dist/sccg.full.json` alone. A tool that read a retired file reads the same content from the catalogue:
+
+  | Retired file | Where its content is in `dist/sccg.full.json` |
+  | --- | --- |
+  | `review_profiles.json` | `selectable_elements`, `review_pass_instruction`, `review_pass_merge`, `review_profiles`, `retired_guidelines` |
+  | `data_packages.json` | `availability_states`, `when_unavailable`, `when_partial`, `value_types`, `item_types`, `data_packages` |
+  | `prechecks.json` | `prechecks` |
+  | `authoring_guidance.json` | `authoring_guidance`, with the same keys less the versions and `document`, which are at the root |
+  | `sccg.full.yaml` | The same data as JSON; convert it if a tool needs YAML. |
+  | `sccg.compact.json` | `categories`, `guidelines` and `retired_guidelines`. A compact guideline's `reference_source_ids` is the `source_id` of each of the guideline's `references`. |
+  | `sccg.rules.jsonl`, `ai_rule_export.jsonl` | `guidelines`, one entry per guideline, with `schema_version` and `sccg_version` at the root. A row's `rule_id` and `category_id` were copies of `id` and `category`. Its `review_profile_ids` are the profiles whose `guideline_ids` contain the guideline, and its `data_package_ids` the `required_data` and `optional_data` of those profiles. `schemas/ai_rule_export.schema.json` is retired with it. |
+  | `vectorstore_manifest.json` | Retired without a replacement: SCCG does not recommend retrieval for reviews, which need every guideline of the profile. |
+  | `data_package_diagram_layout.json` | Not published: the layout is an input to this repository's site, authored in `content/tool_support/data_package_diagram_layout.yaml`. `review_profile_diagram_layout` is no longer a key of the catalogue. |
+  | `research_metadata.json` | Counts of guidelines, profiles, packages and pre-checks are the lengths of the catalogue's lists. |
 
 Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 
@@ -392,6 +391,7 @@ Changes in content `0.12.0`, from `0.11.0`, which come with contract `4.0.0`:
 - **`check-evidence-trace` follows support across modules (issue #29).** Its `fires_when` read "no descendant is an evidence element", which fired on every claim whose only support is developed in another module, even where that support reaches evidence. The trace now goes on in the other module: an away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence counts as evidence reached. A claim whose trace needs a module the tool does not have is not a candidate. A tool that stopped at the module boundary must follow citations to keep reporting this pre-check's id; one that already does, as Assurance Forge does, needs no change. `EVIDENCE_PATH` is followed the same way, and its path elements and `CHILDREN`'s child elements carry `cites` for an element that stands for support developed elsewhere. EV.1 gained a detection hint to follow support into the module where it is developed.
 - **`partial` and `when_partial`**: a package cut at its limits is `partial`. Under `when_partial` the review judges what was sent, never concludes from a partial list that something is missing from the case, such as a case left out of a decomposition, a claim with no path to evidence, or unfavourable evidence not cited, and says that a judgment needing the whole list could not be made on the data supplied.
 - **`claim_review`**: the rationales for `PARENT` and `INHERITED_CONTEXT` now say that a claim in several branches must preserve the scope of each, and that each inherited element names its branch.
+- **`review_profile_diagram_layout`** is no longer published in the catalogue, as the contract entry above says. The site still draws the profile diagrams from it.
 - **Field types for every package**: `SELECTED_CLAIM`, `SELECTED_STRATEGY`, `SELECTED_EVIDENCE`, `SELECTED_CONTEXT`, `SELECTED_ASSUMPTION`, `SELECTED_JUSTIFICATION`, `SELECTED_CHALLENGE`, `PARENT`, `CHILDREN`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_ITEM`, `EVIDENCE_PATH`, `EVIDENCE_BASIS`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY` and `USER_REVIEW_INTENT` each gained `field_types`, and the registry gained `item_types` and `value_types`, as the contract entry above says. `CHANGE_HISTORY`'s `prior_findings` meaning now names the fields each finding carries.
 - **`evidence_review`**: the rationale for `PARENT` now asks for relevance to each claim the evidence supports, since a shared item may be relevant to one and not another.
 
