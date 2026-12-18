@@ -65,7 +65,22 @@ item_types:
     through:
       type: list of string
       required: true
-      meaning: The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements.
+      meaning: The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points.
+- id: assurance_claim_point
+  description: What an assurance claim point marks, so what the confidence argument it names is about.
+  fields:
+    relationship_type:
+      type: string
+      required: false
+      meaning: For a point on a relationship, its kind, supported by or in context of; absent for a point on an element.
+    from:
+      type: element
+      required: false
+      meaning: For a point on a relationship, the element the relationship leaves, the claim supported or put in context, as element_id, element_type, and text. Absent for a point on an element.
+    to:
+      type: element
+      required: true
+      meaning: For a point on a relationship, the element the relationship reaches, the supporting element or the context; for a point on an element, such as a solution or a context, that element. As element_id, element_type, and text.
 - id: strategy_element
   description: A strategy or reasoning element connected to the selected element.
   extends: element
@@ -376,7 +391,7 @@ data_packages:
   field_types:
     parent_elements: list of parent_element
   field_meanings:
-    parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument.
+    parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.
   max_items:
     parent_elements: 20
 - id: CHILDREN
@@ -420,7 +435,7 @@ data_packages:
 - id: INHERITED_CONTEXT
   role: supporting
   display_name: Inherited context
-  description: Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. Following parents upward visits each element once, so a cycle ends, and the selected element is never its own ancestor.
+  description: Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. Following parents upward visits each element once, so a cycle ends, and the selected element is never its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.
   required_fields:
   - ancestor_context
   - ancestor_assumptions
@@ -429,11 +444,24 @@ data_packages:
     ancestor_context: list of inherited_element
     ancestor_assumptions: list of inherited_element
   field_meanings:
-    ancestor_context: Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited.
+    ancestor_context: Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited.
     ancestor_assumptions: Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context.
   max_items:
     ancestor_context: 50
     ancestor_assumptions: 50
+- id: CONFIDENCE_OF
+  role: supporting
+  display_name: Confidence argument of
+  description: What the selected element is a confidence argument about. A GSN v3 assurance claim point marks a relationship, such as a goal supported by a solution, or an element, such as a solution or a context, as having a confidence argument, which documents the reasons for confidence in that relationship or artefact. The confidence argument is written as text (a GSN Confidence Argument) or as a goal at the top of an argument of its own, and is not attached to what it is about by a supported-by or in-context-of link, so PARENT is empty for it. This package is what ties it to the case. Empty when the selected element is not a confidence argument.
+  required_fields:
+  - assurance_claim_points
+  optional_fields: []
+  field_types:
+    assurance_claim_points: list of assurance_claim_point
+  field_meanings:
+    assurance_claim_points: Each assurance claim point that names the selected element as its confidence argument, once, in argument order, as relationship_type, from, and to. A confidence argument is judged as reasons for confidence in what each point marks, not as a claim that the argument has left unattached.
+  max_items:
+    assurance_claim_points: 20
 - id: STRATEGY
   role: supporting
   display_name: Connecting strategies

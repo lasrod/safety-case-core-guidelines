@@ -234,6 +234,7 @@
         "element_role": "justification",
         "elements": [
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Warrant",
           "CAE Side-warrant",
           "CAE Side-claim"
@@ -602,7 +603,7 @@
       "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns.",
       "display_name": "Parent elements",
       "field_meanings": {
-        "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument."
+        "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead."
       },
       "field_types": {
         "parent_elements": "list of parent_element"
@@ -669,11 +670,11 @@
       "role": "supporting"
     },
     {
-      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. Following parents upward visits each element once, so a cycle ends, and the selected element is never its own ancestor.",
+      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. Following parents upward visits each element once, so a cycle ends, and the selected element is never its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.",
       "display_name": "Inherited context",
       "field_meanings": {
         "ancestor_assumptions": "Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context.",
-        "ancestor_context": "Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited."
+        "ancestor_context": "Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited."
       },
       "field_types": {
         "ancestor_assumptions": "list of inherited_element",
@@ -688,6 +689,25 @@
       "required_fields": [
         "ancestor_context",
         "ancestor_assumptions"
+      ],
+      "role": "supporting"
+    },
+    {
+      "description": "What the selected element is a confidence argument about. A GSN v3 assurance claim point marks a relationship, such as a goal supported by a solution, or an element, such as a solution or a context, as having a confidence argument, which documents the reasons for confidence in that relationship or artefact. The confidence argument is written as text (a GSN Confidence Argument) or as a goal at the top of an argument of its own, and is not attached to what it is about by a supported-by or in-context-of link, so PARENT is empty for it. This package is what ties it to the case. Empty when the selected element is not a confidence argument.",
+      "display_name": "Confidence argument of",
+      "field_meanings": {
+        "assurance_claim_points": "Each assurance claim point that names the selected element as its confidence argument, once, in argument order, as relationship_type, from, and to. A confidence argument is judged as reasons for confidence in what each point marks, not as a claim that the argument has left unattached."
+      },
+      "field_types": {
+        "assurance_claim_points": "list of assurance_claim_point"
+      },
+      "id": "CONFIDENCE_OF",
+      "max_items": {
+        "assurance_claim_points": 20
+      },
+      "optional_fields": [],
+      "required_fields": [
+        "assurance_claim_points"
       ],
       "role": "supporting"
     },
@@ -1531,6 +1551,7 @@
           "GSN Context",
           "GSN Assumption",
           "GSN Justification",
+          "GSN Confidence Argument",
           "GSN Solution",
           "GSN Counter Claim",
           "CAE Claim",
@@ -2015,6 +2036,7 @@
       "tool": {
         "applicable_elements": [
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Warrant",
           "CAE Side-warrant",
           "CAE Side-claim"
@@ -2090,6 +2112,7 @@
       "tool": {
         "applicable_elements": [
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Warrant",
           "CAE Side-warrant",
           "CAE Side-claim"
@@ -2466,6 +2489,7 @@
         "applicable_elements": [
           "GSN Solution",
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Evidence",
           "CAE Warrant",
           "CAE Side-warrant",
@@ -2974,6 +2998,7 @@
           "GSN Solution",
           "GSN Assumption",
           "GSN Justification",
+          "GSN Confidence Argument",
           "GSN Context",
           "CAE Claim",
           "CAE Argument",
@@ -3123,6 +3148,7 @@
         "applicable_elements": [
           "GSN Solution",
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Evidence",
           "CAE Warrant",
           "CAE Side-warrant",
@@ -3295,6 +3321,7 @@
         "applicable_elements": [
           "GSN Goal",
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Claim",
           "CAE Warrant",
           "CAE Side-warrant",
@@ -3455,6 +3482,7 @@
           "GSN Goal",
           "GSN Solution",
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Claim",
           "CAE Evidence",
           "CAE Warrant",
@@ -3848,6 +3876,7 @@
         "applicable_elements": [
           "GSN Goal",
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Claim",
           "CAE Warrant",
           "CAE Side-warrant",
@@ -3927,6 +3956,7 @@
         "applicable_elements": [
           "GSN Goal",
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Claim",
           "CAE Warrant",
           "CAE Side-warrant",
@@ -4240,6 +4270,7 @@
           "GSN Assumption",
           "GSN Solution",
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Claim",
           "CAE Context",
           "CAE Assumption",
@@ -4557,6 +4588,7 @@
         "applicable_elements": [
           "GSN Goal",
           "GSN Justification",
+          "GSN Confidence Argument",
           "CAE Claim",
           "CAE Warrant",
           "CAE Side-warrant",
@@ -4683,12 +4715,33 @@
           "type": "positive integer"
         },
         "through": {
-          "meaning": "The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements.",
+          "meaning": "The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points.",
           "required": true,
           "type": "list of string"
         }
       },
       "id": "inherited_element"
+    },
+    {
+      "description": "What an assurance claim point marks, so what the confidence argument it names is about.",
+      "fields": {
+        "from": {
+          "meaning": "For a point on a relationship, the element the relationship leaves, the claim supported or put in context, as element_id, element_type, and text. Absent for a point on an element.",
+          "required": false,
+          "type": "element"
+        },
+        "relationship_type": {
+          "meaning": "For a point on a relationship, its kind, supported by or in context of; absent for a point on an element.",
+          "required": false,
+          "type": "string"
+        },
+        "to": {
+          "meaning": "For a point on a relationship, the element the relationship reaches, the supporting element or the context; for a point on an element, such as a solution or a context, that element. As element_id, element_type, and text.",
+          "required": true,
+          "type": "element"
+        }
+      },
+      "id": "assurance_claim_point"
     },
     {
       "description": "A strategy or reasoning element connected to the selected element.",
@@ -5198,6 +5251,10 @@
           {
             "id": "EVIDENCE_PATH",
             "rationale": "The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8)."
+          },
+          {
+            "id": "CONFIDENCE_OF",
+            "rationale": "A claim at the top of a confidence argument has no parent, and is about the relationship or artefact its assurance claim point marks. Without it, a review takes the claim for one left unattached and without scope (AR.5, AR.6); with it, the claim is judged as a reason for confidence in what the point marks, and its inherited context comes from there."
           }
         ]
       },
@@ -5255,7 +5312,8 @@
         "STRATEGY",
         "DIRECT_CONTEXT",
         "INHERITED_CONTEXT",
-        "EVIDENCE_PATH"
+        "EVIDENCE_PATH",
+        "CONFIDENCE_OF"
       ],
       "review_passes": [
         {
@@ -5541,6 +5599,7 @@
     {
       "applies_to": [
         "GSN Justification",
+        "GSN Confidence Argument",
         "CAE Warrant",
         "CAE Side-warrant",
         "CAE Side-claim"
@@ -5575,7 +5634,11 @@
           },
           {
             "id": "PARENT",
-            "rationale": "A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies."
+            "rationale": "A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies. A confidence argument written as text has no parent; CONFIDENCE_OF names what it justifies instead."
+          },
+          {
+            "id": "CONFIDENCE_OF",
+            "rationale": "A confidence argument written as text gives the reasons for confidence in the relationship or artefact its assurance claim point marks. That is what it is judged against: whether its reasons replace evidence the argument needs (AR.8), are about that relationship or artefact and not another (AR.9), rest on opinion or prior use (SU.3, SU.5), and could be false or beside the point (SU.1). Empty for any other justification."
           }
         ]
       },
@@ -5605,7 +5668,8 @@
       ],
       "required_data": [
         "SELECTED_JUSTIFICATION",
-        "PARENT"
+        "PARENT",
+        "CONFIDENCE_OF"
       ]
     },
     {
@@ -5754,6 +5818,12 @@
     {
       "basis": "GSN Community Standard v3 core element (Justification).",
       "element": "GSN Justification",
+      "element_role": "justification",
+      "notation": "GSN"
+    },
+    {
+      "basis": "GSN Community Standard v3 assurance claim point (Part 1, section 5). A confidence argument written as text documents the reasons for confidence in the relationship or artefact its assurance claim point marks, which is what a justification does, so it is reviewed as one. A confidence argument written as a goal is a GSN Goal, reviewed as a claim; CONFIDENCE_OF says, for either, what it is about.",
+      "element": "GSN Confidence Argument",
       "element_role": "justification",
       "notation": "GSN"
     },

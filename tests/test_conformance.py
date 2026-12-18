@@ -232,7 +232,7 @@ def test_packages_grow_with_the_case() -> None:
     assert len(sent["evidence_items"]) == 100 and omitted == {"evidence_items": 900}
 
 
-STRUCTURAL = ["PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_ITEM"]
+STRUCTURAL = ["PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_ITEM", "CONFIDENCE_OF"]
 
 
 @pytest.mark.parametrize("name", sorted(name for name in FIXTURES if name.startswith("scale-")))

@@ -24,6 +24,10 @@ selectable_elements:
   notation: GSN
   element_role: justification
   basis: GSN Community Standard v3 core element (Justification).
+- element: GSN Confidence Argument
+  notation: GSN
+  element_role: justification
+  basis: GSN Community Standard v3 assurance claim point (Part 1, section 5). A confidence argument written as text documents the reasons for confidence in the relationship or artefact its assurance claim point marks, which is what a justification does, so it is reviewed as one. A confidence argument written as a goal is a GSN Goal, reviewed as a claim; CONFIDENCE_OF says, for either, what it is about.
 - element: GSN Counter Claim
   notation: GSN
   element_role: challenge
@@ -169,6 +173,7 @@ review_profiles:
   - DIRECT_CONTEXT
   - INHERITED_CONTEXT
   - EVIDENCE_PATH
+  - CONFIDENCE_OF
   optional_data:
   - EVIDENCE_ITEM
   - EVIDENCE_BASIS
@@ -198,6 +203,9 @@ review_profiles:
     - id: EVIDENCE_PATH
       rationale: >-
         The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8).
+    - id: CONFIDENCE_OF
+      rationale: >-
+        A claim at the top of a confidence argument has no parent, and is about the relationship or artefact its assurance claim point marks. Without it, a review takes the claim for one left unattached and without scope (AR.5, AR.6); with it, the claim is judged as a reason for confidence in what the point marks, and its inherited context comes from there.
     optional:
     - id: EVIDENCE_ITEM
       rationale: >-
@@ -383,6 +391,7 @@ review_profiles:
   description: Complete review of a selected justification or warrant, covering whether it explains local rationale without replacing needed argument or evidence, and whether a plausible doubt about that rationale is raised and addressed.
   applies_to:
   - GSN Justification
+  - GSN Confidence Argument
   - CAE Warrant
   - CAE Side-warrant
   - CAE Side-claim
@@ -402,6 +411,7 @@ review_profiles:
   required_data:
   - SELECTED_JUSTIFICATION
   - PARENT
+  - CONFIDENCE_OF
   optional_data:
   - STRATEGY
   - EVIDENCE_PATH
@@ -415,7 +425,10 @@ review_profiles:
         The selected justification or warrant is the object of review. AR.8, AR.9, EV.5, SU.3, SU.5, LF.3, LF.4, RD.1, and RD.5 all require inspecting what the rationale actually says and whether it names the responsible actor.
     - id: PARENT
       rationale: >-
-        A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies.
+        A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies. A confidence argument written as text has no parent; CONFIDENCE_OF names what it justifies instead.
+    - id: CONFIDENCE_OF
+      rationale: >-
+        A confidence argument written as text gives the reasons for confidence in the relationship or artefact its assurance claim point marks. That is what it is judged against: whether its reasons replace evidence the argument needs (AR.8), are about that relationship or artefact and not another (AR.9), rest on opinion or prior use (SU.3, SU.5), and could be false or beside the point (SU.1). Empty for any other justification.
     optional:
     - id: STRATEGY
       rationale: >-

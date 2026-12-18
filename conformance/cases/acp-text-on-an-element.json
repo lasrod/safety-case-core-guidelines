@@ -1,0 +1,123 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "acp-text-on-an-element",
+  "description": "A confidence argument written as text, CA1, about the solution Sn3 itself. It is reviewed as a justification; it has no parent, CONFIDENCE_OF names Sn3 with no relationship, and Sn3 stands in for a parent, so CA1 inherits the context attached to Sn3 at distance 1 and G2's at distance 2.",
+  "covers": [],
+  "tags": [
+    "structure",
+    "profiles"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Overpressure is prevented."
+      },
+      {
+        "id": "C2",
+        "type": "GSN Context",
+        "text": "Overpressure means more than 6 bar at the outlet."
+      },
+      {
+        "id": "Sn3",
+        "type": "GSN Solution",
+        "text": "Relief valve test report RV-01, section 3."
+      },
+      {
+        "id": "C3",
+        "type": "GSN Context",
+        "text": "RV-01 was run on the production valve, batch 12."
+      },
+      {
+        "id": "CA1",
+        "type": "GSN Confidence Argument",
+        "text": "RV-01 was run by an accredited laboratory on a calibrated rig, so its results can be relied on."
+      }
+    ],
+    "links": [
+      {
+        "from": "G2",
+        "to": "C2",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "Sn3",
+        "type": "supported_by"
+      },
+      {
+        "from": "Sn3",
+        "to": "C3",
+        "type": "in_context_of"
+      }
+    ],
+    "acps": [
+      {
+        "argument": "CA1",
+        "to": "Sn3"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "CA1",
+        "package": "SELECTED_JUSTIFICATION",
+        "state": "available",
+        "ids": {
+          "element_id": [
+            "CA1"
+          ]
+        }
+      },
+      {
+        "element": "CA1",
+        "package": "PARENT",
+        "state": "empty",
+        "ids": {
+          "parent_elements": []
+        }
+      },
+      {
+        "element": "CA1",
+        "package": "CONFIDENCE_OF",
+        "state": "available",
+        "ids": {
+          "assurance_claim_points": [
+            "Sn3"
+          ]
+        }
+      },
+      {
+        "element": "CA1",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "ids": {
+          "ancestor_context": [
+            "C3",
+            "C2"
+          ],
+          "ancestor_assumptions": []
+        },
+        "order": "exact",
+        "details": {
+          "ancestor_context": {
+            "C3": {
+              "distance": 1,
+              "through": [
+                "Sn3"
+              ]
+            },
+            "C2": {
+              "distance": 2,
+              "through": [
+                "Sn3"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}
