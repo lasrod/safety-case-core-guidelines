@@ -163,10 +163,13 @@ class Case:
         return node_id not in reaches_evidence and node_id not in reaches_unresolved
 
     def _item(self, node_id: str) -> dict[str, Any] | None:
-        return self.nodes[node_id].get("evidence_item") if self.role(node_id) == "evidence" else None
+        """The evidence item's optional fields, empty when the element cites nothing; None for any other element."""
+        if self.role(node_id) != "evidence":
+            return None
+        return self.nodes[node_id].get("evidence_item") or {}
 
     def citation_precision(self, node_id: str) -> bool:
-        """Names an artifact, and neither its text nor cited_section locates the support within it."""
+        """Every evidence element names an artifact; neither its text nor cited_section locates the support within it."""
         item = self._item(node_id)
         if item is None:
             return False
@@ -174,7 +177,7 @@ class Case:
         return not _populated(item.get("cited_section")) and not matches_any(terms, self.text(node_id))
 
     def control_attributes(self, node_id: str) -> list[str] | None:
-        """None of the five carried or stated: the fields missing, or None when it does not fire."""
+        """None of the five carried or stated, citing nothing included: the fields missing, or None when it does not fire."""
         item = self._item(node_id)
         if item is None:
             return None
@@ -185,14 +188,14 @@ class Case:
         return list(CONTROL_FIELDS)
 
     def state_fixed(self, node_id: str) -> bool:
-        """A mutable-source marker in the reference, and no fixing marker."""
-        if self.role(node_id) != "evidence":
+        """A mutable-source marker in the reference, no fixing marker, and no version or date in the item."""
+        item = self._item(node_id)
+        if item is None:
             return False
-        item = self.nodes[node_id].get("evidence_item") or {}
         reference = " ".join([self.text(node_id), str(item.get("location", ""))])
         mutable = matches_any(self.markers[("EV.8", "mutable_source_marker")], reference)
         fixed = matches_any(self.markers[("EV.8", "fixing_marker")], reference)
-        return mutable and not fixed
+        return mutable and not fixed and not _populated(item.get("version")) and not _populated(item.get("date"))
 
     def prechecks(self) -> list[dict[str, Any]]:
         """The candidates. Results the contract cannot decide are left out and listed in self.gaps."""

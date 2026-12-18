@@ -1,12 +1,12 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "ev8-version-only-in-the-item",
-  "description": "The item carries a version, and the text names no fixing marker.",
+  "description": "A wiki page whose evidence item carries a version is fixed by it.",
   "covers": [
     "check-evidence-state-fixed"
   ],
   "tags": [
-    "ambiguous"
+    "boundary"
   ],
   "case": {
     "nodes": [
@@ -23,13 +23,6 @@
     "links": []
   },
   "expect": {
-    "prechecks": [],
-    "ambiguous": [
-      {
-        "check": "check-evidence-state-fixed",
-        "element": "Sn1",
-        "reason": "fires_when says the reference carries no fixing marker such as a version; it does not say whether the item's version field is part of the reference. Assurance Forge counts it."
-      }
-    ]
+    "prechecks": []
   }
 }

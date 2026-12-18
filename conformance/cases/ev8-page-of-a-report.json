@@ -1,13 +1,13 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "ev8-page-of-a-report",
-  "description": "'page' is both an EV.4 precision marker and an EV.8 mutable-source marker.",
+  "description": "A page of a report locates the support (EV.4) and is not a live page (EV.8), so neither fires.",
   "covers": [
     "check-evidence-citation-precision",
     "check-evidence-state-fixed"
   ],
   "tags": [
-    "ambiguous"
+    "boundary"
   ],
   "case": {
     "nodes": [
@@ -23,13 +23,6 @@
     "links": []
   },
   "expect": {
-    "prechecks": [],
-    "ambiguous": [
-      {
-        "check": "check-evidence-state-fixed",
-        "element": "Sn1",
-        "reason": "Read literally, 'page' is a mutable-source marker and nothing fixes the report, so it fires; a page of a fixed report is not a live page. Assurance Forge does not fire."
-      }
-    ]
+    "prechecks": []
   }
 }

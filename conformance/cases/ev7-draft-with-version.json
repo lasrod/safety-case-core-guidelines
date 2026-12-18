@@ -1,12 +1,12 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "ev7-draft-with-version",
-  "description": "A version is carried, and the text says draft: fires_when does not mention the uncontrolled-source marker.",
+  "description": "A version is carried and the text says draft: only control attributes decide EV.7's pre-check, so it does not fire.",
   "covers": [
     "check-evidence-control-attributes"
   ],
   "tags": [
-    "ambiguous"
+    "boundary"
   ],
   "case": {
     "nodes": [
@@ -22,13 +22,6 @@
     "links": []
   },
   "expect": {
-    "prechecks": [],
-    "ambiguous": [
-      {
-        "check": "check-evidence-control-attributes",
-        "element": "Sn1",
-        "reason": "EV.7 publishes 'draft' as an uncontrolled_source_marker with effect candidate, but fires_when does not use it."
-      }
-    ]
+    "prechecks": []
   }
 }

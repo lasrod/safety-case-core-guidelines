@@ -1,12 +1,12 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "ev1-evidence-attached-as-context",
-  "description": "Evidence attached only as context, not as support: whether it is a descendant is not decided.",
+  "description": "Evidence attached only by in-context-of is context, not support, so the claim has no evidence path.",
   "covers": [
     "check-evidence-trace"
   ],
   "tags": [
-    "ambiguous"
+    "boundary"
   ],
   "case": {
     "nodes": [
@@ -35,12 +35,10 @@
     ]
   },
   "expect": {
-    "prechecks": [],
-    "ambiguous": [
+    "prechecks": [
       {
         "check": "check-evidence-trace",
-        "element": "G1",
-        "reason": "fires_when says no descendant is an evidence element; it does not say whether an in-context-of link makes a descendant."
+        "element": "G1"
       }
     ]
   }

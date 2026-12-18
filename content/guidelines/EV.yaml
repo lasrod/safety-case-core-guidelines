@@ -429,7 +429,8 @@ guidelines:
       - current
       - main branch
       - trunk
-      - page
+      - web page
+      - team page
     - kind: fixing_marker
       effect: suppress
       terms:

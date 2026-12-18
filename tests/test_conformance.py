@@ -153,7 +153,7 @@ def _fixtures_with(tag: str) -> list[dict[str, Any]]:
 
 
 @pytest.mark.parametrize("check", PRECHECK_IDS)
-def test_every_precheck_has_positive_negative_boundary_and_ambiguous_cases(check: str) -> None:
+def test_every_precheck_has_positive_negative_and_boundary_cases(check: str) -> None:
     def fires(fixture: dict[str, Any]) -> bool:
         return any(entry["check"] == check for entry in fixture["expect"].get("prechecks", []))
 
@@ -161,9 +161,6 @@ def test_every_precheck_has_positive_negative_boundary_and_ambiguous_cases(check
     assert any("positive" in f["tags"] and fires(f) for f in covering), "no positive case"
     assert any("negative" in f["tags"] and not fires(f) for f in covering), "no negative case"
     assert any("boundary" in f["tags"] for f in covering), "no boundary case"
-    assert any(
-        entry["check"] == check for f in _fixtures_with("ambiguous") for entry in f["expect"].get("ambiguous", [])
-    ), "no ambiguous case"
 
 
 @pytest.mark.parametrize("profile", CATALOGUE["review_profiles"], ids=lambda profile: profile["id"])
@@ -291,3 +288,22 @@ def test_every_package_sent_matches_the_published_types(name: str) -> None:
             validator = validators.get(package) or payload_validator(package)
             errors = [f"{'/'.join(map(str, e.absolute_path))}: {e.message}" for e in validator.iter_errors(content)]
             assert not errors, f"{package} of {node_id}: {errors[:3]}"
+
+
+EVIDENCE_CHECKS = [
+    precheck for precheck in CATALOGUE["prechecks"] if precheck["expected_data"][0] == "SELECTED_EVIDENCE"
+]
+
+
+@pytest.mark.parametrize("precheck", EVIDENCE_CHECKS, ids=lambda precheck: precheck["id"])
+def test_an_evidence_precheck_fires_on_its_guidelines_bad_example_and_not_its_good_one(precheck: dict[str, Any]) -> None:
+    """A guideline's examples are written as evidence text citing nothing else; its pre-check must agree with them."""
+    by_id = {guideline["id"]: guideline for guideline in CATALOGUE["guidelines"]}
+    for guideline_id in precheck["related_guideline_ids"]:
+        examples = by_id[guideline_id]["examples"]
+        for kind, expected in (("bad", True), ("good", False)):
+            case = Case.load(
+                {"nodes": [{"id": "Sn1", "type": "GSN Solution", "text": examples[kind]}], "links": []}, CATALOGUE
+            )
+            fired = any(entry["check"] == precheck["id"] for entry in case.prechecks())
+            assert fired == expected, f"{precheck['id']} on {guideline_id}'s {kind} example: {examples[kind]!r}"
