@@ -76,7 +76,7 @@
       "type": "object"
     },
     "DIRECT_CONTEXT": {
-      "description": "Context, assumptions, and justifications directly attached to the selected element.",
+      "description": "Context, assumptions, and justifications directly attached to the selected element. Keep direct attachments even when an ancestor also carries the same context or assumption. Assemble, limit and report availability for each package independently.",
       "properties": {
         "assumptions": {
           "description": "Each assumption attached directly to the selected element, in the same shape and order.",
@@ -222,7 +222,7 @@
       "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.",
       "properties": {
         "ancestor_assumptions": {
-          "description": "Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context.",
+          "description": "Each inherited assumption once, following the same identity, attachment, distance and ordering rules as ancestor_context.",
           "items": {
             "$ref": "#/definitions/inherited_element"
           },
@@ -230,7 +230,7 @@
           "type": "array"
         },
         "ancestor_context": {
-          "description": "Each inherited context element once, with element_id, element_type, text, distance and through. Use the minimum distance across all ancestors carrying the item and include every parent reaching any of them in through, even on longer paths. Follow inherited_element ordering for through. Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited.",
+          "description": "Each inherited context element once, with element_id, element_type, text, distance and through. Use the minimum distance across all ancestors carrying the item and include every parent reaching any of them in through, even on longer paths. Follow inherited_element ordering for through. Nearest first by distance, then in argument order. If the selected element and an ancestor both carry the same item, include it once in each applicable package before applying their separate limits. Only ancestor attachments contribute to distance and through.",
           "items": {
             "$ref": "#/definitions/inherited_element"
           },

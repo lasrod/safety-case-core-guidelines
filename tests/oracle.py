@@ -331,7 +331,7 @@ class Case:
 
     def inherited(self, node_id: str) -> dict[str, list[dict[str, Any]]]:
         """INHERITED_CONTEXT with each item's distance and the parents it comes through."""
-        parents = self.upward(node_id)
+        parents = [parent for parent in self.upward(node_id) if parent != node_id]  # exclude self-loops
         distance: dict[str, int] = {}
         through: dict[str, set[str]] = {}
         for parent in parents:

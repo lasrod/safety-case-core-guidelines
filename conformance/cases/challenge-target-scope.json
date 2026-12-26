@@ -1,7 +1,7 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "challenge-target-scope",
-  "description": "The challenge and report share two parents. Both inherit C1 and A1 directly through G2 and one level farther through G3. Keep both origins even though only G2 sets the minimum distance. CH belongs to the challenge alone.",
+  "description": "The challenge and report share two parents. Both inherit C1 and A1 directly through G2 and one level farther through G3. Keep both origins even though only G2 sets the minimum distance. CH belongs to the challenge alone. H also carries C1 and A1 directly. Their inherited origins must match the report, which has no direct attachments.",
   "covers": [],
   "tags": [
     "structure"
@@ -119,6 +119,16 @@
         "from": "H",
         "to": "CH",
         "type": "in_context_of"
+      },
+      {
+        "from": "H",
+        "to": "A1",
+        "type": "in_context_of"
+      },
+      {
+        "from": "H",
+        "to": "C1",
+        "type": "in_context_of"
       }
     ]
   },
@@ -142,11 +152,15 @@
         "state": "available",
         "ids": {
           "context_elements": [
+            "C1",
             "CH"
           ],
-          "assumptions": [],
+          "assumptions": [
+            "A1"
+          ],
           "justifications": []
-        }
+        },
+        "order": "exact"
       },
       {
         "element": "H",
@@ -242,6 +256,16 @@
               ]
             }
           }
+        }
+      },
+      {
+        "element": "Sn1",
+        "package": "DIRECT_CONTEXT",
+        "state": "empty",
+        "ids": {
+          "context_elements": [],
+          "assumptions": [],
+          "justifications": []
         }
       }
     ]

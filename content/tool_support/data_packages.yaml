@@ -431,7 +431,7 @@ data_packages:
 - id: DIRECT_CONTEXT
   role: supporting
   display_name: Direct context
-  description: Context, assumptions, and justifications directly attached to the selected element.
+  description: Context, assumptions, and justifications directly attached to the selected element. Keep direct attachments even when an ancestor also carries the same context or assumption. Assemble, limit and report availability for each package independently.
   required_fields:
   - context_elements
   - assumptions
@@ -461,8 +461,8 @@ data_packages:
     ancestor_context: list of inherited_element
     ancestor_assumptions: list of inherited_element
   field_meanings:
-    ancestor_context: Each inherited context element once, with element_id, element_type, text, distance and through. Use the minimum distance across all ancestors carrying the item and include every parent reaching any of them in through, even on longer paths. Follow inherited_element ordering for through. Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited.
-    ancestor_assumptions: Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context.
+    ancestor_context: Each inherited context element once, with element_id, element_type, text, distance and through. Use the minimum distance across all ancestors carrying the item and include every parent reaching any of them in through, even on longer paths. Follow inherited_element ordering for through. Nearest first by distance, then in argument order. If the selected element and an ancestor both carry the same item, include it once in each applicable package before applying their separate limits. Only ancestor attachments contribute to distance and through.
+    ancestor_assumptions: Each inherited assumption once, following the same identity, attachment, distance and ordering rules as ancestor_context.
   max_items:
     ancestor_context: 50
     ancestor_assumptions: 50
