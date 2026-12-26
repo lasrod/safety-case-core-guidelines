@@ -465,3 +465,46 @@ def test_indoor_and_outdoor_claims_remain_distinguishable_with_identical_report(
         packets.append((case.payload("E", "PARENT"), case.payload("E", "SUPPORTED_CLAIMS")))
     assert packets[0][0] == packets[1][0]
     assert [p["supported_claims"][0]["text"].split()[0] for _, p in packets] == ["Indoor", "Outdoor"]
+
+
+def _challenge_case(target, scope, *, direct=False, cycle=False):
+    cae = target.startswith("CAE")
+    nodes = [
+        {"id": "H", "type": "CAE Defeater" if cae else "GSN Counter Claim", "text": "Rain delays detection."},
+        {"id": "T", "type": target, "text": "Detection within 80 ms under permitted conditions."},
+        {"id": "G", "type": "CAE Claim" if cae else "GSN Goal", "text": "Safe operation."},
+    ]
+    links = [{"from": "H", "to": "T", "type": "challenges"},
+             {"from": "G", "to": "T", "type": "supported_by"}]
+    if cycle:
+        links.append({"from": "T", "to": "G", "type": "supported_by"})
+    for i, text in enumerate(scope):
+        nodes.append({"id": f"C{i}", "type": "CAE Context" if cae else "GSN Context", "text": text})
+        links.append({"from": "H" if direct else "G", "to": f"C{i}", "type": "in_context_of"})
+    return Case.load({"nodes": nodes, "links": links}, CATALOGUE)
+
+
+@pytest.mark.parametrize("target", ["GSN Goal", "GSN Strategy", "GSN Solution", "CAE Claim", "CAE Argument", "CAE Evidence"])
+def test_challenge_scope_distinguishes_weather_conditions_on_target_branch(target):
+    conditions = ["Dry weather only.", "Dry weather and rain."]
+    cases = [_challenge_case(target, [text]) for text in conditions]
+    assert cases[0].payload("H", "PARENT") == cases[1].payload("H", "PARENT")
+    for case, text in zip(cases, conditions):
+        assert case.state("H", "DIRECT_CONTEXT") == "empty"
+        item, = case.payload("H", "INHERITED_CONTEXT")["ancestor_context"]
+        assert (item["text"], item["distance"], item["through"]) == (text, 2, ["T"])
+
+
+def test_challenge_only_scope_stays_direct():
+    case = _challenge_case("GSN Goal", ["Before reaching shelter."], direct=True)
+    assert case.package("H", "DIRECT_CONTEXT")["context_elements"] == ["C0"]
+    assert case.state("H", "INHERITED_CONTEXT") == "empty"
+
+
+def test_challenge_cycle_and_list_limit_preserve_target_origin():
+    case = _challenge_case("GSN Goal", [f"Area {i}" for i in range(51)], cycle=True)
+    assert case.state("H", "INHERITED_CONTEXT") == "partial"
+    sent, omitted = case.sent("H", "INHERITED_CONTEXT")
+    assert omitted == {"ancestor_context": 1}
+    assert sent["ancestor_context"] == [f"C{i}" for i in range(50)]
+    assert all(item["through"] == ["T"] for item in case.payload("H", "INHERITED_CONTEXT")["ancestor_context"])

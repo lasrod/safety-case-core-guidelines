@@ -41,6 +41,14 @@ For example, report E covers indoor detection. Indoor claim GI uses it through S
 
 Exercise `supported-claims-shared-report`, `ev1-away-solution` and `ev1-evidence-through-strategy` against the adapter. Verify that a single report used under two different scopes preserves both routes.
 
+## Challenge scope and shared ancestors (#79, #62)
+
+Add `INHERITED_CONTEXT` to the required packages and availability map for `challenge_review`, including CAE defeaters. Keep `DIRECT_CONTEXT` optional for attachments to the challenge itself. Include the inherited package's rationale from `data_rationale.required` in the reviewer request. A challenge about unexpected rain may dispute the assumption that a robot reaches shelter in time. Relying on that assumption alone to reject the challenge would be circular.
+
+Treat each challenged target as an immediate parent. Walk upward separately through each target, excluding the selected challenge and stopping cycles within each walk. Merge context and assumptions by ID before applying the existing list limits. In every profile, keep the minimum `distance` and all contributing parents once in `through`, in parent order. A longer route still counts. The `challenge-target-scope` fixture exercises this for a challenge and a report. Both inherit A1 with `distance` 1 and `through` ["G2", "G3"].
+
+Review SU.11 separately for each target and identify affected targets in `concerns`. If missing scope prevents judgment, use `cannot_judge` with `INHERITED_CONTEXT` and a reason. Other assessments can proceed.
+
 ## Glossary search in Assurance Forge
 
 Keep the 1,000-character search limit in `Builder::package` if needed. If two glossary terms exceeded it, send the matching terms you found and record `"PROJECT_GLOSSARY": {"state": "partial", "omitted": {"terms": 2}}` in the result. The count describes skipped candidates. It does not establish that the reviewed element uses either term. Exclude checked nonmatches from the count.
@@ -76,6 +84,7 @@ A completed single-pass review can record both a blocked judgment and an optiona
   "package_availability": {
     "SELECTED_CHALLENGE": {"state": "available"},
     "PARENT": {"state": "available"},
+    "INHERITED_CONTEXT": {"state": "available"},
     "CHILDREN": {"state": "partial", "omitted": {"child_elements": 3, "relationship_types": 3}},
     "DIRECT_CONTEXT": {"state": "empty"},
     "CHANGE_HISTORY": {"state": "not_implemented"}

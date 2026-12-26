@@ -1108,6 +1108,7 @@
                   "required": [
                     "SELECTED_CHALLENGE",
                     "PARENT",
+                    "INHERITED_CONTEXT",
                     "CHILDREN",
                     "DIRECT_CONTEXT",
                     "CHANGE_HISTORY"
@@ -1158,6 +1159,7 @@
               "enum": [
                 "SELECTED_CHALLENGE",
                 "PARENT",
+                "INHERITED_CONTEXT",
                 "CHILDREN",
                 "DIRECT_CONTEXT",
                 "CHANGE_HISTORY"
@@ -1542,6 +1544,7 @@
                   "package": {
                     "enum": [
                       "PARENT",
+                      "INHERITED_CONTEXT",
                       "CHILDREN",
                       "DIRECT_CONTEXT",
                       "CHANGE_HISTORY"

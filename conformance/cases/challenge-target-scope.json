@@ -1,0 +1,249 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "challenge-target-scope",
+  "description": "The challenge and report share two parents. Both inherit C1 and A1 directly through G2 and one level farther through G3. Keep both origins even though only G2 sets the minimum distance. CH belongs to the challenge alone.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The outdoor robot operates safely."
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Indoor detection latency is at most 80 ms."
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "Outdoor detection latency is at most 80 ms."
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Detection latency report TR-4, table 2."
+      },
+      {
+        "id": "H",
+        "type": "GSN Counter Claim",
+        "text": "An unexpected shower can delay detection before the robot reaches shelter."
+      },
+      {
+        "id": "C1",
+        "type": "GSN Context",
+        "text": "The operating domain includes the loading bay."
+      },
+      {
+        "id": "C2",
+        "type": "GSN Context",
+        "text": "Indoor operation is restricted to dry areas."
+      },
+      {
+        "id": "C3",
+        "type": "GSN Context",
+        "text": "Outdoor operation permits light rain."
+      },
+      {
+        "id": "A1",
+        "type": "GSN Assumption",
+        "text": "The robot reaches shelter before heavy rain begins."
+      },
+      {
+        "id": "CH",
+        "type": "GSN Context",
+        "text": "The challenge concerns the transition to shelter."
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "G3",
+        "type": "supported_by"
+      },
+      {
+        "from": "G3",
+        "to": "Sn1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "Sn1",
+        "type": "supported_by"
+      },
+      {
+        "from": "H",
+        "to": "G3",
+        "type": "challenges"
+      },
+      {
+        "from": "H",
+        "to": "G2",
+        "type": "challenges"
+      },
+      {
+        "from": "G1",
+        "to": "C1",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "C1",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "C2",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G3",
+        "to": "C3",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G1",
+        "to": "A1",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "A1",
+        "type": "in_context_of"
+      },
+      {
+        "from": "H",
+        "to": "CH",
+        "type": "in_context_of"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "H",
+        "package": "PARENT",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "parent_elements": [
+            "G2",
+            "G3"
+          ]
+        }
+      },
+      {
+        "element": "H",
+        "package": "DIRECT_CONTEXT",
+        "state": "available",
+        "ids": {
+          "context_elements": [
+            "CH"
+          ],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      {
+        "element": "H",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "ancestor_context": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "ancestor_assumptions": [
+            "A1"
+          ]
+        },
+        "details": {
+          "ancestor_context": {
+            "C1": {
+              "distance": 1,
+              "through": [
+                "G2",
+                "G3"
+              ]
+            },
+            "C2": {
+              "distance": 1,
+              "through": [
+                "G2"
+              ]
+            },
+            "C3": {
+              "distance": 1,
+              "through": [
+                "G3"
+              ]
+            }
+          },
+          "ancestor_assumptions": {
+            "A1": {
+              "distance": 1,
+              "through": [
+                "G2",
+                "G3"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "element": "Sn1",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "ancestor_context": [
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "ancestor_assumptions": [
+            "A1"
+          ]
+        },
+        "details": {
+          "ancestor_context": {
+            "C1": {
+              "distance": 1,
+              "through": [
+                "G2",
+                "G3"
+              ]
+            },
+            "C2": {
+              "distance": 1,
+              "through": [
+                "G2"
+              ]
+            },
+            "C3": {
+              "distance": 1,
+              "through": [
+                "G3"
+              ]
+            }
+          },
+          "ancestor_assumptions": {
+            "A1": {
+              "distance": 1,
+              "through": [
+                "G2",
+                "G3"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

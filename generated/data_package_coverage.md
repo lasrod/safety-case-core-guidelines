@@ -96,6 +96,7 @@ Optional data:
 Required data:
 - SELECTED_CHALLENGE
 - PARENT
+- INHERITED_CONTEXT
 
 Optional data:
 - CHILDREN
@@ -164,6 +165,7 @@ Optional data:
 - assumption_review
 - justification_review
 - context_review
+- challenge_review
 
 ### CONFIDENCE_OF
 

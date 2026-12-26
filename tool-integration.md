@@ -148,7 +148,7 @@ What each field of each package carries. Use these names for package contents an
 | `DIRECT_CONTEXT` | `context_elements` | yes | list of element | Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text. |
 | `DIRECT_CONTEXT` | `assumptions` | yes | list of element | Each assumption attached directly to the selected element, in the same shape and order. |
 | `DIRECT_CONTEXT` | `justifications` | yes | list of element | Each justification, warrant, or rationale element attached directly to the selected element, in the same shape and order. |
-| `INHERITED_CONTEXT` | `ancestor_context` | yes | list of inherited_element | Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited. |
+| `INHERITED_CONTEXT` | `ancestor_context` | yes | list of inherited_element | Each inherited context element once, with element_id, element_type, text, distance and through. Use the minimum distance across all ancestors carrying the item and include every parent reaching any of them in through, even on longer paths. Follow inherited_element ordering for through. Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited. |
 | `INHERITED_CONTEXT` | `ancestor_assumptions` | yes | list of inherited_element | Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context. |
 | `CONFIDENCE_OF` | `assurance_claim_points` | yes | list of assurance_claim_point | Each assurance claim point that names the selected element as its confidence argument, once, in argument order, as relationship_type, from, and to. A confidence argument is judged as reasons for confidence in what each point marks, not as a claim that the argument has left unattached. |
 | `STRATEGY` | `strategy_elements` | yes | list of strategy_element | Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence. |
@@ -204,8 +204,8 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `inherited_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `inherited_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
 | `inherited_element` | `text` | yes | string | The full text of the element as the author wrote it. |
-| `inherited_element` | `distance` | yes | positive integer | The fewest links from the selected element up to the ancestor this element is attached to, 1 for a parent. |
-| `inherited_element` | `through` | yes | list of string | The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points. |
+| `inherited_element` | `distance` | yes | positive integer | The minimum number of upward links to any ancestor carrying this item, 1 for a parent. |
+| `inherited_element` | `through` | yes | list of string | Every immediate parent ID whose upward path reaches any ancestor carrying this item, including longer routes. List each once in PARENT order. At the top of a confidence argument use the standing-in elements in CONFIDENCE_OF order. |
 | `assurance_claim_point` | `to` | yes | element | For a point on a relationship, the element the relationship reaches, the supporting element or the context; for a point on an element, such as a solution or a context, that element. As element_id, element_type, and text. |
 | `assurance_claim_point` | `from` | no | element | For a point on a relationship, the element the relationship leaves, the claim supported or put in context, as element_id, element_type, and text. Absent for a point on an element. |
 | `assurance_claim_point` | `relationship_type` | no | string | For a point on a relationship, its kind, supported by or in context of; absent for a point on an element. |
@@ -434,9 +434,9 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
 
-Changes in contract `5.0.0`, from `4.0.0` (#78, #80, #81, #87, #93). For evidence reviews, replace EVIDENCE_PATH with required SUPPORTED_CLAIMS and follow support_node links toward the evidence. Include qualified_ids on justification path items. Accept positive omitted counts for any supporting list, including lists without a published size limit. Replace the interim `partial_packages` map and assessment states with one required `package_availability` map. Record every profile package for a performed review. Require an available selected element or report `not_performed`. Each `cannot_judge` now requires a supporting package ID and reason. Upgrade the adapter and stored result reader using the [Assurance Forge migration guide](https://github.com/lasrod/safety-case-core-guidelines/blob/main/docs/assurance-forge-migration.md). Check that element types and passes match the profile and that complete reviews include each pass exactly once.
+Changes in contract `5.0.0`, from `4.0.0` (#78, #80, #81, #87, #93). Add INHERITED_CONTEXT to challenge_review packets and their availability records (#79). For evidence reviews, replace EVIDENCE_PATH with required SUPPORTED_CLAIMS and follow support_node links toward the evidence. Include qualified_ids on justification path items. Accept positive omitted counts for any supporting list, including lists without a published size limit. Replace the interim `partial_packages` map and assessment states with one required `package_availability` map. Record every profile package for a performed review. Require an available selected element or report `not_performed`. Each `cannot_judge` now requires a supporting package ID and reason. Upgrade the adapter and stored result reader using the [Assurance Forge migration guide](https://github.com/lasrod/safety-case-core-guidelines/blob/main/docs/assurance-forge-migration.md). Check that element types and passes match the profile and that complete reviews include each pass exactly once.
 
-Changes in content `0.14.0`, from `0.12.2`, with contract `5.0.0`. In `evidence_review`, use `SUPPORTED_CLAIMS` to judge each nearest claim separately and `support_node` to preserve shared routes. In `justification_review`, trace evidence from each qualified element (#78). Use `partial` for counted omissions including unchecked candidates, even when no items were sent. Check for these omissions before assigning `available` or `empty`. Refresh `review_result`, `when_unavailable` and `when_partial` so reviewers explain blocked judgments and the tool records states and counts. Keep branches of `EVIDENCE_PATH` ending at unavailable citations and set `citation_unavailable` on the citing `path_element` (#77). An available path may still leave a judgment open.
+Changes in content `0.14.0`, from `0.12.2`, with contract `5.0.0`. In `challenge_review`, send the required `INHERITED_CONTEXT` and its rationale for SU.11 (#79). For each `inherited_element`, keep the shortest distance and all contributing parents, including longer routes (#62). In `evidence_review`, use `SUPPORTED_CLAIMS` to judge each nearest claim separately and `support_node` to preserve shared routes. In `justification_review`, trace evidence from each qualified element (#78). Use `partial` for counted omissions including unchecked candidates, even when no items were sent. Check for these omissions before assigning `available` or `empty`. Refresh `review_result`, `when_unavailable` and `when_partial` so reviewers explain blocked judgments and the tool records states and counts. Keep branches of `EVIDENCE_PATH` ending at unavailable citations and set `citation_unavailable` on the citing `path_element` (#77). An available path may still leave a judgment open.
 
 Changes in contract `4.2.0`, from `4.1.0` (#77). The `path_element` item gains an optional boolean `citation_unavailable`. Set it to true on the citing element where traversal stops because the target is unavailable. Preserve `cites` and omit the flag elsewhere.
 
@@ -579,6 +579,9 @@ Changes in `3.0.0` (content `0.8.0`), from `2.0.0`:
 Changes in `2.0.0`, from `1.0.0`: the generic `SEL` data package was replaced by one selected-element package per element role (`SELECTED_CLAIM`, `SELECTED_STRATEGY`, `SELECTED_EVIDENCE`, `SELECTED_CONTEXT`, `SELECTED_ASSUMPTION`, `SELECTED_JUSTIFICATION`, `SELECTED_CHALLENGE`). A consumer that built a package literally named `SEL` should instead build the one package in the profile's `required_data` whose `role` is `selected_element`, which is also how the diagram layout now names its centre slot. Data packages gained `role`, selectable elements gained `element_role`, guidelines gained `short_rule` and optional `markers`, `thresholds`, and `repair`, pre-checks gained `fires_when`, and profiles may carry `when_absent`. Everything else is additive.
 
 <!-- BEGIN GENERATED: review-profiles -->
+For `challenge_review`, include the profile's `INHERITED_CONTEXT` rationale in the reviewer request so the reviewer considers challenges to the target's own assumptions.
+
+
 ### Claim review
 
 Complete review of a selected claim (goal), covering wording, context, decomposition, evidence support, reasoning soundness, and sufficiency, in four passes.
@@ -822,7 +825,7 @@ Complete review of a selected counter claim or defeater, covering whether the ch
 - Profile ID: `challenge_review`
 - Applies to: GSN Counter Claim, CAE Defeater
 - Selected element package: `SELECTED_CHALLENGE`
-- Required data: SELECTED_CHALLENGE, PARENT
+- Required data: SELECTED_CHALLENGE, PARENT, INHERITED_CONTEXT
 - Optional data: CHILDREN, DIRECT_CONTEXT, CHANGE_HISTORY
 - Guidelines: CL.1, CL.4, AR.1, SU.11
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/challenge_review.svg)
@@ -834,11 +837,13 @@ Required data:
 
 - `PARENT`: The claim, reasoning step, or evidence being challenged is required to judge whether the challenge is relevant to its target and whether the branch has been updated to resolve it (SU.11).
 
+- `INHERITED_CONTEXT`: Assess each challenged target separately using through to identify its context and assumptions (SU.11). A challenge can dispute a restriction, its enforcement or an assumption itself. Check whether the premise is justified and the resolution visible. A conflict with that premise alone cannot justify dismissal.
+
 
 Optional data:
 - `CHILDREN`: Supporting elements added in response show whether the challenge was resolved by added evidence, a narrowed claim, or new assumptions and monitoring (SU.11).
 
-- `DIRECT_CONTEXT`: Context and assumptions attached to the challenge or its target help judge whether the challenge is in scope and how its resolution constrains the affected claim (SU.11).
+- `DIRECT_CONTEXT`: Context and assumptions attached directly to the challenge clarify the conditions under which it is raised (SU.11).
 
 - `CHANGE_HISTORY`: Review comments, prior findings, and proposal history show whether the challenge was rejected, sustained, or left as a visible and traceable open issue (SU.11).
 <!-- END GENERATED: review-profiles -->

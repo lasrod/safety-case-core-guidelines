@@ -670,11 +670,11 @@
       "role": "supporting"
     },
     {
-      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. Following parents upward visits each element once, so a cycle ends, and the selected element is never its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.",
+      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.",
       "display_name": "Inherited context",
       "field_meanings": {
         "ancestor_assumptions": "Each assumption attached to an ancestor of the selected element, in the same shape and order as ancestor_context.",
-        "ancestor_context": "Each context element attached to an ancestor of the selected element, once, as element_id, element_type, text, distance (the fewest links from the selected element up to the ancestor it is attached to, 1 for a parent), and through (the ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points). Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited."
+        "ancestor_context": "Each inherited context element once, with element_id, element_type, text, distance and through. Use the minimum distance across all ancestors carrying the item and include every parent reaching any of them in through, even on longer paths. Follow inherited_element ordering for through. Nearest first by distance, then in argument order. An element attached to the selected element itself is DIRECT_CONTEXT, not inherited."
       },
       "field_types": {
         "ancestor_assumptions": "list of inherited_element",
@@ -4737,12 +4737,12 @@
       "extends": "element",
       "fields": {
         "distance": {
-          "meaning": "The fewest links from the selected element up to the ancestor this element is attached to, 1 for a parent.",
+          "meaning": "The minimum number of upward links to any ancestor carrying this item, 1 for a parent.",
           "required": true,
           "type": "positive integer"
         },
         "through": {
-          "meaning": "The ids of the selected element's parents whose upward paths reach that ancestor, in the order of PARENT's parent_elements; at the top of a confidence argument, the ids of the elements standing in for parents, in the order of CONFIDENCE_OF's assurance_claim_points.",
+          "meaning": "Every immediate parent ID whose upward path reaches any ancestor carrying this item, including longer routes. List each once in PARENT order. At the top of a confidence argument use the standing-in elements in CONFIDENCE_OF order.",
           "required": true,
           "type": "list of string"
         }
@@ -5803,7 +5803,7 @@
           },
           {
             "id": "DIRECT_CONTEXT",
-            "rationale": "Context and assumptions attached to the challenge or its target help judge whether the challenge is in scope and how its resolution constrains the affected claim (SU.11)."
+            "rationale": "Context and assumptions attached directly to the challenge clarify the conditions under which it is raised (SU.11)."
           },
           {
             "id": "CHANGE_HISTORY",
@@ -5818,6 +5818,10 @@
           {
             "id": "PARENT",
             "rationale": "The claim, reasoning step, or evidence being challenged is required to judge whether the challenge is relevant to its target and whether the branch has been updated to resolve it (SU.11)."
+          },
+          {
+            "id": "INHERITED_CONTEXT",
+            "rationale": "Assess each challenged target separately using through to identify its context and assumptions (SU.11). A challenge can dispute a restriction, its enforcement or an assumption itself. Check whether the premise is justified and the resolution visible. A conflict with that premise alone cannot justify dismissal."
           }
         ]
       },
@@ -5837,7 +5841,8 @@
       ],
       "required_data": [
         "SELECTED_CHALLENGE",
-        "PARENT"
+        "PARENT",
+        "INHERITED_CONTEXT"
       ]
     }
   ],
