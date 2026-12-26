@@ -12,7 +12,7 @@
       "minLength": 1
     },
     "when_partial": {
-      "description": "What a review does with a package that is partial: some of its lists were cut at max_items.",
+      "description": "How to assess a supporting package with counted list omissions, including unchecked candidates.",
       "type": "string",
       "minLength": 1
     },

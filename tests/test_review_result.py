@@ -199,9 +199,47 @@ def test_state_and_counts_must_agree(entry):
     assert _errors(result)
 
 
-def test_unbounded_supporting_package_cannot_be_partial():
+@pytest.mark.parametrize("terms", [[], [{"term": "FCR", "definition": "Fault containment region"}]])
+def test_partial_glossary_with_unsearched_terms(terms):
+    # Forge skips two long candidates. The required list can still be empty.
+    payloads = json.loads((ROOT / "dist/data_package_payloads.schema.json").read_text(encoding="utf-8"))
+    glossary = Draft7Validator({**payloads, "$ref": "#/definitions/PROJECT_GLOSSARY"})
+    glossary.validate({"terms": terms})
+    assert not glossary.is_valid({})
+
     result = _result("claim_review")
-    result["package_availability"]["PROJECT_GLOSSARY"] = {"state": "partial", "omitted": {"terms": 1}}
+    result["package_availability"]["PROJECT_GLOSSARY"] = {"state": "partial", "omitted": {"terms": 2}}
+    cl5 = next(a for p in result["passes"] for a in p["assessments"] if a["guideline_id"] == "CL.5")
+    cl5.update(code="cannot_judge", cannot_judge={
+        "package": "PROJECT_GLOSSARY", "reason": "An unsearched term may define the disputed wording."
+    })
+    assert _errors(result) == []
+
+
+@pytest.mark.parametrize("package, counts", [
+    ("STANDARD_LINKS", {"linked_requirements": 1}),
+    ("CHANGE_HISTORY", {"prior_findings": 2, "review_comments": 1, "proposal_history": 3}),
+])
+def test_unbounded_supporting_lists_allow_omissions(package, counts):
+    result = _result("claim_review")
+    result["package_availability"][package] = {"state": "partial", "omitted": counts}
+    assert _errors(result) == []
+
+
+@pytest.mark.parametrize("package, entry", [
+    ("PROJECT_GLOSSARY", {"state": "partial"}),
+    ("PROJECT_GLOSSARY", {"state": "partial", "omitted": {}}),
+    ("PROJECT_GLOSSARY", {"state": "partial", "omitted": {"terms": 0}}),
+    ("PROJECT_GLOSSARY", {"state": "partial", "omitted": {"other": 1}}),
+    ("EVIDENCE_ITEM", {"state": "partial", "omitted": {"location": 1}}),
+    ("CHANGE_HISTORY", {"state": "partial", "omitted": {"baseline": 1}}),
+    ("SELECTED_CLAIM", {"state": "partial", "omitted": {"tags": 1}}),
+    *[("PROJECT_GLOSSARY", {"state": state, "omitted": {"terms": 1}})
+      for state in ("available", "empty", "withheld", "not_implemented")],
+])
+def test_omissions_require_partial_state_and_known_supporting_lists(package, entry):
+    result = _result("claim_review")
+    result["package_availability"][package] = entry
     assert _errors(result)
 
 

@@ -36,7 +36,7 @@ A review profile applies to notation elements. `element_role` is the notation-ne
 
 ### Data package fields
 
-What each field of each package carries. Availability is judged by whether these fields are populated, so a tool maps its own data onto these names; a field under any other name is not seen by the review.
+What each field of each package carries. Use these names for package contents and omission counts. The review only sees published fields.
 
 | Package | Field | Required | Type | Meaning |
 | --- | --- | --- | --- | --- |
@@ -89,7 +89,7 @@ SCCG publishes what a review returns as well as what goes into it, so that cover
 
 The tool assembles the result from the actual packets and the reviewer's assessments. Record each package once in `package_availability`. For complete and incomplete reviews include every required and optional package of the profile. The selected element must be available. If it is unavailable, report `not_performed` with its state, a reason and no passes. Only the selected package is required then.
 
-For a partial package copy the packet's `omitted` counts under its entry. Include only fields cut at their published limits, each with a positive count. Omit `omitted` for all other states. This excerpt shows one entry for G0 in `scale-wide-300`.
+For a partial package copy the packet's `omitted` counts under its entry. For each affected supporting list, count omitted items and unchecked candidates once, even without a published limit. Keep required list fields in the payload, using an empty array when nothing was sent. Omit `omitted` for all other states. This excerpt shows one entry for G0 in `scale-wide-300`.
 
 ```json
 {
