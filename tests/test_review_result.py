@@ -92,6 +92,17 @@ def test_a_partial_review_can_report_only_the_failed_pass() -> None:
     assert _errors(result) == []
 
 
+@pytest.mark.parametrize("conflicting", [False, True], ids=["both-failed", "completed-and-failed"])
+def test_incomplete_review_rejects_repeated_pass_ids(conflicting: bool) -> None:
+    result = _result("claim_review")
+    first, second, third, last = result["passes"]
+    last.update(status="failed", reason="Timeout", assessments=[])
+    result.update(status="incomplete", passes=[second, first, third, last])
+    assert _errors(result) == []
+    result["passes"][1] = _result("claim_review")["passes"][-1] if conflicting else copy.deepcopy(last)
+    assert _errors(result)
+
+
 def test_incomplete_review_rejects_a_failed_pass_from_another_profile() -> None:
     result = _result("claim_review")
     result.update(status="incomplete", passes=_result("evidence_review")["passes"])

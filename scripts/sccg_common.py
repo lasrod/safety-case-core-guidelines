@@ -337,24 +337,32 @@ def _review_profile_constraint(profile: dict[str, Any]) -> dict[str, Any]:
     """Bind the element and every pass to the chosen profile, regardless of pass order."""
     profile_id = {"const": profile["id"]}
     pass_ids = [pass_id for pass_id, _ in review_passes_of(profile)]
-    # Draft 7 has no uniqueness by key. Requiring every id within the size
-    # limit leaves exactly one slot per pass, including the single null id.
-    coverage = [
-        {"contains": {"properties": {"pass_id": {"const": pass_id}}}}
-        for pass_id in pass_ids
-    ]
+    passes: dict[str, Any] = {
+        "maxItems": len(pass_ids),
+        "items": {"properties": {"profile_id": profile_id}},
+    }
+    # Draft 7 uniqueItems compares whole objects. A failed and a completed
+    # result for the same pass differ, so compare just the id. If it occurs
+    # at slot i, forbid it in every subsequent slot (additionalItems).
+    if len(pass_ids) > 1:
+        rules = []
+        for pass_id in pass_ids:
+            matches = {"properties": {"pass_id": {"const": pass_id}}}
+            for i in range(len(pass_ids) - 1):
+                rules.append({
+                    "if": {"items": [True] * i + [matches]},
+                    "then": {"items": [True] * (i + 1), "additionalItems": {"not": matches}},
+                })
+        passes["allOf"] = rules
     return {
         "if": {"properties": {"profile_id": profile_id}},
         "then": {
             "properties": {
                 "element_type": {"enum": profile["applies_to"]},
-                "passes": {
-                    "maxItems": len(pass_ids),
-                    "items": {"properties": {"profile_id": profile_id}},
-                },
+                "passes": passes,
             },
             "if": {"properties": {"status": {"const": "complete"}}},
-            "then": {"properties": {"passes": {"allOf": coverage}}},
+            "then": {"properties": {"passes": {"minItems": len(pass_ids)}}},
         },
     }
 

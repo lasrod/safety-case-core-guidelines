@@ -25,6 +25,356 @@
             ]
           },
           "passes": {
+            "allOf": [
+              {
+                "if": {
+                  "items": [
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              }
+            ],
             "items": {
               "properties": {
                 "profile_id": {
@@ -38,44 +388,7 @@
         "then": {
           "properties": {
             "passes": {
-              "allOf": [
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": "wording"
-                      }
-                    }
-                  }
-                },
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": "structure"
-                      }
-                    }
-                  }
-                },
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": "sufficiency"
-                      }
-                    }
-                  }
-                },
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": "reasoning"
-                      }
-                    }
-                  }
-                }
-              ]
+              "minItems": 4
             }
           }
         }
@@ -118,17 +431,7 @@
         "then": {
           "properties": {
             "passes": {
-              "allOf": [
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": null
-                      }
-                    }
-                  }
-                }
-              ]
+              "minItems": 1
             }
           }
         }
@@ -171,17 +474,7 @@
         "then": {
           "properties": {
             "passes": {
-              "allOf": [
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": null
-                      }
-                    }
-                  }
-                }
-              ]
+              "minItems": 1
             }
           }
         }
@@ -224,17 +517,7 @@
         "then": {
           "properties": {
             "passes": {
-              "allOf": [
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": null
-                      }
-                    }
-                  }
-                }
-              ]
+              "minItems": 1
             }
           }
         }
@@ -280,17 +563,7 @@
         "then": {
           "properties": {
             "passes": {
-              "allOf": [
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": null
-                      }
-                    }
-                  }
-                }
-              ]
+              "minItems": 1
             }
           }
         }
@@ -333,17 +606,7 @@
         "then": {
           "properties": {
             "passes": {
-              "allOf": [
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": null
-                      }
-                    }
-                  }
-                }
-              ]
+              "minItems": 1
             }
           }
         }
@@ -386,17 +649,7 @@
         "then": {
           "properties": {
             "passes": {
-              "allOf": [
-                {
-                  "contains": {
-                    "properties": {
-                      "pass_id": {
-                        "const": null
-                      }
-                    }
-                  }
-                }
-              ]
+              "minItems": 1
             }
           }
         }
