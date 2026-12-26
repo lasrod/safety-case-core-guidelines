@@ -4,6 +4,660 @@
     {
       "if": {
         "properties": {
+          "profile_id": {
+            "const": "claim_review"
+          }
+        }
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "complete"
+            }
+          }
+        },
+        "properties": {
+          "element_type": {
+            "enum": [
+              "GSN Goal",
+              "CAE Claim"
+            ]
+          },
+          "passes": {
+            "allOf": [
+              {
+                "if": {
+                  "items": [
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "wording"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "structure"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "sufficiency"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "pass_id": {
+                          "const": "reasoning"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              }
+            ],
+            "items": {
+              "properties": {
+                "profile_id": {
+                  "const": "claim_review"
+                }
+              }
+            },
+            "maxItems": 4
+          }
+        },
+        "then": {
+          "properties": {
+            "passes": {
+              "minItems": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "strategy_review"
+          }
+        }
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "complete"
+            }
+          }
+        },
+        "properties": {
+          "element_type": {
+            "enum": [
+              "GSN Strategy",
+              "CAE Argument"
+            ]
+          },
+          "passes": {
+            "items": {
+              "properties": {
+                "profile_id": {
+                  "const": "strategy_review"
+                }
+              }
+            },
+            "maxItems": 1
+          }
+        },
+        "then": {
+          "properties": {
+            "passes": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "evidence_review"
+          }
+        }
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "complete"
+            }
+          }
+        },
+        "properties": {
+          "element_type": {
+            "enum": [
+              "GSN Solution",
+              "CAE Evidence"
+            ]
+          },
+          "passes": {
+            "items": {
+              "properties": {
+                "profile_id": {
+                  "const": "evidence_review"
+                }
+              }
+            },
+            "maxItems": 1
+          }
+        },
+        "then": {
+          "properties": {
+            "passes": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "assumption_review"
+          }
+        }
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "complete"
+            }
+          }
+        },
+        "properties": {
+          "element_type": {
+            "enum": [
+              "GSN Assumption",
+              "CAE Assumption"
+            ]
+          },
+          "passes": {
+            "items": {
+              "properties": {
+                "profile_id": {
+                  "const": "assumption_review"
+                }
+              }
+            },
+            "maxItems": 1
+          }
+        },
+        "then": {
+          "properties": {
+            "passes": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "justification_review"
+          }
+        }
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "complete"
+            }
+          }
+        },
+        "properties": {
+          "element_type": {
+            "enum": [
+              "GSN Justification",
+              "GSN Confidence Argument",
+              "CAE Warrant",
+              "CAE Side-warrant",
+              "CAE Side-claim"
+            ]
+          },
+          "passes": {
+            "items": {
+              "properties": {
+                "profile_id": {
+                  "const": "justification_review"
+                }
+              }
+            },
+            "maxItems": 1
+          }
+        },
+        "then": {
+          "properties": {
+            "passes": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "context_review"
+          }
+        }
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "complete"
+            }
+          }
+        },
+        "properties": {
+          "element_type": {
+            "enum": [
+              "GSN Context",
+              "CAE Context"
+            ]
+          },
+          "passes": {
+            "items": {
+              "properties": {
+                "profile_id": {
+                  "const": "context_review"
+                }
+              }
+            },
+            "maxItems": 1
+          }
+        },
+        "then": {
+          "properties": {
+            "passes": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile_id": {
+            "const": "challenge_review"
+          }
+        }
+      },
+      "then": {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "complete"
+            }
+          }
+        },
+        "properties": {
+          "element_type": {
+            "enum": [
+              "GSN Counter Claim",
+              "CAE Defeater"
+            ]
+          },
+          "passes": {
+            "items": {
+              "properties": {
+                "profile_id": {
+                  "const": "challenge_review"
+                }
+              }
+            },
+            "maxItems": 1
+          }
+        },
+        "then": {
+          "properties": {
+            "passes": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
           "status": {
             "const": "not_performed"
           }
@@ -1926,8 +2580,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.12.2",
-    "schema_version": "4.0.0",
+    "sccg_version": "0.12.3",
+    "schema_version": "4.0.1",
     "title": "Safety Case Core Guidelines"
   },
   "properties": {
@@ -1986,7 +2640,7 @@
       "type": "string"
     },
     "sccg_version": {
-      "const": "0.12.2",
+      "const": "0.12.3",
       "description": "The catalogue version the review applied."
     },
     "status": {
@@ -2006,8 +2660,8 @@
     "status",
     "passes"
   ],
-  "sccg_version": "0.12.2",
-  "schema_version": "4.0.0",
+  "sccg_version": "0.12.3",
+  "schema_version": "4.0.1",
   "title": "SCCG review result",
   "type": "object"
 }

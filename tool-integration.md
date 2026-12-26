@@ -404,6 +404,12 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
 
+Changes in contract `4.0.1`, from `4.0.0` (issues #67, #68 and #70). The review result schema now checks that the profile applies to the element type and that every reported pass belongs to that profile. A complete review must include each expected pass exactly once, in any order. A profile without named passes has one pass with a null `pass_id`. An incomplete review may still report a subset with at least one failed pass. Report each pass ID at most once, even if a tool retried it.
+
+Tools should refresh `dist/review_result.schema.json` alongside the catalogue. If a pass fails, report it as failed with a reason and mark the review incomplete. Recheck stored results against the profile and passes for their original catalogue version before relying on their coverage.
+
+Changes in content `0.12.3`, from `0.12.2`, with contract `4.0.1`. This release pairs the catalogue with the corrected result validator. The guidelines, profiles, review instructions and pre-checks are unchanged.
+
 Changes in content `0.12.2`, from `0.12.1`, with contract `4.0.0` unchanged. Two readings of the evidence pre-checks that Assurance Forge found open (issue #60):
 
 - **`check-evidence-restated`: a letter is A to Z or a to z, and a digit 0 to 9.** A number written against a letter of another script, as in Japanese `120回`, is a number, so EV.10 counts restated figures in text that writes counters without spaces. This is how the conformance oracle already read it.

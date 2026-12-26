@@ -49,7 +49,11 @@ def test_the_schema_is_valid_json_schema() -> None:
 
 @pytest.mark.parametrize("profile_id", sorted(PROFILES))
 def test_a_complete_review_of_every_profile_is_valid(profile_id: str) -> None:
-    assert _errors(_result(profile_id)) == []
+    result = _result(profile_id)
+    result["passes"].reverse()
+    for element_type in PROFILES[profile_id]["applies_to"]:
+        result["element_type"] = element_type
+        assert _errors(result) == []
 
 
 def test_a_finding_carries_its_findings() -> None:
@@ -81,10 +85,54 @@ def test_a_failed_pass_and_an_incomplete_review_are_valid_with_some_assessments(
     assert _errors(result) == []
 
 
+def test_a_partial_review_can_report_only_the_failed_pass() -> None:
+    result = _result("claim_review")
+    result.update(status="incomplete", passes=result["passes"][:1])
+    result["passes"][0].update(status="failed", reason="Timeout", assessments=[])
+    assert _errors(result) == []
+
+
+@pytest.mark.parametrize("conflicting", [False, True], ids=["both-failed", "completed-and-failed"])
+def test_incomplete_review_rejects_repeated_pass_ids(conflicting: bool) -> None:
+    result = _result("claim_review")
+    first, second, third, last = result["passes"]
+    last.update(status="failed", reason="Timeout", assessments=[])
+    result.update(status="incomplete", passes=[second, first, third, last])
+    assert _errors(result) == []
+    result["passes"][1] = _result("claim_review")["passes"][-1] if conflicting else copy.deepcopy(last)
+    assert _errors(result)
+
+
+def test_incomplete_review_rejects_a_failed_pass_from_another_profile() -> None:
+    result = _result("claim_review")
+    result.update(status="incomplete", passes=_result("evidence_review")["passes"])
+    result["passes"][0].update(status="failed", reason="Timeout", assessments=[])
+    assert _errors(result)
+
+
+def test_single_pass_profiles_cannot_exchange_passes_with_the_same_null_id() -> None:
+    result = _result("strategy_review")
+    result["passes"] = _result("evidence_review")["passes"]
+    assert _errors(result)
+
+
 def test_a_review_not_performed_has_a_reason_and_no_passes() -> None:
     result = _result("evidence_review")
     result.update(status="not_performed", passes=[], reason="SELECTED_EVIDENCE was withheld.")
     assert _errors(result) == []
+
+
+@pytest.mark.parametrize("status", ["incomplete", "not_performed"])
+def test_profile_must_apply_even_when_review_did_not_complete(status: str) -> None:
+    result = _result("claim_review")
+    result["status"] = status
+    if status == "incomplete":
+        result["passes"][0].update(status="failed", reason="Timeout", assessments=[])
+    else:
+        result.update(passes=[], reason="SELECTED_CLAIM was withheld.")
+    assert _errors(result) == []
+    result["element_type"] = "GSN Solution"
+    assert _errors(result)
 
 
 def _edit(edit) -> dict[str, Any]:
@@ -104,6 +152,11 @@ def _swap_in_other_pass(result: dict[str, Any]) -> None:
 @pytest.mark.parametrize(
     "edit",
     [
+        lambda r: r["passes"].append(r["passes"][0]),
+        lambda r: r.update(passes=r["passes"][:1]),
+        lambda r: r.update(passes=r["passes"][:1] * len(r["passes"])),
+        lambda r: r.update(passes=_result("evidence_review")["passes"]),
+        lambda r: r.update(element_type="GSN Solution"),
         lambda r: _first_pass(r).pop(),
         lambda r: _first_pass(r).append(dict(_first_pass(r)[0])),
         lambda r: _first_pass(r).__setitem__(-1, dict(_first_pass(r)[0])),
@@ -124,6 +177,11 @@ def _swap_in_other_pass(result: dict[str, Any]) -> None:
         lambda r: r.update(element_type="GSN Hexagon"),
     ],
     ids=[
+        "extra-claim-pass",
+        "only-one-claim-pass",
+        "repeated-claim-pass",
+        "evidence-passes-for-claim",
+        "claim-review-of-solution",
         "guideline-missing",
         "guideline-twice-extra",
         "guideline-twice-replacing-one",

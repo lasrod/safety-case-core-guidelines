@@ -1,4 +1,4 @@
-schema_version: 4.0.0
+schema_version: 4.0.1
 prechecks:
 - id: check-explicit-strategy
   display_name: Claim has sub-claims but no explicit reasoning step
