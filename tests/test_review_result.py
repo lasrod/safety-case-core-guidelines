@@ -422,3 +422,21 @@ def test_evidence_review_requires_supported_claims_and_rejects_downward_path():
     lf2["cannot_judge"]["package"] = "SUPPORTED_CLAIMS"
     packages["EVIDENCE_PATH"] = {"state": "empty"}
     assert _errors(result)
+
+
+def test_challenge_review_records_inherited_scope_even_when_unavailable():
+    profile = PROFILES["challenge_review"]
+    assert "INHERITED_CONTEXT" in profile["required_data"]
+    assert "DIRECT_CONTEXT" in profile["optional_data"]
+    result = _result("challenge_review")
+    packages = result["package_availability"]
+    packages["INHERITED_CONTEXT"] = {"state": "withheld"}
+    su11 = next(a for a in _first_pass(result) if a["guideline_id"] == "SU.11")
+    su11.update(code="cannot_judge", cannot_judge={
+        "package": "INHERITED_CONTEXT", "reason": "The challenged operating restriction was withheld."
+    })
+    assert _errors(result) == []
+    packages["INHERITED_CONTEXT"] = {"state": "partial", "omitted": {"ancestor_assumptions": 1}}
+    assert _errors(result) == []
+    del packages["INHERITED_CONTEXT"]
+    assert _errors(result)

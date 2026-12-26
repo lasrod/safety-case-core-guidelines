@@ -544,6 +544,7 @@ review_profiles:
   required_data:
   - SELECTED_CHALLENGE
   - PARENT
+  - INHERITED_CONTEXT
   optional_data:
   - CHILDREN
   - DIRECT_CONTEXT
@@ -556,13 +557,16 @@ review_profiles:
     - id: PARENT
       rationale: >-
         The claim, reasoning step, or evidence being challenged is required to judge whether the challenge is relevant to its target and whether the branch has been updated to resolve it (SU.11).
+    - id: INHERITED_CONTEXT
+      rationale: >-
+        Assess each challenged target separately using through to identify its context and assumptions (SU.11). A challenge can dispute a restriction, its enforcement or an assumption itself. Check whether the premise is justified and the resolution visible. A conflict with that premise alone cannot justify dismissal.
     optional:
     - id: CHILDREN
       rationale: >-
         Supporting elements added in response show whether the challenge was resolved by added evidence, a narrowed claim, or new assumptions and monitoring (SU.11).
     - id: DIRECT_CONTEXT
       rationale: >-
-        Context and assumptions attached to the challenge or its target help judge whether the challenge is in scope and how its resolution constrains the affected claim (SU.11).
+        Context and assumptions attached directly to the challenge clarify the conditions under which it is raised (SU.11).
     - id: CHANGE_HISTORY
       rationale: >-
         Review comments, prior findings, and proposal history show whether the challenge was rejected, sustained, or left as a visible and traceable open issue (SU.11).
