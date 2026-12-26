@@ -860,16 +860,18 @@ A safety case without traceability cannot be effectively reviewed or maintained.
 - Is it clear which evidence path ultimately supports this claim?
 - Would two reviewers follow the same trace to the same evidence?
 
+**Not to be confused with**
+- [EV.4](#ev4): Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
+
 **Example**
 
 *Bad*
 
 Claim: Detection timing is acceptable.
-Linked solution: System validation report.
 
 *Problem*
 
-The reviewer cannot tell which test, section, or lower-level argument is intended to show that detection timing is acceptable. The trace exists only in the author's head.
+The claim has no supporting links and is not marked undeveloped. A reviewer has no path to evidence for the timing claim.
 
 *Good*
 
@@ -973,6 +975,9 @@ Broad references to whole reports create the illusion of support without making 
 - Could a reviewer find the relevant support quickly?
 - Is the cited location precise enough?
 - Is the reference proportionate to the actual support being used?
+
+**Not to be confused with**
+- [EV.1](#ev1): Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
 
 **Example**
 

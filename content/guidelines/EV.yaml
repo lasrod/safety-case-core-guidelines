@@ -18,8 +18,7 @@ guidelines:
   examples:
     bad: |-
       Claim: Detection timing is acceptable.
-      Linked solution: System validation report.
-    problem: The reviewer cannot tell which test, section, or lower-level argument is intended to show that detection timing is acceptable. The trace exists only in the author's head.
+    problem: The claim has no supporting links and is not marked undeveloped. A reviewer has no path to evidence for the timing claim.
     good: |-
       Claim: Detection timing is acceptable.
       Sub-claim: Detection latency meets acceptance criterion AC-DET-07 for scenarios S1-S12.
@@ -34,6 +33,9 @@ guidelines:
   - source_id: GSN-v3
     clauses:
     - 2:3.7.3
+  distinguish_from:
+  - id: EV.4
+    note: Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
   tool:
     applicable_elements:
     - GSN Goal
@@ -183,6 +185,9 @@ guidelines:
   - source_id: GSN-v3
     clauses:
     - 2:3.7.4
+  distinguish_from:
+  - id: EV.1
+    note: Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
   tool:
     applicable_elements:
     - GSN Solution

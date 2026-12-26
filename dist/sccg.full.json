@@ -2168,10 +2168,16 @@
     },
     {
       "category": "EV",
+      "distinguish_from": [
+        {
+          "id": "EV.4",
+          "note": "Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate."
+        }
+      ],
       "examples": {
-        "bad": "Claim: Detection timing is acceptable.\nLinked solution: System validation report.",
+        "bad": "Claim: Detection timing is acceptable.",
         "good": "Claim: Detection timing is acceptable.\nSub-claim: Detection latency meets acceptance criterion AC-DET-07 for scenarios S1-S12.\nSolution: System validation report SVR-04, section 6.3, table 12 (scenarios S1-S12).",
-        "problem": "The reviewer cannot tell which test, section, or lower-level argument is intended to show that detection timing is acceptable. The trace exists only in the author's head."
+        "problem": "The claim has no supporting links and is not marked undeveloped. A reviewer has no path to evidence for the timing claim."
       },
       "id": "EV.1",
       "rationale": "A safety case without traceability cannot be effectively reviewed or maintained.",
@@ -2391,6 +2397,12 @@
     },
     {
       "category": "EV",
+      "distinguish_from": [
+        {
+          "id": "EV.1",
+          "note": "Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate."
+        }
+      ],
       "examples": {
         "bad": "See validation report.",
         "good": "See validation report VR-04, section 6.3, table 12, scenarios S14-S21.",
