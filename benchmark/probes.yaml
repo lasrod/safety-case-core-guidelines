@@ -143,7 +143,7 @@ EV.9:
 EV.10:
   profile: evidence_review
   type: GSN Solution
-  context: The claim concerns compliance with the 80 ms gate trip limit. The batch breakdown is immaterial to the claim. All batches passed.
+  context: The claim is that the gate trips within 80 ms. The acceptance criterion is that every tested lot trips within that limit.
   defect: Gate report GT-18 revision B, table 9 records compliance with the 80 ms limit. Lot A had 64 tests peaking at 72 ms, lot B had 83 peaking at 74 ms and lot C had 57 peaking at 71 ms.
   control: Gate report GT-18 revision B, table 9 records compliance with the 80 ms limit across all tested lots.
 
@@ -170,8 +170,8 @@ SU.4:
   type: GSN Goal
   vary: context
   element: The wheel encoder failure rate stays below one per million hours in service.
-  defect: The only support is accelerated ageing test A9. The case treats the estimate as final through retirement.
-  control: A9 estimates the rate but leaves field vibration uncertain. Fleet engineering tracks failures and hours monthly and reopens the case after any encoder failure or vibration outside the test envelope.
+  defect: The only support is accelerated ageing test A9. Neither A9 nor any other design-time test can reproduce field vibration. The case treats the estimate as final through retirement.
+  control: The only support is accelerated ageing test A9. Neither A9 nor any other design-time test can reproduce field vibration. The case states this uncertainty. Fleet engineering tracks failures and hours monthly and reopens the case after any encoder failure or vibration outside the test envelope.
 SU.5:
   profile: justification_review
   type: GSN Justification
@@ -254,7 +254,7 @@ LF.7:
   vary: context
   element: The R5 firmware meets the 20 ms watchdog limit.
   defect: The case contains a 17 ms normal run and a 26 ms overload run for R5. The support cites only the normal run.
-  control: The support addresses both the 17 ms normal run and the 26 ms overload run. The latter violated the limit. The reviewer rejected the claim pending correction and repeat testing.
+  control: The case contains a 17 ms normal run and a 26 ms overload run for R5. The support cites both. Trace analysis TA-2 attributes the 26 ms to a logging probe fitted only on the test bench. The overload run repeated without the probe took 18 ms.
 
 RD.1:
   profile: context_review
