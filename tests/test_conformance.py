@@ -84,7 +84,7 @@ def check_fixture(fixture: dict[str, Any]) -> list[str]:
                 ids if entry.get("order") == "exact" else sorted(ids)
             ):
                 problems.append(f"{where}.{name}: {actual}, expected {ids}")
-        for key in ("via", "qualified_ids"):
+        for key in ("via", "support_origins"):
             if key in entry:
                 payload = case.payload(entry["element"], entry["package"])
                 actual_links = {item["element_id"]: item.get(key) for field, items in payload.items()
@@ -420,9 +420,9 @@ def test_justification_keeps_qualified_evidence_and_unavailable_branch():
         [("G", "A")], context=[("G", "J"), ("E", "J")], cites={"A": "missing"},
     )
     path = case.payload("J", "EVIDENCE_PATH")
-    assert path["path_elements"] == [dict(case.element("A"), cites="missing", citation_unavailable=True, qualified_ids=["G"])]
-    assert path["evidence_items"] == [dict(case.element("E"), qualified_ids=["E"])]
-    assert "qualified_ids" not in case.payload("G", "EVIDENCE_PATH")["path_elements"][0]
+    assert path["path_elements"] == [dict(case.element("A"), cites="missing", citation_unavailable=True, support_origins=["G"])]
+    assert path["evidence_items"] == [dict(case.element("E"), support_origins=["E"])]
+    assert "support_origins" not in case.payload("G", "EVIDENCE_PATH")["path_elements"][0]
 
 
 def test_confidence_argument_on_relationship_uses_source():
@@ -431,7 +431,7 @@ def test_confidence_argument_on_relationship_uses_source():
         [("G", "S"), ("S", "E")],
         acps=[{"argument": "J", "from": "G", "to": "S", "relationship_type": "supported_by"}],
     )
-    assert case.payload("J", "EVIDENCE_PATH")["evidence_items"] == [dict(case.element("E"), qualified_ids=["G"])]
+    assert case.payload("J", "EVIDENCE_PATH")["evidence_items"] == [dict(case.element("E"), support_origins=["G"])]
 
 
 def test_many_shared_routes_keep_each_step_once_before_cutting():
@@ -508,3 +508,41 @@ def test_challenge_cycle_and_list_limit_preserve_target_origin():
     assert omitted == {"ancestor_context": 1}
     assert sent["ancestor_context"] == [f"C{i}" for i in range(50)]
     assert all(item["through"] == ["T"] for item in case.payload("H", "INHERITED_CONTEXT")["ancestor_context"])
+
+
+@pytest.mark.parametrize("kind", ["CAE Warrant", "CAE Side-warrant", "CAE Side-claim"])
+def test_warrant_support_without_qualified_elements(kind):
+    case = _support_case({"W": kind, "E": "CAE Evidence"}, [("W", "E")])
+    assert case.payload("W", "EVIDENCE_PATH") == {
+        "path_elements": [], "evidence_items": [dict(case.element("E"), support_origins=["W"])]
+    }
+
+
+def test_justification_shared_support_merges_origins_across_routes_and_cycles():
+    case = _support_case(
+        {"G2": "GSN Goal", "J": "GSN Justification", "G1": "GSN Goal", "S": "GSN Strategy",
+         "T": "GSN Strategy", "E": "GSN Solution", "A": "GSN Goal"},
+        [("J", "S"), ("S", "T"), ("T", "S"), ("T", "E"), ("G1", "E"), ("G2", "S"),
+         ("G2", "E"), ("J", "A"), ("G1", "A")],
+        context=[("G1", "J"), ("G2", "J")], cites={"A": "missing"},
+    )
+    packet = case.payload("J", "EVIDENCE_PATH")
+    assert packet["path_elements"] == [
+        dict(case.element("S"), support_origins=["G2", "J"]),
+        dict(case.element("A"), support_origins=["J", "G1"], cites="missing", citation_unavailable=True),
+        dict(case.element("T"), support_origins=["G2", "J"]),
+    ]
+    assert packet["evidence_items"] == [dict(case.element("E"), support_origins=["G2", "J", "G1"])]
+
+
+def test_confidence_argument_on_element_orders_by_minimum_distance_before_cutting():
+    types = {"J": "GSN Confidence Argument", "G": "GSN Goal", "S": "GSN Strategy"}
+    types.update({f"E{i}": "GSN Solution" for i in range(101)})
+    # All items are shared, including the omitted E99. Only G reaches E100 in one step.
+    links = [("J", "S"), ("G", "S"), ("G", "E100")] + [("S", f"E{i}") for i in range(101)]
+    case = _support_case(types, links, acps=[{"argument": "J", "to": "G"}])
+    items = case.payload("J", "EVIDENCE_PATH")["evidence_items"]
+    assert items[0] == dict(case.element("E100"), support_origins=["J", "G"])
+    assert [item["element_id"] for item in items[1:]] == [f"E{i}" for i in range(99)]
+    assert case.sent("J", "EVIDENCE_PATH")[1] == {"evidence_items": 1}
+    assert case.state("J", "EVIDENCE_PATH") == "partial"

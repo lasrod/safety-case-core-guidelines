@@ -1,7 +1,7 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "supported-claims-other-elements",
-  "description": "Evidence for a counter claim, a confidence argument, a side-claim and a defeater is attached. Each branch stops there and does not go on to the claim that is challenged or qualified.",
+  "description": "Evidence for a counter claim, a confidence argument, a side-claim and a defeater is attached. Each branch stops there and does not go on to the claim that is challenged or qualified. Reviewing CA1 or W1 also exposes its own evidence, separately from the evidence behind the marked relationship.",
   "covers": [],
   "tags": [
     "structure"
@@ -209,6 +209,49 @@
         "via": {
           "D1": [
             "Ev2"
+          ]
+        }
+      },
+      {
+        "element": "CA1",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "path_elements": [
+            "S1"
+          ],
+          "evidence_items": [
+            "Sn3",
+            "Sn2"
+          ]
+        },
+        "support_origins": {
+          "S1": [
+            "CA1"
+          ],
+          "Sn3": [
+            "G1"
+          ],
+          "Sn2": [
+            "CA1"
+          ]
+        }
+      },
+      {
+        "element": "W1",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "path_elements": [],
+          "evidence_items": [
+            "Ev1"
+          ]
+        },
+        "support_origins": {
+          "Ev1": [
+            "W1"
           ]
         }
       }

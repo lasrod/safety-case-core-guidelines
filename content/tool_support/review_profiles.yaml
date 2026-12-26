@@ -476,7 +476,7 @@ review_profiles:
         When the justification explains a decomposition or inference choice, the strategy shows whether it is local rationale for that step or is trying to carry the argument itself (AR.8, AR.9).
     - id: EVIDENCE_PATH
       rationale: >-
-        Follow the support of each element the justification qualifies. The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7).
+        Use support_origins to distinguish support for the selected justification from support for what it qualifies. A rationale explaining an argument choice may need no independent evidence. For a factual assertion, judge whether it needs substantiation and whether the supplied evidence addresses it. Shared evidence alone does not establish circularity. The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7).
     - id: EVIDENCE_ITEM
       rationale: >-
         When the justification cites expert review, prior practice, or proven-in-use evidence, artifact metadata shows whether the cited basis is controlled and reviewable rather than unsupported opinion (SU.3, SU.5).
