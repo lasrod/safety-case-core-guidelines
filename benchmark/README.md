@@ -97,3 +97,21 @@ precise citation. When adding a guideline, add its pair, check the profile
 and pass, and update the coverage test and counts. Run
 `python -m pytest -q tests/test_benchmark.py`. Synthetic test responses
 exercise scoring only. No live review scores are shipped with the suite.
+
+## Supplemental review cases for EV.7 and EV.8
+
+Use these manual checks alongside the paired probes. They do not change the scored inputs.
+Review a GSN Solution citing the braking test results on a controlled page at a stable
+location. The record names the owner, approval status and date. Every edit triggers
+immediate reassessment of the affected claim unless indicated otherwise.
+
+| Citation and change process | EV.7 | EV.8 |
+| --- | --- | --- |
+| The link always shows the latest page. Edits overwrite earlier results. | no_finding | finding |
+| The citation resolves to the retained snapshot reviewed on the approval date. | no_finding | no_finding |
+| The snapshot is retained and cited, but the owner is missing. | finding | no_finding |
+| The link follows the latest page. Edits overwrite results and trigger no reassessment. | finding | finding |
+
+For the last case, explain the missing change control under EV.7 and the lost
+reviewed content under EV.8. A date may suppress a mechanical pre-check even
+when the earlier page is irretrievable. Judge retrieval from the scenario.

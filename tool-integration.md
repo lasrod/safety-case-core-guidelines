@@ -440,6 +440,8 @@ Changes in content `0.14.0`, from `0.12.2`, with contract `5.0.0`. Build `DIRECT
 
 EV.1 now shows a claim with no support in its bad example (#85). Refresh stored examples. A linked report with no precise location remains an EV.4 concern. The evidence trace pre-check is unchanged.
 
+EV.7 and EV.8 distinguish control of changes from retrieval of the reviewed state (#88). Reassessment on every edit can satisfy change control while the loss of the reviewed content remains an EV.8 finding.
+
 Changes in contract `4.2.0`, from `4.1.0` (#77). The `path_element` item gains an optional boolean `citation_unavailable`. Set it to true on the citing element where traversal stops because the target is unavailable. Preserve `cites` and omit the flag elsewhere.
 
 Changes in content `0.13.0`, from `0.12.2`, with contract `4.2.0`. In addition to the result schema updates below, keep every branch of `EVIDENCE_PATH` that reaches evidence or an unavailable citation and mark its unavailable target on the citing `path_element`. Apply the usual ordering and limits. Pass the updated `when_unavailable` instruction to reviewers. For example, an away goal citing an inaccessible G99 makes the packet available even with no evidence items. If EV.1 depends on seeing G99, report `cannot_judge` with the actual packet state and explain why. An accessible target with no support still permits a missing evidence finding. The pre-check is unchanged.

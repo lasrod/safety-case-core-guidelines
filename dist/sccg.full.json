@@ -2631,6 +2631,12 @@
     },
     {
       "category": "EV",
+      "distinguish_from": [
+        {
+          "id": "EV.8",
+          "note": "Cite EV.7 for missing control information or unmanaged changes. Cite EV.8 when the reviewed content cannot be retrieved again. A controlled page with reassessment on every edit but no retained history fails EV.8 alone."
+        }
+      ],
       "examples": {
         "bad": "Evidence: Test summary on team wiki.",
         "good": "Evidence: Test summary TSR-11, rev D, approved 2026-03-14, owner Safety Validation Team, stored in the controlled evidence repository.",
@@ -2663,14 +2669,13 @@
       ],
       "review_prompts": [
         "Who owns the evidence?",
-        "Which version or revision is being cited?",
+        "Which revision is cited, or how are changes to a live source controlled?",
         "Is the evidence retrieved from a controlled location?",
-        "Is the cited artifact fixed, or can it still change?",
-        "If it is a live document, is there an explicit mechanism that re-assesses affected claims when the document changes?",
+        "If the citation follows a changing source, does each edit explicitly trigger reassessment of the affected claims?",
         "Is its status clear, for example draft, in review, approved, or released?"
       ],
-      "short_rule": "Keep evidence controlled: owner, version, date, status, and a stable retrieval location.",
-      "statement": "Evidence cited in the safety case should be under configuration or document control, with clear ownership, version or revision, date, status, and a stable retrieval location. Do not rely on mutable live documents as evidence unless the cited version is fixed or the change process explicitly triggers re-assessment of the affected claim.",
+      "short_rule": "Record ownership, date, status and location. Identify the revision or document how changes trigger reassessment.",
+      "statement": "Identify the owner, date, status and stable retrieval location of controlled evidence. Name the cited revision or, for a live source, specify how each change triggers reassessment of the affected claims. EV.8 separately requires the reviewed content to remain retrievable.",
       "title": "Keep evidence controlled: owner, version, date, status, repository",
       "tool": {
         "applicable_elements": [
@@ -2678,7 +2683,7 @@
           "CAE Evidence"
         ],
         "detection_hints": [
-          "Look for evidence references with no version, date, owner, or controlled location."
+          "Check the owner, date, status and controlled location. If no revision is cited, check for an explicit reassessment trigger."
         ],
         "markers": [
           {
@@ -2714,7 +2719,7 @@
         "repair": [
           {
             "action": "reword_element",
-            "statement": "Add owner, version or revision, date, status, and a controlled retrieval location to the reference."
+            "statement": "Supply the owner, date, status and controlled location. Cite the revision or identify the change process that triggers reassessment."
           }
         ],
         "suggested_checks": [
@@ -2727,13 +2732,19 @@
     },
     {
       "category": "EV",
+      "distinguish_from": [
+        {
+          "id": "EV.7",
+          "note": "Cite EV.7 for missing control information or unmanaged changes. Cite EV.8 when the reviewed content cannot be retrieved again. A controlled page with reassessment on every edit but no retained history fails EV.8 alone."
+        }
+      ],
       "examples": {
         "bad": "See braking verification page in Confluence.",
         "good": "See Braking Verification Plan BVP-04, rev C, approved 2026-03-11.\n\nOr, equivalently: See archived snapshot of Confluence page CP-118, version 17, captured 2026-03-11.",
         "problem": "The cited page is mutable; future reviewers cannot retrieve the same content that was originally reviewed, which breaks reproducibility and configuration control."
       },
       "id": "EV.8",
-      "rationale": "This rule is the specific citation case of EV.7. If cited evidence can change after review, the safety case may appear supported while its actual evidential basis has changed or disappeared. This breaks reproducibility, reviewability, and configuration control.",
+      "rationale": "Reassessment checks whether a claim still holds after a change. Future reviewers also need the content that supported the original decision. A trigger alone cannot recover an overwritten page.",
       "references": [
         {
           "source_id": "RA1205"
@@ -2762,7 +2773,7 @@
         "Could this cited content change without the safety case being updated?",
         "Is the cited state fixed, versioned, or archived?",
         "Can a future reviewer retrieve the exact same content that was reviewed?",
-        "If the source is live, is there an explicit process that triggers re-assessment of affected claims when it changes?"
+        "After an edit and reassessment, can the reviewer still follow the original citation to the earlier content?"
       ],
       "short_rule": "Cite a fixed, versioned, or archived state, never live mutable content.",
       "statement": "Do not cite live mutable content as evidence unless the cited state is fixed, versioned, archived, or otherwise controlled so that the reviewed argument always refers to the same content.",

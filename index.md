@@ -1086,7 +1086,7 @@ Weaver et al., Hawkins et al., CAE Concepts / Building Blocks, UL 4600 5.4.2.1(c
 
 **Guideline**
 
-Evidence cited in the safety case should be under configuration or document control, with clear ownership, version or revision, date, status, and a stable retrieval location. Do not rely on mutable live documents as evidence unless the cited version is fixed or the change process explicitly triggers re-assessment of the affected claim.
+Identify the owner, date, status and stable retrieval location of controlled evidence. Name the cited revision or, for a live source, specify how each change triggers reassessment of the affected claims. EV.8 separately requires the reviewed content to remain retrievable.
 
 **Why**
 
@@ -1094,11 +1094,13 @@ Uncontrolled or mutable evidence is hard to verify, maintain, and re-assess. If 
 
 **Review prompts**
 - Who owns the evidence?
-- Which version or revision is being cited?
+- Which revision is cited, or how are changes to a live source controlled?
 - Is the evidence retrieved from a controlled location?
-- Is the cited artifact fixed, or can it still change?
-- If it is a live document, is there an explicit mechanism that re-assesses affected claims when the document changes?
+- If the citation follows a changing source, does each edit explicitly trigger reassessment of the affected claims?
 - Is its status clear, for example draft, in review, approved, or released?
+
+**Not to be confused with**
+- [EV.8](#ev8): Cite EV.7 for missing control information or unmanaged changes. Cite EV.8 when the reviewed content cannot be retrieved again. A controlled page with reassessment on every edit but no retained history fails EV.8 alone.
 
 **Example**
 
@@ -1128,13 +1130,16 @@ Do not cite live mutable content as evidence unless the cited state is fixed, ve
 
 **Why**
 
-This rule is the specific citation case of EV.7. If cited evidence can change after review, the safety case may appear supported while its actual evidential basis has changed or disappeared. This breaks reproducibility, reviewability, and configuration control.
+Reassessment checks whether a claim still holds after a change. Future reviewers also need the content that supported the original decision. A trigger alone cannot recover an overwritten page.
 
 **Review prompts**
 - Could this cited content change without the safety case being updated?
 - Is the cited state fixed, versioned, or archived?
 - Can a future reviewer retrieve the exact same content that was reviewed?
-- If the source is live, is there an explicit process that triggers re-assessment of affected claims when it changes?
+- After an edit and reassessment, can the reviewer still follow the original citation to the earlier content?
+
+**Not to be confused with**
+- [EV.7](#ev7): Cite EV.7 for missing control information or unmanaged changes. Cite EV.8 when the reviewed content cannot be retrieved again. A controlled page with reassessment on every edit but no retained history fails EV.8 alone.
 
 **Example**
 

@@ -114,7 +114,7 @@ categories:
   - id: EV.7
     title: 'Keep evidence controlled: owner, version, date, status, repository'
     anchor: ev7
-    short_rule: 'Keep evidence controlled: owner, version, date, status, and a stable retrieval location.'
+    short_rule: Record ownership, date, status and location. Identify the revision or document how changes trigger reassessment.
   - id: EV.8
     title: Cite fixed evidence, not live mutable content
     anchor: ev8
