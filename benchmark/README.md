@@ -31,7 +31,8 @@ version labels. The ID is for matching results, not anonymisation.
 
 A reviewer or external adapter supplies one
 [review result](../tool-integration.md#review-results) per line with the exact
-element ID, type, profile and SCCG version. Use one file per repetition.
+element ID, type, profile and SCCG version. If the result includes a
+`schema_version`, it must match the selected contract. Use one file per repetition.
 The inputs are text scenarios. A harness that expects a project or a packet
 needs an adapter. No command here invokes a provider.
 

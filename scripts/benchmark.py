@@ -73,6 +73,8 @@ def read_results(path, schema, inputs, key):
             uid = result["element_id"]
             if uid not in inputs or uid in outcomes:
                 raise ValueError(f"{where}: unknown or repeated element {uid}")
+            if "schema_version" in result and result["schema_version"] != inputs[uid]["schema_version"]:
+                raise ValueError(f"{where}: contract version does not match probe {uid}")
             if any(result[k] != inputs[uid][k] for k in ("profile_id", "element_type", "sccg_version")):
                 raise ValueError(f"{where}: result does not match probe {uid}")
             code = result["status"]

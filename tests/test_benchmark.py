@@ -126,6 +126,7 @@ def test_failed_pass_does_not_count_as_detection(tmp_path):
 @pytest.mark.parametrize("edit", [
     lambda r: r.update(element_id="unknown"),
     lambda r: r.update(sccg_version="0.0.0"),
+    lambda r: r.update(schema_version="3.0.0"),
     lambda r: r["passes"].pop(),
     lambda r: r.update(element_id=case_id("EV.10")),
 ])
@@ -134,6 +135,11 @@ def test_rejects_bad_results(tmp_path, edit):
     edit(result)
     with pytest.raises(ValueError):
         read(tmp_path, result)
+
+
+def test_explicit_matching_contract_version_is_allowed(tmp_path):
+    uid = case_id()
+    assert read(tmp_path, dict(review(uid), schema_version=CAT["schema_version"])) == {uid: "finding"}
 
 
 def test_rejects_multiple_votes_and_empty_file(tmp_path):
