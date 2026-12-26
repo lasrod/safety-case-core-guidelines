@@ -15,6 +15,7 @@ case does not exhaust the stack.
 from __future__ import annotations
 
 import re
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -99,6 +100,7 @@ class Case:
     thresholds: dict[tuple[str, str], float] = field(default_factory=dict)
     children: dict[str, list[str]] = field(default_factory=dict)
     parents: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
+    away_evidence: dict[str, list[str]] = field(default_factory=dict)
     attached: dict[str, list[str]] = field(default_factory=dict)
     order: dict[str, int] = field(default_factory=dict)  # argument order: as the case lists its nodes
     limits: dict[str, dict[str, int]] = field(default_factory=dict)  # max_items, by package and field
@@ -123,6 +125,9 @@ class Case:
         built.limits = {package["id"]: package.get("max_items", {}) for package in catalogue["data_packages"]}
         built.interfaces = {module["id"]: module["interface"] for module in case.get("modules", []) if "interface" in module}
         built.acps = list(case.get("acps", []))
+        for name, node in built.nodes.items():
+            if node.get("cites") and built.base_role(name) == "evidence":
+                built.away_evidence.setdefault(node["cites"], []).append(name)
         for link in case["links"]:
             if link["type"] == SUPPORT:
                 built.children.setdefault(link["from"], []).append(link["to"])
@@ -386,22 +391,81 @@ class Case:
             else:
                 candidates = [parent for parent, _ in self.parents.get(node_id, []) if self.role(parent) == "strategy"]
             return {"strategy_elements": sorted(dict.fromkeys(candidates), key=self.order.__getitem__)}
+        if package == "SUPPORTED_CLAIMS":
+            return self.supported_claims(node_id)[0]
         if package == "EVIDENCE_PATH":
-            reaches_evidence, reaches_unresolved = self._trace_sets()
-            depth = self._depths_below(node_id)
-            nearest = sorted((each for each in depth if each != node_id), key=lambda each: (depth[each], self.order[each]))
-            return {
-                "path_elements": [
-                    each for each in nearest
-                    if self.base_role(each) != "evidence" and (each in reaches_evidence or each in reaches_unresolved)
-                ],
-                "evidence_items": [each for each in nearest if self.base_role(each) == "evidence"],
-            }
+            return self.evidence_path(node_id)[0]
         if package == "EVIDENCE_ITEM":
             return {"element_id": [node_id] if self.role(node_id) == "evidence" else []}
         if package == "CONFIDENCE_OF":
             return {"assurance_claim_points": [acp["to"] for acp in self.points_naming(node_id)]}
         raise KeyError(f"{package} is not a structural package the oracle builds")
+
+    def supported_claims(self, evidence: str) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+        """Trace uses of evidence up to the nearest claim on each branch, keeping shared links."""
+        result = {"supported_claims": [], "intermediates": [], "unresolved_references": []}
+        if self.base_role(evidence) != "evidence":
+            return result, {}
+        target = self.nodes[evidence].get("cites")
+        if target and target not in self.nodes:
+            result["unresolved_references"].append(evidence)
+
+        depth = {evidence: 0}
+        via: dict[str, set[str]] = {}
+        queue = deque([evidence])
+        while queue:
+            child = queue.popleft()
+            parents = [n for n, link in self.parents.get(child, [])
+                       if link == SUPPORT and self.base_role(n) in ("strategy", "claim")]
+            for parent in parents + self.away_evidence.get(child, []):
+                if parent == evidence:
+                    continue
+                via.setdefault(parent, set()).add(child)
+                if parent not in depth:
+                    depth[parent] = depth[child] + 1
+                    if self.base_role(parent) != "claim":
+                        queue.append(parent)
+
+        # Remove dangling strategy branches without enumerating paths through diamonds.
+        stack = [n for n in via if self.base_role(n) == "claim"]
+        kept = {}
+        while stack:
+            name = stack.pop()
+            if name == evidence or name in kept:
+                continue
+            kept[name] = sorted(via[name], key=self.order.__getitem__)
+            stack.extend(kept[name])
+        for name in sorted(kept, key=lambda n: (depth[n], self.order[n])):
+            field_name = "supported_claims" if self.base_role(name) == "claim" else "intermediates"
+            result[field_name].append(name)
+        return result, kept
+
+    def evidence_path(self, node_id: str) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+        """Merge downward traces while retaining each justification attachment's identity."""
+        justification = self.base_role(node_id) == "justification"
+        if justification:
+            roots = {n for n, link in self.parents.get(node_id, []) if link == CONTEXT}
+            roots.update(point.get("from", point["to"]) for point in self.points_naming(node_id))
+        else:
+            roots = {node_id}
+        reaches_evidence, reaches_unresolved = self._trace_sets()
+        depth: dict[str, int] = {}
+        qualified: dict[str, list[str]] = {}
+        for root in sorted(roots, key=self.order.__getitem__):
+            for name, distance in self._depths_below(root).items():
+                if name == root and not (justification and (
+                    self.base_role(root) == "evidence" or self.onward(root) is None
+                )):
+                    continue
+                if name in reaches_evidence or name in reaches_unresolved:
+                    depth[name] = min(distance, depth.get(name, distance))
+                    if justification:
+                        qualified.setdefault(name, []).append(root)
+        nearest = sorted(depth, key=lambda n: (depth[n], self.order[n]))
+        return {
+            "path_elements": [n for n in nearest if self.base_role(n) != "evidence"],
+            "evidence_items": [n for n in nearest if self.base_role(n) == "evidence"],
+        }, qualified
 
     def _depths_below(self, node_id: str) -> dict[str, int]:
         """Each element below, across modules, at its fewest links down (breadth first)."""
@@ -419,7 +483,9 @@ class Case:
 
     def sent(self, node_id: str, package: str) -> tuple[dict[str, list[str]], dict[str, int]]:
         """What a tool sends: each limited field cut to its max_items, and how many items each cut left out."""
-        built = self.package(node_id, package)
+        return self._cut(package, self.package(node_id, package))
+
+    def _cut(self, package: str, built: dict[str, list[str]]) -> tuple[dict[str, list[str]], dict[str, int]]:
         limits = self.limits.get(package, {})
         omitted = {name: len(ids) - limits[name] for name, ids in built.items() if name in limits and len(ids) > limits[name]}
         return {name: ids[: limits[name]] if name in limits else ids for name, ids in built.items()}, omitted
@@ -444,6 +510,26 @@ class Case:
 
         Built from what sent() keeps, so it is cut at the same limits.
         """
+        if package in ("EVIDENCE_PATH", "SUPPORTED_CLAIMS"):
+            if package == "SUPPORTED_CLAIMS":
+                built, links = self.supported_claims(node_id)
+                key = "via"
+            else:
+                built, links = self.evidence_path(node_id)
+                key = "qualified_ids"
+            sent, _ = self._cut(package, built)
+            payload = {}
+            for name, ids in sent.items():
+                items = []
+                for each in ids:
+                    item = self._with_location(each)
+                    if each in links:
+                        item[key] = links[each]
+                    if name == "unresolved_references":
+                        item["citation_unavailable"] = True
+                    items.append(item)
+                payload[name] = items
+            return payload
         sent, _ = self.sent(node_id, package)
         node = self.nodes[node_id]
         if package.startswith("SELECTED_"):
@@ -496,11 +582,6 @@ class Case:
                     item["relationship_type"] = acp["relationship_type"]
                 points.append(item)
             return {"assurance_claim_points": points}
-        if package == "EVIDENCE_PATH":
-            return {
-                "path_elements": [self._with_location(each) for each in sent["path_elements"]],
-                "evidence_items": [self._with_location(each) for each in sent["evidence_items"]],
-            }
         if package == "EVIDENCE_ITEM":
             if not sent["element_id"]:
                 return {}

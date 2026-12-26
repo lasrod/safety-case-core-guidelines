@@ -43,11 +43,11 @@ Required data:
 - EVIDENCE_ITEM
 - PARENT
 - INHERITED_CONTEXT
+- SUPPORTED_CLAIMS
 
 Optional data:
 - EVIDENCE_BASIS
 - DIRECT_CONTEXT
-- EVIDENCE_PATH
 - PROJECT_GLOSSARY
 - STANDARD_LINKS
 - CHANGE_HISTORY
@@ -181,11 +181,14 @@ Optional data:
 - evidence_review
 - justification_review
 
+### SUPPORTED_CLAIMS
+
+- evidence_review
+
 ### EVIDENCE_PATH
 
 - claim_review
 - strategy_review
-- evidence_review
 - justification_review
 
 ### EVIDENCE_BASIS

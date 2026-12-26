@@ -162,8 +162,11 @@ What each field of each package carries. Use these names for package contents an
 | `EVIDENCE_ITEM` | `date` | no | string | The date of the cited version, such as its approval or release date. |
 | `EVIDENCE_ITEM` | `location` | no | string | Where the cited version can be retrieved, such as a repository path or a document-control identifier. |
 | `EVIDENCE_ITEM` | `cited_section` | no | string | The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier. |
-| `EVIDENCE_PATH` | `path_elements` | yes | list of path_element | The non-evidence elements below the selected claim on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link. |
-| `EVIDENCE_PATH` | `evidence_items` | yes | list of path_element | The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order. |
+| `SUPPORTED_CLAIMS` | `supported_claims` | yes | list of support_node | Each nearest claim once. Its via links preserve direct and indirect uses, including multiple routes through different strategies. |
+| `SUPPORTED_CLAIMS` | `intermediates` | yes | list of support_node | Each intervening strategy or away evidence reference once, with via links toward the selected evidence. |
+| `SUPPORTED_CLAIMS` | `unresolved_references` | yes | list of path_element | If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution. |
+| `EVIDENCE_PATH` | `path_elements` | yes | list of path_element | The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link. |
+| `EVIDENCE_PATH` | `evidence_items` | yes | list of path_element | The evidence elements reached from the starting points, once, in the same shape, nearest the start first by the fewest links down, then in argument order. |
 | `EVIDENCE_BASIS` | `acceptance_criteria` | no | string | The criteria the evidence has to meet for the claim, such as pass conditions or required results. |
 | `EVIDENCE_BASIS` | `coverage` | no | string | What the evidence covers and what it does not, such as conditions, functions, or hazards. |
 | `EVIDENCE_BASIS` | `thresholds` | no | string | The numeric limits the results are judged against. |
@@ -213,9 +216,18 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `path_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `path_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
 | `path_element` | `text` | yes | string | The full text of the element as the author wrote it. |
-| `path_element` | `citation_unavailable` | no | boolean | Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. Omit elsewhere, including on away evidence, which counts as evidence reached. |
+| `path_element` | `citation_unavailable` | no | boolean | Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable. |
 | `path_element` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
 | `path_element` | `module` | no | string | The module the element is in, where the tool has modules. |
+| `path_element` | `qualified_ids` | no | list of string | In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews. |
+| `support_node` | `element_id` | yes | string | The identifier of the element in the tool's model. |
+| `support_node` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `support_node` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `support_node` | `citation_unavailable` | no | boolean | Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable. |
+| `support_node` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
+| `support_node` | `module` | no | string | The module the element is in, where the tool has modules. |
+| `support_node` | `qualified_ids` | no | list of string | In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews. |
+| `support_node` | `via` | yes | list of string | IDs one step toward the selected evidence on these routes, once in argument order. Use the selected evidence ID for a direct step. Keep IDs even if a list limit removes the referenced node. |
 | `term` | `definition` | yes | string | The project's definition of the term. |
 | `term` | `term` | yes | string | The term as the project writes it. |
 | `linked_requirement` | `requirement_id` | yes | string | The identifier of the requirement or clause, with its standard, such as ISO 26262-8:2018 clause 9.4. |
@@ -262,6 +274,9 @@ What a tool sends for one element would otherwise grow with the case: a claim ma
 | `INHERITED_CONTEXT` | `ancestor_assumptions` | 50 |
 | `CONFIDENCE_OF` | `assurance_claim_points` | 20 |
 | `STRATEGY` | `strategy_elements` | 10 |
+| `SUPPORTED_CLAIMS` | `supported_claims` | 100 |
+| `SUPPORTED_CLAIMS` | `intermediates` | 200 |
+| `SUPPORTED_CLAIMS` | `unresolved_references` | 1 |
 | `EVIDENCE_PATH` | `path_elements` | 200 |
 | `EVIDENCE_PATH` | `evidence_items` | 100 |
 
@@ -419,9 +434,9 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
 
-Changes in contract `5.0.0`, from `4.0.0` (#80, #81, #87, #93). Accept positive omitted counts for any supporting list, including lists without a published size limit. Replace the interim `partial_packages` map and assessment states with one required `package_availability` map. Record every profile package for a performed review. Require an available selected element or report `not_performed`. Each `cannot_judge` now requires a supporting package ID and reason. Upgrade the adapter and stored result reader using the [Assurance Forge migration guide](https://github.com/lasrod/safety-case-core-guidelines/blob/main/docs/assurance-forge-migration.md). Check that element types and passes match the profile and that complete reviews include each pass exactly once.
+Changes in contract `5.0.0`, from `4.0.0` (#78, #80, #81, #87, #93). For evidence reviews, replace EVIDENCE_PATH with required SUPPORTED_CLAIMS and follow support_node links toward the evidence. Include qualified_ids on justification path items. Accept positive omitted counts for any supporting list, including lists without a published size limit. Replace the interim `partial_packages` map and assessment states with one required `package_availability` map. Record every profile package for a performed review. Require an available selected element or report `not_performed`. Each `cannot_judge` now requires a supporting package ID and reason. Upgrade the adapter and stored result reader using the [Assurance Forge migration guide](https://github.com/lasrod/safety-case-core-guidelines/blob/main/docs/assurance-forge-migration.md). Check that element types and passes match the profile and that complete reviews include each pass exactly once.
 
-Changes in content `0.14.0`, from `0.12.2`, with contract `5.0.0`. Use `partial` for counted omissions including unchecked candidates, even when no items were sent. Check for these omissions before assigning `available` or `empty`. Refresh `review_result`, `when_unavailable` and `when_partial` so reviewers explain blocked judgments and the tool records states and counts. Keep branches of `EVIDENCE_PATH` ending at unavailable citations and set `citation_unavailable` on the citing `path_element` (#77). An available path may still leave a judgment open.
+Changes in content `0.14.0`, from `0.12.2`, with contract `5.0.0`. In `evidence_review`, use `SUPPORTED_CLAIMS` to judge each nearest claim separately and `support_node` to preserve shared routes. In `justification_review`, trace evidence from each qualified element (#78). Use `partial` for counted omissions including unchecked candidates, even when no items were sent. Check for these omissions before assigning `available` or `empty`. Refresh `review_result`, `when_unavailable` and `when_partial` so reviewers explain blocked judgments and the tool records states and counts. Keep branches of `EVIDENCE_PATH` ending at unavailable citations and set `citation_unavailable` on the citing `path_element` (#77). An available path may still leave a judgment open.
 
 Changes in contract `4.2.0`, from `4.1.0` (#77). The `path_element` item gains an optional boolean `citation_unavailable`. Set it to true on the citing element where traversal stops because the target is unavailable. Preserve `cites` and omit the flag elsewhere.
 
@@ -669,8 +684,8 @@ Complete review of a selected evidence item (solution), covering reviewability, 
 - Profile ID: `evidence_review`
 - Applies to: GSN Solution, CAE Evidence
 - Selected element package: `SELECTED_EVIDENCE`
-- Required data: SELECTED_EVIDENCE, EVIDENCE_ITEM, PARENT, INHERITED_CONTEXT
-- Optional data: EVIDENCE_BASIS, DIRECT_CONTEXT, EVIDENCE_PATH, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
+- Required data: SELECTED_EVIDENCE, EVIDENCE_ITEM, PARENT, INHERITED_CONTEXT, SUPPORTED_CLAIMS
+- Optional data: EVIDENCE_BASIS, DIRECT_CONTEXT, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/evidence_review.svg)
 
@@ -681,17 +696,17 @@ Required data:
 
 - `EVIDENCE_ITEM`: Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8).
 
-- `PARENT`: The claims the evidence supports are required to judge its relevance to each of them (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link to each is explained (EV.6). Evidence shared by claims with different scopes may be relevant to one and not to another.
+- `PARENT`: Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy.
 
 - `INHERITED_CONTEXT`: The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
+
+- `SUPPORTED_CLAIMS`: Judge the evidence against the first claim on each support path (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns.
 
 
 Optional data:
 - `EVIDENCE_BASIS`: Scope, coverage, thresholds, scenarios, configurations, and limitations let the review judge whether the evidence is actually adequate for the claim, not only whether the argument states a basis (LF.5, SU.7, SU.8), and expose unfavourable results the argument must answer (LF.7). Many tools cannot build it, because the data lives in test reports and evidence registers rather than in the argument. Without it every guideline is still assessed from the argument: a missing sufficiency basis is reported under EV.5, and coverage or representativeness is judged only as far as the argument itself states it.
 
 - `DIRECT_CONTEXT`: Context and assumptions attached to the evidence itself, such as the configuration it was produced on, define what the evidence covers and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5).
-
-- `EVIDENCE_PATH`: The path from claim to this evidence helps confirm traceable support and correct attachment level, especially where intermediate claims are skipped (EV.1, LF.2).
 
 - `PROJECT_GLOSSARY`: The glossary resolves controlled terms used in the artifact or its acceptance criteria so the evidence is interpreted consistently.
 
@@ -759,7 +774,7 @@ Optional data:
 
 - `STRATEGY`: When the justification explains a decomposition or inference choice, the strategy shows whether it is local rationale for that step or is trying to carry the argument itself (AR.8, AR.9).
 
-- `EVIDENCE_PATH`: The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7).
+- `EVIDENCE_PATH`: Follow the support of each element the justification qualifies. The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7).
 
 - `EVIDENCE_ITEM`: When the justification cites expert review, prior practice, or proven-in-use evidence, artifact metadata shows whether the cited basis is controlled and reviewable rather than unsupported opinion (SU.3, SU.5).
 

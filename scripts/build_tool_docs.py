@@ -37,6 +37,7 @@ KIND_BY_PACKAGE = {
     "INHERITED_CONTEXT": "context",
     "EVIDENCE_ITEM": "evidence",
     "EVIDENCE_PATH": "evidence",
+    "SUPPORTED_CLAIMS": "evidence",
     "EVIDENCE_BASIS": "evidence",
     "PROJECT_GLOSSARY": "knowledge",
     "STANDARD_LINKS": "knowledge",

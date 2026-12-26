@@ -84,6 +84,13 @@ def check_fixture(fixture: dict[str, Any]) -> list[str]:
                 ids if entry.get("order") == "exact" else sorted(ids)
             ):
                 problems.append(f"{where}.{name}: {actual}, expected {ids}")
+        for key in ("via", "qualified_ids"):
+            if key in entry:
+                payload = case.payload(entry["element"], entry["package"])
+                actual_links = {item["element_id"]: item.get(key) for field, items in payload.items()
+                                if field != "unresolved_references" for item in items}
+                if actual_links != entry[key]:
+                    problems.append(f"{where}.{key}: {actual_links}, expected {entry[key]}")
         if "unavailable_citations" in entry:
             assert entry["package"] == "EVIDENCE_PATH"
             payload = case.payload(entry["element"], "EVIDENCE_PATH")
@@ -255,7 +262,7 @@ def test_packages_grow_with_the_case() -> None:
     assert len(sent["evidence_items"]) == 100 and omitted == {"evidence_items": 900, "path_elements": 801}
 
 
-STRUCTURAL = ["PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_ITEM", "CONFIDENCE_OF"]
+STRUCTURAL = ["PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "SUPPORTED_CLAIMS", "EVIDENCE_ITEM", "CONFIDENCE_OF"]
 
 
 @pytest.mark.parametrize("name", sorted(name for name in FIXTURES if name.startswith("scale-")))
@@ -330,3 +337,112 @@ def test_an_evidence_precheck_fires_on_its_guidelines_bad_example_and_not_its_go
             )
             fired = any(entry["check"] == precheck["id"] for entry in case.prechecks())
             assert fired == expected, f"{precheck['id']} on {guideline_id}'s {kind} example: {examples[kind]!r}"
+
+
+def _support_case(types, links, *, context=(), cites=None, acps=()):
+    nodes = [{"id": name, "text": name, "type": kind} for name, kind in types.items()]
+    for node in nodes:
+        if node["id"] in (cites or {}):
+            node["cites"] = cites[node["id"]]
+    edges = [{"from": a, "to": b, "type": "supported_by"} for a, b in links]
+    edges.extend({"from": a, "to": b, "type": "in_context_of"} for a, b in context)
+    return Case.load({"nodes": nodes, "links": edges, "acps": acps}, CATALOGUE)
+
+
+@pytest.mark.parametrize("goal,strategy,evidence", [
+    ("GSN Goal", "GSN Strategy", "GSN Solution"),
+    ("CAE Claim", "CAE Argument", "CAE Evidence"),
+])
+def test_first_claim_on_each_route_preserves_different_depths_and_shared_steps(goal, strategy, evidence):
+    case = _support_case(
+        {"Top": goal, "A": goal, "B": goal, "S": strategy, "T": strategy, "U": strategy, "E": evidence},
+        [("Top", "A"), ("A", "E"), ("B", "T"), ("B", "U"), ("T", "S"), ("U", "S"), ("S", "E")],
+    )
+    packet = case.payload("E", "SUPPORTED_CLAIMS")
+    assert [(c["element_id"], c["via"]) for c in packet["supported_claims"]] == [("A", ["E"]), ("B", ["T", "U"])]
+    assert [(n["element_id"], n["via"]) for n in packet["intermediates"]] == [
+        ("S", ["E"]), ("T", ["S"]), ("U", ["S"])
+    ]
+
+
+def test_cycle_and_context_do_not_invent_support():
+    types = {"G": "GSN Goal", "S": "GSN Strategy", "T": "GSN Strategy", "E": "GSN Solution"}
+    links = [("S", "E"), ("S", "T"), ("T", "S")]
+    case = _support_case(types, links, context=[("G", "E")])
+    assert case.state("E", "SUPPORTED_CLAIMS") == "empty"
+    case = _support_case(types, links + [("G", "T")])
+    assert case.package("E", "SUPPORTED_CLAIMS") == {
+        "supported_claims": ["G"], "intermediates": ["S", "T"], "unresolved_references": []
+    }
+
+
+def test_away_evidence_keeps_unavailable_reference_and_local_use():
+    case = _support_case({"G": "GSN Goal", "E": "GSN Solution"}, [("G", "E")], cites={"E": "missing"})
+    packet = case.payload("E", "SUPPORTED_CLAIMS")
+    assert packet["supported_claims"][0]["via"] == ["E"]
+    assert packet["unresolved_references"] == [dict(case.element("E"), cites="missing", citation_unavailable=True)]
+    assert case.package("G", "EVIDENCE_PATH")["evidence_items"] == ["E"]
+    assert case.state("E", "SUPPORTED_CLAIMS") == "available"
+
+
+def test_shared_evidence_limits_count_nodes_and_preserve_order():
+    types = {f"G{i}": "GSN Goal" for i in range(101)}
+    links = [(g, "E") for g in reversed(types)]
+    case = _support_case({**types, "E": "GSN Solution"}, links)
+    sent, omitted = case.sent("E", "SUPPORTED_CLAIMS")
+    assert sent["supported_claims"] == list(types)[:100]
+    assert omitted == {"supported_claims": 1}
+    assert case.state("E", "SUPPORTED_CLAIMS") == "partial"
+
+
+def test_justification_keeps_qualified_evidence_and_unavailable_branch():
+    case = _support_case(
+        {"J": "GSN Justification", "E": "GSN Solution", "G": "GSN Goal", "A": "GSN Goal"},
+        [("G", "A")], context=[("G", "J"), ("E", "J")], cites={"A": "missing"},
+    )
+    path = case.payload("J", "EVIDENCE_PATH")
+    assert path["path_elements"] == [dict(case.element("A"), cites="missing", citation_unavailable=True, qualified_ids=["G"])]
+    assert path["evidence_items"] == [dict(case.element("E"), qualified_ids=["E"])]
+    assert "qualified_ids" not in case.payload("G", "EVIDENCE_PATH")["path_elements"][0]
+
+
+def test_confidence_argument_on_relationship_uses_source():
+    case = _support_case(
+        {"J": "GSN Confidence Argument", "G": "GSN Goal", "S": "GSN Strategy", "E": "GSN Solution"},
+        [("G", "S"), ("S", "E")],
+        acps=[{"argument": "J", "from": "G", "to": "S", "relationship_type": "supported_by"}],
+    )
+    assert case.payload("J", "EVIDENCE_PATH")["evidence_items"] == [dict(case.element("E"), qualified_ids=["G"])]
+
+
+def test_many_shared_routes_keep_each_step_once_before_cutting():
+    # Two strategies per level, each connected to both below. There are 2**101 routes.
+    types = {"G": "GSN Goal", "E": "GSN Solution"}
+    links = []
+    below = ["E"]
+    for i in range(101):
+        level = [f"A{i}", f"B{i}"]
+        types.update(dict.fromkeys(level, "GSN Strategy"))
+        links.extend((parent, child) for parent in level for child in below)
+        below = level
+    links.extend(("G", child) for child in below)
+    case = _support_case(types, links)
+    packet = case.payload("E", "SUPPORTED_CLAIMS")
+    assert packet["supported_claims"][0]["via"] == ["A100", "B100"]
+    assert len(packet["intermediates"]) == 200
+    assert packet["intermediates"][-1]["via"] == ["A98", "B98"]
+    assert case.sent("E", "SUPPORTED_CLAIMS")[1] == {"intermediates": 2}
+
+
+def test_indoor_and_outdoor_claims_remain_distinguishable_with_identical_report():
+    fixture = FIXTURES["supported-claims-shared-report.json"]["case"]
+    packets = []
+    for goal in ("GI", "GO"):
+        case = Case.load({
+            "nodes": fixture["nodes"],
+            "links": [{"from": goal, "to": "SI", "type": "supported_by"},
+                      {"from": "SI", "to": "E", "type": "supported_by"}],
+        }, CATALOGUE)
+        packets.append((case.payload("E", "PARENT"), case.payload("E", "SUPPORTED_CLAIMS")))
+    assert packets[0][0] == packets[1][0]
+    assert [p["supported_claims"][0]["text"].split()[0] for _, p in packets] == ["Indoor", "Outdoor"]

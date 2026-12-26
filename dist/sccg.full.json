@@ -775,11 +775,38 @@
       "role": "supporting"
     },
     {
-      "description": "The support below a selected claim, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path.",
+      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first claim, even when another branch reaches a claim sooner. Ignore context, challenges and confidence links. Keep only routes reaching a claim. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.",
+      "display_name": "Supported claims",
+      "field_meanings": {
+        "intermediates": "Each intervening strategy or away evidence reference once, with via links toward the selected evidence.",
+        "supported_claims": "Each nearest claim once. Its via links preserve direct and indirect uses, including multiple routes through different strategies.",
+        "unresolved_references": "If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution."
+      },
+      "field_types": {
+        "intermediates": "list of support_node",
+        "supported_claims": "list of support_node",
+        "unresolved_references": "list of path_element"
+      },
+      "id": "SUPPORTED_CLAIMS",
+      "max_items": {
+        "intermediates": 200,
+        "supported_claims": 100,
+        "unresolved_references": 1
+      },
+      "optional_fields": [],
+      "required_fields": [
+        "supported_claims",
+        "intermediates",
+        "unresolved_references"
+      ],
+      "role": "supporting"
+    },
+    {
+      "description": "The support below a selected claim or strategy, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path. For a justification, start separately at each element it qualifies by an in-context-of link. For a confidence argument use the marked element or the source of the marked relationship. Follow support only. Exclude each start itself on its own path unless it is evidence or an unavailable citation. Merge by ID, use minimum distance from any start and include qualified_ids on every item.",
       "display_name": "Evidence path",
       "field_meanings": {
-        "evidence_items": "The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.",
-        "path_elements": "The non-evidence elements below the selected claim on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link."
+        "evidence_items": "The evidence elements reached from the starting points, once, in the same shape, nearest the start first by the fewest links down, then in argument order.",
+        "path_elements": "The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link."
       },
       "field_types": {
         "evidence_items": "list of path_element",
@@ -4760,7 +4787,7 @@
       "extends": "element",
       "fields": {
         "citation_unavailable": {
-          "meaning": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. Omit elsewhere, including on away evidence, which counts as evidence reached.",
+          "meaning": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable.",
           "required": false,
           "type": "boolean"
         },
@@ -4773,9 +4800,26 @@
           "meaning": "The module the element is in, where the tool has modules.",
           "required": false,
           "type": "string"
+        },
+        "qualified_ids": {
+          "meaning": "In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews.",
+          "required": false,
+          "type": "list of string"
         }
       },
       "id": "path_element"
+    },
+    {
+      "description": "A claim or intermediate element on a route to the selected evidence.",
+      "extends": "path_element",
+      "fields": {
+        "via": {
+          "meaning": "IDs one step toward the selected evidence on these routes, once in argument order. Use the selected evidence ID for a direct step. Keep IDs even if a list limit removes the referenced node.",
+          "required": true,
+          "type": "list of string"
+        }
+      },
+      "id": "support_node"
     },
     {
       "description": "A project term and its definition.",
@@ -5475,10 +5519,6 @@
             "rationale": "Context and assumptions attached to the evidence itself, such as the configuration it was produced on, define what the evidence covers and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5)."
           },
           {
-            "id": "EVIDENCE_PATH",
-            "rationale": "The path from claim to this evidence helps confirm traceable support and correct attachment level, especially where intermediate claims are skipped (EV.1, LF.2)."
-          },
-          {
             "id": "PROJECT_GLOSSARY",
             "rationale": "The glossary resolves controlled terms used in the artifact or its acceptance criteria so the evidence is interpreted consistently."
           },
@@ -5502,11 +5542,15 @@
           },
           {
             "id": "PARENT",
-            "rationale": "The claims the evidence supports are required to judge its relevance to each of them (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link to each is explained (EV.6). Evidence shared by claims with different scopes may be relevant to one and not to another."
+            "rationale": "Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy."
           },
           {
             "id": "INHERITED_CONTEXT",
             "rationale": "The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads."
+          },
+          {
+            "id": "SUPPORTED_CLAIMS",
+            "rationale": "Judge the evidence against the first claim on each support path (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns."
           }
         ]
       },
@@ -5536,7 +5580,6 @@
       "optional_data": [
         "EVIDENCE_BASIS",
         "DIRECT_CONTEXT",
-        "EVIDENCE_PATH",
         "PROJECT_GLOSSARY",
         "STANDARD_LINKS",
         "CHANGE_HISTORY"
@@ -5545,7 +5588,8 @@
         "SELECTED_EVIDENCE",
         "EVIDENCE_ITEM",
         "PARENT",
-        "INHERITED_CONTEXT"
+        "INHERITED_CONTEXT",
+        "SUPPORTED_CLAIMS"
       ]
     },
     {
@@ -5626,7 +5670,7 @@
           },
           {
             "id": "EVIDENCE_PATH",
-            "rationale": "The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7)."
+            "rationale": "Follow the support of each element the justification qualifies. The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7)."
           },
           {
             "id": "EVIDENCE_ITEM",

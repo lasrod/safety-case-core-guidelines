@@ -63,6 +63,29 @@
         },
         "order": "exact",
         "unavailable_citations": {}
+      },
+      {
+        "element": "Sn9",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "supported_claims": [
+            "G1"
+          ],
+          "intermediates": [
+            "ASn1"
+          ],
+          "unresolved_references": []
+        },
+        "via": {
+          "G1": [
+            "ASn1"
+          ],
+          "ASn1": [
+            "Sn9"
+          ]
+        }
       }
     ]
   }

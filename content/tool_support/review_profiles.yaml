@@ -340,10 +340,10 @@ review_profiles:
   - EVIDENCE_ITEM
   - PARENT
   - INHERITED_CONTEXT
+  - SUPPORTED_CLAIMS
   optional_data:
   - EVIDENCE_BASIS
   - DIRECT_CONTEXT
-  - EVIDENCE_PATH
   - PROJECT_GLOSSARY
   - STANDARD_LINKS
   - CHANGE_HISTORY
@@ -357,10 +357,13 @@ review_profiles:
         Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8).
     - id: PARENT
       rationale: >-
-        The claims the evidence supports are required to judge its relevance to each of them (LF.2), a correct and traceable evidence path (EV.1), and whether the inferential link to each is explained (EV.6). Evidence shared by claims with different scopes may be relevant to one and not to another.
+        Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy.
     - id: INHERITED_CONTEXT
       rationale: >-
         The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
+    - id: SUPPORTED_CLAIMS
+      rationale: >-
+        Judge the evidence against the first claim on each support path (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns.
     optional:
     - id: EVIDENCE_BASIS
       rationale: >-
@@ -368,9 +371,6 @@ review_profiles:
     - id: DIRECT_CONTEXT
       rationale: >-
         Context and assumptions attached to the evidence itself, such as the configuration it was produced on, define what the evidence covers and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5).
-    - id: EVIDENCE_PATH
-      rationale: >-
-        The path from claim to this evidence helps confirm traceable support and correct attachment level, especially where intermediate claims are skipped (EV.1, LF.2).
     - id: PROJECT_GLOSSARY
       rationale: >-
         The glossary resolves controlled terms used in the artifact or its acceptance criteria so the evidence is interpreted consistently.
@@ -476,7 +476,7 @@ review_profiles:
         When the justification explains a decomposition or inference choice, the strategy shows whether it is local rationale for that step or is trying to carry the argument itself (AR.8, AR.9).
     - id: EVIDENCE_PATH
       rationale: >-
-        The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7).
+        Follow the support of each element the justification qualifies. The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7).
     - id: EVIDENCE_ITEM
       rationale: >-
         When the justification cites expert review, prior practice, or proven-in-use evidence, artifact metadata shows whether the cited basis is controlled and reviewable rather than unsupported opinion (SU.3, SU.5).

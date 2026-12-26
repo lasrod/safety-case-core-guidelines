@@ -72,6 +72,24 @@
         },
         "order": "exact",
         "unavailable_citations": {}
+      },
+      {
+        "element": "Sn1",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "supported_claims": [
+            "G2"
+          ],
+          "intermediates": [],
+          "unresolved_references": []
+        },
+        "via": {
+          "G2": [
+            "Sn1"
+          ]
+        }
       }
     ]
   }

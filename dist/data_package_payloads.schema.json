@@ -193,10 +193,10 @@
       "type": "object"
     },
     "EVIDENCE_PATH": {
-      "description": "The support below a selected claim, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path.",
+      "description": "The support below a selected claim or strategy, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path. For a justification, start separately at each element it qualifies by an in-context-of link. For a confidence argument use the marked element or the source of the marked relationship. Follow support only. Exclude each start itself on its own path unless it is evidence or an unavailable citation. Merge by ID, use minimum distance from any start and include qualified_ids on every item.",
       "properties": {
         "evidence_items": {
-          "description": "The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.",
+          "description": "The evidence elements reached from the starting points, once, in the same shape, nearest the start first by the fewest links down, then in argument order.",
           "items": {
             "$ref": "#/definitions/path_element"
           },
@@ -204,7 +204,7 @@
           "type": "array"
         },
         "path_elements": {
-          "description": "The non-evidence elements below the selected claim on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link.",
+          "description": "The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link.",
           "items": {
             "$ref": "#/definitions/path_element"
           },
@@ -592,6 +592,41 @@
       ],
       "type": "object"
     },
+    "SUPPORTED_CLAIMS": {
+      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first claim, even when another branch reaches a claim sooner. Ignore context, challenges and confidence links. Keep only routes reaching a claim. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.",
+      "properties": {
+        "intermediates": {
+          "description": "Each intervening strategy or away evidence reference once, with via links toward the selected evidence.",
+          "items": {
+            "$ref": "#/definitions/support_node"
+          },
+          "maxItems": 200,
+          "type": "array"
+        },
+        "supported_claims": {
+          "description": "Each nearest claim once. Its via links preserve direct and indirect uses, including multiple routes through different strategies.",
+          "items": {
+            "$ref": "#/definitions/support_node"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "unresolved_references": {
+          "description": "If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution.",
+          "items": {
+            "$ref": "#/definitions/path_element"
+          },
+          "maxItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "supported_claims",
+        "intermediates",
+        "unresolved_references"
+      ],
+      "type": "object"
+    },
     "USER_REVIEW_INTENT": {
       "description": "A review concern or focus supplied by the user requesting the review.",
       "properties": {
@@ -783,7 +818,7 @@
       "description": "An element on a support path to evidence or to a citation the tool cannot follow, including the endpoint.",
       "properties": {
         "citation_unavailable": {
-          "description": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. Omit elsewhere, including on away evidence, which counts as evidence reached.",
+          "description": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable.",
           "type": "boolean"
         },
         "cites": {
@@ -801,6 +836,13 @@
         "module": {
           "description": "The module the element is in, where the tool has modules.",
           "type": "string"
+        },
+        "qualified_ids": {
+          "description": "In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "text": {
           "description": "The full text of the element as the author wrote it.",
@@ -911,6 +953,56 @@
         "element_type",
         "text",
         "strategy_context"
+      ],
+      "type": "object"
+    },
+    "support_node": {
+      "description": "A claim or intermediate element on a route to the selected evidence.",
+      "properties": {
+        "citation_unavailable": {
+          "description": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable.",
+          "type": "boolean"
+        },
+        "cites": {
+          "description": "For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere.",
+          "type": "string"
+        },
+        "element_id": {
+          "description": "The identifier of the element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "type": "string"
+        },
+        "module": {
+          "description": "The module the element is in, where the tool has modules.",
+          "type": "string"
+        },
+        "qualified_ids": {
+          "description": "In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "The full text of the element as the author wrote it.",
+          "type": "string"
+        },
+        "via": {
+          "description": "IDs one step toward the selected evidence on these routes, once in argument order. Use the selected evidence ID for a direct step. Keep IDs even if a list limit removes the referenced node.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text",
+        "via"
       ],
       "type": "object"
     },

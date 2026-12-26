@@ -13,6 +13,34 @@ Use the catalogue and both generated schemas from the same revision. The first c
 
 For upgrades from 0.12.2, also retain paths ending at inaccessible citations. Preserve `cites` and mark only the citing path element with `citation_unavailable: true`. A populated EVIDENCE_PATH can be available while EV.1 still needs the unavailable target. Check element/profile compatibility, unique pass IDs and full pass coverage for completed reviews.
 
+## Evidence and justification traversal (#78)
+
+Update the evidence adapter even if it already reads an earlier contract 5 snapshot. Replace optional `EVIDENCE_PATH` with required `SUPPORTED_CLAIMS` in `evidence_review`, including the availability map and blocker IDs. Refresh both generated schemas. Keep `PARENT` immediate. A strategy may be the parent without saying what the test must establish.
+
+For example, report E covers indoor detection. Indoor claim GI uses it through SI and outdoor claim GO uses it through SO. A reviewer can now identify GO in a finding's `concerns` without questioning the indoor use. The packet below is the shape for this example.
+
+```json
+{
+  "supported_claims": [
+    {"element_id": "GI", "element_type": "GSN Goal", "text": "Indoor latency is at most 80 ms.", "via": ["SI"]},
+    {"element_id": "GO", "element_type": "GSN Goal", "text": "Outdoor latency is at most 80 ms.", "via": ["SO"]}
+  ],
+  "intermediates": [
+    {"element_id": "SI", "element_type": "GSN Strategy", "text": "Use indoor trials.", "via": ["E"]},
+    {"element_id": "SO", "element_type": "GSN Strategy", "text": "Use outdoor trials.", "via": ["E"]}
+  ],
+  "unresolved_references": []
+}
+```
+
+1. Walk backwards from E along incoming support and incoming away evidence citations. Through GSN strategies or CAE arguments, stop **each branch** at its first claim. A latency report may directly establish a timing bound without establishing the top-level safety claim. Exclude context and challenge links.
+2. Record each link toward E in `via`, including links to previously visited nodes. A direct claim has `via: ["E"]`. Retain only nodes reachable back down from a first claim. Visit each node once in each walk. Shared steps appear once even if exponentially many routes pass through them. Ignore cycles when reading a route.
+3. Order each list by minimum distance from E, breaking ties by argument order. Order each set of IDs by argument order. Keep the first 100 claims and 200 intermediates. Count omitted nodes per list, retain their IDs in links and treat gaps as partial information.
+4. An away solution can have local uses even when its target cannot be loaded. Include the selected reference in `unresolved_references` with `cites` and `citation_unavailable: true` in that case. Do not invent links to absent modules. If a necessary connection cannot be established, explain that limitation under `cannot_judge`. A genuinely unattached solution with no unresolved reference yields three empty lists.
+5. Keep downward `EVIDENCE_PATH` for claims and strategies. For `justification_review`, start at each qualified element, including the source of a relationship marked by an assurance claim point. Follow support below each start. Include the start itself if it is evidence or an unresolved citation. Merge hits by ID and record all contributing starts in `qualified_ids` on each item. Sort by minimum distance and argument order before applying limits.
+
+Exercise `supported-claims-shared-report`, `ev1-away-solution` and `ev1-evidence-through-strategy` against the adapter. Verify that a single report used under two different scopes preserves both routes.
+
 ## Glossary search in Assurance Forge
 
 Keep the 1,000-character search limit in `Builder::package` if needed. If two glossary terms exceeded it, send the matching terms you found and record `"PROJECT_GLOSSARY": {"state": "partial", "omitted": {"terms": 2}}` in the result. The count describes skipped candidates. It does not establish that the reviewed element uses either term. Exclude checked nonmatches from the count.

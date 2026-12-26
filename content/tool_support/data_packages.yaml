@@ -104,7 +104,19 @@ item_types:
     citation_unavailable:
       type: boolean
       required: false
-      meaning: Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. Omit elsewhere, including on away evidence, which counts as evidence reached.
+      meaning: Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable.
+    qualified_ids:
+      type: list of string
+      required: false
+      meaning: In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews.
+- id: support_node
+  description: A claim or intermediate element on a route to the selected evidence.
+  extends: path_element
+  fields:
+    via:
+      type: list of string
+      required: true
+      meaning: IDs one step toward the selected evidence on these routes, once in argument order. Use the selected evidence ID for a direct step. Keep IDs even if a list limit removes the referenced node.
 - id: term
   description: A project term and its definition.
   fields:
@@ -518,10 +530,32 @@ data_packages:
     date: The date of the cited version, such as its approval or release date.
     location: Where the cited version can be retrieved, such as a repository path or a document-control identifier.
     cited_section: The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier.
+- id: SUPPORTED_CLAIMS
+  role: supporting
+  display_name: Supported claims
+  description: >-
+    Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first claim, even when another branch reaches a claim sooner. Ignore context, challenges and confidence links. Keep only routes reaching a claim. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.
+  required_fields:
+  - supported_claims
+  - intermediates
+  - unresolved_references
+  optional_fields: []
+  field_types:
+    supported_claims: list of support_node
+    intermediates: list of support_node
+    unresolved_references: list of path_element
+  field_meanings:
+    supported_claims: Each nearest claim once. Its via links preserve direct and indirect uses, including multiple routes through different strategies.
+    intermediates: Each intervening strategy or away evidence reference once, with via links toward the selected evidence.
+    unresolved_references: If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution.
+  max_items:
+    supported_claims: 100
+    intermediates: 200
+    unresolved_references: 1
 - id: EVIDENCE_PATH
   role: supporting
   display_name: Evidence path
-  description: The support below a selected claim, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path.
+  description: The support below a selected claim or strategy, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path. For a justification, start separately at each element it qualifies by an in-context-of link. For a confidence argument use the marked element or the source of the marked relationship. Follow support only. Exclude each start itself on its own path unless it is evidence or an unavailable citation. Merge by ID, use minimum distance from any start and include qualified_ids on every item.
   required_fields:
   - path_elements
   - evidence_items
@@ -530,8 +564,8 @@ data_packages:
     path_elements: list of path_element
     evidence_items: list of path_element
   field_meanings:
-    path_elements: The non-evidence elements below the selected claim on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link.
-    evidence_items: The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.
+    path_elements: The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link.
+    evidence_items: The evidence elements reached from the starting points, once, in the same shape, nearest the start first by the fewest links down, then in argument order.
   max_items:
     path_elements: 200
     evidence_items: 100
