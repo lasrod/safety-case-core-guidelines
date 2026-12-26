@@ -110,7 +110,7 @@ item_types:
       required: false
       meaning: In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews.
 - id: support_node
-  description: A claim or intermediate element on a route to the selected evidence.
+  description: An element the selected evidence is used to establish, or an intermediate element on a route to it.
   extends: path_element
   fields:
     via:
@@ -534,7 +534,7 @@ data_packages:
   role: supporting
   display_name: Supported claims
   description: >-
-    Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first claim, even when another branch reaches a claim sooner. Ignore context, challenges and confidence links. Keep only routes reaching a claim. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.
+    Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.
   required_fields:
   - supported_claims
   - intermediates
@@ -545,7 +545,7 @@ data_packages:
     intermediates: list of support_node
     unresolved_references: list of path_element
   field_meanings:
-    supported_claims: Each nearest claim once. Its via links preserve direct and indirect uses, including multiple routes through different strategies.
+    supported_claims: The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies.
     intermediates: Each intervening strategy or away evidence reference once, with via links toward the selected evidence.
     unresolved_references: If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution.
   max_items:

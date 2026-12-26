@@ -363,7 +363,7 @@ review_profiles:
         The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
     - id: SUPPORTED_CLAIMS
       rationale: >-
-        Judge the evidence against the first claim on each support path (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns.
+        Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns.
     optional:
     - id: EVIDENCE_BASIS
       rationale: >-

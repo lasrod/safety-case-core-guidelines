@@ -775,11 +775,11 @@
       "role": "supporting"
     },
     {
-      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first claim, even when another branch reaches a claim sooner. Ignore context, challenges and confidence links. Keep only routes reaching a claim. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.",
+      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.",
       "display_name": "Supported claims",
       "field_meanings": {
         "intermediates": "Each intervening strategy or away evidence reference once, with via links toward the selected evidence.",
-        "supported_claims": "Each nearest claim once. Its via links preserve direct and indirect uses, including multiple routes through different strategies.",
+        "supported_claims": "The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies.",
         "unresolved_references": "If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution."
       },
       "field_types": {
@@ -4810,7 +4810,7 @@
       "id": "path_element"
     },
     {
-      "description": "A claim or intermediate element on a route to the selected evidence.",
+      "description": "An element the selected evidence is used to establish, or an intermediate element on a route to it.",
       "extends": "path_element",
       "fields": {
         "via": {
@@ -5550,7 +5550,7 @@
           },
           {
             "id": "SUPPORTED_CLAIMS",
-            "rationale": "Judge the evidence against the first claim on each support path (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns."
+            "rationale": "Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns."
           }
         ]
       },

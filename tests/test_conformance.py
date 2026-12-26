@@ -365,6 +365,25 @@ def test_first_claim_on_each_route_preserves_different_depths_and_shared_steps(g
     ]
 
 
+@pytest.mark.parametrize("through_strategy", [False, True])
+@pytest.mark.parametrize("element_type", sorted(
+    e["element"] for e in CATALOGUE["selectable_elements"] if e["element_role"] in ("claim", "challenge", "justification")
+))
+def test_evidence_is_never_empty_when_it_supports_any_claim_like_element(element_type, through_strategy):
+    """An empty package says the evidence is unattached, so a counter claim or confidence argument has to count."""
+    cae = element_type.startswith("CAE")
+    types = {"Top": "CAE Claim" if cae else "GSN Goal", "X": element_type, "E": "CAE Evidence" if cae else "GSN Solution"}
+    links = [("Top", "X"), ("X", "E")]
+    if through_strategy:
+        types["S"] = "CAE Argument" if cae else "GSN Strategy"
+        links = [("Top", "X"), ("X", "S"), ("S", "E")]
+    case = _support_case(types, links)
+    assert case.state("E", "SUPPORTED_CLAIMS") == "available"
+    assert case.package("E", "SUPPORTED_CLAIMS") == {
+        "supported_claims": ["X"], "intermediates": ["S"] if through_strategy else [], "unresolved_references": []
+    }
+
+
 def test_cycle_and_context_do_not_invent_support():
     types = {"G": "GSN Goal", "S": "GSN Strategy", "T": "GSN Strategy", "E": "GSN Solution"}
     links = [("S", "E"), ("S", "T"), ("T", "S")]

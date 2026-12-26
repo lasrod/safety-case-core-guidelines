@@ -91,6 +91,11 @@ def matches_any(terms: list[str], text: str) -> bool:
     return any(re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, flags=re.IGNORECASE) for term in terms)
 
 
+# What evidence is used to establish, so where SUPPORTED_CLAIMS stops: a claim, a counter claim or
+# defeater, or a confidence argument, warrant or side-claim.
+ESTABLISHED_ROLES = ("claim", "challenge", "justification")
+
+
 @dataclass
 class Case:
     nodes: dict[str, dict[str, Any]]
@@ -402,7 +407,7 @@ class Case:
         raise KeyError(f"{package} is not a structural package the oracle builds")
 
     def supported_claims(self, evidence: str) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
-        """Trace uses of evidence up to the nearest claim on each branch, keeping shared links."""
+        """Trace uses of evidence up to the first element it establishes on each branch, keeping shared links."""
         result = {"supported_claims": [], "intermediates": [], "unresolved_references": []}
         if self.base_role(evidence) != "evidence":
             return result, {}
@@ -416,18 +421,18 @@ class Case:
         while queue:
             child = queue.popleft()
             parents = [n for n, link in self.parents.get(child, [])
-                       if link == SUPPORT and self.base_role(n) in ("strategy", "claim")]
+                       if link == SUPPORT and self.base_role(n) in ("strategy", *ESTABLISHED_ROLES)]
             for parent in parents + self.away_evidence.get(child, []):
                 if parent == evidence:
                     continue
                 via.setdefault(parent, set()).add(child)
                 if parent not in depth:
                     depth[parent] = depth[child] + 1
-                    if self.base_role(parent) != "claim":
+                    if self.base_role(parent) not in ESTABLISHED_ROLES:
                         queue.append(parent)
 
         # Remove dangling strategy branches without enumerating paths through diamonds.
-        stack = [n for n in via if self.base_role(n) == "claim"]
+        stack = [n for n in via if self.base_role(n) in ESTABLISHED_ROLES]
         kept = {}
         while stack:
             name = stack.pop()
@@ -436,7 +441,7 @@ class Case:
             kept[name] = sorted(via[name], key=self.order.__getitem__)
             stack.extend(kept[name])
         for name in sorted(kept, key=lambda n: (depth[n], self.order[n])):
-            field_name = "supported_claims" if self.base_role(name) == "claim" else "intermediates"
+            field_name = "supported_claims" if self.base_role(name) in ESTABLISHED_ROLES else "intermediates"
             result[field_name].append(name)
         return result, kept
 

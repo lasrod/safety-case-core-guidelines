@@ -162,7 +162,7 @@ What each field of each package carries. Use these names for package contents an
 | `EVIDENCE_ITEM` | `date` | no | string | The date of the cited version, such as its approval or release date. |
 | `EVIDENCE_ITEM` | `location` | no | string | Where the cited version can be retrieved, such as a repository path or a document-control identifier. |
 | `EVIDENCE_ITEM` | `cited_section` | no | string | The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier. |
-| `SUPPORTED_CLAIMS` | `supported_claims` | yes | list of support_node | Each nearest claim once. Its via links preserve direct and indirect uses, including multiple routes through different strategies. |
+| `SUPPORTED_CLAIMS` | `supported_claims` | yes | list of support_node | The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies. |
 | `SUPPORTED_CLAIMS` | `intermediates` | yes | list of support_node | Each intervening strategy or away evidence reference once, with via links toward the selected evidence. |
 | `SUPPORTED_CLAIMS` | `unresolved_references` | yes | list of path_element | If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution. |
 | `EVIDENCE_PATH` | `path_elements` | yes | list of path_element | The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link. |
@@ -700,7 +700,7 @@ Required data:
 
 - `INHERITED_CONTEXT`: The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
 
-- `SUPPORTED_CLAIMS`: Judge the evidence against the first claim on each support path (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns.
+- `SUPPORTED_CLAIMS`: Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns.
 
 
 Optional data:

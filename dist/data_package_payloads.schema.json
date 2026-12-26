@@ -593,7 +593,7 @@
       "type": "object"
     },
     "SUPPORTED_CLAIMS": {
-      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first claim, even when another branch reaches a claim sooner. Ignore context, challenges and confidence links. Keep only routes reaching a claim. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.",
+      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.",
       "properties": {
         "intermediates": {
           "description": "Each intervening strategy or away evidence reference once, with via links toward the selected evidence.",
@@ -604,7 +604,7 @@
           "type": "array"
         },
         "supported_claims": {
-          "description": "Each nearest claim once. Its via links preserve direct and indirect uses, including multiple routes through different strategies.",
+          "description": "The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies.",
           "items": {
             "$ref": "#/definitions/support_node"
           },
@@ -957,7 +957,7 @@
       "type": "object"
     },
     "support_node": {
-      "description": "A claim or intermediate element on a route to the selected evidence.",
+      "description": "An element the selected evidence is used to establish, or an intermediate element on a route to it.",
       "properties": {
         "citation_unavailable": {
           "description": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable.",
