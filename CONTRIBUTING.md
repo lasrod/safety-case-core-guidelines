@@ -122,7 +122,7 @@ Rules that validation enforces, because tools rely on them:
 - Every data package field has a `field_meanings` entry and a `field_types` entry, and neither names a field the package does not have. Add both in the same change as the field.
 - Every type names `string`, `boolean`, `positive integer` or a defined item type, alone or as `list of` one; `max_items` is only set on a list. An item type does not extend itself or repeat a field of the type it extends, and every item type is used.
 - `review_pass_instruction` contains `{question}` exactly once and no other placeholder.
-- `dist/` holds only `sccg.full.json` and `data_package_payloads.schema.json`. A stale file left from an earlier contract fails validation; `python scripts/build_dist.py` removes it.
+- `dist/` holds only `sccg.full.json`, `data_package_payloads.schema.json` and `review_result.schema.json`. A stale file left from an earlier contract fails validation; `python scripts/build_dist.py` removes it.
 - Every guideline category is represented in the authoring guidance set, so a tool carrying only that set never hides a whole family.
 - Every active guideline is applied by at least one review profile; a guideline no profile applies is never checked by a review.
 - No authored YAML mapping, schema or published JSON object names a key twice. YAML keeps the last value without a word, so a second `sccg_version` would silently win; the loaders refuse it and name the file, key and lines.

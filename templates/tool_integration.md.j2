@@ -87,6 +87,20 @@ When a package is partial: {{ when_partial }}
 
 SCCG publishes what a review returns as well as what goes into it, so that coverage means the same in every tool: an element whose review says nothing about a guideline is not the same as one whose review found nothing. [dist/review_result.schema.json](dist/review_result.schema.json) is the result as JSON Schema, generated from the codes and states below and from the review profiles. A tool can ask a model for structured output against it, and check what comes back.
 
+When a tool cuts a list at `max_items`, record the counts once at the root of the review result in `partial_packages`. Copy each partial packet's `omitted` map under its package ID. Include only packages in the profile and fields that were cut. Each count is a positive integer giving the number left out. Omit the field when nothing was cut.
+
+For example, the claim G0 in the `scale-wide-300` fixture has the following entry in its result.
+
+```json
+{
+  "partial_packages": {
+    "EVIDENCE_PATH": {"path_elements": 101, "evidence_items": 200}
+  }
+}
+```
+
+The field is optional, so a result without it is still valid. Validate a stored result against the schema published with its own `sccg_version`. Absence alone does not establish that the review saw all items. The tool assembling the result must compare the report with the actual packets, even when every assessment is `no_finding`. A review can complete all its passes on partial data.
+
 With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "{{ review_result.instruction }}"
 
 Each guideline of a pass gets one assessment, with one of these codes:

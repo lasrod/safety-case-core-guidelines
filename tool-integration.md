@@ -271,6 +271,20 @@ When a package is partial: Assess every guideline of the profile against the ite
 
 SCCG publishes what a review returns as well as what goes into it, so that coverage means the same in every tool: an element whose review says nothing about a guideline is not the same as one whose review found nothing. [dist/review_result.schema.json](dist/review_result.schema.json) is the result as JSON Schema, generated from the codes and states below and from the review profiles. A tool can ask a model for structured output against it, and check what comes back.
 
+When a tool cuts a list at `max_items`, record the counts once at the root of the review result in `partial_packages`. Copy each partial packet's `omitted` map under its package ID. Include only packages in the profile and fields that were cut. Each count is a positive integer giving the number left out. Omit the field when nothing was cut.
+
+For example, the claim G0 in the `scale-wide-300` fixture has the following entry in its result.
+
+```json
+{
+  "partial_packages": {
+    "EVIDENCE_PATH": {"path_elements": 101, "evidence_items": 200}
+  }
+}
+```
+
+The field is optional, so a result without it is still valid. Validate a stored result against the schema published with its own `sccg_version`. Absence alone does not establish that the review saw all items. The tool assembling the result must compare the report with the actual packets, even when every assessment is `no_finding`. A review can complete all its passes on partial data.
+
 With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "Return one assessment for every guideline in this request, with one of the assessment codes sent with this request, and nothing for a guideline that is not in this request. Where one defect fits two guidelines in this request, cite only the guideline their distinguish_from notes assign it to. A finding cites one guideline by its id without restating the guideline's text, says what the problem is and why it matters for this element, and suggests a repair where one fits, using the guideline's repair where it has one. Two different defects under one guideline are two findings. Write no prose for no_finding or not_applicable."
 
 Each guideline of a pass gets one assessment, with one of these codes:
@@ -382,7 +396,7 @@ An element written now is reviewed later under one profile. A tool delivering au
 
 Two version numbers are published, and they answer different questions.
 
-- `schema_version` is the version of the published contract: the files in `dist/`, the top-level keys of the catalogue, and the field names within them. A major change means a consumer may need to change code. It appears at the root of both published files.
+- `schema_version` is the version of the published contract: the files in `dist/`, the top-level keys of the catalogue, and the field names within them. A major change means a consumer may need to change code. It appears at the root of all three files in `dist/`.
 - `sccg_version` is the version of the guideline content: the guidelines, their wording, examples, profiles, and checks. It moves whenever the content changes, including when the contract does not. The text SCCG publishes for a tool to use as given, such as the availability state meanings, `when_unavailable`, `review_pass_instruction`, and `review_pass_merge`, is content: its meaning can change in a minor content version. A tool that sends it verbatim picks the change up without code changes, and a tool that has re-implemented it in code should check the content changelog.
 
 What a tool may rely on being stable within a `schema_version` major:
@@ -394,7 +408,7 @@ What a tool may rely on being stable within a `schema_version` major:
 
 A tool should check the major of `schema_version` only. A minor version adds to the contract without changing what a tool already reads.
 
-Releases from `0.12.0` on are made by the [Release workflow](.github/workflows/release.yml) from a version tag on `main`. Each GitHub release carries `sccg.full.json`, `data_package_payloads.schema.json`, the schemas that validate the catalogue, `manifest.json` (the versions, the commit and each file's SHA-256) and `SHA256SUMS`, and each file has a build provenance attestation. A tool that vendors the catalogue can check where a file came from before loading it:
+Releases from `0.12.0` on are made by the [Release workflow](.github/workflows/release.yml) from a version tag on `main`. Each GitHub release carries `sccg.full.json`, `data_package_payloads.schema.json`, `review_result.schema.json`, the schemas that validate the catalogue, `manifest.json` (the versions, the commit and each file's SHA-256) and `SHA256SUMS`, and each file has a build provenance attestation. A tool that vendors the catalogue can check where a file came from before loading it:
 
 ```
 gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
@@ -403,6 +417,10 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 ```
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
+
+Changes in contract `4.1.0`, from `4.0.1` (#71). The result schema adds an optional `partial_packages` map. Copy each partial packet's `omitted` counts under its package ID as described in [Review results](#review-results). Consumers can keep reading results without this field. Tools upgrading from 4.0.0 should also check that the element matches the profile, every pass belongs to it, no pass ID repeats and complete reviews include all passes (#67, #68, #70).
+
+Changes in content `0.12.4`, from `0.12.3`, with contract `4.1.0`. The catalogue version moves with the result schema. The guidelines, review instructions, profiles and pre-checks are unchanged.
 
 Changes in contract `4.0.1`, from `4.0.0` (issues #67, #68 and #70). The review result schema now checks that the profile applies to the element type and that every reported pass belongs to that profile. A complete review must include each expected pass exactly once, in any order. A profile without named passes has one pass with a null `pass_id`. An incomplete review may still report a subset with at least one failed pass. Report each pass ID at most once, even if a tool retried it.
 

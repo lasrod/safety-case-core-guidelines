@@ -359,10 +359,36 @@ def _review_profile_constraint(profile: dict[str, Any]) -> dict[str, Any]:
         "then": {
             "properties": {
                 "element_type": {"enum": profile["applies_to"]},
+                "partial_packages": {
+                    "propertyNames": {"enum": profile["required_data"] + profile["optional_data"]},
+                },
                 "passes": passes,
             },
             "if": {"properties": {"status": {"const": "complete"}}},
             "then": {"properties": {"passes": {"minItems": len(pass_ids)}}},
+        },
+    }
+
+
+def _partial_packages_schema(model: dict[str, Any]) -> dict[str, Any]:
+    """Each partial package carries the omitted counts from its packet."""
+    return {
+        "description": "Items omitted per field of each partial package. Omit this map when no lists were cut.",
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": False,
+        "properties": {
+            package["id"]: {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": False,
+                "properties": {
+                    field: {"type": "integer", "minimum": 1}
+                    for field in package["max_items"]
+                },
+            }
+            for package in model["data_packages"]
+            if package.get("max_items")
         },
     }
 
@@ -496,6 +522,7 @@ def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
                 "type": "string",
                 "minLength": 1,
             },
+            "partial_packages": _partial_packages_schema(model),
             "passes": {"type": "array", "items": {"$ref": "#/definitions/pass_result"}},
         },
         "allOf": [

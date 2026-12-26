@@ -56,6 +56,46 @@ def test_a_complete_review_of_every_profile_is_valid(profile_id: str) -> None:
         assert _errors(result) == []
 
 
+def test_partial_packages_preserve_per_field_counts_from_conformance_packets() -> None:
+    fixture = json.loads((ROOT / "conformance/generated/scale-wide-300.json").read_text(encoding="utf-8"))
+    packet = next(p for p in fixture["expect"]["packets"] if p["element"] == "G0" and p["state"] == "partial")
+    result = _result("claim_review")
+    result.update(element_id="G0", partial_packages={packet["package"]: packet["omitted"]})
+    assert _errors(result) == []
+
+
+def test_partial_packages_allow_multiple_required_and_optional_packages() -> None:
+    result = _result("challenge_review")
+    result["partial_packages"] = {"PARENT": {"parent_elements": 1}, "CHILDREN": {"child_elements": 3}}
+    assert _errors(result) == []
+
+
+@pytest.mark.parametrize("report", [
+    None,
+    {},
+    {"UNKNOWN": {"child_elements": 1}},
+    {"SELECTED_CLAIM": {"element_id": 1}},
+    {"CHILDREN": {}},
+    {"CHILDREN": {"parent_elements": 1}},
+    {"CHILDREN": {"child_elements": 1, "typo": 2}},
+    {"CHILDREN": {"child_elements": 0}},
+    {"CHILDREN": {"child_elements": -1}},
+    {"CHILDREN": {"child_elements": 1.5}},
+    {"CHILDREN": {"child_elements": True}},
+    {"CHILDREN": {"child_elements": "1"}},
+])
+def test_invalid_partial_packages_are_rejected(report) -> None:
+    result = _result("claim_review")
+    result["partial_packages"] = report
+    assert _errors(result)
+
+
+def test_partial_package_must_belong_to_profile() -> None:
+    result = _result("context_review")
+    result["partial_packages"] = {"CHILDREN": {"child_elements": 2}}
+    assert _errors(result)
+
+
 def test_a_finding_carries_its_findings() -> None:
     result = _result("claim_review")
     result["passes"][0]["assessments"][0] = {

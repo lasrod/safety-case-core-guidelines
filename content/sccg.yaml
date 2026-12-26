@@ -1,5 +1,5 @@
-schema_version: 4.0.1
-sccg_version: 0.12.3
+schema_version: 4.1.0
+sccg_version: 0.12.4
 document:
   title: Safety Case Core Guidelines
   copyright: © 2026 Jesper Brännström
