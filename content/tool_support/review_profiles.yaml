@@ -92,7 +92,7 @@ review_result:
       The pass returned an assessment for every guideline it carries, and nothing for any other guideline.
   - id: failed
     meaning: >-
-      The pass did not return an assessment for every guideline it carries, for example because the request failed or the answer was cut off. Its assessments are kept, but its guidelines are not counted as reviewed.
+      The pass did not return an assessment for every guideline it carries, for example because the request failed or the answer was cut off. Keep at most one assessment per assigned guideline, with multiple findings together in that assessment. A failed pass contributes no reviewed guidelines.
   review_states:
   - id: complete
     meaning: >-

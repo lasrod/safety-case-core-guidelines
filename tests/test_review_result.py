@@ -448,3 +448,26 @@ def test_challenge_context_availability_is_independent(unavailable, state):
     result = _result("challenge_review")
     result["package_availability"][unavailable] = {"state": state}
     assert _errors(result) == []
+
+
+@pytest.mark.parametrize("profile_id", sorted(PROFILES))
+def test_retained_assessments_are_unique_by_guideline(profile_id):
+    for index, (_, ids) in enumerate(review_passes_of(PROFILES[profile_id])):
+        result = _result(profile_id)
+        result["status"] = "incomplete"
+        entry = result["passes"][index]
+        entry.update(status="failed", reason="Timeout")
+        first, *rest = entry["assessments"]
+        finding = dict(first, code="finding", findings=[
+            {"problem": "Missing scope", "why_it_matters": "The boundary is unclear."},
+            {"problem": "Missing units", "why_it_matters": "The value is ambiguous."},
+        ])
+        entry["assessments"] = [finding]
+        assert _errors(result) == []
+        if len(ids) > 1:
+            entry["assessments"] = rest[::-1]
+            assert _errors(result) == []
+            # Stay within maxItems and separate duplicates wherever possible.
+            for duplicate in (first, finding):
+                entry["assessments"] = [first, *rest[:-1], duplicate]
+                assert _errors(result), (profile_id, entry["pass_id"], duplicate)

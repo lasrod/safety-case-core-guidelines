@@ -2,6 +2,10 @@
 
 Use the catalogue and both generated schemas from the same revision. The first content version with this contract is 0.14.0. Update the packet builder, review adapter, storage and coverage display together.
 
+## Retained assessments (#82)
+
+Refresh `dist/review_result.schema.json`. Check guideline IDs within each pass before indexing results by ID. Reject a duplicate even when the assessments agree. Preserve the raw response for diagnosis according to your retention policy. A failed pass may retain zero or more distinct assigned assessments and requires a reason. Keep multiple defects under one guideline together in its `findings` array. Count only completed passes toward coverage.
+
 ## Assemble the result
 
 1. Read the profile's `required_data` and `optional_data` from `dist/sccg.full.json`. Find the package with role `selected_element`. If it is empty, withheld or unimplemented, skip reviewer calls. Record its state, a reason and an empty pass list. Supporting states are optional in this case.
