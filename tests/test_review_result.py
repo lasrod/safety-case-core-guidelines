@@ -35,6 +35,9 @@ def _result(profile_id: str, code: str = "no_finding") -> dict[str, Any]:
         "element_id": "G1",
         "element_type": profile["applies_to"][0],
         "status": "complete",
+        "package_availability": {
+            name: {"state": "available"} for name in profile["required_data"] + profile["optional_data"]
+        },
         "passes": passes,
     }
 
@@ -60,19 +63,22 @@ def test_partial_packages_preserve_per_field_counts_from_conformance_packets() -
     fixture = json.loads((ROOT / "conformance/generated/scale-wide-300.json").read_text(encoding="utf-8"))
     packet = next(p for p in fixture["expect"]["packets"] if p["element"] == "G0" and p["state"] == "partial")
     result = _result("claim_review")
-    result.update(element_id="G0", partial_packages={packet["package"]: packet["omitted"]})
+    result["element_id"] = "G0"
+    result["package_availability"][packet["package"]] = {"state": "partial", "omitted": packet["omitted"]}
     assert _errors(result) == []
 
 
 def test_partial_packages_allow_multiple_required_and_optional_packages() -> None:
     result = _result("challenge_review")
-    result["partial_packages"] = {"PARENT": {"parent_elements": 1}, "CHILDREN": {"child_elements": 3}}
+    result["package_availability"].update(
+        PARENT={"state": "partial", "omitted": {"parent_elements": 1}},
+        CHILDREN={"state": "partial", "omitted": {"child_elements": 3}},
+    )
     assert _errors(result) == []
 
 
 @pytest.mark.parametrize("report", [
-    None,
-    {},
+    {"CHILDREN": None},
     {"UNKNOWN": {"child_elements": 1}},
     {"SELECTED_CLAIM": {"element_id": 1}},
     {"CHILDREN": {}},
@@ -86,13 +92,14 @@ def test_partial_packages_allow_multiple_required_and_optional_packages() -> Non
 ])
 def test_invalid_partial_packages_are_rejected(report) -> None:
     result = _result("claim_review")
-    result["partial_packages"] = report
+    for name, counts in report.items():
+        result["package_availability"][name] = {"state": "partial", "omitted": counts}
     assert _errors(result)
 
 
 def test_partial_package_must_belong_to_profile() -> None:
     result = _result("context_review")
-    result["partial_packages"] = {"CHILDREN": {"child_elements": 2}}
+    result["package_availability"]["CHILDREN"] = {"state": "partial", "omitted": {"child_elements": 2}}
     assert _errors(result)
 
 
@@ -109,11 +116,113 @@ def test_a_finding_carries_its_findings() -> None:
     assert _errors(result) == []
 
 
-def test_cannot_judge_names_the_package_and_its_state() -> None:
-    result = _result("claim_review")
-    first = result["passes"][0]["assessments"][0]
-    first.update(code="cannot_judge", cannot_judge={"package": "INHERITED_CONTEXT", "state": "not_implemented"})
+@pytest.mark.parametrize("profile_id", sorted(PROFILES))
+def test_performed_review_requires_exact_profile_packages(profile_id):
+    result = _result(profile_id)
+    packages = result["package_availability"]
+    for name in list(packages):
+        entry = packages.pop(name)
+        assert _errors(result), name
+        packages[name] = entry
+    result.pop("package_availability")
+    assert _errors(result)
+
+
+@pytest.mark.parametrize("profile_id", sorted(PROFILES))
+@pytest.mark.parametrize("state", ["empty", "withheld", "not_implemented"])
+def test_unavailable_subject_requires_not_performed(profile_id, state):
+    result = _result(profile_id)
+    packages = result["package_availability"]
+    selected = next(name for name in packages if name.startswith("SELECTED_"))
+    packages[selected]["state"] = state
+    assert _errors(result)
+    result["status"] = "incomplete"
+    result["passes"][0].update(status="failed", reason="Timeout", assessments=[])
+    assert _errors(result)
+    result.update(status="not_performed", reason="No subject", package_availability={selected: packages[selected]})
+    assert _errors(result)  # passes still present
+    result["passes"] = []
     assert _errors(result) == []
+    result["package_availability"][selected]["state"] = "available"
+    assert _errors(result)
+
+
+@pytest.mark.parametrize("profile_id", sorted(PROFILES))
+def test_blocker_must_be_supporting_package_of_profile(profile_id):
+    result = _result(profile_id)
+    packages = result["package_availability"]
+    selected = next(name for name in packages if name.startswith("SELECTED_"))
+    foreign = next(p["id"] for p in CATALOGUE["data_packages"] if p["role"] == "supporting" and p["id"] not in packages)
+    supporting = next(name for name in packages if name != selected)
+    packages[supporting]["state"] = "withheld"
+    blocker = {"package": supporting, "reason": "The scope is withheld."}
+    _first_pass(result)[0].update(code="cannot_judge", cannot_judge=blocker)
+    assert _errors(result) == []
+    for name in [selected, foreign, "SELECTED_EVIDENCE", "UNKNOWN"]:
+        blocker["package"] = name
+        assert _errors(result)
+    packages[foreign] = {"state": "withheld"}
+    blocker["package"] = supporting
+    assert _errors(result)
+
+
+def test_incomplete_review_still_checks_package_scope_on_retained_assessments():
+    result = _result("claim_review")
+    result.update(status="incomplete", passes=result["passes"][:1])
+    first = _first_pass(result)[0]
+    result["passes"][0].update(status="failed", reason="Timeout", assessments=[first])
+    first.update(code="cannot_judge", cannot_judge={"package": "PARENT", "reason": "Scope unclear."})
+    assert _errors(result) == []
+    first["cannot_judge"]["package"] = "SELECTED_CLAIM"
+    assert _errors(result)
+    first["cannot_judge"]["package"] = "PARENT"
+    del result["package_availability"]["PROJECT_GLOSSARY"]
+    assert _errors(result)
+
+
+def test_available_path_can_still_end_at_unavailable_citation():
+    result = _result("claim_review")
+    result["package_availability"]["PROJECT_GLOSSARY"] = {"state": "not_implemented"}
+    ev1 = next(a for p in result["passes"] for a in p["assessments"] if a["guideline_id"] == "EV.1")
+    ev1.update(code="cannot_judge", cannot_judge={"package": "EVIDENCE_PATH", "reason": "G99 is inaccessible."})
+    assert _errors(result) == []
+
+
+@pytest.mark.parametrize("entry", [
+    {}, {"state": "unknown"}, {"state": "partial"},
+    *[{"state": state, "omitted": {"path_elements": 3}}
+      for state in ("available", "withheld", "not_implemented", "empty")],
+])
+def test_state_and_counts_must_agree(entry):
+    result = _result("claim_review")
+    result["package_availability"]["EVIDENCE_PATH"] = entry
+    assert _errors(result)
+
+
+def test_unbounded_supporting_package_cannot_be_partial():
+    result = _result("claim_review")
+    result["package_availability"]["PROJECT_GLOSSARY"] = {"state": "partial", "omitted": {"terms": 1}}
+    assert _errors(result)
+
+
+def test_one_source_of_availability_for_multiple_assessments():
+    result = _result("claim_review")
+    result["package_availability"]["EVIDENCE_PATH"] = {"state": "partial", "omitted": {"path_elements": 3}}
+    for assessment in _first_pass(result)[:2]:
+        assessment.update(code="cannot_judge", cannot_judge={"package": "EVIDENCE_PATH", "reason": "Need all branches."})
+    assert _errors(result) == []
+    blocker = _first_pass(result)[0]["cannot_judge"]
+    blocker["state"] = "withheld"
+    assert _errors(result)
+    del blocker["state"]
+    result["partial_packages"] = {"EVIDENCE_PATH": {"path_elements": 3}}
+    assert _errors(result)
+    del result["partial_packages"]
+    for reason in ("", "  "):
+        blocker["reason"] = reason
+        assert _errors(result)
+    del blocker["reason"]
+    assert _errors(result)
 
 
 def test_a_failed_pass_and_an_incomplete_review_are_valid_with_some_assessments() -> None:
@@ -159,7 +268,13 @@ def test_single_pass_profiles_cannot_exchange_passes_with_the_same_null_id() -> 
 def test_a_review_not_performed_has_a_reason_and_no_passes() -> None:
     result = _result("evidence_review")
     result.update(status="not_performed", passes=[], reason="SELECTED_EVIDENCE was withheld.")
+    result["package_availability"] = {"SELECTED_EVIDENCE": {"state": "withheld"}}
     assert _errors(result) == []
+    missing = result["package_availability"].pop("SELECTED_EVIDENCE")
+    assert _errors(result)
+    result["package_availability"]["SELECTED_EVIDENCE"] = missing
+    del result["reason"]
+    assert _errors(result)
 
 
 @pytest.mark.parametrize("status", ["incomplete", "not_performed"])
@@ -170,6 +285,7 @@ def test_profile_must_apply_even_when_review_did_not_complete(status: str) -> No
         result["passes"][0].update(status="failed", reason="Timeout", assessments=[])
     else:
         result.update(passes=[], reason="SELECTED_CLAIM was withheld.")
+        result["package_availability"] = {"SELECTED_CLAIM": {"state": "withheld"}}
     assert _errors(result) == []
     result["element_type"] = "GSN Solution"
     assert _errors(result)

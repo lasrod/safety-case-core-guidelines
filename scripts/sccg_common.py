@@ -333,9 +333,11 @@ def review_passes_of(profile: dict[str, Any]) -> list[tuple[str | None, list[str
     return [(None, list(profile["guideline_ids"]))]
 
 
-def _review_profile_constraint(profile: dict[str, Any]) -> dict[str, Any]:
+def _review_profile_constraint(profile: dict[str, Any], selected_ids: set[str]) -> dict[str, Any]:
     """Bind the element and every pass to the chosen profile, regardless of pass order."""
     profile_id = {"const": profile["id"]}
+    packages = profile["required_data"] + profile["optional_data"]
+    selected = [name for name in packages if name in selected_ids]
     pass_ids = [pass_id for pass_id, _ in review_passes_of(profile)]
     passes: dict[str, Any] = {
         "maxItems": len(pass_ids),
@@ -359,37 +361,61 @@ def _review_profile_constraint(profile: dict[str, Any]) -> dict[str, Any]:
         "then": {
             "properties": {
                 "element_type": {"enum": profile["applies_to"]},
-                "partial_packages": {
-                    "propertyNames": {"enum": profile["required_data"] + profile["optional_data"]},
-                },
+                "package_availability": {"propertyNames": {"enum": packages}},
                 "passes": passes,
             },
-            "if": {"properties": {"status": {"const": "complete"}}},
-            "then": {"properties": {"passes": {"minItems": len(pass_ids)}}},
+            "allOf": [
+                {
+                    "if": {"properties": {"status": {"const": "complete"}}},
+                    "then": {"properties": {"passes": {"minItems": len(pass_ids)}}},
+                },
+                {
+                    "if": {"properties": {"status": {"const": "not_performed"}}},
+                    "then": {"properties": {"package_availability": _subject_constraint(selected, selected, False)}},
+                    "else": {"properties": {"package_availability": _subject_constraint(selected, packages, True)}},
+                },
+            ],
         },
     }
 
 
-def _partial_packages_schema(model: dict[str, Any]) -> dict[str, Any]:
-    """Each partial package carries the omitted counts from its packet."""
+def _subject_constraint(selected: list[str], required: list[str], performed: bool) -> dict[str, Any]:
+    """Every performed review has its subject and records even optional package states."""
+    state = {"const": "available"} if performed else {"enum": ["empty", "withheld", "not_implemented"]}
     return {
-        "description": "Items omitted per field of each partial package. Omit this map when no lists were cut.",
-        "type": "object",
-        "minProperties": 1,
-        "additionalProperties": False,
-        "properties": {
-            package["id"]: {
+        "required": required,
+        "properties": {name: {"properties": {"state": state}} for name in selected},
+    }
+
+
+def _availability_schema(model: dict[str, Any]) -> dict[str, Any]:
+    """Only bounded packages can be partial. Only a partial entry carries omission counts."""
+    states = _ids(model["availability_states"])
+    entries = {}
+    for package in model["data_packages"]:
+        limits = package.get("max_items", {})
+        entry = {
+            "type": "object",
+            "required": ["state"],
+            "additionalProperties": False,
+            "properties": {"state": {"enum": [s for s in states if s != "partial" or limits]}},
+        }
+        if limits:
+            entry["properties"]["omitted"] = {
                 "type": "object",
                 "minProperties": 1,
                 "additionalProperties": False,
-                "properties": {
-                    field: {"type": "integer", "minimum": 1}
-                    for field in package["max_items"]
-                },
+                "properties": {field: {"type": "integer", "minimum": 1} for field in limits},
             }
-            for package in model["data_packages"]
-            if package.get("max_items")
-        },
+            entry["if"] = {"properties": {"state": {"const": "partial"}}}
+            entry["then"] = {"required": ["omitted"]}
+            entry["else"] = {"not": {"required": ["omitted"]}}
+        entries[package["id"]] = entry
+    return {
+        "description": "Package states recorded by the tool from the packets used for this review.",
+        "type": "object",
+        "additionalProperties": False,
+        "properties": entries,
     }
 
 
@@ -431,13 +457,13 @@ def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
                 "code": {"type": "string", "enum": _ids(result["assessment_codes"])},
                 "findings": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/finding"}},
                 "cannot_judge": {
-                    "description": "The data package that stopped the assessment, and its availability state.",
+                    "description": "Identify the supporting package and explain why it was insufficient.",
                     "type": "object",
-                    "required": ["package", "state"],
+                    "required": ["package", "reason"],
+                    "additionalProperties": False,
                     "properties": {
-                        "package": {"type": "string", "enum": [package["id"] for package in model["data_packages"]]},
-                        "state": {"type": "string", "enum": _ids(model["availability_states"])},
-                        "reason": {"type": "string", "minLength": 1},
+                        "package": {"type": "string"},
+                        "reason": {"type": "string", "pattern": r"\S"},
                     },
                 },
             },
@@ -455,8 +481,10 @@ def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
             ],
         },
     }
+    selected_ids = {p["id"] for p in model["data_packages"] if p["role"] == "selected_element"}
     passes = []
     for profile in model["review_profiles"]:
+        supporting = [name for name in profile["required_data"] + profile["optional_data"] if name not in selected_ids]
         for pass_id, ids in review_passes_of(profile):
             name = profile["id"] if pass_id is None else f"{profile['id']}.{pass_id}"
             passes.append({"$ref": f"#/definitions/{name}"})
@@ -468,7 +496,12 @@ def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
                     "pass_id": {"const": pass_id},
                     "assessments": {
                         "maxItems": len(ids),
-                        "items": {"properties": {"guideline_id": {"enum": ids}}},
+                        "items": {
+                            "properties": {
+                                "guideline_id": {"enum": ids},
+                                "cannot_judge": {"properties": {"package": {"enum": supporting}}},
+                            }
+                        },
                     },
                 },
                 "if": {"properties": {"status": {"const": "completed"}}},
@@ -509,24 +542,25 @@ def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
         "schema_version": model["schema_version"],
         "sccg_version": model["sccg_version"],
         "type": "object",
-        "required": ["sccg_version", "profile_id", "element_id", "element_type", "status", "passes"],
+        "required": ["sccg_version", "profile_id", "element_id", "element_type", "status", "passes", "package_availability"],
         "properties": {
             "sccg_version": {"description": "The catalogue version the review applied.", "const": model["sccg_version"]},
             "profile_id": {"type": "string", "enum": [profile["id"] for profile in model["review_profiles"]]},
             "element_id": {"type": "string", "minLength": 1},
             "element_type": {"type": "string", "enum": [entry["element"] for entry in model["selectable_elements"]]},
             "status": {"type": "string", "enum": _ids(result["review_states"])},
-            "reason": {"description": "Why the review was not performed.", "type": "string", "minLength": 1},
+            "reason": {"description": "Why the review was not performed.", "type": "string", "pattern": r"\S"},
             "performed_by": {
                 "description": "Who or what performed the review, so a person can tell an independent review from one by the argument's author.",
                 "type": "string",
                 "minLength": 1,
             },
-            "partial_packages": _partial_packages_schema(model),
+            "partial_packages": False,
+            "package_availability": _availability_schema(model),
             "passes": {"type": "array", "items": {"$ref": "#/definitions/pass_result"}},
         },
         "allOf": [
-            *[_review_profile_constraint(profile) for profile in model["review_profiles"]],
+            *[_review_profile_constraint(profile, selected_ids) for profile in model["review_profiles"]],
             {
                 "if": {"properties": {"status": {"const": "not_performed"}}},
                 "then": {"required": ["reason"], "properties": {"passes": {"maxItems": 0}}},

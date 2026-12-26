@@ -10,13 +10,85 @@
         }
       },
       "then": {
-        "if": {
-          "properties": {
-            "status": {
-              "const": "complete"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "passes": {
+                  "minItems": 4
+                }
+              }
+            }
+          },
+          {
+            "else": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_CLAIM": {
+                      "properties": {
+                        "state": {
+                          "const": "available"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_CLAIM",
+                    "PARENT",
+                    "CHILDREN",
+                    "STRATEGY",
+                    "DIRECT_CONTEXT",
+                    "INHERITED_CONTEXT",
+                    "EVIDENCE_PATH",
+                    "CONFIDENCE_OF",
+                    "EVIDENCE_ITEM",
+                    "EVIDENCE_BASIS",
+                    "PROJECT_GLOSSARY",
+                    "STANDARD_LINKS",
+                    "CHANGE_HISTORY"
+                  ]
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_performed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_CLAIM": {
+                      "properties": {
+                        "state": {
+                          "enum": [
+                            "empty",
+                            "withheld",
+                            "not_implemented"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_CLAIM"
+                  ]
+                }
+              }
             }
           }
-        },
+        ],
         "properties": {
           "element_type": {
             "enum": [
@@ -24,7 +96,7 @@
               "CAE Claim"
             ]
           },
-          "partial_packages": {
+          "package_availability": {
             "propertyNames": {
               "enum": [
                 "SELECTED_CLAIM",
@@ -403,13 +475,6 @@
             },
             "maxItems": 4
           }
-        },
-        "then": {
-          "properties": {
-            "passes": {
-              "minItems": 4
-            }
-          }
         }
       }
     },
@@ -422,13 +487,81 @@
         }
       },
       "then": {
-        "if": {
-          "properties": {
-            "status": {
-              "const": "complete"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "passes": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "else": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_STRATEGY": {
+                      "properties": {
+                        "state": {
+                          "const": "available"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_STRATEGY",
+                    "PARENT",
+                    "CHILDREN",
+                    "DIRECT_CONTEXT",
+                    "INHERITED_CONTEXT",
+                    "EVIDENCE_PATH",
+                    "PROJECT_GLOSSARY",
+                    "STANDARD_LINKS",
+                    "CHANGE_HISTORY"
+                  ]
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_performed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_STRATEGY": {
+                      "properties": {
+                        "state": {
+                          "enum": [
+                            "empty",
+                            "withheld",
+                            "not_implemented"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_STRATEGY"
+                  ]
+                }
+              }
             }
           }
-        },
+        ],
         "properties": {
           "element_type": {
             "enum": [
@@ -436,7 +569,7 @@
               "CAE Argument"
             ]
           },
-          "partial_packages": {
+          "package_availability": {
             "propertyNames": {
               "enum": [
                 "SELECTED_STRATEGY",
@@ -461,13 +594,6 @@
             },
             "maxItems": 1
           }
-        },
-        "then": {
-          "properties": {
-            "passes": {
-              "minItems": 1
-            }
-          }
         }
       }
     },
@@ -480,13 +606,82 @@
         }
       },
       "then": {
-        "if": {
-          "properties": {
-            "status": {
-              "const": "complete"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "passes": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "else": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_EVIDENCE": {
+                      "properties": {
+                        "state": {
+                          "const": "available"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_EVIDENCE",
+                    "EVIDENCE_ITEM",
+                    "PARENT",
+                    "INHERITED_CONTEXT",
+                    "EVIDENCE_BASIS",
+                    "DIRECT_CONTEXT",
+                    "EVIDENCE_PATH",
+                    "PROJECT_GLOSSARY",
+                    "STANDARD_LINKS",
+                    "CHANGE_HISTORY"
+                  ]
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_performed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_EVIDENCE": {
+                      "properties": {
+                        "state": {
+                          "enum": [
+                            "empty",
+                            "withheld",
+                            "not_implemented"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_EVIDENCE"
+                  ]
+                }
+              }
             }
           }
-        },
+        ],
         "properties": {
           "element_type": {
             "enum": [
@@ -494,7 +689,7 @@
               "CAE Evidence"
             ]
           },
-          "partial_packages": {
+          "package_availability": {
             "propertyNames": {
               "enum": [
                 "SELECTED_EVIDENCE",
@@ -520,13 +715,6 @@
             },
             "maxItems": 1
           }
-        },
-        "then": {
-          "properties": {
-            "passes": {
-              "minItems": 1
-            }
-          }
         }
       }
     },
@@ -539,13 +727,78 @@
         }
       },
       "then": {
-        "if": {
-          "properties": {
-            "status": {
-              "const": "complete"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "passes": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "else": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_ASSUMPTION": {
+                      "properties": {
+                        "state": {
+                          "const": "available"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_ASSUMPTION",
+                    "DIRECT_CONTEXT",
+                    "INHERITED_CONTEXT",
+                    "PARENT",
+                    "CHANGE_HISTORY",
+                    "PROJECT_GLOSSARY"
+                  ]
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_performed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_ASSUMPTION": {
+                      "properties": {
+                        "state": {
+                          "enum": [
+                            "empty",
+                            "withheld",
+                            "not_implemented"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_ASSUMPTION"
+                  ]
+                }
+              }
             }
           }
-        },
+        ],
         "properties": {
           "element_type": {
             "enum": [
@@ -553,7 +806,7 @@
               "CAE Assumption"
             ]
           },
-          "partial_packages": {
+          "package_availability": {
             "propertyNames": {
               "enum": [
                 "SELECTED_ASSUMPTION",
@@ -575,13 +828,6 @@
             },
             "maxItems": 1
           }
-        },
-        "then": {
-          "properties": {
-            "passes": {
-              "minItems": 1
-            }
-          }
         }
       }
     },
@@ -594,13 +840,81 @@
         }
       },
       "then": {
-        "if": {
-          "properties": {
-            "status": {
-              "const": "complete"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "passes": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "else": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_JUSTIFICATION": {
+                      "properties": {
+                        "state": {
+                          "const": "available"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_JUSTIFICATION",
+                    "PARENT",
+                    "CONFIDENCE_OF",
+                    "INHERITED_CONTEXT",
+                    "STRATEGY",
+                    "EVIDENCE_PATH",
+                    "EVIDENCE_ITEM",
+                    "EVIDENCE_BASIS",
+                    "CHANGE_HISTORY"
+                  ]
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_performed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_JUSTIFICATION": {
+                      "properties": {
+                        "state": {
+                          "enum": [
+                            "empty",
+                            "withheld",
+                            "not_implemented"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_JUSTIFICATION"
+                  ]
+                }
+              }
             }
           }
-        },
+        ],
         "properties": {
           "element_type": {
             "enum": [
@@ -611,7 +925,7 @@
               "CAE Side-claim"
             ]
           },
-          "partial_packages": {
+          "package_availability": {
             "propertyNames": {
               "enum": [
                 "SELECTED_JUSTIFICATION",
@@ -636,13 +950,6 @@
             },
             "maxItems": 1
           }
-        },
-        "then": {
-          "properties": {
-            "passes": {
-              "minItems": 1
-            }
-          }
         }
       }
     },
@@ -655,13 +962,78 @@
         }
       },
       "then": {
-        "if": {
-          "properties": {
-            "status": {
-              "const": "complete"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "passes": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "else": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_CONTEXT": {
+                      "properties": {
+                        "state": {
+                          "const": "available"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_CONTEXT",
+                    "PARENT",
+                    "INHERITED_CONTEXT",
+                    "PROJECT_GLOSSARY",
+                    "STANDARD_LINKS",
+                    "CHANGE_HISTORY"
+                  ]
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_performed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_CONTEXT": {
+                      "properties": {
+                        "state": {
+                          "enum": [
+                            "empty",
+                            "withheld",
+                            "not_implemented"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_CONTEXT"
+                  ]
+                }
+              }
             }
           }
-        },
+        ],
         "properties": {
           "element_type": {
             "enum": [
@@ -669,7 +1041,7 @@
               "CAE Context"
             ]
           },
-          "partial_packages": {
+          "package_availability": {
             "propertyNames": {
               "enum": [
                 "SELECTED_CONTEXT",
@@ -691,13 +1063,6 @@
             },
             "maxItems": 1
           }
-        },
-        "then": {
-          "properties": {
-            "passes": {
-              "minItems": 1
-            }
-          }
         }
       }
     },
@@ -710,13 +1075,77 @@
         }
       },
       "then": {
-        "if": {
-          "properties": {
-            "status": {
-              "const": "complete"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "complete"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "passes": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "else": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_CHALLENGE": {
+                      "properties": {
+                        "state": {
+                          "const": "available"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_CHALLENGE",
+                    "PARENT",
+                    "CHILDREN",
+                    "DIRECT_CONTEXT",
+                    "CHANGE_HISTORY"
+                  ]
+                }
+              }
+            },
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_performed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "package_availability": {
+                  "properties": {
+                    "SELECTED_CHALLENGE": {
+                      "properties": {
+                        "state": {
+                          "enum": [
+                            "empty",
+                            "withheld",
+                            "not_implemented"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "SELECTED_CHALLENGE"
+                  ]
+                }
+              }
             }
           }
-        },
+        ],
         "properties": {
           "element_type": {
             "enum": [
@@ -724,7 +1153,7 @@
               "CAE Defeater"
             ]
           },
-          "partial_packages": {
+          "package_availability": {
             "propertyNames": {
               "enum": [
                 "SELECTED_CHALLENGE",
@@ -744,13 +1173,6 @@
               }
             },
             "maxItems": 1
-          }
-        },
-        "then": {
-          "properties": {
-            "passes": {
-              "minItems": 1
-            }
           }
         }
       }
@@ -866,54 +1288,23 @@
           }
         }
       ],
-      "description": "The result for one guideline. finding: The guideline was assessed against the element and is not met. The assessment carries at least one finding.; no_finding: The guideline was assessed against the element and no defect was found. It is not a statement that the element conforms; it says that this review, on the data it was given, found nothing under this guideline.; not_applicable: The guideline does not apply to this element as written, for example a guideline about decomposition on a claim that has no sub-claims. It is a judgment of the review, not of the profile, which already applies the guideline to this kind of element.; cannot_judge: The guideline could not be assessed on the data supplied. The assessment names the data package that stopped it and that package's availability state, so a person can tell missing data from a clean result.",
+      "description": "The result for one guideline. finding: The guideline was assessed against the element and is not met. The assessment carries at least one finding.; no_finding: The guideline was assessed against the element and no defect was found. It is not a statement that the element conforms; it says that this review, on the data it was given, found nothing under this guideline.; not_applicable: The guideline does not apply to this element as written, for example a guideline about decomposition on a claim that has no sub-claims. It is a judgment of the review, not of the profile, which already applies the guideline to this kind of element.; cannot_judge: The guideline could not be assessed on the data supplied. Return the supporting package ID (package) and explain why the data was insufficient (reason). Even an available package can leave a question open. The tool records the state once in package_availability.",
       "properties": {
         "cannot_judge": {
-          "description": "The data package that stopped the assessment, and its availability state.",
+          "additionalProperties": false,
+          "description": "Identify the supporting package and explain why it was insufficient.",
           "properties": {
             "package": {
-              "enum": [
-                "SELECTED_CLAIM",
-                "SELECTED_STRATEGY",
-                "SELECTED_EVIDENCE",
-                "SELECTED_CONTEXT",
-                "SELECTED_ASSUMPTION",
-                "SELECTED_JUSTIFICATION",
-                "SELECTED_CHALLENGE",
-                "PARENT",
-                "CHILDREN",
-                "DIRECT_CONTEXT",
-                "INHERITED_CONTEXT",
-                "CONFIDENCE_OF",
-                "STRATEGY",
-                "EVIDENCE_ITEM",
-                "EVIDENCE_PATH",
-                "EVIDENCE_BASIS",
-                "PROJECT_GLOSSARY",
-                "STANDARD_LINKS",
-                "CHANGE_HISTORY",
-                "USER_REVIEW_INTENT"
-              ],
               "type": "string"
             },
             "reason": {
-              "minLength": 1,
-              "type": "string"
-            },
-            "state": {
-              "enum": [
-                "available",
-                "not_implemented",
-                "empty",
-                "withheld",
-                "partial"
-              ],
+              "pattern": "\\S",
               "type": "string"
             }
           },
           "required": [
             "package",
-            "state"
+            "reason"
           ],
           "type": "object"
         },
@@ -1004,6 +1395,19 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "DIRECT_CONTEXT",
+                      "INHERITED_CONTEXT",
+                      "PARENT",
+                      "CHANGE_HISTORY",
+                      "PROJECT_GLOSSARY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "AR.1",
@@ -1133,6 +1537,18 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "PARENT",
+                      "CHILDREN",
+                      "DIRECT_CONTEXT",
+                      "CHANGE_HISTORY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "CL.1",
@@ -1223,6 +1639,26 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "PARENT",
+                      "CHILDREN",
+                      "STRATEGY",
+                      "DIRECT_CONTEXT",
+                      "INHERITED_CONTEXT",
+                      "EVIDENCE_PATH",
+                      "CONFIDENCE_OF",
+                      "EVIDENCE_ITEM",
+                      "EVIDENCE_BASIS",
+                      "PROJECT_GLOSSARY",
+                      "STANDARD_LINKS",
+                      "CHANGE_HISTORY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "LF.1",
@@ -1365,6 +1801,26 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "PARENT",
+                      "CHILDREN",
+                      "STRATEGY",
+                      "DIRECT_CONTEXT",
+                      "INHERITED_CONTEXT",
+                      "EVIDENCE_PATH",
+                      "CONFIDENCE_OF",
+                      "EVIDENCE_ITEM",
+                      "EVIDENCE_BASIS",
+                      "PROJECT_GLOSSARY",
+                      "STANDARD_LINKS",
+                      "CHANGE_HISTORY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "AR.1",
@@ -1520,6 +1976,26 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "PARENT",
+                      "CHILDREN",
+                      "STRATEGY",
+                      "DIRECT_CONTEXT",
+                      "INHERITED_CONTEXT",
+                      "EVIDENCE_PATH",
+                      "CONFIDENCE_OF",
+                      "EVIDENCE_ITEM",
+                      "EVIDENCE_BASIS",
+                      "PROJECT_GLOSSARY",
+                      "STANDARD_LINKS",
+                      "CHANGE_HISTORY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "SU.1",
@@ -1675,6 +2151,26 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "PARENT",
+                      "CHILDREN",
+                      "STRATEGY",
+                      "DIRECT_CONTEXT",
+                      "INHERITED_CONTEXT",
+                      "EVIDENCE_PATH",
+                      "CONFIDENCE_OF",
+                      "EVIDENCE_ITEM",
+                      "EVIDENCE_BASIS",
+                      "PROJECT_GLOSSARY",
+                      "STANDARD_LINKS",
+                      "CHANGE_HISTORY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "CL.1",
@@ -1830,6 +2326,19 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "PARENT",
+                      "INHERITED_CONTEXT",
+                      "PROJECT_GLOSSARY",
+                      "STANDARD_LINKS",
+                      "CHANGE_HISTORY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "CL.5",
@@ -1972,6 +2481,23 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "EVIDENCE_ITEM",
+                      "PARENT",
+                      "INHERITED_CONTEXT",
+                      "EVIDENCE_BASIS",
+                      "DIRECT_CONTEXT",
+                      "EVIDENCE_PATH",
+                      "PROJECT_GLOSSARY",
+                      "STANDARD_LINKS",
+                      "CHANGE_HISTORY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "AR.1",
@@ -2277,6 +2803,22 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "PARENT",
+                      "CONFIDENCE_OF",
+                      "INHERITED_CONTEXT",
+                      "STRATEGY",
+                      "EVIDENCE_PATH",
+                      "EVIDENCE_ITEM",
+                      "EVIDENCE_BASIS",
+                      "CHANGE_HISTORY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "AR.1",
@@ -2555,6 +3097,22 @@
         "assessments": {
           "items": {
             "properties": {
+              "cannot_judge": {
+                "properties": {
+                  "package": {
+                    "enum": [
+                      "PARENT",
+                      "CHILDREN",
+                      "DIRECT_CONTEXT",
+                      "INHERITED_CONTEXT",
+                      "EVIDENCE_PATH",
+                      "PROJECT_GLOSSARY",
+                      "STANDARD_LINKS",
+                      "CHANGE_HISTORY"
+                    ]
+                  }
+                }
+              },
               "guideline_id": {
                 "enum": [
                   "AR.1",
@@ -2680,8 +3238,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.13.0",
-    "schema_version": "4.2.0",
+    "sccg_version": "0.14.0",
+    "schema_version": "5.0.0",
     "title": "Safety Case Core Guidelines"
   },
   "properties": {
@@ -2711,111 +3269,591 @@
       ],
       "type": "string"
     },
-    "partial_packages": {
+    "package_availability": {
       "additionalProperties": false,
-      "description": "Items omitted per field of each partial package. Omit this map when no lists were cut.",
-      "minProperties": 1,
+      "description": "Package states recorded by the tool from the packets used for this review.",
       "properties": {
+        "CHANGE_HISTORY": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
         "CHILDREN": {
           "additionalProperties": false,
-          "minProperties": 1,
-          "properties": {
-            "child_elements": {
-              "minimum": 1,
-              "type": "integer"
-            },
-            "relationship_types": {
-              "minimum": 1,
-              "type": "integer"
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
             }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "child_elements": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "relationship_types": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
           },
           "type": "object"
         },
         "CONFIDENCE_OF": {
           "additionalProperties": false,
-          "minProperties": 1,
-          "properties": {
-            "assurance_claim_points": {
-              "minimum": 1,
-              "type": "integer"
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
             }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "assurance_claim_points": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
           },
           "type": "object"
         },
         "DIRECT_CONTEXT": {
           "additionalProperties": false,
-          "minProperties": 1,
-          "properties": {
-            "assumptions": {
-              "minimum": 1,
-              "type": "integer"
-            },
-            "context_elements": {
-              "minimum": 1,
-              "type": "integer"
-            },
-            "justifications": {
-              "minimum": 1,
-              "type": "integer"
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
             }
           },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "assumptions": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "context_elements": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "justifications": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
+          },
+          "type": "object"
+        },
+        "EVIDENCE_BASIS": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "EVIDENCE_ITEM": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
           "type": "object"
         },
         "EVIDENCE_PATH": {
           "additionalProperties": false,
-          "minProperties": 1,
-          "properties": {
-            "evidence_items": {
-              "minimum": 1,
-              "type": "integer"
-            },
-            "path_elements": {
-              "minimum": 1,
-              "type": "integer"
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
             }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "evidence_items": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "path_elements": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
           },
           "type": "object"
         },
         "INHERITED_CONTEXT": {
           "additionalProperties": false,
-          "minProperties": 1,
-          "properties": {
-            "ancestor_assumptions": {
-              "minimum": 1,
-              "type": "integer"
-            },
-            "ancestor_context": {
-              "minimum": 1,
-              "type": "integer"
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
             }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "ancestor_assumptions": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "ancestor_context": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
           },
           "type": "object"
         },
         "PARENT": {
           "additionalProperties": false,
-          "minProperties": 1,
-          "properties": {
-            "parent_elements": {
-              "minimum": 1,
-              "type": "integer"
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
             }
           },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "parent_elements": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
+          },
+          "type": "object"
+        },
+        "PROJECT_GLOSSARY": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "SELECTED_ASSUMPTION": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "SELECTED_CHALLENGE": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "SELECTED_CLAIM": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "SELECTED_CONTEXT": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "SELECTED_EVIDENCE": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "SELECTED_JUSTIFICATION": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "SELECTED_STRATEGY": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "type": "object"
+        },
+        "STANDARD_LINKS": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
           "type": "object"
         },
         "STRATEGY": {
           "additionalProperties": false,
-          "minProperties": 1,
-          "properties": {
-            "strategy_elements": {
-              "minimum": 1,
-              "type": "integer"
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
             }
           },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "strategy_elements": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
+          },
+          "type": "object"
+        },
+        "USER_REVIEW_INTENT": {
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
           "type": "object"
         }
       },
       "type": "object"
     },
+    "partial_packages": false,
     "passes": {
       "items": {
         "$ref": "#/definitions/pass_result"
@@ -2841,11 +3879,11 @@
     },
     "reason": {
       "description": "Why the review was not performed.",
-      "minLength": 1,
+      "pattern": "\\S",
       "type": "string"
     },
     "sccg_version": {
-      "const": "0.13.0",
+      "const": "0.14.0",
       "description": "The catalogue version the review applied."
     },
     "status": {
@@ -2863,10 +3901,11 @@
     "element_id",
     "element_type",
     "status",
-    "passes"
+    "passes",
+    "package_availability"
   ],
-  "sccg_version": "0.13.0",
-  "schema_version": "4.2.0",
+  "sccg_version": "0.14.0",
+  "schema_version": "5.0.0",
   "title": "SCCG review result",
   "type": "object"
 }

@@ -244,7 +244,7 @@ A tool that cannot supply a package should say which of these applies, rather th
 - `partial`: The package is supplied and populated, but at least one of its fields held more items than the package's max_items allows, so the tool sent the first items in that field's published order and left the rest out. With the state, the tool reports for each field it cut how many items it left out. A package is partial instead of available whenever a field was cut.
 
 
-When a package is not available: Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. In EVIDENCE_PATH, citation_unavailable marks a path the tool could not follow. Never infer missing evidence from that marker. Assess the visible support and retain findings it establishes. If a judgment depends on the unseen target, report cannot_judge with EVIDENCE_PATH, its actual state and the reason. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result.
+When a package is not available: Assess every guideline of the profile against the data that was supplied. The tool records each package state once in package_availability. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. In EVIDENCE_PATH, citation_unavailable marks a path the tool could not follow. Never infer missing evidence from that marker. Assess the visible support and retain findings it establishes. If a judgment depends on the unseen target, report cannot_judge with EVIDENCE_PATH and explain why. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result.
 
 ### Size limits
 
@@ -266,25 +266,25 @@ What a tool sends for one element would otherwise grow with the case: a claim ma
 | `EVIDENCE_PATH` | `evidence_items` | 100 |
 
 
-When a package is partial: Assess every guideline of the profile against the items that were supplied, and state in the result which packages were partial and how many items each left out. The omitted items exist in the case, so the review never concludes from a partial list that something is missing from the case, for example that a decomposition leaves a case out, that a claim has no path to evidence, or that unfavourable evidence was not cited. A judgment that needs the whole list is reported as not possible on the data supplied, with the reason, rather than as a finding or as nothing found. A finding about an item that was supplied stands as usual. The limits bound what a tool sends to a review; pre-checks run on the whole case.
+When a package is partial: Assess every guideline of the profile against the items that were supplied. The tool records the omitted counts for each partial package in package_availability. The omitted items exist in the case, so the review never concludes from a partial list that something is missing from the case, for example that a decomposition leaves a case out, that a claim has no path to evidence, or that unfavourable evidence was not cited. A judgment that needs the whole list is reported as not possible on the data supplied, with the reason, rather than as a finding or as nothing found. A finding about an item that was supplied stands as usual. The limits bound what a tool sends to a review; pre-checks run on the whole case.
 
 ### Review results
 
-SCCG publishes what a review returns as well as what goes into it, so that coverage means the same in every tool: an element whose review says nothing about a guideline is not the same as one whose review found nothing. [dist/review_result.schema.json](dist/review_result.schema.json) is the result as JSON Schema, generated from the codes and states below and from the review profiles. A tool can ask a model for structured output against it, and check what comes back.
+SCCG publishes what a review returns as well as what goes into it, so that coverage means the same in every tool: an element whose review says nothing about a guideline is not the same as one whose review found nothing. [dist/review_result.schema.json](dist/review_result.schema.json) is the result as JSON Schema, generated from the codes and states below and from the review profiles.
 
-When a tool cuts a list at `max_items`, record the counts once at the root of the review result in `partial_packages`. Copy each partial packet's `omitted` map under its package ID. Include only packages in the profile and fields that were cut. Each count is a positive integer giving the number left out. Omit the field when nothing was cut.
+The tool assembles the result from the actual packets and the reviewer's assessments. Record each package once in `package_availability`. For complete and incomplete reviews include every required and optional package of the profile. The selected element must be available. If it is unavailable, report `not_performed` with its state, a reason and no passes. Only the selected package is required then.
 
-For example, the claim G0 in the `scale-wide-300` fixture has the following entry in its result.
+For a partial package copy the packet's `omitted` counts under its entry. Include only fields cut at their published limits, each with a positive count. Omit `omitted` for all other states. This excerpt shows one entry for G0 in `scale-wide-300`.
 
 ```json
 {
-  "partial_packages": {
-    "EVIDENCE_PATH": {"path_elements": 101, "evidence_items": 200}
+  "package_availability": {
+    "EVIDENCE_PATH": {"state": "partial", "omitted": {"path_elements": 101, "evidence_items": 200}}
   }
 }
 ```
 
-The field is optional, so a result without it is still valid. Validate a stored result against the schema published with its own `sccg_version`. Absence alone does not establish that the review saw all items. The tool assembling the result must compare the report with the actual packets, even when every assessment is `no_finding`. A review can complete all its passes on partial data.
+A completed review can include blocked judgments. A `cannot_judge` assessment references a supporting package of this profile and explains why it was insufficient. Read its state from the root. Validate stored results against the schema for their own `sccg_version`. See the [Assurance Forge migration guide](docs/assurance-forge-migration.md) for complete examples.
 
 With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "Return one assessment for every guideline in this request, with one of the assessment codes sent with this request, and nothing for a guideline that is not in this request. Where one defect fits two guidelines in this request, cite only the guideline their distinguish_from notes assign it to. A finding cites one guideline by its id without restating the guideline's text, says what the problem is and why it matters for this element, and suggests a repair where one fits, using the guideline's repair where it has one. Two different defects under one guideline are two findings. Write no prose for no_finding or not_applicable."
 
@@ -293,7 +293,7 @@ Each guideline of a pass gets one assessment, with one of these codes:
 - `finding`: The guideline was assessed against the element and is not met. The assessment carries at least one finding.
 - `no_finding`: The guideline was assessed against the element and no defect was found. It is not a statement that the element conforms; it says that this review, on the data it was given, found nothing under this guideline.
 - `not_applicable`: The guideline does not apply to this element as written, for example a guideline about decomposition on a claim that has no sub-claims. It is a judgment of the review, not of the profile, which already applies the guideline to this kind of element.
-- `cannot_judge`: The guideline could not be assessed on the data supplied. The assessment names the data package that stopped it and that package's availability state, so a person can tell missing data from a clean result.
+- `cannot_judge`: The guideline could not be assessed on the data supplied. Return the supporting package ID (package) and explain why the data was insufficient (reason). Even an available package can leave a question open. The tool records the state once in package_availability.
 
 A pass is:
 
@@ -418,6 +418,10 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 ```
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
+
+Changes in contract `5.0.0`, from `4.0.0` (#80, #81, #87). Replace the interim `partial_packages` map and assessment states with one required `package_availability` map. Record every profile package for a performed review. Require an available selected element or report `not_performed`. Each `cannot_judge` now requires a supporting package ID and reason. Upgrade the adapter and stored result reader using the [Assurance Forge migration guide](https://github.com/lasrod/safety-case-core-guidelines/blob/main/docs/assurance-forge-migration.md). Check that element types and passes match the profile and that complete reviews include each pass exactly once.
+
+Changes in content `0.14.0`, from `0.12.2`, with contract `5.0.0`. Refresh `review_result`, `when_unavailable` and `when_partial` so reviewers explain blocked judgments and the tool records states and counts. Keep branches of `EVIDENCE_PATH` ending at unavailable citations and set `citation_unavailable` on the citing `path_element` (#77). An available path may still leave a judgment open.
 
 Changes in contract `4.2.0`, from `4.1.0` (#77). The `path_element` item gains an optional boolean `citation_unavailable`. Set it to true on the citing element where traversal stops because the target is unavailable. Preserve `cites` and omit the flag elsewhere.
 
