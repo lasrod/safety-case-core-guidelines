@@ -389,23 +389,26 @@ def _subject_constraint(selected: list[str], required: list[str], performed: boo
 
 
 def _availability_schema(model: dict[str, Any]) -> dict[str, Any]:
-    """Only bounded packages can be partial. Only a partial entry carries omission counts."""
+    """Omissions can affect any supporting list, including lists without a size limit."""
     states = _ids(model["availability_states"])
     entries = {}
     for package in model["data_packages"]:
-        limits = package.get("max_items", {})
+        lists = [
+            name for name, kind in package["field_types"].items()
+            if package["role"] == "supporting" and kind.startswith(LIST_PREFIX)
+        ]
         entry = {
             "type": "object",
             "required": ["state"],
             "additionalProperties": False,
-            "properties": {"state": {"enum": [s for s in states if s != "partial" or limits]}},
+            "properties": {"state": {"enum": [s for s in states if s != "partial" or lists]}},
         }
-        if limits:
+        if lists:
             entry["properties"]["omitted"] = {
                 "type": "object",
                 "minProperties": 1,
                 "additionalProperties": False,
-                "properties": {field: {"type": "integer", "minimum": 1} for field in limits},
+                "properties": {field: {"type": "integer", "minimum": 1} for field in lists},
             }
             entry["if"] = {"properties": {"state": {"const": "partial"}}}
             entry["then"] = {"required": ["omitted"]}

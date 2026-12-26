@@ -92,7 +92,7 @@ A review profile applies to notation elements. `element_role` is the notation-ne
 
 ### Data package fields
 
-What each field of each package carries. Availability is judged by whether these fields are populated, so a tool maps its own data onto these names; a field under any other name is not seen by the review.
+What each field of each package carries. Use these names for package contents and omission counts. The review only sees published fields.
 
 | Package | Field | Required | Type | Meaning |
 | --- | --- | --- | --- | --- |
@@ -237,11 +237,11 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 
 A tool that cannot supply a package should say which of these applies, rather than omitting the package silently. A review told nothing cannot tell absent data from an unimplemented source, and may report a sufficiency finding that is an artifact of what it was not shown.
 
-- `available`: The package is supplied with its required fields present, and at least one of its fields is populated. A field is populated when its value is anything other than null, an empty string, an empty list, or an empty object. The same rule applies to every package, whether or not it has required fields.
+- `available`: The package is supplied with its required fields present and no counted omissions, and at least one of its fields is populated. A field is populated when its value is anything other than null, an empty string, an empty list, or an empty object. The same rule applies to every package, whether or not it has required fields.
 - `not_implemented`: The tool has no source for this package at all.
-- `empty`: The tool has a source for this package and this case has nothing in it, so none of its fields is populated. That is a fact about the case, for example a claim with no children.
+- `empty`: The tool has a source for this package and this case has nothing in it after checking all candidates, so none of its fields is populated. That is a fact about the case, for example a claim with no children.
 - `withheld`: The data exists and was deliberately not shared with the review, for example by a consent or confidentiality decision.
-- `partial`: The package is supplied and populated, but at least one of its fields held more items than the package's max_items allows, so the tool sent the first items in that field's published order and left the rest out. With the state, the tool reports for each field it cut how many items it left out. A package is partial instead of available whenever a field was cut.
+- `partial`: A supplied supporting package has a list with counted omissions. Count each applicable item left out and each candidate the tool could not check for relevance, once per affected field. Exclude items known to be irrelevant. Report the positive counts in omitted. This applies with or without max_items and takes precedence over available and empty, even when all supplied lists are empty.
 
 
 When a package is not available: Assess every guideline of the profile against the data that was supplied. The tool records each package state once in package_availability. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. In EVIDENCE_PATH, citation_unavailable marks a path the tool could not follow. Never infer missing evidence from that marker. Assess the visible support and retain findings it establishes. If a judgment depends on the unseen target, report cannot_judge with EVIDENCE_PATH and explain why. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result.
@@ -266,7 +266,7 @@ What a tool sends for one element would otherwise grow with the case: a claim ma
 | `EVIDENCE_PATH` | `evidence_items` | 100 |
 
 
-When a package is partial: Assess every guideline of the profile against the items that were supplied. The tool records the omitted counts for each partial package in package_availability. The omitted items exist in the case, so the review never concludes from a partial list that something is missing from the case, for example that a decomposition leaves a case out, that a claim has no path to evidence, or that unfavourable evidence was not cited. A judgment that needs the whole list is reported as not possible on the data supplied, with the reason, rather than as a finding or as nothing found. A finding about an item that was supplied stands as usual. The limits bound what a tool sends to a review; pre-checks run on the whole case.
+When a package is partial: Assess each guideline using the supplied items. The tool records omitted counts in package_availability. They may include unchecked candidates that do not apply. Never infer absence from an incomplete list or assume an omitted item is relevant. For example, an incomplete glossary cannot establish that a term is undefined. If a judgment depends on the missing information, report cannot_judge with the supporting package and the reason. Keep findings established by the supplied data. Pre-checks still run on the whole case.
 
 ### Review results
 
@@ -274,7 +274,7 @@ SCCG publishes what a review returns as well as what goes into it, so that cover
 
 The tool assembles the result from the actual packets and the reviewer's assessments. Record each package once in `package_availability`. For complete and incomplete reviews include every required and optional package of the profile. The selected element must be available. If it is unavailable, report `not_performed` with its state, a reason and no passes. Only the selected package is required then.
 
-For a partial package copy the packet's `omitted` counts under its entry. Include only fields cut at their published limits, each with a positive count. Omit `omitted` for all other states. This excerpt shows one entry for G0 in `scale-wide-300`.
+For a partial package copy the packet's `omitted` counts under its entry. For each affected supporting list, count omitted items and unchecked candidates once, even without a published limit. Keep required list fields in the payload, using an empty array when nothing was sent. Omit `omitted` for all other states. This excerpt shows one entry for G0 in `scale-wide-300`.
 
 ```json
 {
@@ -419,9 +419,9 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
 
-Changes in contract `5.0.0`, from `4.0.0` (#80, #81, #87). Replace the interim `partial_packages` map and assessment states with one required `package_availability` map. Record every profile package for a performed review. Require an available selected element or report `not_performed`. Each `cannot_judge` now requires a supporting package ID and reason. Upgrade the adapter and stored result reader using the [Assurance Forge migration guide](https://github.com/lasrod/safety-case-core-guidelines/blob/main/docs/assurance-forge-migration.md). Check that element types and passes match the profile and that complete reviews include each pass exactly once.
+Changes in contract `5.0.0`, from `4.0.0` (#80, #81, #87, #93). Accept positive omitted counts for any supporting list, including lists without a published size limit. Replace the interim `partial_packages` map and assessment states with one required `package_availability` map. Record every profile package for a performed review. Require an available selected element or report `not_performed`. Each `cannot_judge` now requires a supporting package ID and reason. Upgrade the adapter and stored result reader using the [Assurance Forge migration guide](https://github.com/lasrod/safety-case-core-guidelines/blob/main/docs/assurance-forge-migration.md). Check that element types and passes match the profile and that complete reviews include each pass exactly once.
 
-Changes in content `0.14.0`, from `0.12.2`, with contract `5.0.0`. Refresh `review_result`, `when_unavailable` and `when_partial` so reviewers explain blocked judgments and the tool records states and counts. Keep branches of `EVIDENCE_PATH` ending at unavailable citations and set `citation_unavailable` on the citing `path_element` (#77). An available path may still leave a judgment open.
+Changes in content `0.14.0`, from `0.12.2`, with contract `5.0.0`. Use `partial` for counted omissions including unchecked candidates, even when no items were sent. Check for these omissions before assigning `available` or `empty`. Refresh `review_result`, `when_unavailable` and `when_partial` so reviewers explain blocked judgments and the tool records states and counts. Keep branches of `EVIDENCE_PATH` ending at unavailable citations and set `citation_unavailable` on the citing `path_element` (#77). An available path may still leave a judgment open.
 
 Changes in contract `4.2.0`, from `4.1.0` (#77). The `path_element` item gains an optional boolean `citation_unavailable`. Set it to true on the citing element where traversal stops because the target is unavailable. Preserve `cites` and omit the flag elsewhere.
 

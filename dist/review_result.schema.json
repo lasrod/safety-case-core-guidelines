@@ -3275,19 +3275,58 @@
       "properties": {
         "CHANGE_HISTORY": {
           "additionalProperties": false,
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
           "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "prior_findings": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "proposal_history": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "review_comments": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
             "state": {
               "enum": [
                 "available",
                 "not_implemented",
                 "empty",
-                "withheld"
+                "withheld",
+                "partial"
               ]
             }
           },
           "required": [
             "state"
           ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
+          },
           "type": "object"
         },
         "CHILDREN": {
@@ -3634,19 +3673,50 @@
         },
         "PROJECT_GLOSSARY": {
           "additionalProperties": false,
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
           "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "terms": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
             "state": {
               "enum": [
                 "available",
                 "not_implemented",
                 "empty",
-                "withheld"
+                "withheld",
+                "partial"
               ]
             }
           },
           "required": [
             "state"
           ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
+          },
           "type": "object"
         },
         "SELECTED_ASSUMPTION": {
@@ -3770,19 +3840,50 @@
         },
         "STANDARD_LINKS": {
           "additionalProperties": false,
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
           "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "linked_requirements": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
             "state": {
               "enum": [
                 "available",
                 "not_implemented",
                 "empty",
-                "withheld"
+                "withheld",
+                "partial"
               ]
             }
           },
           "required": [
             "state"
           ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
+          },
           "type": "object"
         },
         "STRATEGY": {
