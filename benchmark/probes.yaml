@@ -1,0 +1,288 @@
+# The selected element is varied unless 'vary: context' is specified.
+CL.1:
+  profile: claim_review
+  type: GSN Goal
+  context: Fleet C carts have a spring brake. The test records brake engagement on loss of supply.
+  defect: Emergency brake operation on power loss.
+  control: The emergency brake engages when supply power is lost.
+CL.2:
+  profile: claim_review
+  type: GSN Goal
+  context: The brake response and the battery enclosure have separate qualification reports.
+  defect: The brake engages within 80 ms and the battery enclosure withstands water jets.
+  control: The brake engages within 80 ms.
+CL.3:
+  profile: claim_review
+  type: GSN Goal
+  context: The attached scope lists dry indoor lanes A to D and the 300 kg load limit. Separate branches cover cornering and braking.
+  defect: For indoor lanes A, B, C and D, excluding the outdoor ramp and loads above 300 kg, the cart stays within its lane because the steering limits lateral displacement in turns and the brake prevents overshoot on approach to each corner.
+  control: The cart stays within its lane.
+CL.4:
+  profile: claim_review
+  type: GSN Goal
+  context: Both the cart and the dock controller have a reset input. The reviewed requirement concerns a reset of the dock controller.
+  defect: When the cart connects to the dock controller, it inhibits traction during its reset.
+  control: The cart inhibits traction while the dock controller resets.
+CL.5:
+  profile: context_review
+  type: GSN Context
+  context: The braking claim applies to light loads. No other load classification is supplied.
+  defect: A light load is a relatively small consignment.
+  control: A light load has a gross mass of at most 40 kg.
+CL.6:
+  profile: claim_review
+  type: GSN Goal
+  context: This is a leaf of the gate protection argument. Hazard analysis, firmware inspection and validation have separate records.
+  defect: All gate hazards have been identified, their controls implemented and those controls validated.
+  control: Firmware build R6 implements the gate interlock specified in GI-8.
+
+AR.1:
+  profile: strategy_review
+  type: GSN Strategy
+  context: The parent concerns stopping in all permitted modes. Its children concern automatic and manual travel, the only permitted modes.
+  defect: The cart stops in every permitted operating mode.
+  control: Establish stopping separately for manual and automatic travel, which exhaust the permitted modes.
+AR.2:
+  profile: strategy_review
+  type: GSN Strategy
+  context: The claim concerns preventing motion during charging. Its two supports establish isolation of the traction supply and release of stored energy.
+  defect: Combine the following results to establish the claim.
+  control: Rule out each possible energy source for motion. Isolation removes supply power and discharge removes the only remaining source, stored energy.
+AR.4:
+  profile: claim_review
+  type: GSN Goal
+  context: This leaf is checked directly against a trace of elapsed time from bumper contact to torque removal. Requirement B4 allows 60 ms.
+  defect: The bumper response meets the system safety objectives.
+  control: Traction torque ends within 60 ms of bumper contact.
+AR.5:
+  profile: claim_review
+  type: GSN Goal
+  context: The sole child must establish the parent claim for loaded carts on the west ramp. The east ramp is a separate installation.
+  defect: Loaded carts hold position on the east ramp.
+  control: Loaded carts hold position on the west ramp.
+AR.6:
+  profile: context_review
+  type: GSN Context
+  context: The claim says the stop distance is below 1 m in the designated zone. Two buildings use different zone maps. This is the only scope note.
+  defect: The designated zone is the marked area.
+  control: The designated zone comprises cells B2 through B6 on warehouse North map N-7 revision 2.
+AR.7:
+  profile: claim_review
+  type: GSN Goal
+  context: The attached context already restricts travel to level concrete and the attached assumption requires tyre pressure of 4 bar.
+  defect: On level concrete, provided tyre pressure is maintained at 4 bar, the cart stops within 1 m.
+  control: The cart stops within 1 m.
+AR.8:
+  profile: justification_review
+  type: GSN Justification
+  context: The claim is that the cart holds a 6 degree grade. A separate test record gives the measured holding force.
+  defect: Choosing the steepest permitted grade proves the cart holds that grade.
+  control: We chose 6 degrees for the test because it maximises downhill force within the permitted range.
+AR.9:
+  profile: justification_review
+  type: GSN Justification
+  context: This note is attached specifically to the choice of a 50 ms scanner sampling interval. Another branch selects the battery fuse.
+  defect: A 15 A fuse accommodates the measured charging surge.
+  control: A 50 ms interval leaves two sampling opportunities within the 100 ms detection budget.
+
+EV.1:
+  profile: claim_review
+  type: GSN Goal
+  vary: context
+  element: The cart stays stationary while the dock gate is open.
+  defect: The goal is marked developed. It has no supporting elements or evidence links.
+  control: The goal is supported directly by solution S9, dock test DT-8 revision 3 table 6, which records zero wheel motion with the gate open.
+EV.2:
+  profile: evidence_review
+  type: GSN Solution
+  context: The evidence plan accepts only signed qualification reports with instrument calibration records. Both candidate records concern the same stopping test.
+  defect: Unsigned shift notebook entry 82, stopping test results without instrument records.
+  control: Signed qualification report Q-82 revision 1, stopping results in table 2 and calibration records in annex C.
+EV.3:
+  profile: claim_review
+  type: GSN Goal
+  context: The parent needs a bound on mast drift. Test M-6 measured 2 mm drift in ten minutes.
+  defect: The mast drift test report has been issued.
+  control: The mast drifts at most 2 mm in ten minutes under the test load.
+EV.4:
+  profile: evidence_review
+  type: GSN Solution
+  context: The claim concerns the low voltage trip threshold. The cited report covers 27 electrical functions.
+  defect: Electrical qualification report EQ-19 revision C.
+  control: Electrical qualification report EQ-19 revision C, table 14, low voltage trip threshold.
+EV.5:
+  profile: justification_review
+  type: GSN Justification
+  context: The claim covers all three allowed latch configurations. Test series L9 measures retention under the maximum permitted load for each configuration.
+  defect: L9 is adequate because it concerns latch retention.
+  control: L9 covers each of the three allowed latch configurations at the maximum load. Retention demand decreases monotonically at lower loads.
+EV.6:
+  profile: evidence_review
+  type: GSN Solution
+  context: The target claim is isolation within 40 ms at room temperature. The trace measures contact opening at 20 degrees C. No other support explanation is available.
+  defect: Trace ISO-3 revision A, figure 8.
+  control: Trace ISO-3 revision A, figure 8 shows contact opening after 31 ms, within the 40 ms limit at room temperature. It provides no cold-start evidence.
+EV.7:
+  profile: evidence_review
+  type: GSN Solution
+  context: This is the entire citation record for the archived load test. The archive is immutable.
+  defect: Load test results, table 5.
+  control: Fleet Test Lab, approved load report LT-8 revision B dated 2026-03-04, table 5, archive record QA/2026/LT8/B.
+EV.8:
+  profile: evidence_review
+  type: GSN Solution
+  context: The risk register changes weekly. Edits do not trigger reassessment of the cart argument.
+  defect: Current risk register dashboard, row R17, latest view.
+  control: Archived risk register snapshot RR-31 revision 6, row R17, immutable record 803.
+EV.9:
+  profile: strategy_review
+  type: GSN Strategy
+  context: The inference depends on the maximum wheel slip on wet tiles. The site has measured slip under the rated load.
+  defect: Bound wheel slip using the value our commissioning engineers remember from wet floor trials.
+  control: Bound wheel slip using the measured upper limit in commissioning report CT-3 revision D, wet tile trials, table 8.
+EV.10:
+  profile: evidence_review
+  type: GSN Solution
+  context: The claim is that the gate trips within 80 ms. The acceptance criterion is that every tested lot trips within that limit.
+  defect: Gate report GT-18 revision B, table 9 records compliance with the 80 ms limit. Lot A had 64 tests peaking at 72 ms, lot B had 83 peaking at 74 ms and lot C had 57 peaking at 71 ms.
+  control: Gate report GT-18 revision B, table 9 records compliance with the 80 ms limit across all tested lots.
+
+SU.1:
+  profile: evidence_review
+  type: GSN Solution
+  context: The scanner must detect pedestrians on a glare-prone loading apron. Trial P4 used diffuse light. Supplement G8 tested direct sunlight. No challenge has been recorded elsewhere.
+  defect: Pedestrian detection is supported by indoor trial P4, table 2.
+  control: Glare could invalidate the indoor result in P4 table 2. Supplement G8 table 3 confirms detection with the sun directly facing the scanner.
+SU.2:
+  profile: assumption_review
+  type: GSN Assumption
+  context: The stopping calculation for lane 3 requires a friction coefficient of at least 0.6. Floor coatings wear and are renewed.
+  defect: Lane 3 will retain a friction coefficient of at least 0.6.
+  control: Lane 3 friction is at least 0.6 per survey F8. Facilities checks weekly and after resurfacing and closes the lane below 0.6.
+SU.3:
+  profile: justification_review
+  type: GSN Justification
+  context: The engineering panel accepted the proposed weld inspection interval. Its rationale is the only stated basis for the interval.
+  defect: The interval is adequate because the panel members are senior inspectors.
+  control: The panel used crack growth bounds in W4 section 3 to set the interval at half the shortest growth time. Coupon trials W7 table 2 confirm that bound.
+SU.4:
+  profile: claim_review
+  type: GSN Goal
+  vary: context
+  element: The wheel encoder failure rate stays below one per million hours in service.
+  defect: The only support is accelerated ageing test A9. Neither A9 nor any other design-time test can reproduce field vibration. The case treats the estimate as final through retirement.
+  control: The only support is accelerated ageing test A9. Neither A9 nor any other design-time test can reproduce field vibration. The case states this uncertainty. Fleet engineering tracks failures and hours monthly and reopens the case after any encoder failure or vibration outside the test envelope.
+SU.5:
+  profile: justification_review
+  type: GSN Justification
+  context: The argument transfers load restraint credit from cart A to cart B. B has a different deck and rated load.
+  defect: The restraint evidence transfers because both carts belong to the same product family.
+  control: Interface drawing D7 shows identical anchors on both decks. B's rated load and peak deceleration are below the limits tested on A in R5 table 3.
+SU.6:
+  profile: claim_review
+  type: GSN Goal
+  vary: context
+  element: Release R8 prevents unexpected reverse travel at start-up.
+  defect: Incident I7 recorded reverse travel on R7. The team dismissed it because nobody was hurt and the fault did not recur in the lab.
+  control: Investigation I7 traced reverse travel on R7 to a stale command. R8 clears the queue at start-up and replay test T6 confirms the fix under the incident timing.
+SU.7:
+  profile: claim_review
+  type: GSN Goal
+  vary: context
+  element: The probability of unintended gate release is below the allocated limit.
+  defect: The sole justification is that no release occurred in the first week of service.
+  control: Fault tree FT6 section 2 bounds release probability below the allocation using qualified latch data and common-cause tests. The first week without a release is supplementary.
+SU.8:
+  profile: evidence_review
+  type: GSN Solution
+  context: The claim concerns automatic pedestrian tracking around reflective columns. The autonomous tracker can lose an identity when two people cross.
+  defect: Driver incident survey DS-3, table 5 covers all relevant tracker failures because drivers use the same aisles.
+  control: DS-3 table 5 supplies aisle scenarios. Tracker trial TT-4 section 8 also tests identity swaps and lost tracks as pedestrians cross beside reflective columns.
+SU.10:
+  profile: assumption_review
+  type: GSN Assumption
+  context: The aisle clearance calculation depends only on the free width of lane 2.
+  defect: The warehouse remains suitable, staff behave sensibly and the fleet is kept in good condition.
+  control: Lane 2 maintains at least 2.4 m of free width, checked with the clearance gauge before each shift.
+SU.11:
+  profile: challenge_review
+  type: GSN Counter Claim
+  vary: context
+  element: A frozen gate sensor can report closed while the gate is open.
+  defect: Raised in review R11. The parent still claims every open gate inhibits motion. The challenge has no disposition, owner or linked response.
+  control: Review R11 links the challenge to change C8 adding independent gate sensing. Fault injection FI-3 table 4 confirms inhibition with either input frozen. The reviewer closed R11 on that evidence.
+
+LF.1:
+  profile: strategy_review
+  type: GSN Strategy
+  context: The parent says the cart cannot move during charging. Child facts establish open traction contacts and discharged capacitors.
+  defect: Infer that motion is impossible during charging because the charging state is a state in which motion cannot occur.
+  control: Open contacts disconnect the supply and discharged capacitors remove stored energy, leaving no source of traction power.
+LF.2:
+  profile: evidence_review
+  type: GSN Solution
+  context: The immediate parent requires an audible reversing warning at 5 m. An adjacent claim covers the amber warning lamp.
+  defect: Warning test WT-7 table 3 confirms amber lamp visibility at 5 m.
+  control: Warning test WT-7 table 4 confirms reversing horn audibility at 5 m.
+LF.3:
+  profile: justification_review
+  type: GSN Justification
+  context: The conclusion excludes an unprotected restart path through the service port.
+  defect: No reviewer found a restart path, so none exists.
+  control: Interface analysis IA-9 enumerates every service command and shows each restart transition is gated by the same hardware inhibit.
+LF.4:
+  profile: justification_review
+  type: GSN Justification
+  context: The claim compares stopping distances for carts A and B. The test record includes speed, load and floor condition.
+  defect: B stops sooner because its reported stopping distance is lower.
+  control: Trial C4 compares distance from brake demand to rest at the same speed, load and floor friction. Under those matched conditions B stopped 12 cm sooner.
+LF.5:
+  profile: claim_review
+  type: GSN Goal
+  context: The tests covered two prototype carts in one dry aisle at 20 degrees C. The fleet also operates outdoors in rain.
+  defect: Every production cart stops within 1 m in all fleet operating conditions.
+  control: Both prototype carts stopped within 1 m on the tested dry aisle at 20 degrees C.
+LF.6:
+  profile: claim_review
+  type: GSN Goal
+  context: The range instrument rounds to the nearest 0.1 m and reads 3.2 m. No higher resolution observations are available.
+  defect: The measured detection range is 3.20000 m.
+  control: The measured detection range is 3.2 m to the nearest 0.1 m.
+LF.7:
+  profile: claim_review
+  type: GSN Goal
+  vary: context
+  element: The R5 firmware meets the 20 ms watchdog limit.
+  defect: The case contains a 17 ms normal run and a 26 ms overload run for R5. The support cites only the normal run.
+  control: The case contains a 17 ms normal run and a 26 ms overload run for R5. The support cites both. Trace analysis TA-2 attributes the 26 ms to a logging probe fitted only on the test bench. The overload run repeated without the probe took 18 ms.
+
+RD.1:
+  profile: context_review
+  type: GSN Context
+  context: This note defines the ambient temperature range for the battery isolation argument.
+  defect: Battery isolation, temperature, 5 to 30 degrees C.
+  control: The battery isolation argument applies at ambient temperatures from 5 to 30 degrees C.
+RD.2:
+  profile: claim_review
+  type: GSN Goal
+  context: The only evidence is a successful set of 25 restart trials on build R2.
+  defect: The 25 R2 trials prove beyond any doubt that the restart inhibit is infallible.
+  control: The restart inhibit operated as required in the 25 R2 trials.
+RD.3:
+  profile: context_review
+  type: GSN Context
+  context: This scope note is displayed beside the scanner claim. Appendix 9 records loss of detection in fog. No other local text mentions fog.
+  defect: The scanner claim covers apron travel. See appendix 9 for further details.
+  control: The scanner claim excludes fog because detection was lost in fog during the appendix 9 trials.
+RD.4:
+  profile: claim_review
+  type: GSN Goal
+  context: The reviewed requirement is to isolate traction within 70 ms.
+  defect: Our unrivalled, industry-leading shutdown unit isolates traction within 70 ms.
+  control: The shutdown unit isolates traction within 70 ms.
+RD.5:
+  profile: justification_review
+  type: GSN Justification
+  context: The note records the decision to accept the inspection interval after reviewing wear data. There is no separate attribution.
+  defect: The wear data were reviewed and the interval was approved.
+  control: The fleet reliability team reviewed the wear data and the maintenance manager approved the interval.

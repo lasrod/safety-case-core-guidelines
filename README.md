@@ -14,6 +14,7 @@ This repository contains the authored source, generated website page, and tool-f
 - [_data/toc.yml](_data/toc.yml) is the generated sidebar navigation tree used by the website layout.
 - [schemas/](schemas/) contains JSON Schema contracts for authored content and exports.
 - [scripts/](scripts/) contains validation and build tooling.
+- [benchmark/](benchmark/README.md) contains paired guideline probes and instructions for scoring review results offline.
 
 Do not edit generated files by hand. Edit [content/](content/) and regenerate outputs.
 

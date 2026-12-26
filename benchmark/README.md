@@ -1,0 +1,96 @@
+# Guideline regression benchmark
+
+Each of the 46 active guidelines has two small warehouse cart scenarios in
+[probes.yaml](probes.yaml). A defect case should elicit a finding under the
+target guideline. Its control removes that defect. Other findings are allowed
+on either variant. A correct control response says nothing about whether the
+whole safety case is sound.
+
+The suite covers all seven review profiles. It samples one applicable profile
+per guideline. The structural [conformance fixtures](../conformance/README.md)
+separately test pre-checks and packet construction.
+
+## Prepare a run
+
+Install the [development dependencies](../README.md) and run from the repository root.
+Keep reviewer inputs and results outside the checkout.
+
+```bash
+work=$(mktemp -d)
+python scripts/benchmark.py check
+python scripts/benchmark.py export > "$work/inputs.jsonl"
+```
+
+Each line gives the catalogue and contract versions, an opaque element ID,
+profile ID, element type, selected text and surrounding context. Present the
+text and context together to the reviewer. Use the specified profile with
+its published passes. Present each case independently. Keep the answer key,
+paired case, past scores and scoring report out of the review request.
+The element ID is a stable digest of the reviewer-visible case, excluding
+version labels. The ID is for matching results, not anonymisation.
+
+A reviewer or external adapter supplies one
+[review result](../tool-integration.md#review-results) per line with the exact
+element ID, type, profile and SCCG version. If the result includes a
+`schema_version`, it must match the selected contract. Use one file per repetition.
+The inputs are text scenarios. A harness that expects a project or a packet
+needs an adapter. No command here invokes a provider.
+
+## Score and compare
+
+Suppose the first and second sets of results are in the files below. Identify
+the reviewer, settings and repetition in each run label. Keep the original
+records and inputs with the report.
+
+```bash
+python scripts/benchmark.py score "$work/first.jsonl" --run "reviewer-A config-1 repeat-1" > "$work/first.json"
+python scripts/benchmark.py score "$work/second.jsonl" --run "reviewer-A config-2 repeat-1" \
+    --baseline "$work/first.json" > "$work/second.json"
+```
+
+Use `--dist PATH` before the command to select the matching catalogue and
+result schema when scoring an older run. Use the probe revision under which
+the run was made. Each report includes both versions, a catalogue digest,
+the run label, counts and per-case outcomes. Repeated IDs, unknown IDs,
+mismatched profiles and invalid results stop scoring. Missing rows remain
+visible as unscored. An empty results file is an error.
+
+| Target assessment in a complete review | Defect | Control |
+|---|---|---|
+| `finding` | hit | false_alarm |
+| `no_finding` | miss | correct_rejection |
+| `cannot_judge` or `not_applicable` | unscored | unscored |
+
+An incomplete or unperformed review is unscored even if one pass succeeded.
+Check the unscored count before interpreting any change. An increase can
+hide lost coverage. A hit measures attribution to the target ID. A person
+must still check whether the finding actually identifies the intended defect.
+
+Paired comparison requires a matching input ID, target, variant, profile and
+pass. A hit becoming a miss or a correct rejection becoming a false alarm
+is a regression. The reverse is an improvement. Changed cases and baseline-only
+cases are listed separately. A scorable result on only one side cannot establish
+a regression. Compare like-for-like reviewer configurations when assessing
+a catalogue change. A successful scoring command means the report was produced,
+even if it contains regressions.
+
+### Historical attribution
+
+Optionally add `--history PATH/TO/rule_verdicts.csv` to `score` to read a local
+0.10.0 attribution table. It needs columns `guideline`, `retired` (True or False)
+and `v0100_cited` (hits/runs). Retired rows are skipped. The
+`historical_citations_0.10.0` map is keyed by guideline ID, with null for missing
+history such as EV.10. These are counts from different probes. They cannot be
+used for paired deltas or as human judgements. Keep reports containing private
+reference data local.
+
+## Maintain the suite
+
+Use a new scenario rather than copying the catalogue examples visible to
+reviewers. Keep the context fixed and vary the selected text. For a structural
+defect, use `vary: context` with a fixed `element` instead. For example, EV.1
+changes the support path, while EV.10 varies redundant detail at the same
+precise citation. When adding a guideline, add its pair, check the profile
+and pass, and update the coverage test and counts. Run
+`python -m pytest -q tests/test_benchmark.py`. Synthetic test responses
+exercise scoring only. No live review scores are shipped with the suite.
