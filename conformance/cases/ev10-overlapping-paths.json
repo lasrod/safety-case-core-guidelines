@@ -1,0 +1,37 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ev10-overlapping-paths",
+  "description": "A shorter file reference must leave the entire longer token intact for classification in either order. Only identifiers outside the references supply a second signal.",
+  "covers": ["check-evidence-restated"],
+  "tags": ["boundary"],
+  "case": {
+    "nodes": [
+      {
+        "id": "ShortFirst",
+        "type": "GSN Solution",
+        "text": "docs/report.pdf docs/report.pdf#REQ-1,REQ-2"
+      },
+      {
+        "id": "LongFirst",
+        "type": "GSN Solution",
+        "text": "docs/report.pdf#REQ-1,REQ-2 docs/report.pdf"
+      },
+      {
+        "id": "External",
+        "type": "CAE Evidence",
+        "text": "(docs/report.pdf), docs/report.pdf#REQ-1,REQ-2 REQ-3 and REQ-4."
+      },
+      {
+        "id": "OneExternal",
+        "type": "CAE Evidence",
+        "text": "(docs/report.pdf), docs/report.pdf#REQ-1,REQ-2 REQ-3."
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {"check": "check-evidence-restated", "element": "External"}
+    ]
+  }
+}
