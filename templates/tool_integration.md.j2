@@ -85,21 +85,21 @@ When a package is partial: {{ when_partial }}
 
 ### Review results
 
-SCCG publishes what a review returns as well as what goes into it, so that coverage means the same in every tool: an element whose review says nothing about a guideline is not the same as one whose review found nothing. [dist/review_result.schema.json](dist/review_result.schema.json) is the result as JSON Schema, generated from the codes and states below and from the review profiles. A tool can ask a model for structured output against it, and check what comes back.
+SCCG publishes what a review returns as well as what goes into it, so that coverage means the same in every tool: an element whose review says nothing about a guideline is not the same as one whose review found nothing. [dist/review_result.schema.json](dist/review_result.schema.json) is the result as JSON Schema, generated from the codes and states below and from the review profiles.
 
-When a tool cuts a list at `max_items`, record the counts once at the root of the review result in `partial_packages`. Copy each partial packet's `omitted` map under its package ID. Include only packages in the profile and fields that were cut. Each count is a positive integer giving the number left out. Omit the field when nothing was cut.
+The tool assembles the result from the actual packets and the reviewer's assessments. Record each package once in `package_availability`. For complete and incomplete reviews include every required and optional package of the profile. The selected element must be available. If it is unavailable, report `not_performed` with its state, a reason and no passes. Only the selected package is required then.
 
-For example, the claim G0 in the `scale-wide-300` fixture has the following entry in its result.
+For a partial package copy the packet's `omitted` counts under its entry. Include only fields cut at their published limits, each with a positive count. Omit `omitted` for all other states. This excerpt shows one entry for G0 in `scale-wide-300`.
 
 ```json
 {
-  "partial_packages": {
-    "EVIDENCE_PATH": {"path_elements": 101, "evidence_items": 200}
+  "package_availability": {
+    "EVIDENCE_PATH": {"state": "partial", "omitted": {"path_elements": 101, "evidence_items": 200}}
   }
 }
 ```
 
-The field is optional, so a result without it is still valid. Validate a stored result against the schema published with its own `sccg_version`. Absence alone does not establish that the review saw all items. The tool assembling the result must compare the report with the actual packets, even when every assessment is `no_finding`. A review can complete all its passes on partial data.
+A completed review can include blocked judgments. A `cannot_judge` assessment references a supporting package of this profile and explains why it was insufficient. Read its state from the root. Validate stored results against the schema for their own `sccg_version`. See the [Assurance Forge migration guide](docs/assurance-forge-migration.md) for complete examples.
 
 With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "{{ review_result.instruction }}"
 

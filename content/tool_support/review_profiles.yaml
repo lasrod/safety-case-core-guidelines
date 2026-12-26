@@ -1,4 +1,4 @@
-schema_version: 4.2.0
+schema_version: 5.0.0
 selectable_elements:
 - element: GSN Goal
   notation: GSN
@@ -85,7 +85,7 @@ review_result:
       The guideline does not apply to this element as written, for example a guideline about decomposition on a claim that has no sub-claims. It is a judgment of the review, not of the profile, which already applies the guideline to this kind of element.
   - id: cannot_judge
     meaning: >-
-      The guideline could not be assessed on the data supplied. The assessment names the data package that stopped it and that package's availability state, so a person can tell missing data from a clean result.
+      The guideline could not be assessed on the data supplied. Return the supporting package ID (package) and explain why the data was insufficient (reason). Even an available package can leave a question open. The tool records the state once in package_availability.
   pass_states:
   - id: completed
     meaning: >-

@@ -26,6 +26,9 @@ def review(uid):
     result = {k: source[k] for k in ("element_id", "element_type", "profile_id", "sccg_version")}
     profile = next(p for p in CAT["review_profiles"] if p["id"] == result["profile_id"])
     result.update(status="complete", passes=[])
+    result["package_availability"] = {
+        name: {"state": "available"} for name in profile["required_data"] + profile["optional_data"]
+    }
     for pid, targets in review_passes_of(profile):
         assessments = []
         for target in targets:

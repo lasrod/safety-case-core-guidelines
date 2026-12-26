@@ -15,7 +15,7 @@ The schemas in [schemas/](../schemas/) validate authored content and the generat
 The build also generates two schemas for tools.
 
 - [data_package_payloads.schema.json](../dist/data_package_payloads.schema.json) validates the contents of a package against its definition under `definitions/<package id>`.
-- [review_result.schema.json](../dist/review_result.schema.json) validates one review result against the catalogue version, profile and passes. See [Review results](../tool-integration.md#review-results) for how to report partial packages.
+- [review_result.schema.json](../dist/review_result.schema.json) validates one review result against the catalogue version, profile and passes. See [Review results](../tool-integration.md#review-results) for package availability and blocked judgments.
 
 JSON Schema validates local structure. [scripts/validate.py](../scripts/validate.py) performs cross-file checks that schemas cannot express reliably, including duplicate IDs, guideline category consistency, reference integrity, review profile references, pre-check references, legacy field rejection, and generated-output freshness.
 
@@ -28,4 +28,4 @@ Two version numbers are published, and they answer different questions.
 - `schema_version` is the version of the published contract: the files under [dist/](../dist/), the catalogue's top-level keys, and their field names. A major change means a consumer may need to change code. It appears in each authored YAML file and at the root of all three files in `dist/`.
 - `sccg_version` in [content/sccg.yaml](../content/sccg.yaml) is the version of the guideline content, and moves whenever guidelines, examples, profiles, or checks change.
 
-The current contract is `4.2.0`. What changed in each major, and what a consumer has to do about it, is recorded in the versioning section of [tool-integration.md](../tool-integration.md).
+The current contract is `5.0.0`. What changed in each major, and what a consumer has to do about it, is recorded in the versioning section of [tool-integration.md](../tool-integration.md).
