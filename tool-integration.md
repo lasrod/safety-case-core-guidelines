@@ -283,7 +283,7 @@ For example, the claim G0 in the `scale-wide-300` fixture has the following entr
 }
 ```
 
-The schema accepts older results without this field. Absence alone does not establish that the review saw all items. The tool assembling the result must compare the report with the actual packets, even when every assessment is `no_finding`. A review can complete all its passes on partial data.
+The field is optional, so a result without it is still valid. Validate a stored result against the schema published with its own `sccg_version`. Absence alone does not establish that the review saw all items. The tool assembling the result must compare the report with the actual packets, even when every assessment is `no_finding`. A review can complete all its passes on partial data.
 
 With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "Return one assessment for every guideline in this request, with one of the assessment codes sent with this request, and nothing for a guideline that is not in this request. Where one defect fits two guidelines in this request, cite only the guideline their distinguish_from notes assign it to. A finding cites one guideline by its id without restating the guideline's text, says what the problem is and why it matters for this element, and suggests a repair where one fits, using the guideline's repair where it has one. Two different defects under one guideline are two findings. Write no prose for no_finding or not_applicable."
 
