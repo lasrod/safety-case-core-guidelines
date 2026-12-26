@@ -148,6 +148,16 @@
                 "type": "object",
                 "additionalProperties": { "type": "array", "items": { "type": "string" } }
               },
+              "via": {
+                "description": "Each sent supported claim and intermediate ID mapped to its ordered links toward the evidence.",
+                "type": "object",
+                "additionalProperties": { "type": "array", "items": { "type": "string" } }
+              },
+              "qualified_ids": {
+                "description": "Each evidence path item ID mapped to the ordered IDs of the elements the justification qualifies.",
+                "type": "object",
+                "additionalProperties": { "type": "array", "items": { "type": "string" } }
+              },
               "unavailable_citations": {
                 "description": "For EVIDENCE_PATH, the complete map of elements marked citation_unavailable to their cites values.",
                 "type": "object",

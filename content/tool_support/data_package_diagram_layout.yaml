@@ -40,6 +40,9 @@ review_profile_diagram_layout:
   - id: CHANGE_HISTORY
     x: 97
     y: 512
+  - id: SUPPORTED_CLAIMS
+    x: 143
+    y: 342
   - id: EVIDENCE_PATH
     x: 143
     y: 342

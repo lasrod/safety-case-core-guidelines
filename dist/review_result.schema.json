@@ -641,9 +641,9 @@
                     "EVIDENCE_ITEM",
                     "PARENT",
                     "INHERITED_CONTEXT",
+                    "SUPPORTED_CLAIMS",
                     "EVIDENCE_BASIS",
                     "DIRECT_CONTEXT",
-                    "EVIDENCE_PATH",
                     "PROJECT_GLOSSARY",
                     "STANDARD_LINKS",
                     "CHANGE_HISTORY"
@@ -696,9 +696,9 @@
                 "EVIDENCE_ITEM",
                 "PARENT",
                 "INHERITED_CONTEXT",
+                "SUPPORTED_CLAIMS",
                 "EVIDENCE_BASIS",
                 "DIRECT_CONTEXT",
-                "EVIDENCE_PATH",
                 "PROJECT_GLOSSARY",
                 "STANDARD_LINKS",
                 "CHANGE_HISTORY"
@@ -2488,9 +2488,9 @@
                       "EVIDENCE_ITEM",
                       "PARENT",
                       "INHERITED_CONTEXT",
+                      "SUPPORTED_CLAIMS",
                       "EVIDENCE_BASIS",
                       "DIRECT_CONTEXT",
-                      "EVIDENCE_PATH",
                       "PROJECT_GLOSSARY",
                       "STANDARD_LINKS",
                       "CHANGE_HISTORY"
@@ -3908,6 +3908,62 @@
               "minProperties": 1,
               "properties": {
                 "strategy_elements": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
+          },
+          "type": "object"
+        },
+        "SUPPORTED_CLAIMS": {
+          "additionalProperties": false,
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "intermediates": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "supported_claims": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "unresolved_references": {
                   "minimum": 1,
                   "type": "integer"
                 }

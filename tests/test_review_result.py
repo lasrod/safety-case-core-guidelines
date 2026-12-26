@@ -406,3 +406,19 @@ def test_the_result_vocabulary_cannot_drift_from_the_schema(repo: Repo) -> None:
     result = repo.validate()
     assert result.returncode != 0
     assert "review_result.assessment_codes must be exactly" in result.stderr
+
+
+def test_evidence_review_requires_supported_claims_and_rejects_downward_path():
+    profile = PROFILES["evidence_review"]
+    assert "SUPPORTED_CLAIMS" in profile["required_data"]
+    result = _result("evidence_review")
+    packages = result["package_availability"]
+    packages["SUPPORTED_CLAIMS"] = {"state": "partial", "omitted": {"supported_claims": 2}}
+    lf2 = next(a for p in result["passes"] for a in p["assessments"] if a["guideline_id"] == "LF.2")
+    lf2.update(code="cannot_judge", cannot_judge={"package": "SUPPORTED_CLAIMS", "reason": "Two claims omitted."})
+    assert _errors(result) == []
+    lf2["cannot_judge"]["package"] = "EVIDENCE_PATH"
+    assert _errors(result)
+    lf2["cannot_judge"]["package"] = "SUPPORTED_CLAIMS"
+    packages["EVIDENCE_PATH"] = {"state": "empty"}
+    assert _errors(result)
