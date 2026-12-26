@@ -251,18 +251,18 @@ class Case:
         """At least signal_count of: identifiers, a file path, numbers (EV.10's thresholds)."""
         if self.role(node_id) != "evidence":
             return False
-        text = self.text(node_id)
-        paths = [token for token in tokens(text) if file_extension(token) is not None]
-        rest = text
-        for path in paths:
-            rest = rest.replace(path, " ")
+        # Classify whole tokens so a shorter path cannot expose a longer one's fragment.
+        words = tokens(self.text(node_id))
+        outside = [word for word in words if file_extension(word) is None]
+        has_path = len(outside) < len(words)
+        rest = " ".join(outside)
         identifiers = set(_IDENTIFIER.findall(rest))
         rest = _IDENTIFIER.sub(" ", rest)
         numbers = _NUMBER.findall(rest)
         limit = lambda name: self.thresholds[("EV.10", name)]  # noqa: E731
         signals = [
             len(identifiers) >= limit("requirement_identifier_count"),
-            bool(paths),
+            has_path,
             len(numbers) >= limit("number_count"),
         ]
         return sum(signals) >= limit("signal_count")
