@@ -8,7 +8,7 @@
     "review_profile_diagram_layout"
   ],
   "properties": {
-    "schema_version": { "const": "4.0.0" },
+    "schema_version": { "const": "4.0.1" },
     "review_profile_diagram_layout": {
       "type": "object",
       "additionalProperties": false,

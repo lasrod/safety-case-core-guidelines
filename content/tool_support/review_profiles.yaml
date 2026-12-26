@@ -1,4 +1,4 @@
-schema_version: 4.0.0
+schema_version: 4.0.1
 selectable_elements:
 - element: GSN Goal
   notation: GSN

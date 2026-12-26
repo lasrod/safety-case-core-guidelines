@@ -333,6 +333,32 @@ def review_passes_of(profile: dict[str, Any]) -> list[tuple[str | None, list[str
     return [(None, list(profile["guideline_ids"]))]
 
 
+def _review_profile_constraint(profile: dict[str, Any]) -> dict[str, Any]:
+    """Bind the element and every pass to the chosen profile, regardless of pass order."""
+    profile_id = {"const": profile["id"]}
+    pass_ids = [pass_id for pass_id, _ in review_passes_of(profile)]
+    # Draft 7 has no uniqueness by key. Requiring every id within the size
+    # limit leaves exactly one slot per pass, including the single null id.
+    coverage = [
+        {"contains": {"properties": {"pass_id": {"const": pass_id}}}}
+        for pass_id in pass_ids
+    ]
+    return {
+        "if": {"properties": {"profile_id": profile_id}},
+        "then": {
+            "properties": {
+                "element_type": {"enum": profile["applies_to"]},
+                "passes": {
+                    "maxItems": len(pass_ids),
+                    "items": {"properties": {"profile_id": profile_id}},
+                },
+            },
+            "if": {"properties": {"status": {"const": "complete"}}},
+            "then": {"properties": {"passes": {"allOf": coverage}}},
+        },
+    }
+
+
 def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
     """dist/review_result.schema.json: what a review returns, as JSON Schema.
 
@@ -465,6 +491,7 @@ def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
             "passes": {"type": "array", "items": {"$ref": "#/definitions/pass_result"}},
         },
         "allOf": [
+            *[_review_profile_constraint(profile) for profile in model["review_profiles"]],
             {
                 "if": {"properties": {"status": {"const": "not_performed"}}},
                 "then": {"required": ["reason"], "properties": {"passes": {"maxItems": 0}}},
