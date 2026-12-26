@@ -56,11 +56,13 @@
         "package": "EVIDENCE_PATH",
         "state": "available",
         "ids": {
+          "path_elements": [],
           "evidence_items": [
             "ASn1"
           ]
         },
-        "order": "exact"
+        "order": "exact",
+        "unavailable_citations": {}
       }
     ]
   }

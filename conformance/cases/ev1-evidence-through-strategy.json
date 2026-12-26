@@ -55,6 +55,24 @@
     ]
   },
   "expect": {
-    "prechecks": []
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "G1",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "ids": {
+          "path_elements": [
+            "S1",
+            "G2"
+          ],
+          "evidence_items": [
+            "Sn1"
+          ]
+        },
+        "order": "exact",
+        "unavailable_citations": {}
+      }
+    ]
   }
 }

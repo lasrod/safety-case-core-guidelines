@@ -40,6 +40,21 @@
         "check": "check-evidence-citation-precision",
         "element": "Sn1"
       }
+    ],
+    "packets": [
+      {
+        "element": "G1",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "ids": {
+          "path_elements": [],
+          "evidence_items": [
+            "Sn1"
+          ]
+        },
+        "order": "exact",
+        "unavailable_citations": {}
+      }
     ]
   }
 }

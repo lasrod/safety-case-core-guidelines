@@ -269,6 +269,7 @@ def modules(count: int) -> dict[str, Any]:
     evidence = count - 1
     # On the path: S0, then for each subsystem with evidence its away goal (or goal and reference) and cited goal.
     path = 1 + 2 * evidence + (1 if by_reference != bare else 0)
+    path += 3  # SMissing, GSupplier and AGMissing lead to the unavailable supplier citation.
     return b.fixture(
         f"scale-modules-{count}",
         f"A system argument over {count} modules, through away goals and one module reference. The trace follows "

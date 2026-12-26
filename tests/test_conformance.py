@@ -84,6 +84,16 @@ def check_fixture(fixture: dict[str, Any]) -> list[str]:
                 ids if entry.get("order") == "exact" else sorted(ids)
             ):
                 problems.append(f"{where}.{name}: {actual}, expected {ids}")
+        if "unavailable_citations" in entry:
+            assert entry["package"] == "EVIDENCE_PATH"
+            payload = case.payload(entry["element"], "EVIDENCE_PATH")
+            unavailable = {
+                item["element_id"]: item["cites"]
+                for item in payload["path_elements"] + payload["evidence_items"]
+                if item.get("citation_unavailable") is True
+            }
+            if unavailable != entry["unavailable_citations"]:
+                problems.append(f"{where}: unavailable citations {unavailable}, expected {entry['unavailable_citations']}")
         if entry.get("details"):
             inherited = case.inherited(entry["element"])
             for name, items in entry["details"].items():

@@ -414,7 +414,7 @@
     "package": "EVIDENCE_PATH",
     "state": "available",
     "count": {
-     "path_elements": 20,
+     "path_elements": 23,
      "evidence_items": 9
     },
     "omitted": {}
