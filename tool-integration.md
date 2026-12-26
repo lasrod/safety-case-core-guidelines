@@ -396,7 +396,7 @@ An element written now is reviewed later under one profile. A tool delivering au
 
 Two version numbers are published, and they answer different questions.
 
-- `schema_version` is the version of the published contract: the files in `dist/`, the top-level keys of the catalogue, and the field names within them. A major change means a consumer may need to change code. It appears at the root of both published files.
+- `schema_version` is the version of the published contract: the files in `dist/`, the top-level keys of the catalogue, and the field names within them. A major change means a consumer may need to change code. It appears at the root of all three files in `dist/`.
 - `sccg_version` is the version of the guideline content: the guidelines, their wording, examples, profiles, and checks. It moves whenever the content changes, including when the contract does not. The text SCCG publishes for a tool to use as given, such as the availability state meanings, `when_unavailable`, `review_pass_instruction`, and `review_pass_merge`, is content: its meaning can change in a minor content version. A tool that sends it verbatim picks the change up without code changes, and a tool that has re-implemented it in code should check the content changelog.
 
 What a tool may rely on being stable within a `schema_version` major:
@@ -408,7 +408,7 @@ What a tool may rely on being stable within a `schema_version` major:
 
 A tool should check the major of `schema_version` only. A minor version adds to the contract without changing what a tool already reads.
 
-Releases from `0.12.0` on are made by the [Release workflow](.github/workflows/release.yml) from a version tag on `main`. Each GitHub release carries `sccg.full.json`, `data_package_payloads.schema.json`, the schemas that validate the catalogue, `manifest.json` (the versions, the commit and each file's SHA-256) and `SHA256SUMS`, and each file has a build provenance attestation. A tool that vendors the catalogue can check where a file came from before loading it:
+Releases from `0.12.0` on are made by the [Release workflow](.github/workflows/release.yml) from a version tag on `main`. Each GitHub release carries `sccg.full.json`, `data_package_payloads.schema.json`, `review_result.schema.json`, the schemas that validate the catalogue, `manifest.json` (the versions, the commit and each file's SHA-256) and `SHA256SUMS`, and each file has a build provenance attestation. A tool that vendors the catalogue can check where a file came from before loading it:
 
 ```
 gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \

@@ -30,10 +30,11 @@ Guideline entries use the current field names `statement`, `short_rule`, `ration
 
 ## Generated outputs
 
-Two files are generated into [dist/](dist/):
+Three files are generated into [dist/](dist/):
 
 - `sccg.full.json` is the catalogue: guidelines, review profiles, data packages, pre-checks, and the authoring guidance set. A tool loads this file alone.
 - `data_package_payloads.schema.json` is the JSON Schema for what a tool sends in each data package.
+- `review_result.schema.json` validates [review results](tool-integration.md#review-results), including pass coverage, assessments and omitted item counts.
 
 Contract 4.0.0 retired the other files `dist/` used to carry. [tool-integration.md](tool-integration.md#versioning-and-compatibility) says where each one's content now sits.
 

@@ -19,7 +19,7 @@ The catalogue carries a `document` block with the title, purpose, and licence, a
 ## Rules of the road
 
 - Quote `short_rule` or `statement` verbatim and cite the guideline id. A paraphrase becomes the tool's rule and drifts from SCCG.
-- Carry `sccg_version` into findings, so a result can be reproduced later.
+- Validate the assembled result against [review_result.schema.json](../dist/review_result.schema.json) for the catalogue version used. Carry `sccg_version` on the result and copy omitted counts from partial packets into [`partial_packages`](../tool-integration.md#review-results).
 - Report which checks ran. An empty finding list means the checks that ran found nothing, not that the argument conforms.
 - Treat pre-checks and markers as candidate signals, and carry each pre-check's `interpretation` text through to the reader.
 - Never present a mechanical result as SCCG conformance. Most of SCCG can only be judged by a reader.
