@@ -333,6 +333,22 @@ def review_passes_of(profile: dict[str, Any]) -> list[tuple[str | None, list[str
     return [(None, list(profile["guideline_ids"]))]
 
 
+def _unique_by(field: str, values: list[str | None]) -> dict[str, Any]:
+    """Draft 7 uniqueItems compares whole objects. Forbid a repeated key in later slots.
+
+    The caller bounds the array length by the number of possible values.
+    """
+    rules = []
+    for value in values:
+        matches = {"properties": {field: {"const": value}}}
+        for i in range(len(values) - 1):
+            rules.append({
+                "if": {"items": [True] * i + [matches]},
+                "then": {"items": [True] * (i + 1), "additionalItems": {"not": matches}},
+            })
+    return {"allOf": rules} if rules else {}
+
+
 def _review_profile_constraint(profile: dict[str, Any], selected_ids: set[str]) -> dict[str, Any]:
     """Bind the element and every pass to the chosen profile, regardless of pass order."""
     profile_id = {"const": profile["id"]}
@@ -343,19 +359,7 @@ def _review_profile_constraint(profile: dict[str, Any], selected_ids: set[str]) 
         "maxItems": len(pass_ids),
         "items": {"properties": {"profile_id": profile_id}},
     }
-    # Draft 7 uniqueItems compares whole objects. A failed and a completed
-    # result for the same pass differ, so compare just the id. If it occurs
-    # at slot i, forbid it in every subsequent slot (additionalItems).
-    if len(pass_ids) > 1:
-        rules = []
-        for pass_id in pass_ids:
-            matches = {"properties": {"pass_id": {"const": pass_id}}}
-            for i in range(len(pass_ids) - 1):
-                rules.append({
-                    "if": {"items": [True] * i + [matches]},
-                    "then": {"items": [True] * (i + 1), "additionalItems": {"not": matches}},
-                })
-        passes["allOf"] = rules
+    passes.update(_unique_by("pass_id", pass_ids))
     return {
         "if": {"properties": {"profile_id": profile_id}},
         "then": {
@@ -519,6 +523,8 @@ def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
                         }
                     }
                 },
+                # Completed passes already require every ID within maxItems.
+                "else": {"properties": {"assessments": _unique_by("guideline_id", ids)}},
             }
     definitions["pass_result"] = {
         "description": "The result of one pass. " + meanings["pass_states"],
