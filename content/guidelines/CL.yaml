@@ -150,6 +150,9 @@ guidelines:
   - source_id: GSN-v3
     clauses:
     - 1:2.3.3
+  distinguish_from:
+  - id: EV.10
+    note: Cite CL.3 when a claim packs in scope, reasoning or several topics. Cite EV.10 when it reproduces the work product, even in a short list.
   tool:
     applicable_elements:
     - GSN Goal

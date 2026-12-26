@@ -582,3 +582,21 @@ def test_shared_assumption_survives_other_package_limit(crowded, other, field, o
     assert case.state("G", crowded) == "partial"
     assert case.state("G", other) == "available"
     assert case.sent("G", other)[0][other_field] == ["Shared"]
+
+
+def test_ev1_published_examples_and_vague_citation():
+    examples = next(g["examples"] for g in CATALOGUE["guidelines"] if g["id"] == "EV.1")
+    types = {"Claim": "GSN Goal", "Sub-claim": "GSN Goal",
+             "Solution": "GSN Solution", "Linked solution": "GSN Solution"}
+    for text, missing, vague in [
+        (examples["bad"], True, False),
+        (examples["good"], False, False),
+        ("Claim: Detection timing is acceptable.\nLinked solution: System validation report.", False, True),
+    ]:
+        # Each successive line in this example is support for the preceding line.
+        lines = dict(line.split(": ", 1) for line in text.splitlines())
+        nodes = [{"id": role, "type": types[role], "text": value} for role, value in lines.items()]
+        links = [{"from": a, "to": b, "type": "supported_by"} for a, b in zip(lines, list(lines)[1:])]
+        case = Case.load({"nodes": nodes, "links": links}, CATALOGUE)
+        assert case.evidence_trace("Claim") is missing
+        assert any(case.citation_precision(name) for name in lines) is vague

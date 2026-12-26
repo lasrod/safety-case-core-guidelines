@@ -348,6 +348,9 @@ When a claim contains the whole story, reviewers cannot clearly see what is bein
 - Are included topics listed in the claim instead of being expressed as sub-claims?
 - Would the argument become clearer if the parent claim were shortened and the included topics moved into strategy and child claims?
 
+**Not to be confused with**
+- [EV.10](#ev10): Cite CL.3 when a claim packs in scope, reasoning or several topics. Cite EV.10 when it reproduces the work product, even in a short list.
+
 **Example**
 
 *Bad*
@@ -860,16 +863,18 @@ A safety case without traceability cannot be effectively reviewed or maintained.
 - Is it clear which evidence path ultimately supports this claim?
 - Would two reviewers follow the same trace to the same evidence?
 
+**Not to be confused with**
+- [EV.4](#ev4): Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
+
 **Example**
 
 *Bad*
 
 Claim: Detection timing is acceptable.
-Linked solution: System validation report.
 
 *Problem*
 
-The reviewer cannot tell which test, section, or lower-level argument is intended to show that detection timing is acceptable. The trace exists only in the author's head.
+The claim has no supporting links and is not marked undeveloped. A reviewer has no path to evidence for the timing claim.
 
 *Good*
 
@@ -973,6 +978,10 @@ Broad references to whole reports create the illusion of support without making 
 - Could a reviewer find the relevant support quickly?
 - Is the cited location precise enough?
 - Is the reference proportionate to the actual support being used?
+
+**Not to be confused with**
+- [EV.1](#ev1): Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
+- [EV.10](#ev10): Cite EV.4 when the reader cannot locate the support within the artifact. Cite EV.10 when the element reproduces work product detail, even if it gives a precise location.
 
 **Example**
 
@@ -1081,7 +1090,7 @@ Weaver et al., Hawkins et al., CAE Concepts / Building Blocks, UL 4600 5.4.2.1(c
 
 **Guideline**
 
-Evidence cited in the safety case should be under configuration or document control, with clear ownership, version or revision, date, status, and a stable retrieval location. Do not rely on mutable live documents as evidence unless the cited version is fixed or the change process explicitly triggers re-assessment of the affected claim.
+Identify the owner, date, status and stable retrieval location of controlled evidence. Name the cited revision or, for a live source, specify how each change triggers reassessment of the affected claims. EV.8 separately requires the reviewed content to remain retrievable.
 
 **Why**
 
@@ -1089,11 +1098,13 @@ Uncontrolled or mutable evidence is hard to verify, maintain, and re-assess. If 
 
 **Review prompts**
 - Who owns the evidence?
-- Which version or revision is being cited?
+- Which revision is cited, or how are changes to a live source controlled?
 - Is the evidence retrieved from a controlled location?
-- Is the cited artifact fixed, or can it still change?
-- If it is a live document, is there an explicit mechanism that re-assesses affected claims when the document changes?
+- If the citation follows a changing source, does each edit explicitly trigger reassessment of the affected claims?
 - Is its status clear, for example draft, in review, approved, or released?
+
+**Not to be confused with**
+- [EV.8](#ev8): Cite EV.7 for missing control information or unmanaged changes. Cite EV.8 when the reviewed content cannot be retrieved again. A controlled page with reassessment on every edit but no retained history fails EV.8 alone.
 
 **Example**
 
@@ -1123,13 +1134,16 @@ Do not cite live mutable content as evidence unless the cited state is fixed, ve
 
 **Why**
 
-This rule is the specific citation case of EV.7. If cited evidence can change after review, the safety case may appear supported while its actual evidential basis has changed or disappeared. This breaks reproducibility, reviewability, and configuration control.
+Reassessment checks whether a claim still holds after a change. Future reviewers also need the content that supported the original decision. A trigger alone cannot recover an overwritten page.
 
 **Review prompts**
 - Could this cited content change without the safety case being updated?
 - Is the cited state fixed, versioned, or archived?
 - Can a future reviewer retrieve the exact same content that was reviewed?
-- If the source is live, is there an explicit process that triggers re-assessment of affected claims when it changes?
+- After an edit and reassessment, can the reviewer still follow the original citation to the earlier content?
+
+**Not to be confused with**
+- [EV.7](#ev7): Cite EV.7 for missing control information or unmanaged changes. Cite EV.8 when the reviewed content cannot be retrieved again. A controlled page with reassessment on every edit but no retained history fails EV.8 alone.
 
 **Example**
 
@@ -1474,6 +1488,9 @@ Operational feedback is often used to support claims about residual risk, rarity
 - Is the argument considering the combined signal from multiple incidents or anomalies?
 - Is adverse operational evidence explicitly recorded, evaluated, and addressed?
 
+**Not to be confused with**
+- [LF.7](#lf7): Cite SU.6 when field feedback is dismissed because it caused no harm or could not be reproduced. Cite LF.7 for other unfavourable results left unanswered.
+
 **Example**
 
 *Bad*
@@ -1646,6 +1663,7 @@ A credible safety case should not leave plausible challenges only in review comm
 
 **Not to be confused with**
 - [SU.1](#su1): Cite SU.1 when a plausible doubt has not been raised in the argument at all. Cite SU.11 when a challenge has been raised, in review or as a challenge element, and is not carried to a visible resolution.
+- [LF.7](#lf7): Cite SU.11 when a raised challenge remains unresolved. Cite LF.7 when the argument overlooks an unfavourable result in the evidence.
 
 **Example**
 
@@ -2099,6 +2117,7 @@ A claim can appear stronger or broader than the argument supports when its known
 **Not to be confused with**
 - [AR.6](#ar6): Cite AR.6 when what is missing is the subject, meaning, or scope of the claim itself. Cite RD.3 when it is a known limit of the support or its coverage.
 - [SU.1](#su1): Cite SU.1 when a reviewer can see a doubt the argument has not considered. Cite RD.3 when the argument knows a limitation and does not show it where the claim is read.
+- [EV.10](#ev10): Cite RD.3 when a known limitation is hidden from the reader of the claim. Cite EV.10 for unnecessary work product detail. Keep numbers that express a limitation visible.
 
 **Example**
 
