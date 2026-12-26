@@ -546,3 +546,39 @@ def test_confidence_argument_on_element_orders_by_minimum_distance_before_cuttin
     assert [item["element_id"] for item in items[1:]] == [f"E{i}" for i in range(99)]
     assert case.sent("J", "EVIDENCE_PATH")[1] == {"evidence_items": 1}
     assert case.state("J", "EVIDENCE_PATH") == "partial"
+
+
+@pytest.mark.parametrize("goal, notation", [("GSN Goal", "GSN"), ("CAE Claim", "CAE")])
+@pytest.mark.parametrize("kind, direct, inherited", [
+    ("Context", "context_elements", "ancestor_context"),
+    ("Assumption", "assumptions", "ancestor_assumptions"),
+])
+def test_shared_attachment_keeps_identity_and_real_ancestors_only(goal, notation, kind, direct, inherited):
+    types = {"G": goal, "P": goal, "D": f"{notation} {kind}", "I": f"{notation} {kind}", "Both": f"{notation} {kind}"}
+    # A self-loop and a longer cycle must never make G its own origin.
+    case = _support_case(types, [("P", "G"), ("G", "P"), ("G", "G")],
+                         context=[("G", "Both"), ("P", "Both"), ("G", "D"), ("P", "I")])
+    for name in ("D", "I", "Both"):
+        case.nodes[name]["text"] = "Dry conditions only."
+    assert case.payload("G", "DIRECT_CONTEXT")[direct] == [case.element("D"), case.element("Both")]
+    assert case.payload("G", "INHERITED_CONTEXT")[inherited] == [
+        dict(case.element(name), distance=1, through=["P"]) for name in ("I", "Both")
+    ]
+
+
+@pytest.mark.parametrize("crowded, other, field, other_field, owner, limit", [
+    ("DIRECT_CONTEXT", "INHERITED_CONTEXT", "assumptions", "ancestor_assumptions", "G", 25),
+    ("INHERITED_CONTEXT", "DIRECT_CONTEXT", "ancestor_assumptions", "assumptions", "P", 50),
+])
+def test_shared_assumption_survives_other_package_limit(crowded, other, field, other_field, owner, limit):
+    types = {"P": "GSN Goal", "G": "GSN Goal"}
+    types.update({f"A{i}": "GSN Assumption" for i in range(limit)})
+    types["Shared"] = "GSN Assumption"
+    attachments = [(owner, f"A{i}") for i in range(limit)] + [("G", "Shared"), ("P", "Shared")]
+    case = _support_case(types, [("P", "G")], context=attachments)
+    items, omitted = case.sent("G", crowded)
+    assert items[field] == [f"A{i}" for i in range(limit)]
+    assert omitted == {field: 1}
+    assert case.state("G", crowded) == "partial"
+    assert case.state("G", other) == "available"
+    assert case.sent("G", other)[0][other_field] == ["Shared"]

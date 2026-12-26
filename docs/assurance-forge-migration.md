@@ -58,6 +58,14 @@ Treat each challenged target as an immediate parent. Walk upward separately thro
 
 Review SU.11 separately for each target and identify affected targets in `concerns`. If missing scope prevents judgment, use `cannot_judge` with `INHERITED_CONTEXT` and a reason. Other assessments can proceed.
 
+## Shared direct and inherited context (#83)
+
+Build `DIRECT_CONTEXT` and `INHERITED_CONTEXT` independently from the same snapshot. Deduplicate by element ID within each list. Apply each list's limit and record its omissions independently. An unavailable or truncated package must never suppress an attachment in the other one. Exclude the selected element itself from the ancestor walk, including the first step of a self-loop.
+
+In `challenge-target-scope`, H carries C1 and A1 directly and inherits both through G2 and G3. Keep each ID once per package. The inherited entries retain `distance` 1 and `through` ["G2", "G3"]. The direct attachment contributes no distance. Sn1 has the same inherited entries and no direct attachments.
+
+Use unambiguous element IDs across modules. Equal text under different IDs does not establish identity. If the same ID has inconsistent text or type within a snapshot, report an integration error before review. A consolidated display can show one item with both relationships. Preserve the separate package states and counts and refresh `review_result.instruction` so reviewers avoid treating repeated attachments as independent corroboration or defects.
+
 ## Glossary search in Assurance Forge
 
 Keep the 1,000-character search limit in `Builder::package` if needed. If two glossary terms exceeded it, send the matching terms you found and record `"PROJECT_GLOSSARY": {"state": "partial", "omitted": {"terms": 2}}` in the result. The count describes skipped candidates. It does not establish that the reviewed element uses either term. Exclude checked nonmatches from the count.

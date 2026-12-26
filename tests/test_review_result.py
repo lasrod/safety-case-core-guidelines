@@ -440,3 +440,11 @@ def test_challenge_review_records_inherited_scope_even_when_unavailable():
     assert _errors(result) == []
     del packages["INHERITED_CONTEXT"]
     assert _errors(result)
+
+
+@pytest.mark.parametrize("unavailable", ["DIRECT_CONTEXT", "INHERITED_CONTEXT"])
+@pytest.mark.parametrize("state", ["withheld", "not_implemented"])
+def test_challenge_context_availability_is_independent(unavailable, state):
+    result = _result("challenge_review")
+    result["package_availability"][unavailable] = {"state": state}
+    assert _errors(result) == []
