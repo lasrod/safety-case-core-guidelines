@@ -62,11 +62,16 @@
         "package": "EVIDENCE_PATH",
         "state": "available",
         "ids": {
+          "path_elements": [
+            "AG1",
+            "G9"
+          ],
           "evidence_items": [
             "Sn9"
           ]
         },
-        "order": "exact"
+        "order": "exact",
+        "unavailable_citations": {}
       }
     ]
   }

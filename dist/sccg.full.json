@@ -779,7 +779,7 @@
       "display_name": "Evidence path",
       "field_meanings": {
         "evidence_items": "The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.",
-        "path_elements": "The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link."
+        "path_elements": "The non-evidence elements below the selected claim on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link."
       },
       "field_types": {
         "evidence_items": "list of path_element",
@@ -910,8 +910,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.12.4",
-    "schema_version": "4.1.0",
+    "sccg_version": "0.13.0",
+    "schema_version": "4.2.0",
     "title": "Safety Case Core Guidelines"
   },
   "guidelines": [
@@ -4756,9 +4756,14 @@
       "id": "strategy_element"
     },
     {
-      "description": "An element on the way from the selected claim to its evidence, or a piece of evidence it reaches.",
+      "description": "An element on a support path to evidence or to a citation the tool cannot follow, including the endpoint.",
       "extends": "element",
       "fields": {
+        "citation_unavailable": {
+          "meaning": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. Omit elsewhere, including on away evidence, which counts as evidence reached.",
+          "required": false,
+          "type": "boolean"
+        },
         "cites": {
           "meaning": "For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere.",
           "required": false,
@@ -5837,8 +5842,8 @@
       }
     ]
   },
-  "sccg_version": "0.12.4",
-  "schema_version": "4.1.0",
+  "sccg_version": "0.13.0",
+  "schema_version": "4.2.0",
   "selectable_elements": [
     {
       "basis": "GSN Community Standard v3 core element (Goal).",
@@ -5948,5 +5953,5 @@
   },
   "value_types": "A field's type in field_types, and a field's type in an item type, is string, boolean, positive integer (a whole number of 1 or more), the id of an item type, or list of any of these, such as list of element. A list is a JSON array, and an item type is a JSON object. A package or an item may carry fields the catalogue does not name, for a tool's own use; a review is not required to read them, and they do not count towards whether a package is populated.",
   "when_partial": "Assess every guideline of the profile against the items that were supplied, and state in the result which packages were partial and how many items each left out. The omitted items exist in the case, so the review never concludes from a partial list that something is missing from the case, for example that a decomposition leaves a case out, that a claim has no path to evidence, or that unfavourable evidence was not cited. A judgment that needs the whole list is reported as not possible on the data supplied, with the reason, rather than as a finding or as nothing found. A finding about an item that was supplied stands as usual. The limits bound what a tool sends to a review; pre-checks run on the whole case.",
-  "when_unavailable": "Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result."
+  "when_unavailable": "Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. In EVIDENCE_PATH, citation_unavailable marks a path the tool could not follow. Never infer missing evidence from that marker. Assess the visible support and retain findings it establishes. If a judgment depends on the unseen target, report cannot_judge with EVIDENCE_PATH, its actual state and the reason. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result."
 }

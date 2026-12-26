@@ -162,7 +162,7 @@ What each field of each package carries. Availability is judged by whether these
 | `EVIDENCE_ITEM` | `date` | no | string | The date of the cited version, such as its approval or release date. |
 | `EVIDENCE_ITEM` | `location` | no | string | Where the cited version can be retrieved, such as a repository path or a document-control identifier. |
 | `EVIDENCE_ITEM` | `cited_section` | no | string | The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier. |
-| `EVIDENCE_PATH` | `path_elements` | yes | list of path_element | The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link. |
+| `EVIDENCE_PATH` | `path_elements` | yes | list of path_element | The non-evidence elements below the selected claim on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link. |
 | `EVIDENCE_PATH` | `evidence_items` | yes | list of path_element | The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order. |
 | `EVIDENCE_BASIS` | `acceptance_criteria` | no | string | The criteria the evidence has to meet for the claim, such as pass conditions or required results. |
 | `EVIDENCE_BASIS` | `coverage` | no | string | What the evidence covers and what it does not, such as conditions, functions, or hazards. |
@@ -213,6 +213,7 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `path_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `path_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
 | `path_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `path_element` | `citation_unavailable` | no | boolean | Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. Omit elsewhere, including on away evidence, which counts as evidence reached. |
 | `path_element` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
 | `path_element` | `module` | no | string | The module the element is in, where the tool has modules. |
 | `term` | `definition` | yes | string | The project's definition of the term. |
@@ -243,7 +244,7 @@ A tool that cannot supply a package should say which of these applies, rather th
 - `partial`: The package is supplied and populated, but at least one of its fields held more items than the package's max_items allows, so the tool sent the first items in that field's published order and left the rest out. With the state, the tool reports for each field it cut how many items it left out. A package is partial instead of available whenever a field was cut.
 
 
-When a package is not available: Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result.
+When a package is not available: Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. In EVIDENCE_PATH, citation_unavailable marks a path the tool could not follow. Never infer missing evidence from that marker. Assess the visible support and retain findings it establishes. If a judgment depends on the unseen target, report cannot_judge with EVIDENCE_PATH, its actual state and the reason. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result.
 
 ### Size limits
 
@@ -417,6 +418,10 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 ```
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
+
+Changes in contract `4.2.0`, from `4.1.0` (#77). The `path_element` item gains an optional boolean `citation_unavailable`. Set it to true on the citing element where traversal stops because the target is unavailable. Preserve `cites` and omit the flag elsewhere.
+
+Changes in content `0.13.0`, from `0.12.2`, with contract `4.2.0`. In addition to the result schema updates below, keep every branch of `EVIDENCE_PATH` that reaches evidence or an unavailable citation and mark its unavailable target on the citing `path_element`. Apply the usual ordering and limits. Pass the updated `when_unavailable` instruction to reviewers. For example, an away goal citing an inaccessible G99 makes the packet available even with no evidence items. If EV.1 depends on seeing G99, report `cannot_judge` with the actual packet state and explain why. An accessible target with no support still permits a missing evidence finding. The pre-check is unchanged.
 
 Changes in contract `4.1.0`, from `4.0.1` (#71). The result schema adds an optional `partial_packages` map. Copy each partial packet's `omitted` counts under its package ID as described in [Review results](#review-results). Consumers can keep reading results without this field. Tools upgrading from 4.0.0 should also check that the element matches the profile, every pass belongs to it, no pass ID repeats and complete reviews include all passes (#67, #68, #70).
 

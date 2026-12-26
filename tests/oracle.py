@@ -210,9 +210,6 @@ class Case:
             self._traced = (upward(evidence), upward(unresolved))
         return self._traced
 
-    def reaches_evidence(self, node_id: str) -> bool:
-        return node_id in self._trace_sets()[0]
-
     def evidence_trace(self, node_id: str) -> bool:
         """No descendant is an evidence element, and the claim is not marked undeveloped."""
         if self.role(node_id) != "claim" or self.nodes[node_id].get("undeveloped"):
@@ -390,10 +387,14 @@ class Case:
                 candidates = [parent for parent, _ in self.parents.get(node_id, []) if self.role(parent) == "strategy"]
             return {"strategy_elements": sorted(dict.fromkeys(candidates), key=self.order.__getitem__)}
         if package == "EVIDENCE_PATH":
+            reaches_evidence, reaches_unresolved = self._trace_sets()
             depth = self._depths_below(node_id)
             nearest = sorted((each for each in depth if each != node_id), key=lambda each: (depth[each], self.order[each]))
             return {
-                "path_elements": [each for each in nearest if self.base_role(each) != "evidence" and self.reaches_evidence(each)],
+                "path_elements": [
+                    each for each in nearest
+                    if self.base_role(each) != "evidence" and (each in reaches_evidence or each in reaches_unresolved)
+                ],
                 "evidence_items": [each for each in nearest if self.base_role(each) == "evidence"],
             }
         if package == "EVIDENCE_ITEM":
@@ -434,6 +435,8 @@ class Case:
             item["module"] = node["module"]
         if node.get("cites") or node.get("cites_module"):
             item["cites"] = node.get("cites") or node["cites_module"]
+            if self.onward(node_id) is None:
+                item["citation_unavailable"] = True
         return item
 
     def payload(self, node_id: str, package: str) -> dict[str, Any]:

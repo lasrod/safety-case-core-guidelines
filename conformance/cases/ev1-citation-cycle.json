@@ -61,6 +61,19 @@
         "check": "check-evidence-trace",
         "element": "GB"
       }
+    ],
+    "packets": [
+      {
+        "element": "GA",
+        "package": "EVIDENCE_PATH",
+        "state": "empty",
+        "ids": {
+          "path_elements": [],
+          "evidence_items": []
+        },
+        "order": "exact",
+        "unavailable_citations": {}
+      }
     ]
   }
 }

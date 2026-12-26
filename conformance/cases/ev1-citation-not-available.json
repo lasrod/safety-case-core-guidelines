@@ -33,6 +33,23 @@
     ]
   },
   "expect": {
-    "prechecks": []
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "G1",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "ids": {
+          "path_elements": [
+            "AG1"
+          ],
+          "evidence_items": []
+        },
+        "order": "exact",
+        "unavailable_citations": {
+          "AG1": "G99"
+        }
+      }
+    ]
   }
 }

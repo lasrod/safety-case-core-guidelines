@@ -204,7 +204,7 @@
           "type": "array"
         },
         "path_elements": {
-          "description": "The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link.",
+          "description": "The non-evidence elements below the selected claim on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link.",
           "items": {
             "$ref": "#/definitions/path_element"
           },
@@ -780,8 +780,12 @@
       "type": "object"
     },
     "path_element": {
-      "description": "An element on the way from the selected claim to its evidence, or a piece of evidence it reaches.",
+      "description": "An element on a support path to evidence or to a citation the tool cannot follow, including the endpoint.",
       "properties": {
+        "citation_unavailable": {
+          "description": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. Omit elsewhere, including on away evidence, which counts as evidence reached.",
+          "type": "boolean"
+        },
         "cites": {
           "description": "For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere.",
           "type": "string"
@@ -937,11 +941,11 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.12.4",
-    "schema_version": "4.1.0",
+    "sccg_version": "0.13.0",
+    "schema_version": "4.2.0",
     "title": "Safety Case Core Guidelines"
   },
-  "sccg_version": "0.12.4",
-  "schema_version": "4.1.0",
+  "sccg_version": "0.13.0",
+  "schema_version": "4.2.0",
   "title": "SCCG data package payloads"
 }

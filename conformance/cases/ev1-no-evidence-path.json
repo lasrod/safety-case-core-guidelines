@@ -24,6 +24,19 @@
         "check": "check-evidence-trace",
         "element": "G1"
       }
+    ],
+    "packets": [
+      {
+        "element": "G1",
+        "package": "EVIDENCE_PATH",
+        "state": "empty",
+        "ids": {
+          "path_elements": [],
+          "evidence_items": []
+        },
+        "order": "exact",
+        "unavailable_citations": {}
+      }
     ]
   }
 }

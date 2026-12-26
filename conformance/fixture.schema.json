@@ -148,6 +148,11 @@
                 "type": "object",
                 "additionalProperties": { "type": "array", "items": { "type": "string" } }
               },
+              "unavailable_citations": {
+                "description": "For EVIDENCE_PATH, the complete map of elements marked citation_unavailable to their cites values.",
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              },
               "omitted": {
               "description": "For a partial package: for each field cut at its max_items, how many items the tool left out. Stated in full: a field not named was not cut.",
               "type": "object",

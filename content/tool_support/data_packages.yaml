@@ -1,4 +1,4 @@
-schema_version: 4.1.0
+schema_version: 4.2.0
 availability_states:
 - id: available
   display_name: Available
@@ -15,7 +15,7 @@ availability_states:
 - id: partial
   display_name: Partial
   meaning: The package is supplied and populated, but at least one of its fields held more items than the package's max_items allows, so the tool sent the first items in that field's published order and left the rest out. With the state, the tool reports for each field it cut how many items it left out. A package is partial instead of available whenever a field was cut.
-when_unavailable: Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result.
+when_unavailable: Assess every guideline of the profile against the data that was supplied, and state in the result which packages were not available and in which state. A package that is empty tells the review that the case has nothing there, and the review may rely on that, for example to report that a claim has no path to evidence. In EVIDENCE_PATH, citation_unavailable marks a path the tool could not follow. Never infer missing evidence from that marker. Assess the visible support and retain findings it establishes. If a judgment depends on the unseen target, report cannot_judge with EVIDENCE_PATH, its actual state and the reason. A package that is not implemented or withheld tells the review nothing about the case. It never silences a guideline and is never by itself a finding against the argument, and the review does not infer what it would have contained. A profile's when_absent entry, where one is published, is the only exception. The rule is for the packages around the reviewed element; if the profile's selected-element package itself is not available, there is nothing to review, and the tool reports that no review was performed rather than an empty result.
 when_partial: Assess every guideline of the profile against the items that were supplied, and state in the result which packages were partial and how many items each left out. The omitted items exist in the case, so the review never concludes from a partial list that something is missing from the case, for example that a decomposition leaves a case out, that a claim has no path to evidence, or that unfavourable evidence was not cited. A judgment that needs the whole list is reported as not possible on the data supplied, with the reason, rather than as a finding or as nothing found. A finding about an item that was supplied stands as usual. The limits bound what a tool sends to a review; pre-checks run on the whole case.
 value_types: A field's type in field_types, and a field's type in an item type, is string, boolean, positive integer (a whole number of 1 or more), the id of an item type, or list of any of these, such as list of element. A list is a JSON array, and an item type is a JSON object. A package or an item may carry fields the catalogue does not name, for a tool's own use; a review is not required to read them, and they do not count towards whether a package is populated.
 item_types:
@@ -90,7 +90,7 @@ item_types:
       required: true
       meaning: The context, assumptions, and justifications attached to the strategy, in argument order; empty when it has none.
 - id: path_element
-  description: An element on the way from the selected claim to its evidence, or a piece of evidence it reaches.
+  description: An element on a support path to evidence or to a citation the tool cannot follow, including the endpoint.
   extends: element
   fields:
     module:
@@ -101,6 +101,10 @@ item_types:
       type: string
       required: false
       meaning: For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere.
+    citation_unavailable:
+      type: boolean
+      required: false
+      meaning: Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. Omit elsewhere, including on away evidence, which counts as evidence reached.
 - id: term
   description: A project term and its definition.
   fields:
@@ -526,7 +530,7 @@ data_packages:
     path_elements: list of path_element
     evidence_items: list of path_element
   field_meanings:
-    path_elements: The elements between the selected claim and its evidence, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link.
+    path_elements: The non-evidence elements below the selected claim on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the claim first by the fewest links down, then in argument order. Following a citation counts as one link.
     evidence_items: The evidence elements the claim's support reaches, once, in the same shape, nearest the claim first by the fewest links down, then in argument order.
   max_items:
     path_elements: 200
