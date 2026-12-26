@@ -910,8 +910,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.12.3",
-    "schema_version": "4.0.1",
+    "sccg_version": "0.12.4",
+    "schema_version": "4.1.0",
     "title": "Safety Case Core Guidelines"
   },
   "guidelines": [
@@ -5837,8 +5837,8 @@
       }
     ]
   },
-  "sccg_version": "0.12.3",
-  "schema_version": "4.0.1",
+  "sccg_version": "0.12.4",
+  "schema_version": "4.1.0",
   "selectable_elements": [
     {
       "basis": "GSN Community Standard v3 core element (Goal).",

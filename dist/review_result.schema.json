@@ -24,6 +24,25 @@
               "CAE Claim"
             ]
           },
+          "partial_packages": {
+            "propertyNames": {
+              "enum": [
+                "SELECTED_CLAIM",
+                "PARENT",
+                "CHILDREN",
+                "STRATEGY",
+                "DIRECT_CONTEXT",
+                "INHERITED_CONTEXT",
+                "EVIDENCE_PATH",
+                "CONFIDENCE_OF",
+                "EVIDENCE_ITEM",
+                "EVIDENCE_BASIS",
+                "PROJECT_GLOSSARY",
+                "STANDARD_LINKS",
+                "CHANGE_HISTORY"
+              ]
+            }
+          },
           "passes": {
             "allOf": [
               {
@@ -417,6 +436,21 @@
               "CAE Argument"
             ]
           },
+          "partial_packages": {
+            "propertyNames": {
+              "enum": [
+                "SELECTED_STRATEGY",
+                "PARENT",
+                "CHILDREN",
+                "DIRECT_CONTEXT",
+                "INHERITED_CONTEXT",
+                "EVIDENCE_PATH",
+                "PROJECT_GLOSSARY",
+                "STANDARD_LINKS",
+                "CHANGE_HISTORY"
+              ]
+            }
+          },
           "passes": {
             "items": {
               "properties": {
@@ -460,6 +494,22 @@
               "CAE Evidence"
             ]
           },
+          "partial_packages": {
+            "propertyNames": {
+              "enum": [
+                "SELECTED_EVIDENCE",
+                "EVIDENCE_ITEM",
+                "PARENT",
+                "INHERITED_CONTEXT",
+                "EVIDENCE_BASIS",
+                "DIRECT_CONTEXT",
+                "EVIDENCE_PATH",
+                "PROJECT_GLOSSARY",
+                "STANDARD_LINKS",
+                "CHANGE_HISTORY"
+              ]
+            }
+          },
           "passes": {
             "items": {
               "properties": {
@@ -502,6 +552,18 @@
               "GSN Assumption",
               "CAE Assumption"
             ]
+          },
+          "partial_packages": {
+            "propertyNames": {
+              "enum": [
+                "SELECTED_ASSUMPTION",
+                "DIRECT_CONTEXT",
+                "INHERITED_CONTEXT",
+                "PARENT",
+                "CHANGE_HISTORY",
+                "PROJECT_GLOSSARY"
+              ]
+            }
           },
           "passes": {
             "items": {
@@ -549,6 +611,21 @@
               "CAE Side-claim"
             ]
           },
+          "partial_packages": {
+            "propertyNames": {
+              "enum": [
+                "SELECTED_JUSTIFICATION",
+                "PARENT",
+                "CONFIDENCE_OF",
+                "INHERITED_CONTEXT",
+                "STRATEGY",
+                "EVIDENCE_PATH",
+                "EVIDENCE_ITEM",
+                "EVIDENCE_BASIS",
+                "CHANGE_HISTORY"
+              ]
+            }
+          },
           "passes": {
             "items": {
               "properties": {
@@ -592,6 +669,18 @@
               "CAE Context"
             ]
           },
+          "partial_packages": {
+            "propertyNames": {
+              "enum": [
+                "SELECTED_CONTEXT",
+                "PARENT",
+                "INHERITED_CONTEXT",
+                "PROJECT_GLOSSARY",
+                "STANDARD_LINKS",
+                "CHANGE_HISTORY"
+              ]
+            }
+          },
           "passes": {
             "items": {
               "properties": {
@@ -634,6 +723,17 @@
               "GSN Counter Claim",
               "CAE Defeater"
             ]
+          },
+          "partial_packages": {
+            "propertyNames": {
+              "enum": [
+                "SELECTED_CHALLENGE",
+                "PARENT",
+                "CHILDREN",
+                "DIRECT_CONTEXT",
+                "CHANGE_HISTORY"
+              ]
+            }
           },
           "passes": {
             "items": {
@@ -2580,8 +2680,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.12.3",
-    "schema_version": "4.0.1",
+    "sccg_version": "0.12.4",
+    "schema_version": "4.1.0",
     "title": "Safety Case Core Guidelines"
   },
   "properties": {
@@ -2610,6 +2710,111 @@
         "CAE Defeater"
       ],
       "type": "string"
+    },
+    "partial_packages": {
+      "additionalProperties": false,
+      "description": "Items omitted per field of each partial package. Omit this map when no lists were cut.",
+      "minProperties": 1,
+      "properties": {
+        "CHILDREN": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "child_elements": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "relationship_types": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "CONFIDENCE_OF": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "assurance_claim_points": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "DIRECT_CONTEXT": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "assumptions": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "context_elements": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "justifications": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "EVIDENCE_PATH": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "evidence_items": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "path_elements": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "INHERITED_CONTEXT": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "ancestor_assumptions": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "ancestor_context": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "PARENT": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "parent_elements": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "STRATEGY": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "strategy_elements": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
     },
     "passes": {
       "items": {
@@ -2640,7 +2845,7 @@
       "type": "string"
     },
     "sccg_version": {
-      "const": "0.12.3",
+      "const": "0.12.4",
       "description": "The catalogue version the review applied."
     },
     "status": {
@@ -2660,8 +2865,8 @@
     "status",
     "passes"
   ],
-  "sccg_version": "0.12.3",
-  "schema_version": "4.0.1",
+  "sccg_version": "0.12.4",
+  "schema_version": "4.1.0",
   "title": "SCCG review result",
   "type": "object"
 }
