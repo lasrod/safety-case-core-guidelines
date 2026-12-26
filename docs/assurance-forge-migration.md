@@ -37,9 +37,18 @@ For example, report E covers indoor detection. Indoor claim GI uses it through S
 2. Record each link toward E in `via`, including links to previously visited nodes. A direct claim has `via: ["E"]`. Retain only nodes reachable back down from an element that ends a branch. Visit each node once in each walk. Shared steps appear once even if exponentially many routes pass through them. Ignore cycles when reading a route.
 3. Order each list by minimum distance from E, breaking ties by argument order. Order each set of IDs by argument order. Keep the first 100 claims and 200 intermediates. Count omitted nodes per list, retain their IDs in links and treat gaps as partial information.
 4. An away solution can have local uses even when its target cannot be loaded. Include the selected reference in `unresolved_references` with `cites` and `citation_unavailable: true` in that case. Do not invent links to absent modules. If a necessary connection cannot be established, explain that limitation under `cannot_judge`. A genuinely unattached solution with no unresolved reference yields three empty lists.
-5. Keep downward `EVIDENCE_PATH` for claims and strategies. For `justification_review`, start at each qualified element, including the source of a relationship marked by an assurance claim point. Follow support below each start. Include the start itself if it is evidence or an unresolved citation. Merge hits by ID and record all contributing starts in `qualified_ids` on each item. Sort by minimum distance and argument order before applying limits.
+5. Keep downward `EVIDENCE_PATH` for claims and strategies unchanged. Exercise `supported-claims-shared-report`, `ev1-away-solution` and `ev1-evidence-through-strategy` against the adapter. Verify that a single report used under two different scopes preserves both routes.
 
-Exercise `supported-claims-shared-report`, `ev1-away-solution` and `ev1-evidence-through-strategy` against the adapter. Verify that a single report used under two different scopes preserves both routes.
+## Justification evidence (#97)
+
+Keep `EVIDENCE_PATH` optional in `justification_review`. If upgrading from an earlier contract 5 snapshot, replace `qualified_ids` with `support_origins` in the packet builder, types and reviewer input. Rebuild the traces because the earlier packet can lack the justification's own evidence.
+
+- Always start at the selected justification, even when it qualifies no element. Add every element it qualifies and each assurance claim point's marked element or relationship source. Deduplicate starts.
+- Walk support and citations independently per start. Context and assurance claim points identify starts only. Include a start on its own path only if it is evidence or an unresolved citation. Preserve `cites` and `citation_unavailable` at inaccessible targets.
+- Merge by element ID. On every returned path element and evidence item include the contributing start IDs once in argument order in `support_origins`. Omit this field outside justification reviews. Sort by minimum distance then argument order before applying the 200 path element and 100 evidence item limits. Count each omitted item once per field.
+- Pass the profile's evidence path rationale to the reviewer. An origin records structural reachability. It does not settle whether a factual assertion needs evidence or the evidence is adequate.
+
+Check both directions using `supported-claims-other-elements`. When reviewing CA1, the calibration strategy S1 and calibration record Sn2 have origins `["CA1"]`. Interlock report Sn3 has `["G1"]`. If the same record served both purposes, its single entry would carry `["G1", "CA1"]`. Reviewing W1 must return Ev1 with `["W1"]`. Selecting Sn2 for evidence review must still stop at CA1.
 
 ## Challenge scope and shared ancestors (#79, #62)
 

@@ -193,7 +193,7 @@
       "type": "object"
     },
     "EVIDENCE_PATH": {
-      "description": "The support below a selected claim or strategy, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path. For a justification, start separately at each element it qualifies by an in-context-of link. For a confidence argument use the marked element or the source of the marked relationship. Follow support only. Exclude each start itself on its own path unless it is evidence or an unavailable citation. Merge by ID, use minimum distance from any start and include qualified_ids on every item.",
+      "description": "The support below a selected claim or strategy, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path. For a justification, start at the selected justification itself and separately at every element it qualifies by an in-context-of link. Also include each element marked by an assurance claim point naming it, or the source of each marked relationship. Follow support only. Exclude each start itself on its own path unless it is evidence or an unavailable citation. In a justification review merge by ID before applying limits, order by minimum distance from any start then argument order, and include support_origins on every path element and evidence item.",
       "properties": {
         "evidence_items": {
           "description": "The evidence elements reached from the starting points, once, in the same shape, nearest the start first by the fewest links down, then in argument order.",
@@ -837,8 +837,8 @@
           "description": "The module the element is in, where the tool has modules.",
           "type": "string"
         },
-        "qualified_ids": {
-          "description": "In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews.",
+        "support_origins": {
+          "description": "In a justification review, list every starting element whose support reaches this item, once in argument order. Include the selected justification ID for its own support and each contributing qualified ID for the underlying argument. These IDs indicate reachability only. Omit in other reviews.",
           "items": {
             "type": "string"
           },
@@ -979,8 +979,8 @@
           "description": "The module the element is in, where the tool has modules.",
           "type": "string"
         },
-        "qualified_ids": {
-          "description": "In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews.",
+        "support_origins": {
+          "description": "In a justification review, list every starting element whose support reaches this item, once in argument order. Include the selected justification ID for its own support and each contributing qualified ID for the underlying argument. These IDs indicate reachability only. Omit in other reviews.",
           "items": {
             "type": "string"
           },

@@ -105,10 +105,10 @@ item_types:
       type: boolean
       required: false
       meaning: Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable.
-    qualified_ids:
+    support_origins:
       type: list of string
       required: false
-      meaning: In a justification review include the IDs of all qualified elements whose support reaches this item, once in argument order. Omit in other reviews.
+      meaning: In a justification review, list every starting element whose support reaches this item, once in argument order. Include the selected justification ID for its own support and each contributing qualified ID for the underlying argument. These IDs indicate reachability only. Omit in other reviews.
 - id: support_node
   description: An element the selected evidence is used to establish, or an intermediate element on a route to it.
   extends: path_element
@@ -555,7 +555,7 @@ data_packages:
 - id: EVIDENCE_PATH
   role: supporting
   display_name: Evidence path
-  description: The support below a selected claim or strategy, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path. For a justification, start separately at each element it qualifies by an in-context-of link. For a confidence argument use the marked element or the source of the marked relationship. Follow support only. Exclude each start itself on its own path unless it is evidence or an unavailable citation. Merge by ID, use minimum distance from any start and include qualified_ids on every item.
+  description: The support below a selected claim or strategy, down to the evidence it reaches by supported-by links at any depth, followed across modules as check-evidence-trace follows it. An away claim leads to the claim it repeats, a reference to a module or contract module to the claims its interface publishes or else its top claims, and away evidence is evidence reached. Where the tool does not have the module a citation needs, the element that cites it is the last on its path. For a justification, start at the selected justification itself and separately at every element it qualifies by an in-context-of link. Also include each element marked by an assurance claim point naming it, or the source of each marked relationship. Follow support only. Exclude each start itself on its own path unless it is evidence or an unavailable citation. In a justification review merge by ID before applying limits, order by minimum distance from any start then argument order, and include support_origins on every path element and evidence item.
   required_fields:
   - path_elements
   - evidence_items

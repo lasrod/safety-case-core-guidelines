@@ -153,8 +153,8 @@
                 "type": "object",
                 "additionalProperties": { "type": "array", "items": { "type": "string" } }
               },
-              "qualified_ids": {
-                "description": "Each evidence path item ID mapped to the ordered IDs of the elements the justification qualifies.",
+              "support_origins": {
+                "description": "Map each justification path item to its ordered starting IDs, including the selected justification when it reaches that item.",
                 "type": "object",
                 "additionalProperties": { "type": "array", "items": { "type": "string" } }
               },

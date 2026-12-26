@@ -446,16 +446,15 @@ class Case:
         return result, kept
 
     def evidence_path(self, node_id: str) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
-        """Merge downward traces while retaining each justification attachment's identity."""
+        """Trace the selection itself and, for justifications, each qualified starting point."""
         justification = self.base_role(node_id) == "justification"
+        roots = {node_id}
         if justification:
-            roots = {n for n, link in self.parents.get(node_id, []) if link == CONTEXT}
+            roots.update(n for n, link in self.parents.get(node_id, []) if link == CONTEXT)
             roots.update(point.get("from", point["to"]) for point in self.points_naming(node_id))
-        else:
-            roots = {node_id}
         reaches_evidence, reaches_unresolved = self._trace_sets()
         depth: dict[str, int] = {}
-        qualified: dict[str, list[str]] = {}
+        origins: dict[str, list[str]] = {}
         for root in sorted(roots, key=self.order.__getitem__):
             for name, distance in self._depths_below(root).items():
                 if name == root and not (justification and (
@@ -465,12 +464,12 @@ class Case:
                 if name in reaches_evidence or name in reaches_unresolved:
                     depth[name] = min(distance, depth.get(name, distance))
                     if justification:
-                        qualified.setdefault(name, []).append(root)
+                        origins.setdefault(name, []).append(root)
         nearest = sorted(depth, key=lambda n: (depth[n], self.order[n]))
         return {
             "path_elements": [n for n in nearest if self.base_role(n) != "evidence"],
             "evidence_items": [n for n in nearest if self.base_role(n) == "evidence"],
-        }, qualified
+        }, origins
 
     def _depths_below(self, node_id: str) -> dict[str, int]:
         """Each element below, across modules, at its fewest links down (breadth first)."""
@@ -521,7 +520,7 @@ class Case:
                 key = "via"
             else:
                 built, links = self.evidence_path(node_id)
-                key = "qualified_ids"
+                key = "support_origins"
             sent, _ = self._cut(package, built)
             payload = {}
             for name, ids in sent.items():
