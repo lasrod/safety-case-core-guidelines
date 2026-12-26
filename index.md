@@ -348,6 +348,9 @@ When a claim contains the whole story, reviewers cannot clearly see what is bein
 - Are included topics listed in the claim instead of being expressed as sub-claims?
 - Would the argument become clearer if the parent claim were shortened and the included topics moved into strategy and child claims?
 
+**Not to be confused with**
+- [EV.10](#ev10): Cite CL.3 when a claim packs in scope, reasoning or several topics. Cite EV.10 when it reproduces the work product, even in a short list.
+
 **Example**
 
 *Bad*
@@ -978,6 +981,7 @@ Broad references to whole reports create the illusion of support without making 
 
 **Not to be confused with**
 - [EV.1](#ev1): Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
+- [EV.10](#ev10): Cite EV.4 when the reader cannot locate the support within the artifact. Cite EV.10 when the element reproduces work product detail, even if it gives a precise location.
 
 **Example**
 
@@ -1484,6 +1488,9 @@ Operational feedback is often used to support claims about residual risk, rarity
 - Is the argument considering the combined signal from multiple incidents or anomalies?
 - Is adverse operational evidence explicitly recorded, evaluated, and addressed?
 
+**Not to be confused with**
+- [LF.7](#lf7): Cite SU.6 when field feedback is dismissed because it caused no harm or could not be reproduced. Cite LF.7 for other unfavourable results left unanswered.
+
 **Example**
 
 *Bad*
@@ -1656,6 +1663,7 @@ A credible safety case should not leave plausible challenges only in review comm
 
 **Not to be confused with**
 - [SU.1](#su1): Cite SU.1 when a plausible doubt has not been raised in the argument at all. Cite SU.11 when a challenge has been raised, in review or as a challenge element, and is not carried to a visible resolution.
+- [LF.7](#lf7): Cite SU.11 when a raised challenge remains unresolved. Cite LF.7 when the argument overlooks an unfavourable result in the evidence.
 
 **Example**
 
@@ -2109,6 +2117,7 @@ A claim can appear stronger or broader than the argument supports when its known
 **Not to be confused with**
 - [AR.6](#ar6): Cite AR.6 when what is missing is the subject, meaning, or scope of the claim itself. Cite RD.3 when it is a known limit of the support or its coverage.
 - [SU.1](#su1): Cite SU.1 when a reviewer can see a doubt the argument has not considered. Cite RD.3 when the argument knows a limitation and does not show it where the claim is read.
+- [EV.10](#ev10): Cite RD.3 when a known limitation is hidden from the reader of the claim. Cite EV.10 for unnecessary work product detail. Keep numbers that express a limitation visible.
 
 **Example**
 

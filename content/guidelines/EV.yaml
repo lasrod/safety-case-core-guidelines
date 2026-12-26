@@ -188,6 +188,8 @@ guidelines:
   distinguish_from:
   - id: EV.1
     note: Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
+  - id: EV.10
+    note: Cite EV.4 when the reader cannot locate the support within the artifact. Cite EV.10 when the element reproduces work product detail, even if it gives a precise location.
   tool:
     applicable_elements:
     - GSN Solution

@@ -442,6 +442,8 @@ EV.1 now shows a claim with no support in its bad example (#85). Refresh stored 
 
 EV.7 and EV.8 distinguish control of changes from retrieval of the reviewed state (#88). Reassessment on every edit can satisfy change control while the loss of the reviewed content remains an EV.8 finding.
 
+EV.4, RD.3 and CL.3 now explain their boundaries with EV.10. SU.6 and SU.11 explain theirs with LF.7 (#86). These notes guide attribution within the assigned review scope.
+
 Changes in contract `4.2.0`, from `4.1.0` (#77). The `path_element` item gains an optional boolean `citation_unavailable`. Set it to true on the citing element where traversal stops because the target is unavailable. Preserve `cites` and omit the flag elsewhere.
 
 Changes in content `0.13.0`, from `0.12.2`, with contract `4.2.0`. In addition to the result schema updates below, keep every branch of `EVIDENCE_PATH` that reaches evidence or an unavailable citation and mark its unavailable target on the citing `path_element`. Apply the usual ordering and limits. Pass the updated `when_unavailable` instruction to reviewers. For example, an away goal citing an inaccessible G99 makes the packet available even with no evidence items. If EV.1 depends on seeing G99, report `cannot_judge` with the actual packet state and explain why. An accessible target with no support still permits a missing evidence finding. The pre-check is unchanged.
