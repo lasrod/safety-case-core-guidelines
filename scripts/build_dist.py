@@ -8,6 +8,7 @@ from sccg_common import (
     DIST,
     json_text,
     load_content_model,
+    review_roles,
     payload_schema,
     public_model,
     review_result_schema,
@@ -67,8 +68,8 @@ def build_authoring_guidance(model: dict[str, Any]) -> dict[str, Any]:
         for entry in guidance["core_rules"]
     ]
     role_elements: dict[str, list[str]] = {}
-    for element in model["selectable_elements"]:
-        role_elements.setdefault(element["element_role"], []).append(element["element"])
+    for name, role in review_roles(model).items():
+        role_elements.setdefault(role, []).append(name)
     element_rules = [
         {
             "element_role": role,
@@ -91,9 +92,7 @@ def build_authoring_guidance(model: dict[str, Any]) -> dict[str, Any]:
 
 
 def _profile_element_role(model: dict[str, Any], profile: dict[str, Any]) -> str:
-    role_by_element = {
-        element["element"]: element["element_role"] for element in model["selectable_elements"]
-    }
+    role_by_element = review_roles(model)
     return role_by_element[profile["applies_to"][0]]
 
 

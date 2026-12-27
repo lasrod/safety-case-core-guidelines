@@ -17,7 +17,7 @@
     "guidelines",
     "retired_guidelines",
     "review_profiles",
-    "selectable_elements",
+    "element_types",
     "review_pass_instruction",
     "review_pass_merge",
     "review_result",
@@ -64,7 +64,7 @@
       "items": { "$ref": "guideline_category.schema.json#/definitions/guideline" }
     },
     "review_profiles": { "$ref": "review_profiles.schema.json#/properties/review_profiles" },
-    "selectable_elements": { "$ref": "review_profiles.schema.json#/properties/selectable_elements" },
+    "element_types": { "$ref": "review_profiles.schema.json#/properties/element_types" },
     "review_pass_instruction": { "$ref": "review_profiles.schema.json#/properties/review_pass_instruction" },
     "review_pass_merge": { "$ref": "review_profiles.schema.json#/properties/review_pass_merge" },
     "review_result": { "$ref": "review_profiles.schema.json#/properties/review_result" },

@@ -155,9 +155,9 @@ def test_fixture_is_well_formed(name: str) -> None:
 
     nodes = {node["id"]: node for node in fixture["case"]["nodes"]}
     assert len(nodes) == len(fixture["case"]["nodes"]), "node ids repeat"
-    elements = {entry["element"] for entry in CATALOGUE["selectable_elements"]}
+    elements = {entry["element"] for entry in CATALOGUE["element_types"]}
     for node in nodes.values():
-        assert node["type"] in elements or "cites_module" in node, f"{node['id']}: {node['type']} is not a selectable element"
+        assert node["type"] in elements, f"{node['id']}: {node['type']} is not a declared element type"
         if "cites" in node and node["cites"] in nodes:
             assert nodes[node["cites"]].get("module") != node.get("module"), f"{node['id']} cites within its module"
     for module in fixture["case"].get("modules", []):
@@ -380,7 +380,7 @@ def test_first_claim_on_each_route_preserves_different_depths_and_shared_steps(g
 
 @pytest.mark.parametrize("through_strategy", [False, True])
 @pytest.mark.parametrize("element_type", sorted(
-    e["element"] for e in CATALOGUE["selectable_elements"] if e["element_role"] in ("claim", "challenge", "justification")
+    e["element"] for e in CATALOGUE["element_types"] if e.get("element_role") in ("claim", "challenge", "justification")
 ))
 def test_evidence_is_never_empty_when_it_supports_any_claim_like_element(element_type, through_strategy):
     """An empty package says the evidence is unattached, so a counter claim or confidence argument has to count."""

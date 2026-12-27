@@ -10,8 +10,8 @@ A tool loads one file, `dist/sccg.full.json`, rather than the authored YAML in `
 
 ### Review workflow model
 
-1. Select an assurance-case element.
-2. Choose the review profile that matches the intended review question.
+1. Select an element whose entry in `element_types` has an `element_role`.
+2. Use the profile that names its type in `applies_to`.
 3. Collect the required data packages and any useful optional data.
 4. Run deterministic pre-checks where they exist.
 5. Apply guideline judgment and cite SCCG guideline IDs in the result.
@@ -26,12 +26,14 @@ A tool loads one file, `dist/sccg.full.json`, rather than the authored YAML in `
 
 ### Element vocabulary
 
-A review profile applies to notation elements. `element_role` is the notation-neutral role behind them: a tool whose internal model is neither GSN nor CAE maps its own element types onto the role, and presents element names in the notation its users see.
+Use the exact `element` name from `element_types` for `element_type`. Map by meaning and preserve the notation the author sees. Only entries with an `element_role` can start a review. A dash means the field is absent. Other elements can appear in supporting data where the package permits them.
+
+Keep references and choices distinct. Use `Unknown` when the source gives no type. For a known type with no mapping, use `Other` and supply the original name in `source_type`. Omit that field in all other cases. Never assign a role from the wording alone.
 
 | Element | Notation | Element role |
 | --- | --- | --- |
-{% for element in selectable_elements -%}
-| {{ element.element }} | {{ element.notation }} | `{{ element.element_role }}` |
+{% for element in element_types -%}
+| {{ element.element }} | {{ element.notation | default("—") }} | {{ element.element_role | default("—") }} |
 {% endfor %}
 
 ### Data package fields
@@ -135,7 +137,7 @@ A review is:
 
 ### Review criteria by element role
 
-An element written now is reviewed later under one profile. A tool delivering authoring guidance for an element should draw it from that profile, so that writing guidance and review criteria cannot drift apart.
+Each selectable type has one review profile. A tool delivering authoring guidance for an element should draw it from that profile, so that writing guidance and review criteria cannot drift apart.
 
 | Element role | Elements | Review profile | Guidelines |
 | --- | --- | --- | --- |

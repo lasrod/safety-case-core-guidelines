@@ -1,10 +1,28 @@
-# Assurance Forge migration to SCCG contract 5
+# Assurance Forge migration to SCCG contract 6
 
-Use the catalogue and both generated schemas from the same revision. Content 0.14.0 introduced contract 5.0.0. Content 0.15.0 and 0.16.0 use contract 5.1.0. Update the packet builder, review adapter, storage and coverage display together.
+Use the catalogue and both generated validators from one revision. SCCG 0.16.0 uses contract 6.0.0. Upgrade the element mapping and the claim passes together. Keep historical validators with their results, keyed by revision or digest for development snapshots.
 
-## Upgrade from 0.15.0 to 0.16.0 (#66)
+## Upgrade from 0.15.0 to 0.16.0
 
-Refresh the catalogue, both generated validators, authoring rules and cached prompts together. Keep the 0.15.0 validator for historical results. Packet fields and the trigger for `check-explicit-strategy` are unchanged.
+### Map packet types before selecting a review (#63)
+
+Replace `selectable_elements` with `element_types`. Index all entries by `element` for packets. Build selection and authoring menus from entries with `element_role` only. Match the selected name to the profile’s `applies_to` and its role to the selected package. Both `notation` and `element_role` can be absent. Reject an ineligible selection before creating a review result, even a `not_performed` result.
+
+| Source | Send in `element_type` | Additional field |
+| --- | --- | --- |
+| Mapped reviewable element | Existing canonical name | None for this change |
+| Choice junction | `GSN Choice` | None |
+| Module or contract reference | `GSN Module Reference` or `GSN Contract Reference` | Keep `cites` in child and path rows |
+| No established type, including a neutral import | `Unknown` | Omit `source_type` |
+| Known type without a mapping | `Other` | Required nonblank `source_type` from the source model |
+
+Replace the empty-string fallback in packet construction. Check whether the source has a known type before choosing the fallback. Preserve reference traversal and existing role boundaries. Never turn a junction into a strategy or a reference into a claim. Rebuild cached packets and validate them, including the English and Japanese samples.
+
+Compare [packet-element-types](../conformance/cases/packet-element-types.json) against the adapter. None of its five children should trigger `check-explicit-strategy`. Retest [module](../conformance/cases/ev1-module-reference-interface.json) and [contract](../conformance/cases/ev1-contract-reference.json) traversal. See [the rationale](architecture.md#can-a-packet-mention-something-you-cannot-select).
+
+### Update claim passes (#66)
+
+Refresh the catalogue, both generated validators, authoring rules and cached prompts together. Keep the 0.15.0 validator for historical results. The trigger for `check-explicit-strategy` is unchanged.
 
 1. Rebuild requests, response validators, scoring keys and coverage counts from `review_passes`. Keep all four claim passes. Structure now requires ten assessments including AR.2, bringing the total to 36. Request AR.2 even when the pre-check is clear. Keep AR.2 in `strategy_review`.
 2. Send the revised candidate interpretation and AR.1/AR.2 notes. For a GSN Goal or CAE Claim, inspect direct child claims in `CHILDREN` even when `STRATEGY` is populated. Offer to insert a missing step only on the affected branches. Offer to reword an existing strategy or argument in its own review.

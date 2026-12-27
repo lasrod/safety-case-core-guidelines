@@ -53,8 +53,8 @@ A tool loads one file, `dist/sccg.full.json`, rather than the authored YAML in `
 
 ### Review workflow model
 
-1. Select an assurance-case element.
-2. Choose the review profile that matches the intended review question.
+1. Select an element whose entry in `element_types` has an `element_role`.
+2. Use the profile that names its type in `applies_to`.
 3. Collect the required data packages and any useful optional data.
 4. Run deterministic pre-checks where they exist.
 5. Apply guideline judgment and cite SCCG guideline IDs in the result.
@@ -69,27 +69,34 @@ A tool loads one file, `dist/sccg.full.json`, rather than the authored YAML in `
 
 ### Element vocabulary
 
-A review profile applies to notation elements. `element_role` is the notation-neutral role behind them: a tool whose internal model is neither GSN nor CAE maps its own element types onto the role, and presents element names in the notation its users see.
+Use the exact `element` name from `element_types` for `element_type`. Map by meaning and preserve the notation the author sees. Only entries with an `element_role` can start a review. A dash means the field is absent. Other elements can appear in supporting data where the package permits them.
+
+Keep references and choices distinct. Use `Unknown` when the source gives no type. For a known type with no mapping, use `Other` and supply the original name in `source_type`. Omit that field in all other cases. Never assign a role from the wording alone.
 
 | Element | Notation | Element role |
 | --- | --- | --- |
-| GSN Goal | GSN | `claim` |
-| GSN Strategy | GSN | `strategy` |
-| GSN Solution | GSN | `evidence` |
-| GSN Context | GSN | `context` |
-| GSN Assumption | GSN | `assumption` |
-| GSN Justification | GSN | `justification` |
-| GSN Confidence Argument | GSN | `justification` |
-| GSN Counter Claim | GSN | `challenge` |
-| CAE Claim | CAE | `claim` |
-| CAE Argument | CAE | `strategy` |
-| CAE Evidence | CAE | `evidence` |
-| CAE Context | CAE | `context` |
-| CAE Assumption | CAE | `assumption` |
-| CAE Warrant | CAE | `justification` |
-| CAE Side-warrant | CAE | `justification` |
-| CAE Side-claim | CAE | `justification` |
-| CAE Defeater | CAE | `challenge` |
+| GSN Goal | GSN | claim |
+| GSN Strategy | GSN | strategy |
+| GSN Solution | GSN | evidence |
+| GSN Context | GSN | context |
+| GSN Assumption | GSN | assumption |
+| GSN Justification | GSN | justification |
+| GSN Confidence Argument | GSN | justification |
+| GSN Counter Claim | GSN | challenge |
+| CAE Claim | CAE | claim |
+| CAE Argument | CAE | strategy |
+| CAE Evidence | CAE | evidence |
+| CAE Context | CAE | context |
+| CAE Assumption | CAE | assumption |
+| CAE Warrant | CAE | justification |
+| CAE Side-warrant | CAE | justification |
+| CAE Side-claim | CAE | justification |
+| CAE Defeater | CAE | challenge |
+| GSN Choice | GSN | — |
+| GSN Module Reference | GSN | — |
+| GSN Contract Reference | GSN | — |
+| Unknown | — | — |
+| Other | — | — |
 
 
 ### Data package fields
@@ -99,46 +106,46 @@ What each field of each package carries. Use these names for package contents an
 | Package | Field | Required | Type | Meaning |
 | --- | --- | --- | --- | --- |
 | `SELECTED_CLAIM` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
-| `SELECTED_CLAIM` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_CLAIM` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_CLAIM` | `text` | yes | string | The full text of the selected element as the author wrote it. |
 | `SELECTED_CLAIM` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_CLAIM` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_CLAIM` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_CLAIM` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SELECTED_STRATEGY` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
-| `SELECTED_STRATEGY` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_STRATEGY` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_STRATEGY` | `text` | yes | string | The full text of the selected element as the author wrote it. |
 | `SELECTED_STRATEGY` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_STRATEGY` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_STRATEGY` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_STRATEGY` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SELECTED_EVIDENCE` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
-| `SELECTED_EVIDENCE` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_EVIDENCE` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_EVIDENCE` | `text` | yes | string | The full text of the selected element as the author wrote it. |
 | `SELECTED_EVIDENCE` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_EVIDENCE` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_EVIDENCE` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_EVIDENCE` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SELECTED_CONTEXT` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
-| `SELECTED_CONTEXT` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_CONTEXT` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_CONTEXT` | `text` | yes | string | The full text of the selected element as the author wrote it. |
 | `SELECTED_CONTEXT` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_CONTEXT` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_CONTEXT` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SELECTED_ASSUMPTION` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
-| `SELECTED_ASSUMPTION` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_ASSUMPTION` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_ASSUMPTION` | `text` | yes | string | The full text of the selected element as the author wrote it. |
 | `SELECTED_ASSUMPTION` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_ASSUMPTION` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_ASSUMPTION` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SELECTED_JUSTIFICATION` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
-| `SELECTED_JUSTIFICATION` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_JUSTIFICATION` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_JUSTIFICATION` | `text` | yes | string | The full text of the selected element as the author wrote it. |
 | `SELECTED_JUSTIFICATION` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_JUSTIFICATION` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_JUSTIFICATION` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SELECTED_CHALLENGE` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
-| `SELECTED_CHALLENGE` | `element_type` | yes | string | The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `SELECTED_CHALLENGE` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_CHALLENGE` | `text` | yes | string | The full text of the selected element as the author wrote it. |
 | `SELECTED_CHALLENGE` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_CHALLENGE` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
@@ -156,7 +163,7 @@ What each field of each package carries. Use these names for package contents an
 | `CONFIDENCE_OF` | `assurance_claim_points` | yes | list of assurance_claim_point | Each assurance claim point that names the selected element as its confidence argument, once, in argument order, as relationship_type, from, and to. A confidence argument is judged as reasons for confidence in what each point marks, not as a claim that the argument has left unattached. |
 | `STRATEGY` | `strategy_elements` | yes | list of strategy_element | Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence. |
 | `EVIDENCE_ITEM` | `element_id` | yes | string | The identifier of the evidence element that cites the artifact. |
-| `EVIDENCE_ITEM` | `element_type` | yes | string | The notation element type of that evidence element, named as in selectable_elements. |
+| `EVIDENCE_ITEM` | `element_type` | yes | string | The exact name from element_types with the evidence role. |
 | `EVIDENCE_ITEM` | `text` | yes | string | The full text of that evidence element. |
 | `EVIDENCE_ITEM` | `artifact_type` | no | string | The kind of artifact cited, such as test report, analysis, or review record. |
 | `EVIDENCE_ITEM` | `owner` | no | string | The person or team responsible for the artifact. |
@@ -193,39 +200,46 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | Item type | Field | Required | Type | Meaning |
 | --- | --- | --- | --- | --- |
 | `element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
-| `element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `parent_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
-| `parent_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `parent_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `parent_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `parent_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `parent_element` | `relationship_type` | yes | string | The kind of link from this parent to the selected element, such as supported by, in context of, or challenges. |
 | `parent_element` | `module` | no | string | The module the parent is in, where the tool has modules. |
 | `child_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
-| `child_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `child_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `child_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `child_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `child_element` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
 | `inherited_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
-| `inherited_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `inherited_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `inherited_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `inherited_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `inherited_element` | `distance` | yes | positive integer | The minimum number of upward links to any ancestor carrying this item, 1 for a parent. |
 | `inherited_element` | `through` | yes | list of string | Every immediate parent ID whose upward path reaches any ancestor carrying this item, including longer routes. List each once in PARENT order. At the top of a confidence argument use the standing-in elements in CONFIDENCE_OF order. |
 | `assurance_claim_point` | `to` | yes | element | For a point on a relationship, the element the relationship reaches, the supporting element or the context; for a point on an element, such as a solution or a context, that element. As element_id, element_type, and text. |
 | `assurance_claim_point` | `from` | no | element | For a point on a relationship, the element the relationship leaves, the claim supported or put in context, as element_id, element_type, and text. Absent for a point on an element. |
 | `assurance_claim_point` | `relationship_type` | no | string | For a point on a relationship, its kind, supported by or in context of; absent for a point on an element. |
 | `strategy_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
-| `strategy_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `strategy_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `strategy_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `strategy_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `strategy_element` | `strategy_context` | yes | list of element | The context, assumptions, and justifications attached to the strategy, in argument order; empty when it has none. |
 | `path_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
-| `path_element` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `path_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `path_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `path_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `path_element` | `citation_unavailable` | no | boolean | Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable. |
 | `path_element` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
 | `path_element` | `module` | no | string | The module the element is in, where the tool has modules. |
 | `path_element` | `support_origins` | no | list of string | In a justification review, list every starting element whose support reaches this item, once in argument order. Include the selected justification ID for its own support and each contributing qualified ID for the underlying argument. These IDs indicate reachability only. Omit in other reviews. |
 | `support_node` | `element_id` | yes | string | The identifier of the element in the tool's model. |
-| `support_node` | `element_type` | yes | string | The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim. |
+| `support_node` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `support_node` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `support_node` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `support_node` | `citation_unavailable` | no | boolean | Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable. |
 | `support_node` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
 | `support_node` | `module` | no | string | The module the element is in, where the tool has modules. |
@@ -404,7 +418,7 @@ Render each rule from the guideline's short_rule field and cite its id. Do not p
 
 ### Review criteria by element role
 
-An element written now is reviewed later under one profile. A tool delivering authoring guidance for an element should draw it from that profile, so that writing guidance and review criteria cannot drift apart.
+Each selectable type has one review profile. A tool delivering authoring guidance for an element should draw it from that profile, so that writing guidance and review criteria cannot drift apart.
 
 | Element role | Elements | Review profile | Guidelines |
 | --- | --- | --- | --- |
@@ -443,7 +457,9 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
 
-Changes in content `0.16.0`, from `0.15.0`, with contract `5.1.0` ([#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66)). Refresh the catalogue, validators, authoring_guidance and cached prompts. Add AR.2 to the Structure pass of `claim_review` for direct sub-claims. Keep existing reasoning steps in `strategy_review`. Send the AR.1 and AR.2 distinction and updated repairs. Keep the trigger for `check-explicit-strategy` and forward its revised interpretation. Test `ar2-mixed-branches`, `ar2-direct-evidence-only` and `ar2-through-strategy` in both notations. See the [Assurance Forge migration guide](docs/assurance-forge-migration.md).
+Changes in contract `6.0.0`, from `5.1.0` ([#63](https://github.com/lasrod/safety-case-core-guidelines/issues/63)). Replace `selectable_elements` with `element_types`. Filter by presence of `element_role` before selecting a review. Replace the catalogue and validators together. Send canonical names in packets, including GSN Choice, GSN Module Reference and GSN Contract Reference. Replace empty types with `Unknown`. Use `Other` with `source_type` for known unmapped types. See the [migration guide](docs/assurance-forge-migration.md).
+
+Changes in content `0.16.0`, from `0.15.0`, with contract `6.0.0`. Use `element_types` in place of `selectable_elements`. The shared `element` item now preserves unmapped types in `source_type`. Check the `CHILDREN` payload in `packet-element-types`. Match types to the role of SELECTED_CLAIM, SELECTED_STRATEGY, SELECTED_EVIDENCE, SELECTED_CONTEXT, SELECTED_ASSUMPTION, SELECTED_JUSTIFICATION and SELECTED_CHALLENGE. EVIDENCE_ITEM requires an evidence type and STRATEGY lists strategy types. Check endpoint and intermediate types in SUPPORTED_CLAIMS and evidence types in EVIDENCE_PATH. For [#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66), refresh the catalogue, validators, authoring_guidance and cached prompts. Add AR.2 to the Structure pass of `claim_review` for direct sub-claims. Keep existing reasoning steps in `strategy_review`. Send the AR.1 and AR.2 distinction and updated repairs. Keep the trigger for `check-explicit-strategy` and forward its revised interpretation. Test `ar2-mixed-branches`, `ar2-direct-evidence-only` and `ar2-through-strategy` in both notations. See the [Assurance Forge migration guide](docs/assurance-forge-migration.md).
 
 Conformance updates since 0.15.0 ([#114](https://github.com/lasrod/safety-case-core-guidelines/issues/114)). Importers can check the [editable examples](conformance/README.md#editor-examples-and-structural-tests) with `supported-claims-shared-report-gsn`, `siblings-by-strategy-gsn` and `supported-claims-confidence-gsn`. Only the descriptions changed in `supported-claims-shared-report`, `siblings-by-strategy`, `supported-claims-other-elements` and `ev1-mixed-citations`. No catalogue or contract change.
 

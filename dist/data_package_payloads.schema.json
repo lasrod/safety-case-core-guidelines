@@ -34,7 +34,7 @@
       "type": "object"
     },
     "CHILDREN": {
-      "description": "Immediate supporting claims, strategies, solutions, or evidence links below the selected element. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.",
+      "description": "Immediate supporting elements below the selection, including references and pattern junctions. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.",
       "properties": {
         "child_elements": {
           "description": "Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere).",
@@ -143,6 +143,11 @@
     },
     "EVIDENCE_ITEM": {
       "description": "Control metadata for a cited evidence artifact or evidence reference.",
+      "not": {
+        "required": [
+          "source_type"
+        ]
+      },
       "properties": {
         "artifact_type": {
           "description": "The kind of artifact cited, such as test report, analysis, or review record.",
@@ -161,7 +166,11 @@
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of that evidence element, named as in selectable_elements.",
+          "description": "The exact name from element_types with the evidence role.",
+          "enum": [
+            "GSN Solution",
+            "CAE Evidence"
+          ],
           "type": "string"
         },
         "location": {
@@ -198,7 +207,21 @@
         "evidence_items": {
           "description": "The evidence elements reached from the starting points, once, in the same shape, nearest the start first by the fewest links down, then in argument order.",
           "items": {
-            "$ref": "#/definitions/path_element"
+            "allOf": [
+              {
+                "$ref": "#/definitions/path_element"
+              },
+              {
+                "properties": {
+                  "element_type": {
+                    "enum": [
+                      "GSN Solution",
+                      "CAE Evidence"
+                    ]
+                  }
+                }
+              }
+            ]
           },
           "maxItems": 100,
           "type": "array"
@@ -279,13 +302,22 @@
     },
     "SELECTED_ASSUMPTION": {
       "description": "The assumption under review, as the selected element of an assumption review.",
+      "not": {
+        "required": [
+          "source_type"
+        ]
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the selected element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types with the review role of this selected package.",
+          "enum": [
+            "GSN Assumption",
+            "CAE Assumption"
+          ],
           "type": "string"
         },
         "notes": {
@@ -317,13 +349,22 @@
     },
     "SELECTED_CHALLENGE": {
       "description": "The counter claim, defeater, or other explicit challenge element under review, as the selected element of a challenge review.",
+      "not": {
+        "required": [
+          "source_type"
+        ]
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the selected element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types with the review role of this selected package.",
+          "enum": [
+            "GSN Counter Claim",
+            "CAE Defeater"
+          ],
           "type": "string"
         },
         "notes": {
@@ -359,13 +400,22 @@
     },
     "SELECTED_CLAIM": {
       "description": "The claim under review, as the selected element of a claim review.",
+      "not": {
+        "required": [
+          "source_type"
+        ]
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the selected element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types with the review role of this selected package.",
+          "enum": [
+            "GSN Goal",
+            "CAE Claim"
+          ],
           "type": "string"
         },
         "notes": {
@@ -401,13 +451,22 @@
     },
     "SELECTED_CONTEXT": {
       "description": "The context element under review, as the selected element of a context review.",
+      "not": {
+        "required": [
+          "source_type"
+        ]
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the selected element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types with the review role of this selected package.",
+          "enum": [
+            "GSN Context",
+            "CAE Context"
+          ],
           "type": "string"
         },
         "notes": {
@@ -439,13 +498,22 @@
     },
     "SELECTED_EVIDENCE": {
       "description": "The evidence element under review, as the selected element of an evidence review. Its control attributes are carried by EVIDENCE_ITEM.",
+      "not": {
+        "required": [
+          "source_type"
+        ]
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the selected element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types with the review role of this selected package.",
+          "enum": [
+            "GSN Solution",
+            "CAE Evidence"
+          ],
           "type": "string"
         },
         "notes": {
@@ -481,13 +549,25 @@
     },
     "SELECTED_JUSTIFICATION": {
       "description": "The justification, warrant, or rationale element under review, as the selected element of a justification review.",
+      "not": {
+        "required": [
+          "source_type"
+        ]
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the selected element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types with the review role of this selected package.",
+          "enum": [
+            "GSN Justification",
+            "GSN Confidence Argument",
+            "CAE Warrant",
+            "CAE Side-warrant",
+            "CAE Side-claim"
+          ],
           "type": "string"
         },
         "notes": {
@@ -519,13 +599,22 @@
     },
     "SELECTED_STRATEGY": {
       "description": "The strategy or reasoning element under review, as the selected element of a strategy review.",
+      "not": {
+        "required": [
+          "source_type"
+        ]
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the selected element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types with the review role of this selected package.",
+          "enum": [
+            "GSN Strategy",
+            "CAE Argument"
+          ],
           "type": "string"
         },
         "notes": {
@@ -620,6 +709,18 @@
                 "$ref": "#/definitions/support_node"
               },
               {
+                "properties": {
+                  "element_type": {
+                    "enum": [
+                      "GSN Strategy",
+                      "GSN Solution",
+                      "CAE Argument",
+                      "CAE Evidence"
+                    ]
+                  }
+                }
+              },
+              {
                 "not": {
                   "required": [
                     "other_evidence_ids"
@@ -634,7 +735,28 @@
         "supported_claims": {
           "description": "The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies. Include other_evidence_ids per target when known, with other_evidence_omitted on a cut.",
           "items": {
-            "$ref": "#/definitions/support_node"
+            "allOf": [
+              {
+                "$ref": "#/definitions/support_node"
+              },
+              {
+                "properties": {
+                  "element_type": {
+                    "enum": [
+                      "GSN Goal",
+                      "GSN Justification",
+                      "GSN Confidence Argument",
+                      "GSN Counter Claim",
+                      "CAE Claim",
+                      "CAE Warrant",
+                      "CAE Side-warrant",
+                      "CAE Side-claim",
+                      "CAE Defeater"
+                    ]
+                  }
+                }
+              }
+            ]
           },
           "maxItems": 100,
           "type": "array"
@@ -642,7 +764,21 @@
         "unresolved_references": {
           "description": "If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution.",
           "items": {
-            "$ref": "#/definitions/path_element"
+            "allOf": [
+              {
+                "$ref": "#/definitions/path_element"
+              },
+              {
+                "properties": {
+                  "element_type": {
+                    "enum": [
+                      "GSN Solution",
+                      "CAE Evidence"
+                    ]
+                  }
+                }
+              }
+            ]
           },
           "maxItems": 1,
           "type": "array"
@@ -708,6 +844,20 @@
     },
     "child_element": {
       "description": "An element directly below the selected element in the argument.",
+      "else": {
+        "not": {
+          "required": [
+            "source_type"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "element_type": {
+            "const": "Other"
+          }
+        }
+      },
       "properties": {
         "cites": {
           "description": "For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere.",
@@ -718,7 +868,36 @@
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.",
+          "enum": [
+            "GSN Goal",
+            "GSN Strategy",
+            "GSN Solution",
+            "GSN Context",
+            "GSN Assumption",
+            "GSN Justification",
+            "GSN Confidence Argument",
+            "GSN Counter Claim",
+            "CAE Claim",
+            "CAE Argument",
+            "CAE Evidence",
+            "CAE Context",
+            "CAE Assumption",
+            "CAE Warrant",
+            "CAE Side-warrant",
+            "CAE Side-claim",
+            "CAE Defeater",
+            "GSN Choice",
+            "GSN Module Reference",
+            "GSN Contract Reference",
+            "Unknown",
+            "Other"
+          ],
+          "type": "string"
+        },
+        "source_type": {
+          "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
+          "pattern": "\\S",
           "type": "string"
         },
         "text": {
@@ -731,17 +910,65 @@
         "element_type",
         "text"
       ],
+      "then": {
+        "required": [
+          "source_type"
+        ]
+      },
       "type": "object"
     },
     "element": {
       "description": "An element of the argument, named by the package that lists it.",
+      "else": {
+        "not": {
+          "required": [
+            "source_type"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "element_type": {
+            "const": "Other"
+          }
+        }
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.",
+          "enum": [
+            "GSN Goal",
+            "GSN Strategy",
+            "GSN Solution",
+            "GSN Context",
+            "GSN Assumption",
+            "GSN Justification",
+            "GSN Confidence Argument",
+            "GSN Counter Claim",
+            "CAE Claim",
+            "CAE Argument",
+            "CAE Evidence",
+            "CAE Context",
+            "CAE Assumption",
+            "CAE Warrant",
+            "CAE Side-warrant",
+            "CAE Side-claim",
+            "CAE Defeater",
+            "GSN Choice",
+            "GSN Module Reference",
+            "GSN Contract Reference",
+            "Unknown",
+            "Other"
+          ],
+          "type": "string"
+        },
+        "source_type": {
+          "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
+          "pattern": "\\S",
           "type": "string"
         },
         "text": {
@@ -754,10 +981,29 @@
         "element_type",
         "text"
       ],
+      "then": {
+        "required": [
+          "source_type"
+        ]
+      },
       "type": "object"
     },
     "inherited_element": {
       "description": "A context element or assumption attached to an ancestor of the selected element.",
+      "else": {
+        "not": {
+          "required": [
+            "source_type"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "element_type": {
+            "const": "Other"
+          }
+        }
+      },
       "properties": {
         "distance": {
           "description": "The minimum number of upward links to any ancestor carrying this item, 1 for a parent.",
@@ -769,7 +1015,36 @@
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.",
+          "enum": [
+            "GSN Goal",
+            "GSN Strategy",
+            "GSN Solution",
+            "GSN Context",
+            "GSN Assumption",
+            "GSN Justification",
+            "GSN Confidence Argument",
+            "GSN Counter Claim",
+            "CAE Claim",
+            "CAE Argument",
+            "CAE Evidence",
+            "CAE Context",
+            "CAE Assumption",
+            "CAE Warrant",
+            "CAE Side-warrant",
+            "CAE Side-claim",
+            "CAE Defeater",
+            "GSN Choice",
+            "GSN Module Reference",
+            "GSN Contract Reference",
+            "Unknown",
+            "Other"
+          ],
+          "type": "string"
+        },
+        "source_type": {
+          "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
+          "pattern": "\\S",
           "type": "string"
         },
         "text": {
@@ -791,6 +1066,11 @@
         "distance",
         "through"
       ],
+      "then": {
+        "required": [
+          "source_type"
+        ]
+      },
       "type": "object"
     },
     "linked_requirement": {
@@ -812,13 +1092,51 @@
     },
     "parent_element": {
       "description": "An element the selected element is directly attached to.",
+      "else": {
+        "not": {
+          "required": [
+            "source_type"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "element_type": {
+            "const": "Other"
+          }
+        }
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.",
+          "enum": [
+            "GSN Goal",
+            "GSN Strategy",
+            "GSN Solution",
+            "GSN Context",
+            "GSN Assumption",
+            "GSN Justification",
+            "GSN Confidence Argument",
+            "GSN Counter Claim",
+            "CAE Claim",
+            "CAE Argument",
+            "CAE Evidence",
+            "CAE Context",
+            "CAE Assumption",
+            "CAE Warrant",
+            "CAE Side-warrant",
+            "CAE Side-claim",
+            "CAE Defeater",
+            "GSN Choice",
+            "GSN Module Reference",
+            "GSN Contract Reference",
+            "Unknown",
+            "Other"
+          ],
           "type": "string"
         },
         "module": {
@@ -827,6 +1145,11 @@
         },
         "relationship_type": {
           "description": "The kind of link from this parent to the selected element, such as supported by, in context of, or challenges.",
+          "type": "string"
+        },
+        "source_type": {
+          "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
+          "pattern": "\\S",
           "type": "string"
         },
         "text": {
@@ -840,10 +1163,29 @@
         "text",
         "relationship_type"
       ],
+      "then": {
+        "required": [
+          "source_type"
+        ]
+      },
       "type": "object"
     },
     "path_element": {
       "description": "An element on a support path to evidence or to a citation the tool cannot follow, including the endpoint.",
+      "else": {
+        "not": {
+          "required": [
+            "source_type"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "element_type": {
+            "const": "Other"
+          }
+        }
+      },
       "properties": {
         "citation_unavailable": {
           "description": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable.",
@@ -858,11 +1200,40 @@
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.",
+          "enum": [
+            "GSN Goal",
+            "GSN Strategy",
+            "GSN Solution",
+            "GSN Context",
+            "GSN Assumption",
+            "GSN Justification",
+            "GSN Confidence Argument",
+            "GSN Counter Claim",
+            "CAE Claim",
+            "CAE Argument",
+            "CAE Evidence",
+            "CAE Context",
+            "CAE Assumption",
+            "CAE Warrant",
+            "CAE Side-warrant",
+            "CAE Side-claim",
+            "CAE Defeater",
+            "GSN Choice",
+            "GSN Module Reference",
+            "GSN Contract Reference",
+            "Unknown",
+            "Other"
+          ],
           "type": "string"
         },
         "module": {
           "description": "The module the element is in, where the tool has modules.",
+          "type": "string"
+        },
+        "source_type": {
+          "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
+          "pattern": "\\S",
           "type": "string"
         },
         "support_origins": {
@@ -882,6 +1253,11 @@
         "element_type",
         "text"
       ],
+      "then": {
+        "required": [
+          "source_type"
+        ]
+      },
       "type": "object"
     },
     "prior_finding": {
@@ -978,13 +1354,36 @@
     },
     "strategy_element": {
       "description": "A strategy or reasoning element connected to the selected element.",
+      "else": {
+        "not": {
+          "required": [
+            "source_type"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "element_type": {
+            "const": "Other"
+          }
+        }
+      },
       "properties": {
         "element_id": {
           "description": "The identifier of the element in the tool's model.",
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.",
+          "enum": [
+            "GSN Strategy",
+            "CAE Argument"
+          ],
+          "type": "string"
+        },
+        "source_type": {
+          "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
+          "pattern": "\\S",
           "type": "string"
         },
         "strategy_context": {
@@ -1005,6 +1404,11 @@
         "text",
         "strategy_context"
       ],
+      "then": {
+        "required": [
+          "source_type"
+        ]
+      },
       "type": "object"
     },
     "support_node": {
@@ -1014,6 +1418,20 @@
         ]
       },
       "description": "An element the selected evidence is used to establish, or an intermediate element on a route to it.",
+      "else": {
+        "not": {
+          "required": [
+            "source_type"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "element_type": {
+            "const": "Other"
+          }
+        }
+      },
       "properties": {
         "citation_unavailable": {
           "description": "Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable.",
@@ -1028,7 +1446,31 @@
           "type": "string"
         },
         "element_type": {
-          "description": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "description": "The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.",
+          "enum": [
+            "GSN Goal",
+            "GSN Strategy",
+            "GSN Solution",
+            "GSN Context",
+            "GSN Assumption",
+            "GSN Justification",
+            "GSN Confidence Argument",
+            "GSN Counter Claim",
+            "CAE Claim",
+            "CAE Argument",
+            "CAE Evidence",
+            "CAE Context",
+            "CAE Assumption",
+            "CAE Warrant",
+            "CAE Side-warrant",
+            "CAE Side-claim",
+            "CAE Defeater",
+            "GSN Choice",
+            "GSN Module Reference",
+            "GSN Contract Reference",
+            "Unknown",
+            "Other"
+          ],
           "type": "string"
         },
         "module": {
@@ -1049,6 +1491,11 @@
           "description": "Only with a cut other_evidence_ids list, the number of additional IDs left out for this item. Include the list even when the budget leaves room for zero IDs. Sum counts across sent items under SUPPORTED_CLAIMS.omitted.other_evidence_ids and report partial.",
           "minimum": 1,
           "type": "integer"
+        },
+        "source_type": {
+          "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
+          "pattern": "\\S",
+          "type": "string"
         },
         "support_origins": {
           "description": "In a justification review, list every starting element whose support reaches this item, once in argument order. Include the selected justification ID for its own support and each contributing qualified ID for the underlying argument. These IDs indicate reachability only. Omit in other reviews.",
@@ -1075,6 +1522,11 @@
         "text",
         "via"
       ],
+      "then": {
+        "required": [
+          "source_type"
+        ]
+      },
       "type": "object"
     },
     "term": {
@@ -1105,10 +1557,10 @@
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
     "sccg_version": "0.16.0",
-    "schema_version": "5.1.0",
+    "schema_version": "6.0.0",
     "title": "Safety Case Core Guidelines"
   },
   "sccg_version": "0.16.0",
-  "schema_version": "5.1.0",
+  "schema_version": "6.0.0",
   "title": "SCCG data package payloads"
 }

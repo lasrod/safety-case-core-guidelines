@@ -532,3 +532,15 @@ def test_ar2_finding_belongs_to_one_pass(profile, element_type):
                 assert not _errors(incomplete)
                 partial["assessments"].append(assessment)
                 assert _errors(incomplete)
+
+
+def test_only_types_with_a_role_can_be_reviewed():
+    assert "selectable_elements" not in CATALOGUE
+    selectable = {t["element"] for t in CATALOGUE["element_types"] if "element_role" in t}
+    assert selectable == {name for profile in PROFILES.values() for name in profile["applies_to"]}
+    assert selectable == set(SCHEMA["properties"]["element_type"]["enum"])
+    assert selectable == {name for rule in CATALOGUE["authoring_guidance"]["element_rules"] for name in rule["elements"]}
+    result = _result("claim_review")
+    for kind in ("Unknown", "Other", "GSN Choice", "GSN Module Reference", "GSN Contract Reference"):
+        assert kind not in selectable
+        assert _errors(dict(result, element_type=kind))

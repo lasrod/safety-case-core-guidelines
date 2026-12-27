@@ -7,7 +7,7 @@ Each profile contains:
 - `id`
 - `display_name`
 - `description`
-- `applies_to`, naming elements from `selectable_elements`
+- `applies_to`, naming entries from `element_types` that have an `element_role`
 - `guideline_ids`
 - `required_data`
 - `optional_data`

@@ -1,0 +1,133 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "packet-element-types",
+  "description": "Structural input for packet mapping. None of the five children is a direct claim, strategy or item of evidence.",
+  "covers": [
+    "check-explicit-strategy"
+  ],
+  "tags": [
+    "structure",
+    "negative"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The vehicle is acceptably safe."
+      },
+      {
+        "id": "M1",
+        "type": "GSN Module Reference",
+        "text": "Brake module",
+        "cites_module": "brake"
+      },
+      {
+        "id": "R1",
+        "type": "GSN Contract Reference",
+        "text": "Steering contract",
+        "cites_module": "steering"
+      },
+      {
+        "id": "J1",
+        "type": "GSN Choice",
+        "text": "Choose one alternative"
+      },
+      {
+        "id": "N1",
+        "type": "Unknown",
+        "text": "The pump stops."
+      },
+      {
+        "id": "T1",
+        "type": "Other",
+        "text": "Supplier analysis",
+        "source_type": "SupplierModel.AnalysisGroup"
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "M1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "R1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "J1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "N1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "T1",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "G1",
+        "package": "CHILDREN",
+        "state": "available",
+        "payload": {
+          "child_elements": [
+            {
+              "element_id": "M1",
+              "element_type": "GSN Module Reference",
+              "text": "Brake module",
+              "cites": "brake"
+            },
+            {
+              "element_id": "R1",
+              "element_type": "GSN Contract Reference",
+              "text": "Steering contract",
+              "cites": "steering"
+            },
+            {
+              "element_id": "J1",
+              "element_type": "GSN Choice",
+              "text": "Choose one alternative"
+            },
+            {
+              "element_id": "N1",
+              "element_type": "Unknown",
+              "text": "The pump stops."
+            },
+            {
+              "element_id": "T1",
+              "element_type": "Other",
+              "text": "Supplier analysis",
+              "source_type": "SupplierModel.AnalysisGroup"
+            }
+          ],
+          "relationship_types": [
+            "supported_by",
+            "supported_by",
+            "supported_by",
+            "supported_by",
+            "supported_by"
+          ]
+        }
+      },
+      {
+        "element": "G1",
+        "package": "STRATEGY",
+        "state": "empty",
+        "ids": {
+          "strategy_elements": []
+        }
+      }
+    ]
+  }
+}

@@ -75,7 +75,8 @@ IMPACT_RULES: dict[str, list[tuple[str, str]]] = {
         ("*", REVIEW),
     ],
     "availability_states": [("<item>", TOOL), ("*", REVIEW)],
-    "selectable_elements": [("*", TOOL)],
+    "selectable_elements": [("*", TOOL)],  # Removed in contract 6.
+    "element_types": [("*", TOOL)],
     "retired_guidelines": [("*", TOOL)],
     "review_pass_instruction": [("*", REVIEW)],
     "review_pass_merge": [("*", REVIEW)],

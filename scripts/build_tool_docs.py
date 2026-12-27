@@ -127,7 +127,7 @@ def _render_tool_sections(model: dict) -> tuple[str, str, str, str]:
         assets=_tool_assets(),
         profiles=_profile_views(model),
         prechecks=model["prechecks"],
-        selectable_elements=model["selectable_elements"],
+        element_types=model["element_types"],
         availability_states=model["availability_states"],
         when_unavailable=model["when_unavailable"],
         when_partial=model["when_partial"],

@@ -114,7 +114,10 @@ class Case:
 
     @classmethod
     def load(cls, case: dict[str, Any], catalogue: dict[str, Any]) -> "Case":
-        roles = {entry["element"]: entry["element_role"] for entry in catalogue["selectable_elements"]}
+        roles = {
+            entry["element"]: entry["element_role"]
+            for entry in catalogue["element_types"] if "element_role" in entry
+        }
         markers = {
             (guideline["id"], marker["kind"]): marker["terms"]
             for guideline in catalogue["guidelines"]
@@ -167,7 +170,7 @@ class Case:
         )
 
     def base_role(self, node_id: str) -> str | None:
-        """The role of the element's type, away or not; None for a module or contract reference."""
+        """The role of the element's type, away or not; None for types without a review role."""
         return self.roles.get(self.nodes[node_id]["type"])
 
     def module_entries(self, module: str) -> list[str] | None:
@@ -533,7 +536,10 @@ class Case:
 
     def element(self, node_id: str) -> dict[str, Any]:
         node = self.nodes[node_id]
-        return {"element_id": node_id, "element_type": node["type"], "text": node.get("text", "")}
+        item = {"element_id": node_id, "element_type": node["type"], "text": node.get("text", "")}
+        if "source_type" in node:
+            item["source_type"] = node["source_type"]
+        return item
 
     def _with_location(self, node_id: str) -> dict[str, Any]:
         node = self.nodes[node_id]
