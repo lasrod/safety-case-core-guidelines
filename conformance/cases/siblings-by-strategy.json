@@ -1,7 +1,7 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "siblings-by-strategy",
-  "description": "G2 shares G4 through two strategies. The evidence child is not a sibling. G6 is alone and G7 has no parent strategy.",
+  "description": "Structural graph for adapter testing. S1 includes a solution to exercise filtering of non-claim children. G2 shares G4 through two strategies. The evidence child is not a sibling. G6 is alone and G7 has no parent strategy.",
   "covers": [],
   "tags": [
     "structure",

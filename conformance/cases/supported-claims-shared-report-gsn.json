@@ -1,0 +1,263 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "supported-claims-shared-report-gsn",
+  "description": "GSN companion to the shared evidence drawing. E supports GI and GO directly. Stop before TI and TO. Only GO also cites E2. J qualifies both latency claims.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "GI",
+        "type": "GSN Goal",
+        "text": "Indoor detection latency is at most 80 ms."
+      },
+      {
+        "id": "GO",
+        "type": "GSN Goal",
+        "text": "Outdoor detection latency is at most 80 ms."
+      },
+      {
+        "id": "SI",
+        "type": "GSN Strategy",
+        "text": "Argue by indoor testing."
+      },
+      {
+        "id": "SO",
+        "type": "GSN Strategy",
+        "text": "Argue by outdoor testing."
+      },
+      {
+        "id": "E",
+        "type": "GSN Solution",
+        "text": "Indoor detection report VR-042, section 6.3."
+      },
+      {
+        "id": "E2",
+        "type": "GSN Solution",
+        "text": "Outdoor trial log VR-051, table 2."
+      },
+      {
+        "id": "J",
+        "type": "GSN Justification",
+        "text": "The sensor configuration is identical in both test runs."
+      },
+      {
+        "id": "TI",
+        "type": "GSN Goal",
+        "text": "Indoor detection meets the timing requirement."
+      },
+      {
+        "id": "TO",
+        "type": "GSN Goal",
+        "text": "Outdoor detection meets the timing requirement."
+      }
+    ],
+    "links": [
+      {
+        "from": "TI",
+        "to": "SI",
+        "type": "supported_by"
+      },
+      {
+        "from": "SI",
+        "to": "GI",
+        "type": "supported_by"
+      },
+      {
+        "from": "TO",
+        "to": "SO",
+        "type": "supported_by"
+      },
+      {
+        "from": "SO",
+        "to": "GO",
+        "type": "supported_by"
+      },
+      {
+        "from": "GI",
+        "to": "E",
+        "type": "supported_by"
+      },
+      {
+        "from": "GO",
+        "to": "E",
+        "type": "supported_by"
+      },
+      {
+        "from": "GO",
+        "to": "E2",
+        "type": "supported_by"
+      },
+      {
+        "from": "GI",
+        "to": "J",
+        "type": "in_context_of"
+      },
+      {
+        "from": "GO",
+        "to": "J",
+        "type": "in_context_of"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "E",
+        "package": "PARENT",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "parent_elements": [
+            "GI",
+            "GO"
+          ]
+        }
+      },
+      {
+        "element": "E",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "available",
+        "payload": {
+          "supported_claims": [
+            {
+              "element_id": "GI",
+              "element_type": "GSN Goal",
+              "text": "Indoor detection latency is at most 80 ms.",
+              "via": [
+                "E"
+              ],
+              "other_evidence_ids": []
+            },
+            {
+              "element_id": "GO",
+              "element_type": "GSN Goal",
+              "text": "Outdoor detection latency is at most 80 ms.",
+              "via": [
+                "E"
+              ],
+              "other_evidence_ids": [
+                "E2"
+              ]
+            }
+          ],
+          "intermediates": [],
+          "unresolved_references": []
+        }
+      },
+      {
+        "element": "E2",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "available",
+        "payload": {
+          "supported_claims": [
+            {
+              "element_id": "GO",
+              "element_type": "GSN Goal",
+              "text": "Outdoor detection latency is at most 80 ms.",
+              "via": [
+                "E2"
+              ],
+              "other_evidence_ids": [
+                "E"
+              ]
+            }
+          ],
+          "intermediates": [],
+          "unresolved_references": []
+        }
+      },
+      {
+        "element": "GI",
+        "package": "DIRECT_CONTEXT",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "context_elements": [],
+          "assumptions": [],
+          "justifications": [
+            "J"
+          ]
+        }
+      },
+      {
+        "element": "GO",
+        "package": "DIRECT_CONTEXT",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "context_elements": [],
+          "assumptions": [],
+          "justifications": [
+            "J"
+          ]
+        }
+      },
+      {
+        "element": "GI",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "path_elements": [],
+          "evidence_items": [
+            "E"
+          ]
+        }
+      },
+      {
+        "element": "GO",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "path_elements": [],
+          "evidence_items": [
+            "E",
+            "E2"
+          ]
+        }
+      },
+      {
+        "element": "TO",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "path_elements": [
+            "SO",
+            "GO"
+          ],
+          "evidence_items": [
+            "E",
+            "E2"
+          ]
+        }
+      },
+      {
+        "element": "J",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "path_elements": [],
+          "evidence_items": [
+            "E",
+            "E2"
+          ]
+        },
+        "support_origins": {
+          "E": [
+            "GI",
+            "GO"
+          ],
+          "E2": [
+            "GO"
+          ]
+        }
+      }
+    ]
+  }
+}

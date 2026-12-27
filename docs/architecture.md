@@ -39,16 +39,9 @@ A **packet** contains groups of facts called data packages. Each answers a speci
 
 [Open the editable case](examples/shared-evidence/shared-evidence.sacm.xmi)
 
-Assurance Forge repeats E and J on each branch. Each ID denotes one item. The [traversal fixture](../conformance/cases/supported-claims-shared-report.json) puts the strategies below GI and GO. The drawing places them above, because the GSN editor requires goals under strategies. That changes two answers.
+Assurance Forge repeats E and J on each branch. Each ID denotes one item. In the [matching fixture](../conformance/cases/supported-claims-shared-report-gsn.json), selecting E reveals two immediate users, GI and GO. The search stops there, before the higher goals TI and TO.
 
-| Question | Drawing | Fixture |
-| --- | --- | --- |
-| Who uses E directly? | GI and GO | SI and SO |
-| Which claims does E support first? | GI and GO | GI via SI and GO via SO |
-| What other evidence directly supports GO? | E2 | None |
-| What evidence can GO reach? | E and E2 | E and E2 through SO |
-
-An empty direct inventory can coexist with further support. Select GO to assess the combined argument. See the [mapping notes](examples/shared-evidence/README.md) and [#114](https://github.com/lasrod/safety-case-core-guidelines/issues/114).
+Select GO instead to assess the combined support from E and E2. A claim can also reach evidence through intermediate steps, so an empty list of other **direct** evidence cannot rule out further support. [Compare the two graphs](examples/shared-evidence/README.md).
 
 ## Why three views of support?
 
@@ -72,7 +65,7 @@ Select J to inspect the records behind that statement. In the fixture, E appears
 
 ## From fixture to assessment
 
-1. **Select E.** Its role selects [evidence review](../tool-integration.md#evidence-review). The tool supplies the citation in `EVIDENCE_ITEM`, SI and SO in `PARENT`, and GI and GO in `SUPPORTED_CLAIMS`.
+1. **Select E.** Its role selects [evidence review](../tool-integration.md#evidence-review). The tool supplies the citation in `EVIDENCE_ITEM`, GI and GO in `PARENT`, and the same claims in `SUPPORTED_CLAIMS` with E2 listed only for GO.
 2. **Check the reference.** Section 6.3 passes the precision check. Missing control metadata triggers a candidate. A date alone can silence that check. Verify the owner separately under [EV.7](../index.md#ev7).
 3. **Judge the use.** If the author extrapolates indoor results without justification, record the [LF.5 finding](review-approach.md#write-a-finding) against E with GO in `concerns`. A report measuring only power consumption would raise LF.2 instead.
 4. **Account for coverage.** The tool records one assessment per guideline in a completed pass. Several findings can share that assessment. A timed-out pass contributes no coverage even if some answers survive. See [result tests](../tests/test_review_result.py), [#82](https://github.com/lasrod/safety-case-core-guidelines/issues/82) and [PR #102](https://github.com/lasrod/safety-case-core-guidelines/pull/102).
@@ -87,7 +80,7 @@ A well-controlled live report can still overwrite yesterday's results. [EV.8](..
 
 Review **G2**. The strategy names restart. G4 covers the same event in other words (“the controller boots again”). Leave restart out of G2's findings. If the division is unclear, check it when reviewing S1.
 
-Parent links alone cannot tell you what G4 says. `SIBLING_CLAIMS` supplies statements grouped by strategy so separate decompositions stay separate. The [fixture](../conformance/cases/siblings-by-strategy.json) also tests multiple parents. The drawing isolates S1.
+Parent links alone cannot tell you what G4 says. `SIBLING_CLAIMS` supplies statements grouped by strategy so separate decompositions stay separate. Compare the [drawing’s packet](../conformance/cases/siblings-by-strategy-gsn.json) with [multiple parents](../conformance/cases/siblings-by-strategy.json).
 
 [Earlier instructions](https://github.com/lasrod/safety-case-core-guidelines/pull/109) left the underlying facts unknown. [#108](https://github.com/lasrod/safety-case-core-guidelines/issues/108) and [PR #111](https://github.com/lasrod/safety-case-core-guidelines/pull/111) explain why the packet changed.
 
@@ -101,7 +94,7 @@ Parent links alone cannot tell you what G4 says. `SIBLING_CLAIMS` supplies state
 
 Trace Sn2 up to CA1. When reviewing CA1, follow support from both CA1 and G1. Record each origin on the evidence it reaches. A single shared list avoids counting or truncating the same record twice.
 
-The [fixture](../conformance/cases/supported-claims-other-elements.json) includes a calibration strategy between CA1 and Sn2. The drawing shows the same distinction with direct support. See [#97](https://github.com/lasrod/safety-case-core-guidelines/issues/97) and [PR #99](https://github.com/lasrod/safety-case-core-guidelines/pull/99).
+Compare [direct support](../conformance/cases/supported-claims-confidence-gsn.json) with [support through a strategy](../conformance/cases/supported-claims-other-elements.json). See [#97](https://github.com/lasrod/safety-case-core-guidelines/issues/97) and [PR #99](https://github.com/lasrod/safety-case-core-guidelines/pull/99).
 
 ### One identity can have several uses
 

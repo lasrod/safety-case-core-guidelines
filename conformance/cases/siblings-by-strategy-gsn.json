@@ -1,0 +1,83 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "siblings-by-strategy-gsn",
+  "description": "GSN companion to the siblings drawing. Reviewing G2 supplies both other cases under S1 in argument order.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The train cannot depart with unlocked doors."
+      },
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "Consider departure, loss of lock and controller restart."
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Normal departure requires locked doors."
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "Loss of door lock inhibits departure."
+      },
+      {
+        "id": "G4",
+        "type": "GSN Goal",
+        "text": "Departure stays inhibited when the controller boots again."
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "S1",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G3",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G4",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "G2",
+        "package": "SIBLING_CLAIMS",
+        "state": "available",
+        "payload": {
+          "siblings": [
+            {
+              "strategy_id": "S1",
+              "element_id": "G3",
+              "text": "Loss of door lock inhibits departure."
+            },
+            {
+              "strategy_id": "S1",
+              "element_id": "G4",
+              "text": "Departure stays inhibited when the controller boots again."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
