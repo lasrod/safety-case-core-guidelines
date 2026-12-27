@@ -457,6 +457,19 @@ def test_many_shared_routes_keep_each_step_once_before_cutting():
     assert case.sent("E", "SUPPORTED_CLAIMS")[1] == {"intermediates": 2}
 
 
+@pytest.mark.parametrize(("fixture", "other_outdoor"), [
+    ("supported-claims-shared-report.json", []),
+    ("supported-claims-shared-report-gsn.json", ["E2"]),
+])
+def test_shared_report_reachable_evidence_can_differ_from_direct_evidence(fixture, other_outdoor):
+    case = Case.load(FIXTURES[fixture]["case"], CATALOGUE)
+    assert case.package("GO", "EVIDENCE_PATH")["evidence_items"] == ["E", "E2"]
+    rows = case.payload("E", "SUPPORTED_CLAIMS")["supported_claims"]
+    assert {row["element_id"]: row["other_evidence_ids"] for row in rows} == {
+        "GI": [], "GO": other_outdoor,
+    }
+
+
 def test_indoor_and_outdoor_claims_remain_distinguishable_with_identical_report():
     fixture = FIXTURES["supported-claims-shared-report.json"]["case"]
     packets = []

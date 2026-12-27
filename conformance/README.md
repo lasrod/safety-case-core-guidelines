@@ -10,6 +10,20 @@ Small and large arguments, and what a tool that implements SCCG's pre-checks and
 
 The fixtures follow the catalogue in this repository at the same commit: they are checked against its marker lists and wording on every change, and a change to a pre-check's meaning changes its fixtures in the same pull request.
 
+## Editor examples and structural tests
+
+Start with an [editable example](../docs/examples/index.md) to check an import. Open its SACM XMI, select the element in the table and compare the resulting packages with the companion JSON. For adapter tests, supply the JSON graph directly. Both routes use the same SCCG package rules.
+
+| GSN companion | Check in the editor | Related structural test |
+| --- | --- | --- |
+| [Shared report](cases/supported-claims-shared-report-gsn.json) | Select E. GI and GO use it directly. Only GO also cites E2. | [Intermediate routes](cases/supported-claims-shared-report.json) put SI and SO between the claims and E. |
+| [Siblings](cases/siblings-by-strategy-gsn.json) | Select G2. Expect G3 then G4 under S1. | [Multiple parents](cases/siblings-by-strategy.json) also tests that a solution under S1 is excluded from sibling claims. |
+| [Confidence](cases/supported-claims-confidence-gsn.json) | Select CA1. Sn2 supports confidence in the test. Sn3 supports G1. | [Other elements](cases/supported-claims-other-elements.json) adds a strategy between CA1 and Sn2 and tests several stopping roles. |
+
+In GSN authoring, a strategy leads to goals. The three structural tests above deliberately put solutions under strategies. [Mixed citations](cases/ev1-mixed-citations.json) also puts a second strategy under S1 to test a shared path to inaccessible references. Preserve those inputs when testing traversal. The [brake drawing](../docs/examples/availability/availability.sacm.xmi) has a local log and cannot exercise that boundary.
+
+A node type identifies its review role. It does not certify the graph against a notation. An editor can reject a relationship at authoring time while its adapter can still process the graph for review. For another notation, document the mapping to SCCG roles and links and check it against an example from that notation. The `structure` tag alone says nothing about editor support.
+
 ## Format
 
 A fixture has a `case` and an `expect`.

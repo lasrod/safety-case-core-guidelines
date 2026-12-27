@@ -1,7 +1,7 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "supported-claims-other-elements",
-  "description": "Evidence for a counter claim, a confidence argument, a side-claim and a defeater is attached. Each branch stops there and does not go on to the claim that is challenged or qualified. Reviewing CA1 or W1 also exposes its own evidence, separately from the evidence behind the marked relationship.",
+  "description": "Structural graph for adapter testing. S1 leads directly to Sn2 to exercise an intermediate step below CA1. Evidence for a counter claim, a confidence argument, a side-claim and a defeater is attached. Each branch stops there and does not go on to the claim that is challenged or qualified. Reviewing CA1 or W1 also exposes its own evidence, separately from the evidence behind the marked relationship.",
   "covers": [],
   "tags": [
     "structure"

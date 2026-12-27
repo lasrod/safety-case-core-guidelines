@@ -1,7 +1,7 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "supported-claims-shared-report",
-  "description": "The indoor report is cited for indoor and outdoor claims. Preserve the two routes and the origins of support for a shared justification.",
+  "description": "Structural graph for adapter testing. Strategies lead directly to solutions to exercise intermediate routes. The indoor report is cited for indoor and outdoor claims. Preserve the two routes and the origins of support for a shared justification.",
   "covers": [],
   "tags": [
     "structure"

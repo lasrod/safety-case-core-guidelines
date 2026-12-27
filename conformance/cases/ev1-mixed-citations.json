@@ -1,7 +1,7 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "ev1-mixed-citations",
-  "description": "A local report and two unavailable references share a strategy. Keep the report, both citations and their common path. Only the two citing elements carry the flag.",
+  "description": "Structural graph for adapter testing. S1 leads directly to a solution and a second strategy to exercise mixed citation paths. A local report and two unavailable references share a strategy. Keep the report, both citations and their common path. Only the two citing elements carry the flag.",
   "covers": [
     "check-evidence-trace"
   ],
