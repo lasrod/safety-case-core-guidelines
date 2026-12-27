@@ -118,6 +118,7 @@ review_profiles:
   - CL.5
   - CL.6
   - AR.1
+  - AR.2
   - AR.4
   - AR.5
   - AR.6
@@ -162,9 +163,10 @@ review_profiles:
     - RD.5
   - id: structure
     display_name: Structure
-    question: Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence?
+    question: Do the claim’s role, context and level of detail fit the argument? Check the inference from direct sub-claims, scope across decomposition and the path to evidence.
     guideline_ids:
     - AR.1
+    - AR.2
     - AR.4
     - AR.5
     - AR.6
@@ -224,10 +226,10 @@ review_profiles:
         The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment.
     - id: CHILDREN
       rationale: >-
-        Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level.
+        Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.2, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level.
     - id: STRATEGY
       rationale: >-
-        The connecting strategy or reasoning element shows whether the inference is made explicit rather than inferred from wording (AR.1) and whether support adds independent reasoning rather than restating the claim (LF.1); its absence is itself a finding.
+        Assess AR.2 here only for direct sub-claims in CHILDREN, even if another branch has a strategy. If you can establish there are none, return not_applicable for AR.2. Assess each strategy’s inference in its own review. Check for restatement under LF.1.
     - id: DIRECT_CONTEXT
       rationale: >-
         Context, assumptions, and justifications attached to the claim determine whether scope, definitions, and dependencies are externalized rather than hidden in the claim text (CL.3, AR.6, AR.7, RD.1), whether the conditions the claim depends on are stated where they constrain it (SU.2), and whether known limitations are visible where the claim is read (RD.3).
@@ -288,7 +290,7 @@ review_profiles:
     required:
     - id: SELECTED_STRATEGY
       rationale: >-
-        The selected strategy or reasoning element is the object of review. AR.1 and AR.2 require it to make the inference rule explicit, and LF.1 requires checking that it adds independent support rather than restating the parent.
+        Judge the role of this reasoning step (AR.1), whether it explains how its children support the parent (AR.2) and whether it adds independent support rather than restating the parent (LF.1).
     - id: PARENT
       rationale: >-
         A strategy can only be judged against the claim it supports. AR.2 asks whether it explains how the parent is decomposed or argued, and LF.1 whether the reasoning merely restates the parent.

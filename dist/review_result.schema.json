@@ -4415,7 +4415,7 @@
       }
     },
     "claim_review.structure": {
-      "description": "A pass of claim_review, structure: 9 guidelines, each assessed once when the pass completed.",
+      "description": "A pass of claim_review, structure: 10 guidelines, each assessed once when the pass completed.",
       "else": {
         "properties": {
           "assessments": {
@@ -4695,6 +4695,364 @@
               {
                 "if": {
                   "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.1"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.2"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
                     {
                       "properties": {
                         "guideline_id": {
@@ -4953,6 +5311,49 @@
                     }
                   },
                   "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.4"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.4"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
                     true,
                     true,
                     true,
@@ -5239,6 +5640,49 @@
               {
                 "if": {
                   "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.5"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.5"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
                     {
                       "properties": {
                         "guideline_id": {
@@ -5497,6 +5941,49 @@
                     }
                   },
                   "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.6"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.6"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
                     true,
                     true,
                     true,
@@ -5783,6 +6270,49 @@
               {
                 "if": {
                   "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.7"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "AR.7"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
                     {
                       "properties": {
                         "guideline_id": {
@@ -6041,6 +6571,49 @@
                     }
                   },
                   "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "EV.1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "EV.1"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
                     true,
                     true,
                     true,
@@ -6327,6 +6900,49 @@
               {
                 "if": {
                   "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "EV.3"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "EV.3"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
                     {
                       "properties": {
                         "guideline_id": {
@@ -6599,6 +7215,49 @@
               {
                 "if": {
                   "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "EV.9"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "EV.9"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
                     {
                       "properties": {
                         "guideline_id": {
@@ -6857,6 +7516,49 @@
                     }
                   },
                   "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "items": [
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    true,
+                    {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "EV.10"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "then": {
+                  "additionalItems": {
+                    "not": {
+                      "properties": {
+                        "guideline_id": {
+                          "const": "EV.10"
+                        }
+                      }
+                    }
+                  },
+                  "items": [
+                    true,
                     true,
                     true,
                     true,
@@ -6907,6 +7609,7 @@
               "guideline_id": {
                 "enum": [
                   "AR.1",
+                  "AR.2",
                   "AR.4",
                   "AR.5",
                   "AR.6",
@@ -6919,7 +7622,7 @@
               }
             }
           },
-          "maxItems": 9
+          "maxItems": 10
         },
         "pass_id": {
           "const": "structure"
@@ -6937,6 +7640,18 @@
                   "properties": {
                     "guideline_id": {
                       "const": "AR.1"
+                    }
+                  },
+                  "required": [
+                    "guideline_id"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "guideline_id": {
+                      "const": "AR.2"
                     }
                   },
                   "required": [
@@ -7041,7 +7756,7 @@
                 }
               }
             ],
-            "minItems": 9
+            "minItems": 10
           }
         }
       }
@@ -36039,7 +36754,7 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.15.0",
+    "sccg_version": "0.16.0",
     "schema_version": "5.1.0",
     "title": "Safety Case Core Guidelines"
   },
@@ -36893,7 +37608,7 @@
       "type": "string"
     },
     "sccg_version": {
-      "const": "0.15.0",
+      "const": "0.16.0",
       "description": "The catalogue version the review applied."
     },
     "status": {
@@ -36914,7 +37629,7 @@
     "passes",
     "package_availability"
   ],
-  "sccg_version": "0.15.0",
+  "sccg_version": "0.16.0",
   "schema_version": "5.1.0",
   "title": "SCCG review result",
   "type": "object"

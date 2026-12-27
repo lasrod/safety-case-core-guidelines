@@ -501,3 +501,34 @@ def test_retained_claim_assessment_must_follow_current_pass(guideline):
     assert not _errors(result)
     result["passes"][0]["pass_id"] = "reasoning"
     assert _errors(result)
+
+
+@pytest.mark.parametrize(("profile", "element_type"), [
+    ("claim_review", "GSN Goal"),
+    ("claim_review", "CAE Claim"),
+    ("strategy_review", "GSN Strategy"),
+    ("strategy_review", "CAE Argument"),
+])
+def test_ar2_finding_belongs_to_one_pass(profile, element_type):
+    result = _result(profile)
+    result["element_type"] = element_type
+    [(owner, assessment)] = [
+        (p, a) for p in result["passes"] for a in p["assessments"]
+        if a["guideline_id"] == "AR.2"
+    ]
+    assessment.update(code="finding", findings=[{
+        "problem": "The hazard selection rule is missing.",
+        "why_it_matters": "The reviewer cannot tell why these hazards cover the claim.",
+    }])
+    assert not _errors(result)
+    if profile == "claim_review":
+        assert owner["pass_id"] == "structure"
+        owner["assessments"].remove(assessment)
+        assert _errors(result)  # A complete 0.15.0 pass now lacks one assessment.
+        for other in result["passes"]:
+            if other is not owner:
+                partial = dict(other, status="failed", reason="Timeout", assessments=[])
+                incomplete = dict(result, status="incomplete", passes=[partial])
+                assert not _errors(incomplete)
+                partial["assessments"].append(assessment)
+                assert _errors(incomplete)

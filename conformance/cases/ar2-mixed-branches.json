@@ -1,0 +1,148 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "ar2-mixed-branches",
+  "description": "In GSN and CAE a direct sub-claim still triggers a candidate when another branch uses a reasoning step. The reviewer decides whether the inference needs explanation.",
+  "covers": [
+    "check-explicit-strategy"
+  ],
+  "tags": [
+    "positive",
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The pump stops within two seconds of a fault."
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Fault detection takes at most one second."
+      },
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "Argue by bounding the shutdown time after detection."
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "Shutdown takes at most one second after detection."
+      },
+      {
+        "id": "C1",
+        "type": "CAE Claim",
+        "text": "The pump stops within two seconds of a fault."
+      },
+      {
+        "id": "C2",
+        "type": "CAE Claim",
+        "text": "Fault detection takes at most one second."
+      },
+      {
+        "id": "A1",
+        "type": "CAE Argument",
+        "text": "Argue by bounding the shutdown time after detection."
+      },
+      {
+        "id": "C3",
+        "type": "CAE Claim",
+        "text": "Shutdown takes at most one second after detection."
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "S1",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G3",
+        "type": "supported_by"
+      },
+      {
+        "from": "C1",
+        "to": "C2",
+        "type": "supported_by"
+      },
+      {
+        "from": "C1",
+        "to": "A1",
+        "type": "supported_by"
+      },
+      {
+        "from": "A1",
+        "to": "C3",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-explicit-strategy",
+        "element": "G1"
+      },
+      {
+        "check": "check-explicit-strategy",
+        "element": "C1"
+      }
+    ],
+    "packets": [
+      {
+        "element": "G1",
+        "package": "CHILDREN",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "child_elements": [
+            "G2",
+            "S1"
+          ]
+        }
+      },
+      {
+        "element": "G1",
+        "package": "STRATEGY",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "strategy_elements": [
+            "S1"
+          ]
+        }
+      },
+      {
+        "element": "C1",
+        "package": "CHILDREN",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "child_elements": [
+            "C2",
+            "A1"
+          ]
+        }
+      },
+      {
+        "element": "C1",
+        "package": "STRATEGY",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "strategy_elements": [
+            "A1"
+          ]
+        }
+      }
+    ]
+  }
+}

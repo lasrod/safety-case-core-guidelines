@@ -11,7 +11,7 @@ prechecks:
   result_type: boolean_candidate
   description: Detects candidate cases where a claim is decomposed without an explicit reasoning step.
   fires_when: The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. A sub-claim is a child whose element role is claim; a challenge element, such as a counter claim, linked by supported-by is not one, and is left to the review. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.
-  interpretation: Candidate finding only; reviewer or AI judgment is still required.
+  interpretation: Review the parent claim under AR.2. Report a finding only if the case leaves the inference from direct sub-claims unexplained. A strategy on another branch does not resolve this candidate.
 - id: check-evidence-trace
   display_name: Claim has no evidence path
   related_guideline_ids:

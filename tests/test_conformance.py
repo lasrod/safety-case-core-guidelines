@@ -24,6 +24,12 @@ CATALOGUE = json.loads((ROOT / "dist" / "sccg.full.json").read_text(encoding="ut
 FILES = sorted((CONFORMANCE / "cases").glob("*.json")) + sorted((CONFORMANCE / "generated").glob("*.json"))
 FIXTURES = {path.name: json.loads(path.read_text(encoding="utf-8")) for path in FILES}
 PRECHECK_IDS = [precheck["id"] for precheck in CATALOGUE["prechecks"]]
+RELATED = {check["id"]: set(check["related_guideline_ids"]) for check in CATALOGUE["prechecks"]}
+REVIEWABLE = {
+    element: set(profile["guideline_ids"])
+    for profile in CATALOGUE["review_profiles"]
+    for element in profile["applies_to"]
+}
 PACKAGE_IDS = {package["id"] for package in CATALOGUE["data_packages"]}
 # The packages a review of each element type is sent: its profile's required and optional data.
 SENT_FOR = {
@@ -165,6 +171,9 @@ def test_fixture_is_well_formed(name: str) -> None:
     for entry in expect.get("prechecks", []) + expect.get("ambiguous", []):
         assert entry["check"] in fixture["covers"], f"{entry['check']} is expected but not covered"
         assert entry["element"] in nodes
+        # A reviewer must be able to assess the candidate where it fires (#66).
+        element_type = nodes[entry["element"]]["type"]
+        assert RELATED[entry["check"]] <= REVIEWABLE[element_type], (entry["check"], element_type)
     for entry in expect.get("packets", []) + [gap for gap in expect.get("contract_gaps", []) if "package" in gap]:
         assert entry["package"] in PACKAGE_IDS
         assert entry["element"] in nodes

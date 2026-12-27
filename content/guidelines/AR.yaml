@@ -43,6 +43,9 @@ guidelines:
     clauses:
     - 1:2.2.10-1:2.2.19
     - 1:2.3.2-1:2.3.6
+  distinguish_from:
+  - id: AR.2
+    note: Cite AR.1 when an element carries reasoning that belongs elsewhere. Cite AR.2 when the rule connecting the children to the parent is missing or unclear.
   tool:
     applicable_elements:
     - GSN Goal
@@ -88,9 +91,9 @@ guidelines:
   short_rule: State the decomposition or inference rule explicitly instead of leaving it to be inferred.
   rationale: A hidden reasoning step is a common source of argument gaps.
   review_prompts:
-  - Is the decomposition rule visible?
+  - For a claim, do its direct sub-claims have an explicit rule explaining how they support it? Review an existing strategy or argument separately.
+  - For a strategy or argument, does it explain why these children support this parent?
   - Would another reviewer derive the same child-claim set?
-  - Does the strategy explain why these children support this parent?
   examples:
     bad: Perception, planning, control, timing, and interfaces are adequately addressed.
     problem: The decomposition rule is not stated; a reviewer cannot tell why these specific children were chosen or whether they together support the parent.
@@ -121,21 +124,28 @@ guidelines:
     clauses:
     - 1:2.3.3
   - source_id: CAE
+  distinguish_from:
+  - id: AR.1
+    note: Cite AR.1 when an element carries reasoning that belongs elsewhere. Cite AR.2 when the rule connecting the children to the parent is missing or unclear.
   tool:
     applicable_elements:
+    - GSN Goal
+    - CAE Claim
     - GSN Strategy
     - CAE Argument
     detection_hints:
-    - Look for branches with sub-claims but no strategy element explaining the decomposition rule.
-    - Look for parent claims whose decomposition rule is implicit in the wording.
+    - Inspect each direct sub-claim even if another branch has a strategy. A missing strategy alone does not establish a defect.
+    - Look for strategies that list child claims without explaining why those children support the parent.
     suggested_checks:
     - id: check-explicit-strategy
-      description: Check whether each decomposition has an explicit reasoning step stating how children support the parent.
+      description: Flag a claim with a direct child claim for review of the inference step.
     repair:
     - action: add_element
       element_role: strategy
       attach_to: between_selected_and_children
-      statement: Insert an explicit reasoning step stating how the children support the claim.
+      statement: For a missing step, explain how the affected direct sub-claims support the parent.
+    - action: reword_element
+      statement: For an existing reasoning step, state the rule that connects its children to the parent.
 - id: AR.4
   category: AR
   title: Match claim precision to the level of the argument
