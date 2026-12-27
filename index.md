@@ -1097,7 +1097,7 @@ Identify the owner, date, status and stable retrieval location of controlled evi
 Uncontrolled or mutable evidence is hard to verify, maintain, and re-assess. If a cited artifact can change after review, the argument may silently lose validity while still appearing supported.
 
 **Review prompts**
-- Who owns the evidence?
+- Who owns the evidence? If the pre-check is clear, can you still identify the owner from the citation or linked controls?
 - Which revision is cited, or how are changes to a live source controlled?
 - Is the evidence retrieved from a controlled location?
 - If the citation follows a changing source, does each edit explicitly trigger reassessment of the affected claims?
@@ -1268,7 +1268,8 @@ A credible safety case should not only present supporting material. It should al
 
 **Not to be confused with**
 - [SU.11](#su11): Cite SU.11 when a challenge has already been raised, in review or as a challenge element, and is not carried to a visible resolution. Cite SU.1 when a plausible doubt about the claim, reasoning, or evidence has not been raised in the argument at all.
-- [RD.3](#rd3): Cite RD.3 when the argument knows a limitation of its support and does not show it where the claim is read. Cite SU.1 when a reviewer can see a doubt the argument has not considered.
+- [RD.3](#rd3): A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence.
+- [LF.5](#lf5): Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5.
 
 **Example**
 
@@ -1884,6 +1885,8 @@ A small or skewed data set can support only a correspondingly narrow claim.
 - [SU.4](#su4): Cite SU.4 when only operational experience can close the gap, so the claim needs monitoring and re-assessment triggers. Cite LF.5 when more or better design-time evidence could close it.
 - [LF.7](#lf7): Cite LF.7 when the case contains unfavourable results or anomalies that the argument leaves unanswered. Cite LF.5 when the evidence is favourable but too narrow, or of the wrong kind, for the breadth of the claim.
 - [EV.5](#ev5): Cite EV.5 when the argument does not state what makes its evidence sufficient. Cite LF.5 when it does, or the evidence shows it, and the sample is too small or unrepresentative for the claim.
+- [RD.3](#rd3): Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only.
+- [SU.1](#su1): Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5.
 
 **Example**
 
@@ -2116,8 +2119,9 @@ A claim can appear stronger or broader than the argument supports when its known
 
 **Not to be confused with**
 - [AR.6](#ar6): Cite AR.6 when what is missing is the subject, meaning, or scope of the claim itself. Cite RD.3 when it is a known limit of the support or its coverage.
-- [SU.1](#su1): Cite SU.1 when a reviewer can see a doubt the argument has not considered. Cite RD.3 when the argument knows a limitation and does not show it where the claim is read.
+- [SU.1](#su1): A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence.
 - [EV.10](#ev10): Cite RD.3 when a known limitation is hidden from the reader of the claim. Cite EV.10 for unnecessary work product detail. Keep numbers that express a limitation visible.
+- [LF.5](#lf5): Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only.
 
 **Example**
 

@@ -2,6 +2,15 @@
 
 Use the catalogue and both generated schemas from the same revision. The first content version with this contract is 0.14.0. Update the packet builder, review adapter, storage and coverage display together.
 
+## Upgrade from 0.14.0 to 0.15.0
+
+Keep contract 5.0.0 and the existing packet shapes. Load the new catalogue and both generated schemas together. The result validator pins the content version, so keep the previous validator for historical results. Refresh cached prompts, including `review_result.instruction` in every request, the package descriptions and rationales, and each guideline's `distinguish_from` notes.
+
+- **Claim review (#108).** A parent strategy appears in `PARENT`. The selected claim's `STRATEGY` looks downward. Neither inventories siblings. Evaluate the division of cases at the strategy using its own `CHILDREN`.
+- **Evidence review (#107).** Use `SUPPORTED_CLAIMS` to identify what the selected item supports. Review the claim's `EVIDENCE_PATH` separately to assess combined support. Siblings and other evidence outside these lists do not count as truncation.
+- **Evidence controls (#105).** Forward the pre-check interpretation even on `clear`. Keep the existing trigger. An empty `missing_fields` on a clear result carries no completeness judgment. Check each attribute against the citation and linked controls before concluding that it is absent.
+- **Attribution (#106).** Keep the cross-pass notes in both requests. For an unsupported generalization, report LF.5 in reasoning. The sufficiency pass must avoid repeating that defect under RD.3 or SU.1. Preserve independent findings.
+
 ## Retained assessments (#82)
 
 Refresh `dist/review_result.schema.json`. Check guideline IDs within each pass before indexing results by ID. Reject a duplicate even when the assessments agree. Preserve the raw response for diagnosis according to your retention policy. A failed pass may retain zero or more distinct assigned assessments and requires a reason. Keep multiple defects under one guideline together in its `findings` array. Count only completed passes toward coverage.

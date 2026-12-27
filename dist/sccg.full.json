@@ -600,7 +600,7 @@
       "role": "selected_element"
     },
     {
-      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns.",
+      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. This list does not enumerate sibling claims under that strategy.",
       "display_name": "Parent elements",
       "field_meanings": {
         "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead."
@@ -712,7 +712,7 @@
       "role": "supporting"
     },
     {
-      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed.",
+      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed. For a selected claim, look in PARENT for a strategy above it. Neither package inventories that strategy's other sub-claims.",
       "display_name": "Connecting strategies",
       "field_meanings": {
         "strategy_elements": "Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence."
@@ -775,7 +775,7 @@
       "role": "supporting"
     },
     {
-      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.",
+      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. SUPPORTED_CLAIMS traces uses of the selected evidence. It does not list other evidence for the same claims. Never infer from this list that the selected item is the only support.",
       "display_name": "Supported claims",
       "field_meanings": {
         "intermediates": "Each intervening strategy or away evidence reference once, with via links toward the selected evidence.",
@@ -937,7 +937,7 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.14.0",
+    "sccg_version": "0.15.0",
     "schema_version": "5.0.0",
     "title": "Safety Case Core Guidelines"
   },
@@ -2678,7 +2678,7 @@
         }
       ],
       "review_prompts": [
-        "Who owns the evidence?",
+        "Who owns the evidence? If the pre-check is clear, can you still identify the owner from the citation or linked controls?",
         "Which revision is cited, or how are changes to a live source controlled?",
         "Is the evidence retrieved from a controlled location?",
         "If the citation follows a changing source, does each edit explicitly trigger reassessment of the affected claims?",
@@ -3009,7 +3009,11 @@
         },
         {
           "id": "RD.3",
-          "note": "Cite RD.3 when the argument knows a limitation of its support and does not show it where the claim is read. Cite SU.1 when a reviewer can see a doubt the argument has not considered."
+          "note": "A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence."
+        },
+        {
+          "id": "LF.5",
+          "note": "Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5."
         }
       ],
       "examples": {
@@ -4087,6 +4091,14 @@
         {
           "id": "EV.5",
           "note": "Cite EV.5 when the argument does not state what makes its evidence sufficient. Cite LF.5 when it does, or the evidence shows it, and the sample is too small or unrepresentative for the claim."
+        },
+        {
+          "id": "RD.3",
+          "note": "Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only."
+        },
+        {
+          "id": "SU.1",
+          "note": "Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5."
         }
       ],
       "examples": {
@@ -4469,11 +4481,15 @@
         },
         {
           "id": "SU.1",
-          "note": "Cite SU.1 when a reviewer can see a doubt the argument has not considered. Cite RD.3 when the argument knows a limitation and does not show it where the claim is read."
+          "note": "A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence."
         },
         {
           "id": "EV.10",
           "note": "Cite RD.3 when a known limitation is hidden from the reader of the claim. Cite EV.10 for unnecessary work product detail. Keep numbers that express a limitation visible."
+        },
+        {
+          "id": "LF.5",
+          "note": "Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only."
         }
       ],
       "examples": {
@@ -5053,7 +5069,7 @@
       ],
       "fires_when": "The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.",
       "id": "check-evidence-control-attributes",
-      "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
+      "interpretation": "A candidate means no control attributes were detected. A clear result means at least one attribute or control attribute marker was detected. An empty missing_fields list on clear gives no assurance of completeness. Check owner, date, status, stable location and revision or explicit reassessment trigger in the citation and linked controls.",
       "related_guideline_ids": [
         "EV.7"
       ],
@@ -5326,7 +5342,7 @@
           },
           {
             "id": "PARENT",
-            "rationale": "The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them."
+            "rationale": "The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment. A case named by the parent may belong to a sibling. Check the full decomposition at the parent."
           },
           {
             "id": "CHILDREN",
@@ -5585,7 +5601,7 @@
           },
           {
             "id": "EVIDENCE_ITEM",
-            "rationale": "Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8)."
+            "rationale": "Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8). For EV.7, a clear control pre-check can reflect a single marker. Check owner, date, status, stable location and revision or live reassessment trigger individually, including linked controls."
           },
           {
             "id": "PARENT",
@@ -5597,7 +5613,7 @@
           },
           {
             "id": "SUPPORTED_CLAIMS",
-            "rationale": "Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns."
+            "rationale": "Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns. State what this item supports and where it falls short. Other evidence may contribute to the same claim."
           }
         ]
       },
@@ -5912,7 +5928,7 @@
         "meaning": "The guideline could not be assessed on the data supplied. Return the supporting package ID (package) and explain why the data was insufficient (reason). Even an available package can leave a question open. The tool records the state once in package_availability."
       }
     ],
-    "instruction": "Return one assessment for every guideline in this request, with one of the assessment codes sent with this request, and nothing for a guideline that is not in this request. Where one defect fits two guidelines in this request, cite only the guideline their distinguish_from notes assign it to. A finding cites one guideline by its id without restating the guideline's text, says what the problem is and why it matters for this element, and suggests a repair where one fits, using the guideline's repair where it has one. Two different defects under one guideline are two findings. When the same context or assumption ID appears in DIRECT_CONTEXT and INHERITED_CONTEXT, treat it as one item and preserve both attachments. Repeated attachment alone neither corroborates a premise nor establishes a defect. Write no prose for no_finding or not_applicable.",
+    "instruction": "Return one assessment for every guideline in this request, with one of the assessment codes sent with this request, and nothing for a guideline that is not in this request. Where one defect fits two guidelines in this request, cite only the guideline their distinguish_from notes assign it to. A finding cites one guideline by its id without restating the guideline's text, says what the problem is and why it matters for this element, and suggests a repair where one fits, using the guideline's repair where it has one. Two different defects under one guideline are two findings. When the same context or assumption ID appears in DIRECT_CONTEXT and INHERITED_CONTEXT, treat it as one item and preserve both attachments. Repeated attachment alone neither corroborates a premise nor establishes a defect. For a selected claim, PARENT identifies its parents without listing sibling claims. Judge the cases assigned to this claim. Do not report a gap solely because a case named by the parent strategy could be assigned to a sibling and is absent here. SUPPORTED_CLAIMS traces uses of the selected evidence. It does not list other evidence for the same claims. Never infer from this list that the selected item is the only support. For EV.7, a clear control pre-check can reflect a single marker. Check owner, date, status, stable location and revision or live reassessment trigger individually, including linked controls. Write no prose for no_finding or not_applicable.",
     "pass_states": [
       {
         "id": "completed",
@@ -5938,7 +5954,7 @@
       }
     ]
   },
-  "sccg_version": "0.14.0",
+  "sccg_version": "0.15.0",
   "schema_version": "5.0.0",
   "selectable_elements": [
     {

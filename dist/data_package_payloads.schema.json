@@ -245,7 +245,7 @@
       "type": "object"
     },
     "PARENT": {
-      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns.",
+      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. This list does not enumerate sibling claims under that strategy.",
       "properties": {
         "parent_elements": {
           "description": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.",
@@ -576,7 +576,7 @@
       "type": "object"
     },
     "STRATEGY": {
-      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed.",
+      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed. For a selected claim, look in PARENT for a strategy above it. Neither package inventories that strategy's other sub-claims.",
       "properties": {
         "strategy_elements": {
           "description": "Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence.",
@@ -593,7 +593,7 @@
       "type": "object"
     },
     "SUPPORTED_CLAIMS": {
-      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view.",
+      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. SUPPORTED_CLAIMS traces uses of the selected evidence. It does not list other evidence for the same claims. Never infer from this list that the selected item is the only support.",
       "properties": {
         "intermediates": {
           "description": "Each intervening strategy or away evidence reference once, with via links toward the selected evidence.",
@@ -1033,11 +1033,11 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.14.0",
+    "sccg_version": "0.15.0",
     "schema_version": "5.0.0",
     "title": "Safety Case Core Guidelines"
   },
-  "sccg_version": "0.14.0",
+  "sccg_version": "0.15.0",
   "schema_version": "5.0.0",
   "title": "SCCG data package payloads"
 }

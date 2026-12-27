@@ -115,3 +115,17 @@ immediate reassessment of the affected claim unless indicated otherwise.
 For the last case, explain the missing change control under EV.7 and the lost
 reviewed content under EV.8. A date may suppress a mechanical pre-check even
 when the earlier page is irretrievable. Judge retrieval from the scenario.
+
+## Supplemental review cases for 0.15.0
+
+Run these checks with the normal review packets and instructions. Inspect the
+finding text as well as the guideline IDs. Record separate outcomes for each
+control. These checks are outside the scored pairs.
+
+| Review | Scenario | Expected judgment |
+| --- | --- | --- |
+| Claim (#108) | A strategy divides departure, loss of lock and restart among three claims. Review the departure claim. | No SU.1 gap solely for restart. If the selected claim itself promises restart safety, assess that promise. |
+| Evidence (#107) | A report and a trace support the same claim. Review the trace taken at 20 °C. | The trace alone cannot demonstrate the whole temperature range. Avoid calling it the only evidence. |
+| Evidence (#105) | A complete citation record gives approval, date, revision and location. The pre-check is clear. No owner is recorded anywhere. | EV.7 finding for missing ownership. Repeat with the owner in linked controls and expect no ownership finding. |
+| Claim (#106) | The claim covers −10 to 35 °C. All support covers only 15 to 25 °C and supplies no reason to extrapolate. | One LF.5 finding for overgeneralization. No second finding for this gap in sufficiency. |
+| Claim (#106) | A justified claim has a known residual limitation recorded only in the cited report. | RD.3 for hidden information. If a distinct plausible challenge was never considered, assess that challenge under SU.1. |

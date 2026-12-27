@@ -301,7 +301,7 @@ For a partial package copy the packet's `omitted` counts under its entry. For ea
 
 A completed review can include blocked judgments. A `cannot_judge` assessment references a supporting package of this profile and explains why it was insufficient. Read its state from the root. Validate stored results against the schema for their own `sccg_version`. See the [Assurance Forge migration guide](docs/assurance-forge-migration.md) for complete examples.
 
-With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "Return one assessment for every guideline in this request, with one of the assessment codes sent with this request, and nothing for a guideline that is not in this request. Where one defect fits two guidelines in this request, cite only the guideline their distinguish_from notes assign it to. A finding cites one guideline by its id without restating the guideline's text, says what the problem is and why it matters for this element, and suggests a repair where one fits, using the guideline's repair where it has one. Two different defects under one guideline are two findings. When the same context or assumption ID appears in DIRECT_CONTEXT and INHERITED_CONTEXT, treat it as one item and preserve both attachments. Repeated attachment alone neither corroborates a premise nor establishes a defect. Write no prose for no_finding or not_applicable."
+With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "Return one assessment for every guideline in this request, with one of the assessment codes sent with this request, and nothing for a guideline that is not in this request. Where one defect fits two guidelines in this request, cite only the guideline their distinguish_from notes assign it to. A finding cites one guideline by its id without restating the guideline's text, says what the problem is and why it matters for this element, and suggests a repair where one fits, using the guideline's repair where it has one. Two different defects under one guideline are two findings. When the same context or assumption ID appears in DIRECT_CONTEXT and INHERITED_CONTEXT, treat it as one item and preserve both attachments. Repeated attachment alone neither corroborates a premise nor establishes a defect. For a selected claim, PARENT identifies its parents without listing sibling claims. Judge the cases assigned to this claim. Do not report a gap solely because a case named by the parent strategy could be assigned to a sibling and is absent here. SUPPORTED_CLAIMS traces uses of the selected evidence. It does not list other evidence for the same claims. Never infer from this list that the selected item is the only support. For EV.7, a clear control pre-check can reflect a single marker. Check owner, date, status, stable location and revision or live reassessment trigger individually, including linked controls. Write no prose for no_finding or not_applicable."
 
 Each guideline of a pass gets one assessment, with one of these codes:
 
@@ -433,6 +433,8 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 ```
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
+
+Changes in content `0.15.0`, from `0.14.0`, with contract `5.0.0`. Refresh the catalogue, generated schemas and cached reviewer instructions. Send the updated `review_result` instruction in every pass. In `claim_review`, PARENT and STRATEGY do not enumerate sibling claims (#108). In `evidence_review`, SUPPORTED_CLAIMS does not enumerate other supporting evidence (#107). Keep the existing check-evidence-control-attributes trigger and send its interpretation. A clear result still requires an individual EV.7 control review (#105). Deliver the updated LF.5, RD.3 and SU.1 distinctions in their respective passes so that a single coverage gap is reported once (#106).
 
 Changes in contract `5.0.0`, from `4.0.0` (#78, #80, #81, #87, #93). Add INHERITED_CONTEXT to challenge_review packets and their availability records (#79). For evidence reviews, replace EVIDENCE_PATH with required SUPPORTED_CLAIMS and follow support_node links toward the evidence. Use `support_origins` on justification path items (#97). Accept positive omitted counts for any supporting list, including lists without a published size limit. Replace the interim `partial_packages` map and assessment states with one required `package_availability` map. Record every profile package for a performed review. Require an available selected element or report `not_performed`. Each `cannot_judge` now requires a supporting package ID and reason. Upgrade the adapter and stored result reader using the [Assurance Forge migration guide](https://github.com/lasrod/safety-case-core-guidelines/blob/main/docs/assurance-forge-migration.md). Check that element types and passes match the profile and that complete reviews include each pass exactly once.
 
@@ -623,7 +625,7 @@ Merging the passes: A finding counts only for the pass that carries its guidelin
 Required data:
 - `SELECTED_CLAIM`: The selected claim is the subject of the whole review. Its wording drives CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, RD.2, RD.4, and LF.6, and its scope drives every structural, evidential, and sufficiency check applied to the claim.
 
-- `PARENT`: The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them.
+- `PARENT`: The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment. A case named by the parent may belong to a sibling. Check the full decomposition at the parent.
 
 - `CHILDREN`: Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level.
 
@@ -705,13 +707,13 @@ Complete review of a selected evidence item (solution), covering reviewability, 
 Required data:
 - `SELECTED_EVIDENCE`: The selected solution or evidence reference is the element under review. It identifies which artifact is cited and what role it plays, which is the basis for AR.1, EV.1, and RD.1.
 
-- `EVIDENCE_ITEM`: Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8).
+- `EVIDENCE_ITEM`: Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8). For EV.7, a clear control pre-check can reflect a single marker. Check owner, date, status, stable location and revision or live reassessment trigger individually, including linked controls.
 
 - `PARENT`: Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy.
 
 - `INHERITED_CONTEXT`: The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
 
-- `SUPPORTED_CLAIMS`: Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns.
+- `SUPPORTED_CLAIMS`: Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns. State what this item supports and where it falls short. Other evidence may contribute to the same claim.
 
 
 Optional data:
@@ -902,7 +904,7 @@ Detects evidence references without useful control attributes such as owner, ver
 - Related guidelines: EV.7
 - Result type: `missing_fields`
 - Fires when: The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.
-- Interpretation: Candidate finding only; reviewer or AI judgment is still required.
+- Interpretation: A candidate means no control attributes were detected. A clear result means at least one attribute or control attribute marker was detected. An empty missing_fields list on clear gives no assurance of completeness. Check owner, date, status, stable location and revision or explicit reassessment trigger in the citation and linked controls.
 
 
 ### Live mutable evidence reference
