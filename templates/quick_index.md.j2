@@ -1,5 +1,7 @@
 ## Quick index
 
+<div class="quick-index" markdown="1">
+
 {% for cat in categories %}
 ### {{ cat.index_title or cat.title }}
 
@@ -8,7 +10,9 @@
 
 {% endif %}
 {% for g in by_cat[cat.id] %}
-- `{{ g.id }}` [{{ g.title }}](#{{ g.anchor }})
+- [`{{ g.id }}` {{ g.title }}](#{{ g.anchor }})
 {% endfor %}
 
 {% endfor %}
+
+</div>

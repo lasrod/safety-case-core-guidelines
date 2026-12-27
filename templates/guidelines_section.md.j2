@@ -6,13 +6,19 @@
 
 {% endif %}
 {%- for g in by_cat[cat.id] %}
+<section class="rule{% if loop.index is even %} alternate{% endif %}" data-rule="{{ g.id }}" markdown="1">
+
 <a id="{{ g.anchor }}"></a>
 
 ### {{ g.id }}: {{ g.title }}
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 {{ g.statement }}
+
+</div>
 
 **Why**
 
@@ -24,29 +30,51 @@
 {% endfor %}
 
 {% if g.distinguish_from %}
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 {% for d in g.distinguish_from %}
 - [{{ d.id }}](#{{ d.id | lower | replace('.', '') }}): {{ d.note }}
 {% endfor %}
 
+</div>
+
 {% endif %}
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 {{ g.examples.bad }}
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 {{ g.examples.problem }}
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
 {{ g.examples.good }}
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 {{ g.references_display }}
+
+</div>
+
+</section>
 
 {% endfor %}
 {%- endfor %}

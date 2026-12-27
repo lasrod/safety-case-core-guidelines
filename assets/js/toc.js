@@ -101,9 +101,6 @@
     if (!target) {
       return;
     }
-    /* The rule tree is rendered on every page; on the page that owns the
-     * anchor, keep the link in-page so following it does not reload. */
-    link.setAttribute("href", "#" + target.id);
     spyTargets.push({ link: link, target: target });
   });
 
@@ -138,7 +135,7 @@
   var pageSections = document.getElementById("sccg-page-sections");
   var main = document.getElementById("content");
   if (pageSections && main) {
-    var headings = Array.prototype.slice.call(main.querySelectorAll("h2[id]"));
+    var headings = Array.prototype.slice.call(main.querySelectorAll('h2[id], h3[id$="-review"], #data-package-fields, #review-results'));
     if (headings.length) {
       var groupHeading = document.createElement("p");
       groupHeading.className = "sccg-nav-heading";
@@ -265,6 +262,10 @@
 
   nav.addEventListener("click", function (event) {
     var link = event.target.closest ? event.target.closest("a") : null;
+    if (link && filterInput && filterInput.value) {
+      filterInput.value = "";
+      clearFilter();
+    }
     if (link && isNarrow()) {
       closeDrawer(false);
       /* The link is now hidden, so focus cannot stay on it. Move focus to
@@ -375,7 +376,7 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) {
+      if (document.querySelector("dialog[open]") || event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) {
         return;
       }
       var active = document.activeElement;
@@ -396,6 +397,29 @@
 
   var activeLink = null;
   var queued = false;
+  var brandTitle = document.querySelector(".brand-title");
+  var masthead = document.querySelector(".masthead");
+  var defaultTitle = brandTitle.textContent;
+  var defaultToggle = toggle.textContent;
+  toggle.setAttribute("aria-label", "Open SCCG navigation");
+
+  function showReadingPosition(target) {
+    var rule = target.closest(".rule");
+    var label = "";
+    if (rule) {
+      var heading = rule.querySelector("h3");
+      var edge = isNarrow() ? toggle.getBoundingClientRect().bottom :
+        masthead.getBoundingClientRect().bottom;
+      if (heading.getBoundingClientRect().bottom <= edge && rule.getBoundingClientRect().bottom > edge) {
+        label = heading.textContent;
+      }
+    }
+    var title = label || defaultTitle;
+    if (brandTitle.textContent !== title) {
+      brandTitle.textContent = title;
+      toggle.textContent = label ? "☰  " + label : defaultToggle;
+    }
+  }
 
   if (!spyTargets.length) {
     return;
@@ -417,21 +441,27 @@
   function updateActive() {
     queued = false;
     var current = spyTargets[0];
+    var threshold = (isNarrow() ? toggle : masthead).getBoundingClientRect().bottom + 20;
     for (var index = 0; index < spyTargets.length; index += 1) {
-      if (spyTargets[index].target.getBoundingClientRect().top <= 120) {
+      if (spyTargets[index].target.getBoundingClientRect().top <= threshold) {
         current = spyTargets[index];
       } else {
         break;
       }
     }
-    if (!current || current.link === activeLink) {
+    showReadingPosition(current.target);
+    if (current.link === activeLink) {
       return;
     }
     if (activeLink) {
       activeLink.classList.remove("is-active");
+      activeLink.removeAttribute("aria-current");
     }
     activeLink = current.link;
     activeLink.classList.add("is-active");
+    activeLink.setAttribute("aria-current", "location");
+    var category = activeLink.closest("details");
+    if (category && !nav.classList.contains("is-filtering")) category.open = true;
     keepInView(activeLink);
   }
 
