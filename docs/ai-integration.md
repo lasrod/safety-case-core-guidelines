@@ -2,9 +2,9 @@
 
 AI-oriented consumers should prefer generated files in [dist/](../dist/) rather than authored YAML. The published guidance for integrators is [tool-integration.md](../tool-integration.md); this page is the short form.
 
-## Two moments, not one
+## Authoring and review
 
-SCCG's review workflow assumes a tool asking for a judgment about an element that already exists. A tool with an AI assistant, an agent integration, or an MCP server also serves the moment where an author or a model is *writing*. A tool that carries SCCG only into review corrects at review time what it could have prevented at authoring time.
+Use authoring guidance while drafting. When assessing an existing element, resolve its review profile and supply the relevant case data. The [review walkthrough](review-approach.md) shows how the selected element changes the question.
 
 ## Which file for which job
 

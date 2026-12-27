@@ -136,6 +136,14 @@ Rules that validation enforces, because tools rely on them:
 - When the catalogue does not decide a case, mark it `ambiguous` with the reason, or record it under `contract_gaps` with its issue; never assert a result the catalogue's words do not give.
 - After changing [conformance/generate.py](conformance/generate.py), run `python conformance/generate.py` and commit the regenerated files.
 
+## Maintaining review documentation
+
+Keep the [review approach](docs/review-approach.md) focused on what a reviewer does. In [architecture](docs/architecture.md), start with a concrete question. Explain the decision, the alternative and its consequence. Link the issue, PR, applicable version and executable fixture where available. Link to generated definitions in [Tool integration](tool-integration.md) instead of copying them.
+
+For an illustrated decision, keep the editable SACM XMI and Assurance Forge SVG together in the same change. Follow the [case export instructions](docs/examples/index.md). Run `python -m pytest -q tests/test_documentation_cases.py`. Check the rendered figure, caption, anchors and download at desktop and phone widths. Verify relationships visually, including repeated uses of one ID. Record where a teaching case differs from its test fixture.
+
+Keep evaluation claims within the tested conditions. Track proposed catalogue or contract changes in separate issues.
+
 ## Versioning
 
 `schema_version` is the version of the published contract: the files under `dist/`, the catalogue's top-level keys, and their field names. Bump the major when a consumer may need to change code, and the minor when the contract only gains keys or fields. Bump the patch when a published schema is corrected to enforce rules the contract already documents, without changing any key or field; the changelog entry says which results it now rejects. In every case, update the `const` in every schema plus the `schema_version` in every authored file in the same change. Do not change the shape of an existing field in a minor, for example from a list of strings to a list of objects; add a new field alongside it instead.

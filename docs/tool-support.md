@@ -34,17 +34,17 @@ Each package has a `role`:
 
 ## Availability
 
-A tool that cannot supply a package should report which state applies rather than omitting it silently: `available`, `not_implemented` (no source for it at all), `empty` (a source exists and this case has nothing in it), or `withheld` (the data exists and was deliberately not shared). A review told nothing assumes the data does not exist, and may report a sufficiency finding that is an artifact of what it was not shown.
+Record what the tool supplied once per review. Check for counted omissions before treating a returned list as complete. The [brake controller example](architecture.md#what-was-available) explains how a visible citation can lead to inaccessible information.
 
-Check for omissions first. A supplied supporting package is `partial` if a list excludes counted items or unchecked candidates, even with no published limit and no items returned. Otherwise a supplied package is `available` when its required fields are present and at least one of its fields is populated, and `empty` when it is supplied with nothing in it. A field is populated when its value is anything other than null, an empty string, an empty list, or an empty object. For example, `CHILDREN` with no children and no omissions is `empty`.
+Use the generated [availability rules](../tool-integration.md#data-package-availability) and [size limits](../tool-integration.md#size-limits) when assembling packages. Keep the published order and count omitted items and unchecked candidates. Run pre-checks on the whole case before limiting the packet. See [missing data in review profiles](review-profiles.md#when-data-is-missing) for reviewer behavior.
+
+## Package fields
 
 Every package publishes `field_meanings`, one line per field, and `field_types`, the type of each field. Use these names for package contents and omission counts. Only published fields count toward availability.
 
 A type is `string`, `boolean`, `positive integer`, one of the registry's `item_types`, or a list of one, such as `list of parent_element`. An item type is the shape of an object a field carries: `parent_element` is an `element` (`element_id`, `element_type`, `text`) with a `relationship_type` and, where the tool has modules, a `module`. [dist/data_package_payloads.schema.json](../dist/data_package_payloads.schema.json) is the same as JSON Schema, generated from the catalogue, so a tool can check each package it sends against `definitions/<package id>`, limits included. A tool may add fields of its own to a package or an item; a review is not required to read them.
 
-What the review then does is one rule for every profile, published as `when_unavailable` in [dist/sccg.full.json](../dist/sccg.full.json): assess every guideline against what was supplied. The tool records the state of each profile package in `package_availability` for every performed review. An `empty` package is a fact about the case that a review may rely on, such as a claim with no path to evidence. A package that is `not_implemented` or `withheld` is never a finding and never a reason to skip a guideline. A profile's `when_absent` entry is the only exception, and no profile currently carries one. The rule covers the packages around the reviewed element: if the selected-element package itself is unavailable there is nothing to review, and the tool reports that no review was performed rather than an empty result.
-
-Some supporting lists have published limits. The packages that grow with the case (`PARENT`, `CHILDREN`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_PATH`, `SUPPORTED_CLAIMS`) publish `max_items` for each list field. A tool that holds more sends the first items in the field's published order, which keeps the nearest or first-listed, reports the package as `partial`, and says how many items it left out. A review then follows `when_partial`: it judges what was sent, never concludes from a partial list that something is missing from the case, and says that a judgment needing the whole list could not be made on the data supplied. Pre-checks are not limited; a tool runs them on the whole case.
+See the generated [package fields](../tool-integration.md#data-package-fields) for the current definitions.
 
 ## Review profiles
 

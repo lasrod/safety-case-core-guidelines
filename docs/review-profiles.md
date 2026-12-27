@@ -23,11 +23,11 @@ That is the intended lookup: from the selected element, to its element role, to 
 
 ## Review passes
 
-`claim_review` applies 35 guidelines, which is a long checklist for a person and a crowded request for a model: guidelines that answer the same kind of question are more often cited in each other's place when they arrive together. `review_passes` splits the profile into four questions (wording, structure, sufficiency, reasoning). Each guideline of the profile is in exactly one pass, so a reviewer can work through them in turn, and a tool can send one request per pass and merge the findings. Profile selection does not change: the element still resolves to one profile.
+Each guideline belongs to exactly one pass when a profile defines passes. Resolve the profile once and use its published assignments. The [temperature example](architecture.md#why-split-claim-reviews) explains why some LF guidelines appear in the sufficiency pass.
 
-In claim review the sufficiency pass puts RD.3, LF.5, LF.7 and SU.1 together. One reviewer can distinguish a hidden exclusion from overgeneralization, an unanswered adverse result or a separate challenge. Use the catalogue's pass assignments even when a guideline ID starts with LF.
+For separate requests, send `review_pass_instruction` verbatim with `{question}` replaced by the pass question. Leave a defect assigned elsewhere to the pass carrying that guideline. If the profile omits the guideline, the defect is outside this review.
 
-Two registry-level sentences make a fanned-out review the same across tools. `review_pass_instruction` is sent verbatim with each pass request, with `{question}` replaced by the pass's question. It also says that where a neighbour note assigns a defect to a guideline that is not in the pass, the defect is not a finding in that pass: another pass reports it if the profile applies that guideline, and otherwise it is outside the profile, as it is in a single-request review. One defect is then not reported once per pass under two ids. `review_pass_merge` says that a finding counts only for the pass that carries its guideline, so one cited under another pass's guideline is discarded, and that a review with a pass that did not complete is incomplete rather than clean.
+Apply `review_pass_merge` when combining results. Discard findings for guidelines outside the responding pass. A failed pass leaves the review incomplete. See [review results](../tool-integration.md#review-results).
 
 ## When data is missing
 

@@ -13,7 +13,7 @@ A pre-check defines a deterministic candidate signal:
 - `fires_when`
 - `interpretation`
 
-Pre-checks do not implement tool-specific logic. They define what a deterministic tool could look for and how the result should be interpreted.
+A candidate prompts inspection. The [report example](architecture.md#from-fixture-to-assessment) shows why even a silent check can leave a question about ownership.
 
 ## `fires_when` is the definition
 

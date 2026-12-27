@@ -12,17 +12,21 @@ scripts/build_site.py; do not hand-edit that file.
 {%- else -%}
   {%- assign anchor_base = home_url -%}
 {%- endif -%}
-<nav id="sccg-nav" class="sccg-nav" aria-label="Guideline navigation">
+<nav id="sccg-nav" class="sccg-nav" aria-label="SCCG navigation">
   <div class="sccg-nav-inner">
+    {% if is_home %}
     <div class="sccg-nav-search">
       <label class="sccg-sr-only" for="sccg-nav-filter">Filter guidelines</label>
       <input type="search" id="sccg-nav-filter" placeholder="Find a rule, e.g. CL.4" autocomplete="off" spellcheck="false">
       <p class="sccg-nav-no-match" id="sccg-nav-no-match" role="status" hidden>No match.</p>
     </div>
 
+    {% endif %}
     <p class="sccg-nav-heading">Pages</p>
     <ul class="sccg-nav-list sccg-nav-pages">
       <li><a href="{{ home_url }}"{% if is_home %} aria-current="page"{% endif %}>Guidelines</a></li>
+      <li><a href="{{ '/docs/review-approach.html' | relative_url }}"{% if page.url == '/docs/review-approach.html' %} aria-current="page"{% endif %}>Review approach</a></li>
+      <li><a href="{{ '/docs/architecture.html' | relative_url }}"{% if page.url == '/docs/architecture.html' %} aria-current="page"{% endif %}>Architecture &amp; rationale</a></li>
       <li><a href="{{ '/tool-integration.html' | relative_url }}"{% if page.url == '/tool-integration.html' %} aria-current="page"{% endif %}>Tool integration</a></li>
     </ul>
 
@@ -33,9 +37,6 @@ scripts/build_site.py; do not hand-edit that file.
       <li><a href="{{ anchor_base }}#{{ section.anchor }}">{{ section.title }}</a></li>
       {%- endfor %}
     </ul>
-    {%- else %}
-    <div id="sccg-page-sections" class="sccg-page-sections"></div>
-    {%- endif %}
 
     <p class="sccg-nav-heading">Guidelines</p>
     {%- for cat in site.data.toc.categories %}
@@ -56,5 +57,8 @@ scripts/build_site.py; do not hand-edit that file.
       </ul>
     </details>
     {%- endfor %}
+    {%- else %}
+    <div id="sccg-page-sections" class="sccg-page-sections"></div>
+    {%- endif %}
   </div>
 </nav>
