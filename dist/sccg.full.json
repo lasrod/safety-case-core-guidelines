@@ -1139,6 +1139,7 @@
           "CAE Defeater"
         ],
         "detection_hints": [
+          "Check whether a claim or challenge states a requirement instead of asserting what holds or could fail. A proposition can quote a requirement.",
           "Look for goal text that is a noun phrase or topic label rather than a proposition.",
           "Look for goals lacking a verb expressing a property or a measurable condition."
         ],
@@ -1161,6 +1162,14 @@
           }
         ],
         "suggested_checks": [
+          {
+            "description": "Check claim text for any requirement_phrasing marker using the published quotation rule.",
+            "id": "check-claim-requirement-phrasing"
+          },
+          {
+            "description": "Check challenge text for any requirement_phrasing marker using the same quotation rule.",
+            "id": "check-challenge-requirement-phrasing"
+          },
           {
             "description": "Check whether the claim text is a complete proposition that can be true or false. Candidate when the claim has no predicate asserting a property, or states a requirement in place of a proposition.",
             "id": "check-claim-is-proposition"
@@ -5329,6 +5338,34 @@
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required. Restated detail is a matter of judgment; the signals only point at where to look.",
       "related_guideline_ids": [
         "EV.10"
+      ],
+      "result_type": "boolean_candidate"
+    },
+    {
+      "description": "Flags a possible obligation in a claim.",
+      "display_name": "Claim contains requirement phrasing",
+      "expected_data": [
+        "SELECTED_CLAIM"
+      ],
+      "fires_when": "The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match the English terms regardless of language, ignoring case and treating runs of whitespace as one space. Match whole words or phrases only (letters, numbers and underscore count as word characters). Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.",
+      "id": "check-claim-requirement-phrasing",
+      "interpretation": "Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in other languages.",
+      "related_guideline_ids": [
+        "CL.1"
+      ],
+      "result_type": "boolean_candidate"
+    },
+    {
+      "description": "Flags a possible obligation in a counter claim or defeater.",
+      "display_name": "Challenge contains requirement phrasing",
+      "expected_data": [
+        "SELECTED_CHALLENGE"
+      ],
+      "fires_when": "The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match the English terms regardless of language, ignoring case and treating runs of whitespace as one space. Match whole words or phrases only (letters, numbers and underscore count as word characters). Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.",
+      "id": "check-challenge-requirement-phrasing",
+      "interpretation": "Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in other languages.",
+      "related_guideline_ids": [
+        "CL.1"
       ],
       "result_type": "boolean_candidate"
     }

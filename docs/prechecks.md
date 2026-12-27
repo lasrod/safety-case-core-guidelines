@@ -27,10 +27,12 @@ A tool that answers a different question must not report the pre-check's id. Rep
 
 There are two sets of check identifiers, and they answer different questions.
 
-- A guideline's `tool.suggested_checks` names a check a tool *might* implement for that guideline, with a description of what it would examine. Most guidelines have one; some have two.
+- A guideline's `tool.suggested_checks` names a check a tool *might* implement for that guideline, with a description of what it would examine. A guideline may suggest several checks.
 - `prechecks` is the published subset that carries a full contract: expected data, a result type, a firing condition, and SCCG's own wording for how far the result may be trusted.
 
 Every pre-check id is also a `suggested_checks` id — validation enforces that — so a finding and a pre-check line up. The reverse does not hold: a `suggested_checks` id is not a pre-check, and a tool implementing one should not present it as though it carried the pre-check contract.
+
+For example, [CL.1](../index.md#cl1) suggests checking whether a statement is a proposition. That broader question requires judgement. Only the [claim](../tool-integration.md#claim-contains-requirement-phrasing) and [challenge](../tool-integration.md#challenge-contains-requirement-phrasing) checks for requirement phrasing are deterministic.
 
 ## Interpretation
 

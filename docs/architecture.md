@@ -80,6 +80,14 @@ Select J to inspect the records behind that statement. In the fixture, E appears
 
 A well-controlled live report can still overwrite yesterday's results. [EV.8](../index.md#ev8) asks whether the reviewed version remains retrievable. See the [paired cases](../benchmark/README.md#supplemental-review-cases-for-ev7-and-ev8) and [PR #104](https://github.com/lasrod/safety-case-core-guidelines/pull/104).
 
+## Why flag “shall” if a claim can quote a requirement?
+
+“The brake shall engage within 0.5 s” states an obligation. If the brake takes 0.8 s, the obligation still stands. The same measurement refutes “The brake engages within 0.5 s”.
+
+SCCG 0.16.0 uses one set of [CL.1](../index.md#cl1) markers and two [pre-checks](prechecks.md). Each check identifies one selected package, so a tool can attach the candidate to the claim or the challenge that contains the wording. Combining both packages in one check would leave the selection ambiguous.
+
+A claim can quote a requirement and assert that it was met. Ignore the [embedded quotation](../conformance/cases/cl1-requirement-quotes.json), but keep checking a requirement quoted on its own. A reviewer still decides what the sentence asserts. Even “Brake monitor safety” gives a [clear result](../conformance/cases/cl1-requirement-clear.json) despite being a topic label. See [#65](https://github.com/lasrod/safety-case-core-guidelines/issues/65).
+
 ## Who reviews a missing reasoning step?
 
 A brake controller is claimed to be safe. Its only sub-claim says hazard H1 is mitigated. Why would that establish safety? The [pre-check](../conformance/cases/ar2-claim-to-sub-claim.json) detects the direct link. A reviewer decides whether the case explains the inference.

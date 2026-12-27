@@ -1,0 +1,86 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "cl1-requirement-quotes",
+  "description": "Mask embedded quotations only. Check fully quoted statements and malformed or nested quotations in full.",
+  "covers": [
+    "check-claim-requirement-phrasing",
+    "check-challenge-requirement-phrasing"
+  ],
+  "tags": [
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The requirement \"The brake shall engage\" is satisfied."
+      },
+      {
+        "id": "C1",
+        "type": "CAE Claim",
+        "text": "“The brake shall engage”."
+      },
+      {
+        "id": "H1",
+        "type": "GSN Counter Claim",
+        "text": "The design violates “The brake must engage”."
+      },
+      {
+        "id": "D1",
+        "type": "CAE Defeater",
+        "text": "要件「The pump needs to stop」に反する。"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "The brake must satisfy “REQ-42”."
+      },
+      {
+        "id": "C2",
+        "type": "CAE Claim",
+        "text": "The pump is “normally” required to stop."
+      },
+      {
+        "id": "H2",
+        "type": "GSN Counter Claim",
+        "text": "The sensor violates 「It shall stop”."
+      },
+      {
+        "id": "D2",
+        "type": "CAE Defeater",
+        "text": "The operator’s manual says \"the alarm must sound."
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "The report quotes “the rule 「stop」 must apply”."
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-claim-requirement-phrasing",
+        "element": "C1"
+      },
+      {
+        "check": "check-claim-requirement-phrasing",
+        "element": "G2"
+      },
+      {
+        "check": "check-challenge-requirement-phrasing",
+        "element": "H2"
+      },
+      {
+        "check": "check-challenge-requirement-phrasing",
+        "element": "D2"
+      },
+      {
+        "check": "check-claim-requirement-phrasing",
+        "element": "G3"
+      }
+    ]
+  }
+}

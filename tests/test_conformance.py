@@ -738,3 +738,45 @@ def test_claim_review_delivers_evaluated_wording():
         for source, target in [("LF.2", neighbour), (neighbour, "LF.2")]:
             notes = guidelines[source]["distinguish_from"]
             assert [n["note"] for n in notes if n["id"] == target] == [text]
+
+
+def test_cl1_checks_share_a_rule_but_each_selects_one_role():
+    checks = {c["id"]: c for c in CATALOGUE["prechecks"] if "CL.1" in c["related_guideline_ids"]}
+    claim = checks["check-claim-requirement-phrasing"]
+    challenge = checks["check-challenge-requirement-phrasing"]
+    assert claim["expected_data"] == ["SELECTED_CLAIM"]
+    assert challenge["expected_data"] == ["SELECTED_CHALLENGE"]
+    assert claim["fires_when"] == challenge["fires_when"]
+    assert claim["interpretation"] == challenge["interpretation"]
+    assert "check-claim-is-proposition" not in checks
+
+
+@pytest.mark.parametrize("kind, role", [
+    ("GSN Goal", "claim"), ("CAE Claim", "claim"),
+    ("GSN Counter Claim", "challenge"), ("CAE Defeater", "challenge"),
+])
+def test_requirement_phrasing_uses_the_same_catalogue_markers_for_each_type(kind, role):
+    case = Case.load({"nodes": [{"id": "X", "type": kind, "text": ""}], "links": []}, CATALOGUE)
+    key = ("CL.1", "requirement_phrasing")
+    for term in case.markers[key]:
+        case.nodes["X"]["text"] = f"The device {term.upper()} stop."
+        assert {"check": f"check-{role}-requirement-phrasing", "element": "X"} in case.prechecks()
+    case.markers[key] = ["ought to"]
+    case.nodes["X"]["text"] = "The device ought to stop."
+    assert {"check": f"check-{role}-requirement-phrasing", "element": "X"} in case.prechecks()
+
+
+@pytest.mark.parametrize(("text", "fires"), [
+    ('The operator\'s brake is\n REqUIRED\tto stop.', True),
+    ('「X must stop」 and "Y shall stop" are both met.', False),
+    ('「X must stop」 “Y shall stop”', True),
+    ('“X must stop” and the device needs to reset.', True),
+    ('規則: The pump must stop.', True),
+    ('shall_1 must2 αmust shall運転', False),
+    ('R1 is required together with R2.', False),
+    ('The term “must” is followed by an unmatched 「.', True),
+    ('"The brake SHALL stop."', True),
+])
+def test_requirement_phrasing_boundaries(text, fires):
+    case = Case.load({"nodes": [{"id": "G", "type": "GSN Goal", "text": text}], "links": []}, CATALOGUE)
+    assert any(p["check"] == "check-claim-requirement-phrasing" for p in case.prechecks()) is fires

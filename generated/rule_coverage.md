@@ -4,7 +4,8 @@
 
 ### CL.1
 
-- None
+- check-claim-requirement-phrasing
+- check-challenge-requirement-phrasing
 
 ### CL.2
 
@@ -211,6 +212,14 @@
 ### Evidence element restates its work product (`check-evidence-restated`)
 
 - EV.10
+
+### Claim contains requirement phrasing (`check-claim-requirement-phrasing`)
+
+- CL.1
+
+### Challenge contains requirement phrasing (`check-challenge-requirement-phrasing`)
+
+- CL.1
 
 ## Pre-checks not referenced by guideline tool metadata
 

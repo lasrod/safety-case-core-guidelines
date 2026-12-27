@@ -38,6 +38,7 @@ guidelines:
     - CAE Claim
     - CAE Defeater
     detection_hints:
+    - Check whether a claim or challenge states a requirement instead of asserting what holds or could fail. A proposition can quote a requirement.
     - Look for goal text that is a noun phrase or topic label rather than a proposition.
     - Look for goals lacking a verb expressing a property or a measurable condition.
     markers:
@@ -49,6 +50,10 @@ guidelines:
       - is required to
       - needs to
     suggested_checks:
+    - id: check-claim-requirement-phrasing
+      description: Check claim text for any requirement_phrasing marker using the published quotation rule.
+    - id: check-challenge-requirement-phrasing
+      description: Check challenge text for any requirement_phrasing marker using the same quotation rule.
     - id: check-claim-is-proposition
       description: Check whether the claim text is a complete proposition that can be true or false. Candidate when the claim has no predicate asserting a property, or states a requirement in place of a proposition.
     repair:
