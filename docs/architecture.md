@@ -37,7 +37,7 @@ G1 cites the brake module through M1. A reviewer needs to see M1 and the module 
 
 Contract 6.0.0 uses [one vocabulary](../tool-integration.md#element-vocabulary) for both tasks. The type identifies M1 as a GSN Module Reference. Its `cites` field identifies the target. Only types with an `element_role` can start a review. A tool can therefore preserve the reference without inventing a review for it.
 
-The same distinction applies to imports. If the source gives no type, use `Unknown`. If it names a type that has no mapping, use `Other` and retain the name in `source_type`. Neither licenses a guess based on wording. Compare the [packet](../conformance/cases/packet-element-types.json) with [traversal across a module interface](../conformance/cases/ev1-module-reference-interface.json). See [#63](https://github.com/lasrod/safety-case-core-guidelines/issues/63).
+The same distinction applies to imports. If the source gives no type, use `Unknown`. If it names a type that has no mapping, use `Other` and retain the name in `source_type`. In either case, leave the review role unset. Compare the [packet](../conformance/cases/packet-element-types.json) with [traversal across a module interface](../conformance/cases/ev1-module-reference-interface.json). See [#63](https://github.com/lasrod/safety-case-core-guidelines/issues/63) and [PR #118](https://github.com/lasrod/safety-case-core-guidelines/pull/118).
 
 ## Two views of the shared report
 
