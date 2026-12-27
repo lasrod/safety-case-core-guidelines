@@ -600,3 +600,49 @@ def test_ev1_published_examples_and_vague_citation():
         case = Case.load({"nodes": nodes, "links": links}, CATALOGUE)
         assert case.evidence_trace("Claim") is missing
         assert any(case.citation_precision(name) for name in lines) is vague
+
+
+def test_claim_parent_does_not_inventory_sibling_claims():
+    types = {"S": "GSN Strategy", "G2": "GSN Goal", "G4": "GSN Goal"}
+    alone = _support_case(types, [("S", "G2")])
+    shared = _support_case(types, [("S", "G2"), ("S", "G4")])
+    assert shared.package("G2", "PARENT")["parent_elements"] == ["S"]
+    assert shared.package("G2", "STRATEGY")["strategy_elements"] == []
+    assert shared.package("S", "CHILDREN")["child_elements"] == ["G2", "G4"]
+    for package in ("PARENT", "STRATEGY", "CHILDREN"):
+        assert alone.payload("G2", package) == shared.payload("G2", package)
+    assert "sibling claims" in CATALOGUE["review_result"]["instruction"]
+
+
+def test_supported_claims_does_not_inventory_other_evidence():
+    types = {"G3": "GSN Goal", "Sn1": "GSN Solution", "Sn2": "GSN Solution"}
+    alone = _support_case(types, [("G3", "Sn2")])
+    shared = _support_case(types, [("G3", "Sn1"), ("G3", "Sn2")])
+    assert shared.package("G3", "EVIDENCE_PATH")["evidence_items"] == ["Sn1", "Sn2"]
+    assert shared.state("Sn2", "SUPPORTED_CLAIMS") == "available"
+    assert alone.payload("Sn2", "SUPPORTED_CLAIMS") == shared.payload("Sn2", "SUPPORTED_CLAIMS")
+    assert "only support" in CATALOGUE["review_result"]["instruction"]
+
+
+def test_clear_control_check_leaves_owner_for_review():
+    case = _support_case({"E": "GSN Solution"}, [])
+    case.nodes["E"]["evidence_item"] = {
+        "version": "2", "status": "approved", "date": "2026-03-01", "location": "repo/TR-1"
+    }
+    assert case.control_attributes("E") is None
+    check = next(c for c in CATALOGUE["prechecks"] if c["id"] == "check-evidence-control-attributes")
+    for guidance in (check["interpretation"], CATALOGUE["review_result"]["instruction"]):
+        assert "clear" in guidance and "owner" in guidance
+
+
+def test_scope_attribution_notes_reach_both_claim_passes():
+    guidelines = {g["id"]: g for g in CATALOGUE["guidelines"]}
+    profile = next(p for p in CATALOGUE["review_profiles"] if p["id"] == "claim_review")
+    passes = {g: p["id"] for p in profile["review_passes"] for g in p["guideline_ids"]}
+    assert passes["LF.5"] == "reasoning"
+    assert passes["RD.3"] == passes["SU.1"] == "sufficiency"
+    group = {"LF.5", "RD.3", "SU.1"}
+    for source in group:
+        notes = {n["id"]: n["note"] for n in guidelines[source]["distinguish_from"]}
+        for target in group - {source}:
+            assert source in notes[target] and target in notes[target]

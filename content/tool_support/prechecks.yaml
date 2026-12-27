@@ -44,7 +44,8 @@ prechecks:
   result_type: missing_fields
   description: Detects evidence references without useful control attributes such as owner, version, status, date, or location.
   fires_when: The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.
-  interpretation: Candidate finding only; reviewer or AI judgment is still required.
+  interpretation: >-
+    A candidate means no control attributes were detected. A clear result means at least one attribute or control attribute marker was detected. An empty missing_fields list on clear gives no assurance of completeness. Check owner, date, status, stable location and revision or explicit reassessment trigger in the citation and linked controls.
 - id: check-evidence-state-fixed
   display_name: Live mutable evidence reference
   related_guideline_ids:

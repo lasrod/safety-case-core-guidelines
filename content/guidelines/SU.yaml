@@ -43,7 +43,9 @@ guidelines:
   - id: SU.11
     note: Cite SU.11 when a challenge has already been raised, in review or as a challenge element, and is not carried to a visible resolution. Cite SU.1 when a plausible doubt about the claim, reasoning, or evidence has not been raised in the argument at all.
   - id: RD.3
-    note: Cite RD.3 when the argument knows a limitation of its support and does not show it where the claim is read. Cite SU.1 when a reviewer can see a doubt the argument has not considered.
+    note: A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence.
+  - id: LF.5
+    note: Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5.
   tool:
     applicable_elements:
     - GSN Goal

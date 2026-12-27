@@ -331,7 +331,7 @@ guidelines:
   short_rule: Record ownership, date, status and location. Identify the revision or document how changes trigger reassessment.
   rationale: Uncontrolled or mutable evidence is hard to verify, maintain, and re-assess. If a cited artifact can change after review, the argument may silently lose validity while still appearing supported.
   review_prompts:
-  - Who owns the evidence?
+  - Who owns the evidence? If the pre-check is clear, can you still identify the owner from the citation or linked controls?
   - Which revision is cited, or how are changes to a live source controlled?
   - Is the evidence retrieved from a controlled location?
   - If the citation follows a changing source, does each edit explicitly trigger reassessment of the affected claims?
