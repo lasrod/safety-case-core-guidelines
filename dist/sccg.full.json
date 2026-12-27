@@ -137,6 +137,7 @@
           "CL.5",
           "CL.6",
           "AR.1",
+          "AR.2",
           "AR.4",
           "AR.5",
           "AR.6",
@@ -956,7 +957,7 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.15.0",
+    "sccg_version": "0.16.0",
     "schema_version": "5.1.0",
     "title": "Safety Case Core Guidelines"
   },
@@ -1550,6 +1551,12 @@
     },
     {
       "category": "AR",
+      "distinguish_from": [
+        {
+          "id": "AR.2",
+          "note": "Cite AR.1 when an element carries reasoning that belongs elsewhere. Cite AR.2 when the rule connecting the children to the parent is missing or unclear."
+        }
+      ],
       "examples": {
         "bad": "Claim: We argue that functional design safety is acceptable by decomposing into autonomy hazard topics, given that the ISO 26262 functional design scope applies and the project requires ISO 26262 compliance, supported by the functional safety requirements, safety mechanisms, and interfaces being defined.",
         "good": "Claim: Functional design safety is acceptable.\nReasoning: Break the claim down by autonomy hazard topic.\nScope: Functional design refers to the ISO 26262 functional design scope for the item.\nReason for including the claim: The project requires ISO 26262 compliance.\nSub-claims:\n- Functional safety requirements are defined.\n- Required safety mechanisms are defined.\n- Safety-relevant interfaces are defined.",
@@ -1650,6 +1657,12 @@
     },
     {
       "category": "AR",
+      "distinguish_from": [
+        {
+          "id": "AR.1",
+          "note": "Cite AR.1 when an element carries reasoning that belongs elsewhere. Cite AR.2 when the rule connecting the children to the parent is missing or unclear."
+        }
+      ],
       "examples": {
         "bad": "Perception, planning, control, timing, and interfaces are adequately addressed.",
         "good": "Claim: Autonomy function safety is acceptable.\nReasoning: Break the claim down by the autonomy function topics identified by UL 4600.\nReason for this breakdown: These topics match the autonomy-related topics that UL 4600 expects the safety case to address.\nSub-claims:\n- ODD-related safety is acceptable.\n- Sensing safety is acceptable.\n- Perception safety is acceptable.\n- Machine learning and AI technique safety is acceptable.\n- Planning safety is acceptable.\n- Prediction safety is acceptable.\n- Trajectory and control safety is acceptable.\n- Actuation safety is acceptable.\n- Timing safety is acceptable.",
@@ -1688,33 +1701,39 @@
         }
       ],
       "review_prompts": [
-        "Is the decomposition rule visible?",
-        "Would another reviewer derive the same child-claim set?",
-        "Does the strategy explain why these children support this parent?"
+        "For a claim, do its direct sub-claims have an explicit rule explaining how they support it? Review an existing strategy or argument separately.",
+        "For a strategy or argument, does it explain why these children support this parent?",
+        "Would another reviewer derive the same child-claim set?"
       ],
       "short_rule": "State the decomposition or inference rule explicitly instead of leaving it to be inferred.",
       "statement": "State how the parent claim is being decomposed or argued; do not make the reviewer infer the decomposition rule from wording alone.",
       "title": "State the inference step explicitly",
       "tool": {
         "applicable_elements": [
+          "GSN Goal",
+          "CAE Claim",
           "GSN Strategy",
           "CAE Argument"
         ],
         "detection_hints": [
-          "Look for branches with sub-claims but no strategy element explaining the decomposition rule.",
-          "Look for parent claims whose decomposition rule is implicit in the wording."
+          "Inspect each direct sub-claim even if another branch has a strategy. A missing strategy alone does not establish a defect.",
+          "Look for strategies that list child claims without explaining why those children support the parent."
         ],
         "repair": [
           {
             "action": "add_element",
             "attach_to": "between_selected_and_children",
             "element_role": "strategy",
-            "statement": "Insert an explicit reasoning step stating how the children support the claim."
+            "statement": "For a missing step, explain how the affected direct sub-claims support the parent."
+          },
+          {
+            "action": "reword_element",
+            "statement": "For an existing reasoning step, state the rule that connects its children to the parent."
           }
         ],
         "suggested_checks": [
           {
-            "description": "Check whether each decomposition has an explicit reasoning step stating how children support the parent.",
+            "description": "Flag a claim with a direct child claim for review of the inference step.",
             "id": "check-explicit-strategy"
           }
         ]
@@ -5101,7 +5120,7 @@
       ],
       "fires_when": "The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. A sub-claim is a child whose element role is claim; a challenge element, such as a counter claim, linked by supported-by is not one, and is left to the review. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.",
       "id": "check-explicit-strategy",
-      "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
+      "interpretation": "Review the parent claim under AR.2. Report a finding only if the case leaves the inference from direct sub-claims unexplained. A strategy on another branch does not resolve this candidate.",
       "related_guideline_ids": [
         "AR.2"
       ],
@@ -5427,11 +5446,11 @@
           },
           {
             "id": "CHILDREN",
-            "rationale": "Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level."
+            "rationale": "Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.2, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level."
           },
           {
             "id": "STRATEGY",
-            "rationale": "The connecting strategy or reasoning element shows whether the inference is made explicit rather than inferred from wording (AR.1) and whether support adds independent reasoning rather than restating the claim (LF.1); its absence is itself a finding."
+            "rationale": "Assess AR.2 here only for direct sub-claims in CHILDREN, even if another branch has a strategy. If you can establish there are none, return not_applicable for AR.2. Assess each strategy’s inference in its own review. Check for restatement under LF.1."
           },
           {
             "id": "DIRECT_CONTEXT",
@@ -5461,6 +5480,7 @@
         "CL.5",
         "CL.6",
         "AR.1",
+        "AR.2",
         "AR.4",
         "AR.5",
         "AR.6",
@@ -5530,6 +5550,7 @@
           "display_name": "Structure",
           "guideline_ids": [
             "AR.1",
+            "AR.2",
             "AR.4",
             "AR.5",
             "AR.6",
@@ -5540,7 +5561,7 @@
             "EV.10"
           ],
           "id": "structure",
-          "question": "Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence?"
+          "question": "Do the claim’s role, context and level of detail fit the argument? Check the inference from direct sub-claims, scope across decomposition and the path to evidence."
         },
         {
           "display_name": "Sufficiency and coverage",
@@ -5606,7 +5627,7 @@
         "required": [
           {
             "id": "SELECTED_STRATEGY",
-            "rationale": "The selected strategy or reasoning element is the object of review. AR.1 and AR.2 require it to make the inference rule explicit, and LF.1 requires checking that it adds independent support rather than restating the parent."
+            "rationale": "Judge the role of this reasoning step (AR.1), whether it explains how its children support the parent (AR.2) and whether it adds independent support rather than restating the parent (LF.1)."
           },
           {
             "id": "PARENT",
@@ -6036,7 +6057,7 @@
       }
     ]
   },
-  "sccg_version": "0.15.0",
+  "sccg_version": "0.16.0",
   "schema_version": "5.1.0",
   "selectable_elements": [
     {

@@ -408,7 +408,7 @@ An element written now is reviewed later under one profile. A tool delivering au
 
 | Element role | Elements | Review profile | Guidelines |
 | --- | --- | --- | --- |
-| `claim` | GSN Goal, CAE Claim | `claim_review` | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5 |
+| `claim` | GSN Goal, CAE Claim | `claim_review` | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.2, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5 |
 | `strategy` | GSN Strategy, CAE Argument | `strategy_review` | AR.1, AR.2, EV.9, EV.10, SU.1, SU.2, LF.1 |
 | `evidence` | GSN Solution, CAE Evidence | `evidence_review` | AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1 |
 | `assumption` | GSN Assumption, CAE Assumption | `assumption_review` | AR.1, AR.7, SU.1, SU.2, SU.4, SU.10, RD.1 |
@@ -442,6 +442,8 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 ```
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
+
+Changes in content `0.16.0`, from `0.15.0`, with contract `5.1.0` ([#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66)). Refresh the catalogue, validators, authoring_guidance and cached prompts. Add AR.2 to the Structure pass of `claim_review` for direct sub-claims. Keep existing reasoning steps in `strategy_review`. Send the AR.1 and AR.2 distinction and updated repairs. Keep the trigger for `check-explicit-strategy` and forward its revised interpretation. Test `ar2-mixed-branches`, `ar2-direct-evidence-only` and `ar2-through-strategy` in both notations. See the [Assurance Forge migration guide](docs/assurance-forge-migration.md).
 
 Conformance updates since 0.15.0 ([#114](https://github.com/lasrod/safety-case-core-guidelines/issues/114)). Importers can check the [editable examples](conformance/README.md#editor-examples-and-structural-tests) with `supported-claims-shared-report-gsn`, `siblings-by-strategy-gsn` and `supported-claims-confidence-gsn`. Only the descriptions changed in `supported-claims-shared-report`, `siblings-by-strategy`, `supported-claims-other-elements` and `ev1-mixed-citations`. No catalogue or contract change.
 
@@ -614,7 +616,7 @@ Complete review of a selected claim (goal), covering wording, context, decomposi
 - Selected element package: `SELECTED_CLAIM`
 - Required data: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH, CONFIDENCE_OF
 - Optional data: SIBLING_CLAIMS, EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
-- Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
+- Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.2, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/claim_review.svg)
 
 #### Review passes
@@ -628,7 +630,7 @@ Merging the passes: A finding counts only for the pass that carries its guidelin
 | Pass | Question | Guidelines |
 | --- | --- | --- |
 | Wording (`wording`) | Is the claim stated well, as one falsifiable and unambiguous proposition, bounded, plainly worded, and no more confident than its support? | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, RD.2, RD.4, RD.5 |
-| Structure (`structure`) | Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence? | AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10 |
+| Structure (`structure`) | Do the claim’s role, context and level of detail fit the argument? Check the inference from direct sub-claims, scope across decomposition and the path to evidence. | AR.1, AR.2, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10 |
 | Sufficiency and coverage (`sufficiency`) | Is the claim's support sufficient for its scope? Examine assumptions, limitations, remaining uncertainty, challenges and adverse evidence. Assess each guideline independently before assigning each distinct defect to one guideline. | SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, RD.3, LF.5, LF.7 |
 | Reasoning (`reasoning`) | Is the inference clear and sound, with relevant premises, justified comparisons and warranted precision? | LF.1, LF.2, LF.3, LF.4, LF.6, RD.1 |
 
@@ -640,9 +642,9 @@ Required data:
 
 - `PARENT`: The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment.
 
-- `CHILDREN`: Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level.
+- `CHILDREN`: Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.2, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level.
 
-- `STRATEGY`: The connecting strategy or reasoning element shows whether the inference is made explicit rather than inferred from wording (AR.1) and whether support adds independent reasoning rather than restating the claim (LF.1); its absence is itself a finding.
+- `STRATEGY`: Assess AR.2 here only for direct sub-claims in CHILDREN, even if another branch has a strategy. If you can establish there are none, return not_applicable for AR.2. Assess each strategy’s inference in its own review. Check for restatement under LF.1.
 
 - `DIRECT_CONTEXT`: Context, assumptions, and justifications attached to the claim determine whether scope, definitions, and dependencies are externalized rather than hidden in the claim text (CL.3, AR.6, AR.7, RD.1), whether the conditions the claim depends on are stated where they constrain it (SU.2), and whether known limitations are visible where the claim is read (RD.3).
 
@@ -683,7 +685,7 @@ Complete review of a selected strategy or reasoning step, covering whether the i
 #### Data package rationale
 
 Required data:
-- `SELECTED_STRATEGY`: The selected strategy or reasoning element is the object of review. AR.1 and AR.2 require it to make the inference rule explicit, and LF.1 requires checking that it adds independent support rather than restating the parent.
+- `SELECTED_STRATEGY`: Judge the role of this reasoning step (AR.1), whether it explains how its children support the parent (AR.2) and whether it adds independent support rather than restating the parent (LF.1).
 
 - `PARENT`: A strategy can only be judged against the claim it supports. AR.2 asks whether it explains how the parent is decomposed or argued, and LF.1 whether the reasoning merely restates the parent.
 
@@ -883,7 +885,7 @@ Detects candidate cases where a claim is decomposed without an explicit reasonin
 - Related guidelines: AR.2
 - Result type: `boolean_candidate`
 - Fires when: The selected claim has at least one supporting child claim (sub-claim) and no strategy or reasoning element between the claim and that child. A claim whose only supporting children are evidence elements does not fire; evidence children alongside a sub-claim do not change the result. A sub-claim is a child whose element role is claim; a challenge element, such as a counter claim, linked by supported-by is not one, and is left to the review. It does not fire on a strategy that has no children; that is a different defect and is not this pre-check.
-- Interpretation: Candidate finding only; reviewer or AI judgment is still required.
+- Interpretation: Review the parent claim under AR.2. Report a finding only if the case leaves the inference from direct sub-claims unexplained. A strategy on another branch does not resolve this candidate.
 
 
 ### Claim has no evidence path

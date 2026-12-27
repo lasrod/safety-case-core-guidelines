@@ -29,7 +29,7 @@ Case snapshot + selection + catalogue
 
 A **packet** contains groups of facts called data packages. Each answers a specific question. A valid packet can still omit a link in the source case. A valid result can still contain a mistaken judgment. [Conformance tests](../conformance/README.md) check what tools supply. [Evaluation](../benchmark/README.md) examines what reviewers conclude.
 
-[Follow a review](review-approach.md) or [open the editable cases](examples/index.md). These decisions apply to [SCCG 0.15.0, contract 5.1.0](https://github.com/lasrod/safety-case-core-guidelines/releases/tag/0.15.0).
+[Follow a review](review-approach.md) or [open the editable cases](examples/index.md). These decisions apply to SCCG 0.16.0, contract 5.1.0.
 
 ## Two views of the shared report
 
@@ -71,6 +71,14 @@ Select J to inspect the records behind that statement. In the fixture, E appears
 4. **Account for coverage.** The tool records one assessment per guideline in a completed pass. Several findings can share that assessment. A timed-out pass contributes no coverage even if some answers survive. See [result tests](../tests/test_review_result.py), [#82](https://github.com/lasrod/safety-case-core-guidelines/issues/82) and [PR #102](https://github.com/lasrod/safety-case-core-guidelines/pull/102).
 
 A well-controlled live report can still overwrite yesterday's results. [EV.8](../index.md#ev8) asks whether the reviewed version remains retrievable. See the [paired cases](../benchmark/README.md#supplemental-review-cases-for-ev7-and-ev8) and [PR #104](https://github.com/lasrod/safety-case-core-guidelines/pull/104).
+
+## Who reviews a missing reasoning step?
+
+A brake controller is claimed to be safe. Its only sub-claim says hazard H1 is mitigated. Why would that establish safety? The [pre-check](../conformance/cases/ar2-claim-to-sub-claim.json) detects the direct link. A reviewer decides whether the case explains the inference.
+
+A missing strategy cannot be selected for review. In 0.15.0, only a strategy review could report [AR.2](../index.md#ar2), so the claim reviewer had no way to record that finding. Since 0.16.0 the [Structure pass](../tool-integration.md#claim-review) owns missing explanations for direct sub-claims. If a GSN strategy or CAE argument exists, assess its explanation when reviewing that element. This keeps one assessment per requested guideline without an exception to the result validator.
+
+Apply this rule [branch by branch](../conformance/cases/ar2-mixed-branches.json). A strategy on one branch can coexist with a direct sub-claim on another. [Direct evidence alone](../conformance/cases/ar2-direct-evidence-only.json) needs no decomposition rule. Use [AR.1](../index.md#ar1) for reasoning placed in the wrong element and AR.2 for a missing or unclear inference. See [#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66) and [PR #117](https://github.com/lasrod/safety-case-core-guidelines/pull/117).
 
 ## Who covers restart?
 
@@ -127,7 +135,7 @@ Package limits bound item counts. Measure the serialized request too. Preserve o
 
 ## Why split claim reviews?
 
-The four [claim review passes](../tool-integration.md#claim-review) divide 35 guidelines by question. Each guideline appears once. Grouping related coverage defects in the sufficiency pass lets one reviewer choose the right finding.
+The four [claim review passes](../tool-integration.md#claim-review) divide 36 guidelines by question. Each guideline appears once. Grouping related coverage defects in the sufficiency pass lets one reviewer choose the right finding.
 
 [![G1 claims 0 to 40 °C. Sn1 reports successful tests from 15 to 25 °C.](../assets/illustrations/findings.svg)](../assets/illustrations/findings.svg)
 

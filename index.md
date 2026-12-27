@@ -690,6 +690,13 @@ When one assurance case element is used to do another element's job, the argumen
 - Is a justification being used as if it were support?
 - Is a challenge element stating a challenge, rather than a note, a claim, or its own resolution?
 
+<div class="neighbours" markdown="1">
+
+**Not to be confused with**
+- [AR.2](#ar2): Cite AR.1 when an element carries reasoning that belongs elsewhere. Cite AR.2 when the rule connecting the children to the parent is missing or unclear.
+
+</div>
+
 **Example**
 
 <div class="bad" markdown="1">
@@ -752,9 +759,16 @@ State how the parent claim is being decomposed or argued; do not make the review
 A hidden reasoning step is a common source of argument gaps.
 
 **Review prompts**
-- Is the decomposition rule visible?
+- For a claim, do its direct sub-claims have an explicit rule explaining how they support it? Review an existing strategy or argument separately.
+- For a strategy or argument, does it explain why these children support this parent?
 - Would another reviewer derive the same child-claim set?
-- Does the strategy explain why these children support this parent?
+
+<div class="neighbours" markdown="1">
+
+**Not to be confused with**
+- [AR.1](#ar1): Cite AR.1 when an element carries reasoning that belongs elsewhere. Cite AR.2 when the rule connecting the children to the parent is missing or unclear.
+
+</div>
 
 **Example**
 

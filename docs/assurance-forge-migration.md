@@ -1,6 +1,16 @@
 # Assurance Forge migration to SCCG contract 5
 
-Use the catalogue and both generated schemas from the same revision. Content 0.14.0 introduced contract 5.0.0. Content 0.15.0 uses contract 5.1.0. Update the packet builder, review adapter, storage and coverage display together.
+Use the catalogue and both generated schemas from the same revision. Content 0.14.0 introduced contract 5.0.0. Content 0.15.0 and 0.16.0 use contract 5.1.0. Update the packet builder, review adapter, storage and coverage display together.
+
+## Upgrade from 0.15.0 to 0.16.0 (#66)
+
+Refresh the catalogue, both generated validators, authoring rules and cached prompts together. Keep the 0.15.0 validator for historical results. Packet fields and the trigger for `check-explicit-strategy` are unchanged.
+
+1. Rebuild requests, response validators, scoring keys and coverage counts from `review_passes`. Keep all four claim passes. Structure now requires ten assessments including AR.2, bringing the total to 36. Request AR.2 even when the pre-check is clear. Keep AR.2 in `strategy_review`.
+2. Send the revised candidate interpretation and AR.1/AR.2 notes. For a GSN Goal or CAE Claim, inspect direct child claims in `CHILDREN` even when `STRATEGY` is populated. Offer to insert a missing step only on the affected branches. Offer to reword an existing strategy or argument in its own review.
+3. Recheck earlier claims flagged by this pre-check. In [mixed branches](../conformance/cases/ar2-mixed-branches.json), both G1 and C1 trigger. An unexplained inference warrants a finding on the parent. An adequately explained one warrants `no_finding`. With only [direct evidence](../conformance/cases/ar2-direct-evidence-only.json) or [a strategy](../conformance/cases/ar2-through-strategy.json), expect `not_applicable` for AR.2 on the claim. If missing data prevents a decision, use `cannot_judge` and identify the blocking package.
+
+See [why the parent owns a missing step](architecture.md#who-reviews-a-missing-reasoning-step).
 
 ## Upgrade from 0.14.0 to 0.15.0
 
