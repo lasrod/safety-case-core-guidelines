@@ -87,11 +87,11 @@ guidelines:
 - id: AR.2
   category: AR
   title: State the inference step explicitly
-  statement: State how the parent claim is being decomposed or argued; do not make the reviewer infer the decomposition rule from wording alone.
+  statement: State how the parent claim is being decomposed or argued; do not make the reviewer infer the decomposition rule from wording alone. No separate statement is needed where the claim, its sub-claims and the context that applies to them already show the rule and why the sub-claims are enough.
   short_rule: State the decomposition or inference rule explicitly instead of leaving it to be inferred.
-  rationale: A hidden reasoning step is a common source of argument gaps.
+  rationale: A hidden reasoning step is a common source of argument gaps. A step that can be read from the claims themselves is not hidden. For example, a claim about each of two named hoists, supported by the same claim for each hoist, needs no strategy.
   review_prompts:
-  - For a claim, do its direct sub-claims have an explicit rule explaining how they support it? Review an existing strategy or argument separately.
+  - For a claim with direct sub-claims, can a reviewer tell from the claim, its sub-claims and the context that applies to them how the claim is divided and why these sub-claims are enough? A missing strategy alone is not a finding. Review an existing strategy or argument separately.
   - For a strategy or argument, does it explain why these children support this parent?
   - Would another reviewer derive the same child-claim set?
   examples:
@@ -127,6 +127,12 @@ guidelines:
   distinguish_from:
   - id: AR.1
     note: Cite AR.1 when an element carries reasoning that belongs elsewhere. Cite AR.2 when the rule connecting the children to the parent is missing or unclear.
+  - id: LF.1
+    note: Cite LF.1 when the sub-claims restate the claim. Cite AR.2 when they are different claims and the rule connecting them to the parent is missing or unclear.
+  - id: LF.2
+    note: Cite LF.2 when a sub-claim concerns something other than what the claim asserts. Cite AR.2 when the sub-claims bear on the claim and the rule connecting them to it is missing or unclear.
+  - id: EV.1
+    note: Cite EV.1 when a part of the claim has no path to evidence. Cite AR.2 when a reviewer cannot tell how the claim is divided. A part left out of a clear division is EV.1 alone.
   tool:
     applicable_elements:
     - GSN Goal

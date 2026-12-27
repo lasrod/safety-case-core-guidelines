@@ -750,16 +750,16 @@ OMG SACM 2.3, ONR, EASA guidance, NPSA CAE Concepts, UL 4600 5.2.3; 5.3.2.1(a), 
 
 **Guideline**
 
-State how the parent claim is being decomposed or argued; do not make the reviewer infer the decomposition rule from wording alone.
+State how the parent claim is being decomposed or argued; do not make the reviewer infer the decomposition rule from wording alone. No separate statement is needed where the claim, its sub-claims and the context that applies to them already show the rule and why the sub-claims are enough.
 
 </div>
 
 **Why**
 
-A hidden reasoning step is a common source of argument gaps.
+A hidden reasoning step is a common source of argument gaps. A step that can be read from the claims themselves is not hidden. For example, a claim about each of two named hoists, supported by the same claim for each hoist, needs no strategy.
 
 **Review prompts**
-- For a claim, do its direct sub-claims have an explicit rule explaining how they support it? Review an existing strategy or argument separately.
+- For a claim with direct sub-claims, can a reviewer tell from the claim, its sub-claims and the context that applies to them how the claim is divided and why these sub-claims are enough? A missing strategy alone is not a finding. Review an existing strategy or argument separately.
 - For a strategy or argument, does it explain why these children support this parent?
 - Would another reviewer derive the same child-claim set?
 
@@ -767,6 +767,9 @@ A hidden reasoning step is a common source of argument gaps.
 
 **Not to be confused with**
 - [AR.1](#ar1): Cite AR.1 when an element carries reasoning that belongs elsewhere. Cite AR.2 when the rule connecting the children to the parent is missing or unclear.
+- [LF.1](#lf1): Cite LF.1 when the sub-claims restate the claim. Cite AR.2 when they are different claims and the rule connecting them to the parent is missing or unclear.
+- [LF.2](#lf2): Cite LF.2 when a sub-claim concerns something other than what the claim asserts. Cite AR.2 when the sub-claims bear on the claim and the rule connecting them to it is missing or unclear.
+- [EV.1](#ev1): Cite EV.1 when a part of the claim has no path to evidence. Cite AR.2 when a reviewer cannot tell how the claim is divided. A part left out of a clear division is EV.1 alone.
 
 </div>
 
@@ -1256,6 +1259,7 @@ A safety case without traceability cannot be effectively reviewed or maintained.
 
 **Not to be confused with**
 - [EV.4](#ev4): Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
+- [AR.2](#ar2): Cite EV.1 when a part of the claim has no path to evidence. Cite AR.2 when a reviewer cannot tell how the claim is divided. A part left out of a clear division is EV.1 alone.
 
 </div>
 
@@ -2629,6 +2633,13 @@ Circular support creates the appearance of argument without adding any new suppo
 - Would the support still work if the parent claim were not assumed true?
 - Is the same conclusion being repeated with different words?
 
+<div class="neighbours" markdown="1">
+
+**Not to be confused with**
+- [AR.2](#ar2): Cite LF.1 when the sub-claims restate the claim. Cite AR.2 when they are different claims and the rule connecting them to the parent is missing or unclear.
+
+</div>
+
 **Example**
 
 <div class="bad" markdown="1">
@@ -2693,6 +2704,7 @@ A common defect is to attach true or relevant material to the wrong claim, so th
 **Not to be confused with**
 - [LF.5](#lf5): Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
 - [RD.3](#rd3): Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5.
+- [AR.2](#ar2): Cite LF.2 when a sub-claim concerns something other than what the claim asserts. Cite AR.2 when the sub-claims bear on the claim and the rule connecting them to it is missing or unclear.
 
 </div>
 

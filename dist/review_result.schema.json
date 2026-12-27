@@ -36754,7 +36754,7 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.16.0",
+    "sccg_version": "0.17.0",
     "schema_version": "6.0.0",
     "title": "Safety Case Core Guidelines"
   },
@@ -37608,7 +37608,7 @@
       "type": "string"
     },
     "sccg_version": {
-      "const": "0.16.0",
+      "const": "0.17.0",
       "description": "The catalogue version the review applied."
     },
     "status": {
@@ -37629,7 +37629,7 @@
     "passes",
     "package_availability"
   ],
-  "sccg_version": "0.16.0",
+  "sccg_version": "0.17.0",
   "schema_version": "6.0.0",
   "title": "SCCG review result",
   "type": "object"

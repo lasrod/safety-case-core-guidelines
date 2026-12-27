@@ -25,6 +25,9 @@ guidelines:
     - 5.3.3.1(a)
     - 5.3.3.2(a)
     - 5.3.3
+  distinguish_from:
+  - id: AR.2
+    note: Cite LF.1 when the sub-claims restate the claim. Cite AR.2 when they are different claims and the rule connecting them to the parent is missing or unclear.
   tool:
     applicable_elements:
     - GSN Goal
@@ -76,6 +79,8 @@ guidelines:
     note: Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
   - id: RD.3
     note: Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5.
+  - id: AR.2
+    note: Cite LF.2 when a sub-claim concerns something other than what the claim asserts. Cite AR.2 when the sub-claims bear on the claim and the rule connecting them to it is missing or unclear.
   tool:
     applicable_elements:
     - GSN Solution
