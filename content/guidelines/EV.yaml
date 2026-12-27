@@ -36,6 +36,8 @@ guidelines:
   distinguish_from:
   - id: EV.4
     note: Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
+  - id: AR.2
+    note: Cite EV.1 when a part of the claim has no path to evidence. Cite AR.2 when a reviewer cannot tell how the claim is divided. A part left out of a clear division is EV.1 alone.
   tool:
     applicable_elements:
     - GSN Goal
