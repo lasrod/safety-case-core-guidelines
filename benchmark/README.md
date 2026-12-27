@@ -124,8 +124,8 @@ control. These checks are outside the scored pairs.
 
 | Review | Scenario | Expected judgment |
 | --- | --- | --- |
-| Claim (#108) | A strategy divides departure, loss of lock and restart among three claims. Review the departure claim. | No SU.1 gap solely for restart. If the selected claim itself promises restart safety, assess that promise. |
-| Evidence (#107) | A report and a trace support the same claim. Review the trace taken at 20 °C. | The trace alone cannot demonstrate the whole temperature range. Avoid calling it the only evidence. |
+| Claim (#108) | A strategy divides departure, loss of lock and restart among three claims. Include the two sibling statements. Review the departure claim. | No SU.1 gap solely for restart. If the selected claim itself promises restart safety, assess that promise. |
+| Evidence (#107) | A report and a trace support the same claim. Review the trace taken at 20 °C with the report ID in other_evidence_ids. | The trace alone cannot demonstrate the whole temperature range. Avoid calling it the only evidence. |
 | Evidence (#105) | A complete citation record gives approval, date, revision and location. The pre-check is clear. No owner is recorded anywhere. | EV.7 finding for missing ownership. Repeat with the owner in linked controls and expect no ownership finding. |
-| Claim (#106) | The claim covers −10 to 35 °C. All support covers only 15 to 25 °C and supplies no reason to extrapolate. | One LF.5 finding for overgeneralization. No second finding for this gap in sufficiency. |
-| Claim (#106) | A justified claim has a known residual limitation recorded only in the cited report. | RD.3 for hidden information. If a distinct plausible challenge was never considered, assess that challenge under SU.1. |
+| Claim (#106) | The claim covers −10 to 35 °C. The report lists trial temperatures of 15 to 25 °C without stating a limitation. | One LF.5 finding for overgeneralization. No second finding for this gap in sufficiency. |
+| Claim (#106) | An unqualified robustness claim cites a report whose appendix explicitly excludes heavy rain. | RD.3 alone for the hidden exclusion. No LF.5 finding for that same exclusion. If a distinct plausible challenge was never considered, assess that challenge under SU.1. |

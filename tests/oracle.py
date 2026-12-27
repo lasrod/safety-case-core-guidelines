@@ -108,7 +108,7 @@ class Case:
     away_evidence: dict[str, list[str]] = field(default_factory=dict)
     attached: dict[str, list[str]] = field(default_factory=dict)
     order: dict[str, int] = field(default_factory=dict)  # argument order: as the case lists its nodes
-    limits: dict[str, dict[str, int]] = field(default_factory=dict)  # max_items, by package and field
+    limits: dict[str, dict[str, int]] = field(default_factory=dict)  # max_items by package or item type and field
     interfaces: dict[str, list[str]] = field(default_factory=dict)  # module: the claims its interface publishes
     acps: list[dict[str, str]] = field(default_factory=list)  # assurance claim points: argument, to, and from for a relationship
 
@@ -128,6 +128,8 @@ class Case:
         }
         built.order = {node["id"]: index for index, node in enumerate(case["nodes"])}
         built.limits = {package["id"]: package.get("max_items", {}) for package in catalogue["data_packages"]}
+        built.limits.update({item["id"]: {name: spec["max_items"] for name, spec in item["fields"].items()
+                                          if "max_items" in spec} for item in catalogue["item_types"]})
         built.interfaces = {module["id"]: module["interface"] for module in case.get("modules", []) if "interface" in module}
         built.acps = list(case.get("acps", []))
         for name, node in built.nodes.items():
@@ -376,12 +378,22 @@ class Case:
                 contexts.append(target)
         return contexts, assumptions, justifications
 
+    def siblings(self, node_id: str) -> list[tuple[str, str]]:
+        if self.base_role(node_id) != "claim":
+            return []
+        strategies = {p for p, link in self.parents.get(node_id, [])
+                      if link == SUPPORT and self.base_role(p) == "strategy"}
+        return [(p, child) for p in sorted(strategies, key=self.order.__getitem__)
+                for child in self.children[p] if child != node_id and self.base_role(child) == "claim"]
+
     def package(self, node_id: str, package: str) -> dict[str, list[str]]:
         """The ids each field of a structural package carries for the selected node."""
         if package.startswith("SELECTED_"):
             return {"element_id": [node_id]}
         if package == "PARENT":
             return {"parent_elements": self.parent_ids(node_id)}
+        if package == "SIBLING_CLAIMS":
+            return {"siblings": [child for _, child in self.siblings(node_id)]}
         if package == "CHILDREN":  # supported-by children only: context and challenges are not children
             children = list(self.children.get(node_id, []))
             return {"child_elements": children, "relationship_types": [SUPPORT] * len(children)}
@@ -487,7 +499,32 @@ class Case:
 
     def sent(self, node_id: str, package: str) -> tuple[dict[str, list[str]], dict[str, int]]:
         """What a tool sends: each limited field cut to its max_items, and how many items each cut left out."""
+        if package == "SUPPORTED_CLAIMS":
+            sent, omitted, _, _ = self._sent_support(node_id)
+            return sent, omitted
         return self._cut(package, self.package(node_id, package))
+
+    def _sent_support(self, evidence: str):
+        """Cut the route lists first, then count other evidence only for targets actually sent."""
+        built, links = self.supported_claims(evidence)
+        sent, omitted = self._cut("SUPPORTED_CLAIMS", built)
+        limit = self.limits["support_node"]["other_evidence_ids"]
+        inventories = {}
+        total = 0
+        for target in sent["supported_claims"]:
+            if self.nodes[target].get("direct_evidence_unknown"):
+                continue
+            # Use uncut via links, including local away references to the selected evidence.
+            route = set(links[target])
+            others = [child for child in self.children.get(target, [])
+                      if child not in route and self.base_role(child) == "evidence"]
+            inventories[target] = {"other_evidence_ids": others[:limit]}
+            if len(others) > limit:
+                inventories[target]["other_evidence_omitted"] = len(others) - limit
+                total += len(others) - limit
+        if total:
+            omitted["other_evidence_ids"] = total
+        return sent, omitted, links, inventories
 
     def _cut(self, package: str, built: dict[str, list[str]]) -> tuple[dict[str, list[str]], dict[str, int]]:
         limits = self.limits.get(package, {})
@@ -516,12 +553,12 @@ class Case:
         """
         if package in ("EVIDENCE_PATH", "SUPPORTED_CLAIMS"):
             if package == "SUPPORTED_CLAIMS":
-                built, links = self.supported_claims(node_id)
+                sent, _, links, inventories = self._sent_support(node_id)
                 key = "via"
             else:
                 built, links = self.evidence_path(node_id)
                 key = "support_origins"
-            sent, _ = self._cut(package, built)
+                sent, _ = self._cut(package, built)
             payload = {}
             for name, ids in sent.items():
                 items = []
@@ -529,11 +566,16 @@ class Case:
                     item = self._with_location(each)
                     if each in links:
                         item[key] = links[each]
+                    if name == "supported_claims":
+                        item.update(inventories.get(each, {}))
                     if name == "unresolved_references":
                         item["citation_unavailable"] = True
                     items.append(item)
                 payload[name] = items
             return payload
+        if package == "SIBLING_CLAIMS":
+            rows = self.siblings(node_id)[:self.limits[package]["siblings"]]
+            return {"siblings": [{"strategy_id": p, "element_id": c, "text": self.text(c)} for p, c in rows]}
         sent, _ = self.sent(node_id, package)
         node = self.nodes[node_id]
         if package.startswith("SELECTED_"):

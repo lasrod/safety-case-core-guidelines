@@ -1,0 +1,87 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "other-evidence-shared",
+  "description": "The same report supports two claims. Only G1 also has a trace. G2 has only the report.",
+  "covers": [],
+  "tags": [
+    "structure",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "G1"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "G2"
+      },
+      {
+        "id": "E0",
+        "type": "GSN Solution",
+        "text": "E0"
+      },
+      {
+        "id": "E1",
+        "type": "GSN Solution",
+        "text": "E1"
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "E0",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "E0",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "E1",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "E0",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "available",
+        "payload": {
+          "supported_claims": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "G1",
+              "via": [
+                "E0"
+              ],
+              "other_evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "element_id": "G2",
+              "element_type": "GSN Goal",
+              "text": "G2",
+              "via": [
+                "E0"
+              ],
+              "other_evidence_ids": []
+            }
+          ],
+          "intermediates": [],
+          "unresolved_references": []
+        }
+      }
+    ]
+  }
+}

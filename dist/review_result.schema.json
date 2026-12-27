@@ -49,6 +49,7 @@
                     "INHERITED_CONTEXT",
                     "EVIDENCE_PATH",
                     "CONFIDENCE_OF",
+                    "SIBLING_CLAIMS",
                     "EVIDENCE_ITEM",
                     "EVIDENCE_BASIS",
                     "PROJECT_GLOSSARY",
@@ -107,6 +108,7 @@
                 "INHERITED_CONTEXT",
                 "EVIDENCE_PATH",
                 "CONFIDENCE_OF",
+                "SIBLING_CLAIMS",
                 "EVIDENCE_ITEM",
                 "EVIDENCE_BASIS",
                 "PROJECT_GLOSSARY",
@@ -5217,6 +5219,7 @@
                       "INHERITED_CONTEXT",
                       "EVIDENCE_PATH",
                       "CONFIDENCE_OF",
+                      "SIBLING_CLAIMS",
                       "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
                       "PROJECT_GLOSSARY",
@@ -7835,6 +7838,7 @@
                       "INHERITED_CONTEXT",
                       "EVIDENCE_PATH",
                       "CONFIDENCE_OF",
+                      "SIBLING_CLAIMS",
                       "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
                       "PROJECT_GLOSSARY",
@@ -10466,6 +10470,7 @@
                       "INHERITED_CONTEXT",
                       "EVIDENCE_PATH",
                       "CONFIDENCE_OF",
+                      "SIBLING_CLAIMS",
                       "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
                       "PROJECT_GLOSSARY",
@@ -13097,6 +13102,7 @@
                       "INHERITED_CONTEXT",
                       "EVIDENCE_PATH",
                       "CONFIDENCE_OF",
+                      "SIBLING_CLAIMS",
                       "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
                       "PROJECT_GLOSSARY",
@@ -35440,7 +35446,7 @@
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
     "sccg_version": "0.15.0",
-    "schema_version": "5.0.0",
+    "schema_version": "5.1.0",
     "title": "Safety Case Core Guidelines"
   },
   "properties": {
@@ -36039,6 +36045,54 @@
           ],
           "type": "object"
         },
+        "SIBLING_CLAIMS": {
+          "additionalProperties": false,
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "siblings": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
+          },
+          "type": "object"
+        },
         "STANDARD_LINKS": {
           "additionalProperties": false,
           "else": {
@@ -36160,6 +36214,10 @@
                   "minimum": 1,
                   "type": "integer"
                 },
+                "other_evidence_ids": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
                 "supported_claims": {
                   "minimum": 1,
                   "type": "integer"
@@ -36263,7 +36321,7 @@
     "package_availability"
   ],
   "sccg_version": "0.15.0",
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "title": "SCCG review result",
   "type": "object"
 }

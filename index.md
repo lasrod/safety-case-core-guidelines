@@ -1268,8 +1268,8 @@ A credible safety case should not only present supporting material. It should al
 
 **Not to be confused with**
 - [SU.11](#su11): Cite SU.11 when a challenge has already been raised, in review or as a challenge element, and is not carried to a visible resolution. Cite SU.1 when a plausible doubt about the claim, reasoning, or evidence has not been raised in the argument at all.
-- [RD.3](#rd3): A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence.
-- [LF.5](#lf5): Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5.
+- [RD.3](#rd3): Cite RD.3 for an explicit limitation in the case or cited evidence hidden where the claim is read. Cite SU.1 for a distinct unconsidered challenge. A narrower test range alone is never a second SU.1 finding.
+- [LF.5](#lf5): Cite LF.5 when comparison alone reveals an unstated coverage gap. An explicit exclusion hidden at the claim belongs to RD.3. Cite SU.1 only for a distinct overlooked challenge.
 
 **Example**
 
@@ -1885,8 +1885,8 @@ A small or skewed data set can support only a correspondingly narrow claim.
 - [SU.4](#su4): Cite SU.4 when only operational experience can close the gap, so the claim needs monitoring and re-assessment triggers. Cite LF.5 when more or better design-time evidence could close it.
 - [LF.7](#lf7): Cite LF.7 when the case contains unfavourable results or anomalies that the argument leaves unanswered. Cite LF.5 when the evidence is favourable but too narrow, or of the wrong kind, for the breadth of the claim.
 - [EV.5](#ev5): Cite EV.5 when the argument does not state what makes its evidence sufficient. Cite LF.5 when it does, or the evidence shows it, and the sample is too small or unrepresentative for the claim.
-- [RD.3](#rd3): Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only.
-- [SU.1](#su1): Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5.
+- [RD.3](#rd3): Cite RD.3 when the case or cited evidence explicitly states a limitation or exclusion that the claim and its local context hide. Cite LF.5 when the limitation is unstated and emerges only by comparing the claim with the evidence. Test conditions alone do not state an exclusion.
+- [SU.1](#su1): Cite LF.5 when comparison alone reveals an unstated coverage gap. An explicit exclusion hidden at the claim belongs to RD.3. Cite SU.1 only for a distinct overlooked challenge.
 
 **Example**
 
@@ -2119,9 +2119,9 @@ A claim can appear stronger or broader than the argument supports when its known
 
 **Not to be confused with**
 - [AR.6](#ar6): Cite AR.6 when what is missing is the subject, meaning, or scope of the claim itself. Cite RD.3 when it is a known limit of the support or its coverage.
-- [SU.1](#su1): A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence.
+- [SU.1](#su1): Cite RD.3 for an explicit limitation in the case or cited evidence hidden where the claim is read. Cite SU.1 for a distinct unconsidered challenge. A narrower test range alone is never a second SU.1 finding.
 - [EV.10](#ev10): Cite RD.3 when a known limitation is hidden from the reader of the claim. Cite EV.10 for unnecessary work product detail. Keep numbers that express a limitation visible.
-- [LF.5](#lf5): Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only.
+- [LF.5](#lf5): Cite RD.3 when the case or cited evidence explicitly states a limitation or exclusion that the claim and its local context hide. Cite LF.5 when the limitation is unstated and emerges only by comparing the claim with the evidence. Test conditions alone do not state an exclusion.
 
 **Example**
 

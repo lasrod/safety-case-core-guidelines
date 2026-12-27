@@ -55,7 +55,7 @@ The shape of each object a package field carries. A field typed `list of parent_
 | --- | --- | --- | --- | --- |
 {% for item in item_types -%}
 {% for name, spec in item.all_fields.items() -%}
-| `{{ item.id }}` | `{{ name }}` | {{ 'yes' if spec.required else 'no' }} | {{ spec.type }} | {{ spec.meaning }} |
+| `{{ item.id }}` | `{{ name }}` | {{ 'yes' if spec.required else 'no' }} | {{ spec.type }} | {{ spec.meaning }}{% if spec.max_items is defined %} Maximum {{ spec.max_items }} per item.{% endif %} |
 {% endfor -%}
 {% endfor %}
 

@@ -1,4 +1,4 @@
-schema_version: 5.0.0
+schema_version: 5.1.0
 category:
   id: RD
   title: RD. Rhetorical device rules
@@ -157,11 +157,11 @@ guidelines:
   - id: AR.6
     note: Cite AR.6 when what is missing is the subject, meaning, or scope of the claim itself. Cite RD.3 when it is a known limit of the support or its coverage.
   - id: SU.1
-    note: A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence.
+    note: Cite RD.3 for an explicit limitation in the case or cited evidence hidden where the claim is read. Cite SU.1 for a distinct unconsidered challenge. A narrower test range alone is never a second SU.1 finding.
   - id: EV.10
     note: Cite RD.3 when a known limitation is hidden from the reader of the claim. Cite EV.10 for unnecessary work product detail. Keep numbers that express a limitation visible.
   - id: LF.5
-    note: Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only.
+    note: Cite RD.3 when the case or cited evidence explicitly states a limitation or exclusion that the claim and its local context hide. Cite LF.5 when the limitation is unstated and emerges only by comparing the claim with the evidence. Test conditions alone do not state an exclusion.
   tool:
     applicable_elements:
     - GSN Goal

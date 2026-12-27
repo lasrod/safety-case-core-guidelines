@@ -67,6 +67,7 @@
               "type": { "description": "A selectable element name from the catalogue, such as GSN Goal or CAE Evidence. A module or contract reference, which is not selectable, carries cites_module and may have any type.", "type": "string", "minLength": 1 },
               "text": { "type": "string" },
               "module": { "type": "string", "minLength": 1 },
+              "direct_evidence_unknown": { "type": "boolean", "description": "The tool cannot enumerate this target's direct evidence links." },
               "undeveloped": { "type": "boolean" },
               "cites": { "description": "For an away element: the id of the element it stands for, in another module. An id the case does not hold is a module the tool does not have.", "type": "string", "minLength": 1 },
               "cites_module": { "description": "For a module or contract reference: the module it stands for.", "type": "string", "minLength": 1 },
@@ -148,6 +149,7 @@
                 "type": "object",
                 "additionalProperties": { "type": "array", "items": { "type": "string" } }
               },
+              "payload": { "type": "object", "description": "Exact sent payload including nested lists and per-item omissions. Validated against the published package schema." },
               "via": {
                 "description": "Each sent supported claim and intermediate ID mapped to its ordered links toward the evidence.",
                 "type": "object",

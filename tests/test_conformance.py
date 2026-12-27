@@ -84,6 +84,10 @@ def check_fixture(fixture: dict[str, Any]) -> list[str]:
                 ids if entry.get("order") == "exact" else sorted(ids)
             ):
                 problems.append(f"{where}.{name}: {actual}, expected {ids}")
+        if "payload" in entry:
+            actual_payload = case.payload(entry["element"], entry["package"])
+            if actual_payload != entry["payload"]:
+                problems.append(f"{where}: payload {actual_payload} differs from {entry['payload']}")
         for key in ("via", "support_origins"):
             if key in entry:
                 payload = case.payload(entry["element"], entry["package"])
@@ -262,7 +266,7 @@ def test_packages_grow_with_the_case() -> None:
     assert len(sent["evidence_items"]) == 100 and omitted == {"evidence_items": 900, "path_elements": 801}
 
 
-STRUCTURAL = ["PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "SUPPORTED_CLAIMS", "EVIDENCE_ITEM", "CONFIDENCE_OF"]
+STRUCTURAL = ["SIBLING_CLAIMS", "PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "SUPPORTED_CLAIMS", "EVIDENCE_ITEM", "CONFIDENCE_OF"]
 
 
 @pytest.mark.parametrize("name", sorted(name for name in FIXTURES if name.startswith("scale-")))
@@ -611,17 +615,22 @@ def test_claim_parent_does_not_inventory_sibling_claims():
     assert shared.package("S", "CHILDREN")["child_elements"] == ["G2", "G4"]
     for package in ("PARENT", "STRATEGY", "CHILDREN"):
         assert alone.payload("G2", package) == shared.payload("G2", package)
-    assert "sibling claims" in CATALOGUE["review_result"]["instruction"]
+    assert alone.state("G2", "SIBLING_CLAIMS") == "empty"
+    assert shared.payload("G2", "SIBLING_CLAIMS")["siblings"] == [
+        {"element_id": "G4", "strategy_id": "S", "text": "G4"}
+    ]
 
 
-def test_supported_claims_does_not_inventory_other_evidence():
+def test_supported_claims_identifies_other_direct_evidence():
     types = {"G3": "GSN Goal", "Sn1": "GSN Solution", "Sn2": "GSN Solution"}
     alone = _support_case(types, [("G3", "Sn2")])
     shared = _support_case(types, [("G3", "Sn1"), ("G3", "Sn2")])
     assert shared.package("G3", "EVIDENCE_PATH")["evidence_items"] == ["Sn1", "Sn2"]
     assert shared.state("Sn2", "SUPPORTED_CLAIMS") == "available"
-    assert alone.payload("Sn2", "SUPPORTED_CLAIMS") == shared.payload("Sn2", "SUPPORTED_CLAIMS")
-    assert "only support" in CATALOGUE["review_result"]["instruction"]
+    for case, ids in [(alone, []), (shared, ["Sn1"])]:
+        row, = case.payload("Sn2", "SUPPORTED_CLAIMS")["supported_claims"]
+        assert row["other_evidence_ids"] == ids
+        assert row["via"] == ["Sn2"]
 
 
 def test_clear_control_check_leaves_owner_for_review():
@@ -631,7 +640,9 @@ def test_clear_control_check_leaves_owner_for_review():
     }
     assert case.control_attributes("E") is None
     check = next(c for c in CATALOGUE["prechecks"] if c["id"] == "check-evidence-control-attributes")
-    for guidance in (check["interpretation"], CATALOGUE["review_result"]["instruction"]):
+    profile = next(p for p in CATALOGUE["review_profiles"] if p["id"] == "evidence_review")
+    rationale = next(r["rationale"] for r in profile["data_rationale"]["required"] if r["id"] == "EVIDENCE_ITEM")
+    for guidance in (check["interpretation"], rationale):
         assert "clear" in guidance and "owner" in guidance
 
 
@@ -642,7 +653,44 @@ def test_scope_attribution_notes_reach_both_claim_passes():
     assert passes["LF.5"] == "reasoning"
     assert passes["RD.3"] == passes["SU.1"] == "sufficiency"
     group = {"LF.5", "RD.3", "SU.1"}
+    notes = {g: {n["id"]: n["note"] for n in guidelines[g]["distinguish_from"]} for g in group}
     for source in group:
-        notes = {n["id"]: n["note"] for n in guidelines[source]["distinguish_from"]}
         for target in group - {source}:
-            assert source in notes[target] and target in notes[target]
+            note = notes[source][target]
+            assert source in note and target in note
+            assert note == notes[target][source]
+    boundary = notes["LF.5"]["RD.3"]
+    assert "explicitly states" in boundary and "unstated" in boundary
+    assert "LF.5 only" not in boundary
+    assert "distinct" in notes["SU.1"]["LF.5"]
+
+
+def test_common_instruction_leaves_profile_specific_advice_to_profiles():
+    instruction = CATALOGUE["review_result"]["instruction"]
+    assert len(instruction) <= 852
+    for term in ("sibling", "SUPPORTED_CLAIMS", "EV.7"):
+        assert term not in instruction
+    profiles = [p["id"] for p in CATALOGUE["review_profiles"] if "SIBLING_CLAIMS" in p["optional_data"]]
+    assert profiles == ["claim_review"]
+
+
+def test_cae_siblings_respect_link_type_and_deduplicate():
+    case = _support_case({"A": "CAE Argument", "B": "CAE Argument", "G": "CAE Claim",
+                          "H": "CAE Claim", "E": "CAE Evidence"},
+                         [("A", "H"), ("A", "G"), ("A", "H"), ("A", "E"), ("B", "H")],
+                         context=[("B", "G")])
+    assert case.payload("G", "SIBLING_CLAIMS")["siblings"] == [
+        {"strategy_id": "A", "element_id": "H", "text": "H"}
+    ]
+
+
+def test_direct_inventory_excludes_indirect_support_and_away_routes_to_selected_item():
+    case = _support_case({"G": "GSN Goal", "S": "GSN Strategy",
+                          **{e: "GSN Solution" for e in ["E", "Alias", "Else", "Below", "Context"]}},
+                         [("G", "Alias"), ("G", "Else"), ("G", "Else"), ("G", "S"),
+                          ("S", "E"), ("S", "Below")], cites={"Alias": "E", "Else": "missing"},
+                         context=[("G", "Context")])
+    packet = case.payload("E", "SUPPORTED_CLAIMS")
+    target, = packet["supported_claims"]
+    assert target["other_evidence_ids"] == ["Else"]
+    assert all("other_evidence_ids" not in item for item in packet["intermediates"])

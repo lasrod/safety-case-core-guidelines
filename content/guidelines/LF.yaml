@@ -1,4 +1,4 @@
-schema_version: 5.0.0
+schema_version: 5.1.0
 category:
   id: LF
   title: LF. Logical fallacy rules
@@ -259,9 +259,9 @@ guidelines:
   - id: EV.5
     note: Cite EV.5 when the argument does not state what makes its evidence sufficient. Cite LF.5 when it does, or the evidence shows it, and the sample is too small or unrepresentative for the claim.
   - id: RD.3
-    note: Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only.
+    note: Cite RD.3 when the case or cited evidence explicitly states a limitation or exclusion that the claim and its local context hide. Cite LF.5 when the limitation is unstated and emerges only by comparing the claim with the evidence. Test conditions alone do not state an exclusion.
   - id: SU.1
-    note: Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5.
+    note: Cite LF.5 when comparison alone reveals an unstated coverage gap. An explicit exclusion hidden at the claim belongs to RD.3. Cite SU.1 only for a distinct overlooked challenge.
   tool:
     applicable_elements:
     - GSN Solution

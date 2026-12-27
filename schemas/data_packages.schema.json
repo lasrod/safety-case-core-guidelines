@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "availability_states", "when_unavailable", "when_partial", "value_types", "item_types", "data_packages"],
   "properties": {
-    "schema_version": { "const": "5.0.0" },
+    "schema_version": { "const": "5.1.0" },
     "when_unavailable": {
       "description": "What a review does when a package it would use is not available, for every profile and package. A profile's when_absent entry is the only exception.",
       "type": "string",
@@ -47,6 +47,7 @@
               "properties": {
                 "type": { "type": "string", "pattern": "^(list of )?(string|boolean|positive integer|[a-z][a-z0-9_]*)$" },
                 "required": { "type": "boolean" },
+                "max_items": { "type": "integer", "minimum": 1 },
                 "meaning": { "type": "string", "minLength": 1 }
               }
             }

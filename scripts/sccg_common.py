@@ -281,10 +281,14 @@ def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
             "type": "object",
             "required": [name for name, spec in fields.items() if spec["required"]],
             "properties": {
-                name: {"description": spec["meaning"], **value_schema(model, spec["type"])}
+                name: {"description": spec["meaning"], **value_schema(model, spec["type"], spec.get("max_items"))}
                 for name, spec in fields.items()
             },
         }
+    # The inventory is optional when unknown. A cut always carries the retained prefix.
+    support = definitions["support_node"]
+    support["dependencies"] = {"other_evidence_omitted": ["other_evidence_ids"]}
+    support["properties"]["other_evidence_ids"].update(uniqueItems=True, items={"type": "string", "minLength": 1})
     for package in model["data_packages"]:
         limits = package.get("max_items", {})
         definitions[package["id"]] = {
@@ -299,13 +303,18 @@ def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
                 for name in package["required_fields"] + package["optional_fields"]
             },
         }
+    # Only route endpoints have an inventory. Draft 7 ignores siblings of $ref.
+    intermediate = definitions["SUPPORTED_CLAIMS"]["properties"]["intermediates"]
+    intermediate["items"] = {
+        "allOf": [intermediate["items"], {"not": {"required": ["other_evidence_ids"]}}]
+    }
     return {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "title": "SCCG data package payloads",
         "description": (
             "The content a tool sends for each data package, generated from the catalogue's field_types and "
             "item_types. Check a package's content against definitions/<package id>, for example "
-            "definitions/PARENT. A list is never longer than the package's max_items; a tool that held more "
+            "definitions/PARENT. A list respects its package or item field limit. A tool that held more "
             "reports the package as partial. " + model["value_types"]
         ),
         "schema_version": model["schema_version"],
@@ -401,6 +410,12 @@ def _availability_schema(model: dict[str, Any]) -> dict[str, Any]:
             name for name, kind in package["field_types"].items()
             if package["role"] == "supporting" and kind.startswith(LIST_PREFIX)
         ]
+        # A bounded list inside a sent item contributes a total under its own name.
+        for field in lists.copy():
+            item = package["field_types"][field].removeprefix(LIST_PREFIX)
+            if item not in SCALAR_TYPES:
+                lists.extend(name for name, spec in item_type_fields(model, item).items()
+                             if "max_items" in spec and name not in lists)
         entry = {
             "type": "object",
             "required": ["state"],

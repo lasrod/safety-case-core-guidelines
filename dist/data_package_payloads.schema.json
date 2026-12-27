@@ -245,7 +245,7 @@
       "type": "object"
     },
     "PARENT": {
-      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. This list does not enumerate sibling claims under that strategy.",
+      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.",
       "properties": {
         "parent_elements": {
           "description": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.",
@@ -559,6 +559,23 @@
       ],
       "type": "object"
     },
+    "SIBLING_CLAIMS": {
+      "description": "For each strategy or CAE argument directly supported by the selected claim, take its other direct claim children by support links only. Use the full graph before cutting PARENT. Include away claims by local ID. Exclude the selected ID. Use these statements only to locate coverage of a case. Review only the selected claim.",
+      "properties": {
+        "siblings": {
+          "description": "One row per distinct strategy and sibling pair, ordered by parent then child in argument order. A sibling shared through two strategies appears under both. No parent strategy or no siblings gives [] and empty. Apply one limit across parents. Report partial and count omitted rows in omitted.siblings on any cut.",
+          "items": {
+            "$ref": "#/definitions/sibling_claim"
+          },
+          "maxItems": 6,
+          "type": "array"
+        }
+      },
+      "required": [
+        "siblings"
+      ],
+      "type": "object"
+    },
     "STANDARD_LINKS": {
       "description": "Linked external standard requirements or guidance references.",
       "properties": {
@@ -576,7 +593,7 @@
       "type": "object"
     },
     "STRATEGY": {
-      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed. For a selected claim, look in PARENT for a strategy above it. Neither package inventories that strategy's other sub-claims.",
+      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed. For a selected claim, look in PARENT for a strategy above it.",
       "properties": {
         "strategy_elements": {
           "description": "Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence.",
@@ -593,18 +610,29 @@
       "type": "object"
     },
     "SUPPORTED_CLAIMS": {
-      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. SUPPORTED_CLAIMS traces uses of the selected evidence. It does not list other evidence for the same claims. Never infer from this list that the selected item is the only support.",
+      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. For each returned target inspect its direct evidence links independently of route limits. Other evidence IDs show presence only. An absent inventory is unknown even on an available package. An empty complete inventory rules out other direct evidence only.",
       "properties": {
         "intermediates": {
           "description": "Each intervening strategy or away evidence reference once, with via links toward the selected evidence.",
           "items": {
-            "$ref": "#/definitions/support_node"
+            "allOf": [
+              {
+                "$ref": "#/definitions/support_node"
+              },
+              {
+                "not": {
+                  "required": [
+                    "other_evidence_ids"
+                  ]
+                }
+              }
+            ]
           },
           "maxItems": 200,
           "type": "array"
         },
         "supported_claims": {
-          "description": "The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies.",
+          "description": "The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies. Include other_evidence_ids per target when known, with other_evidence_omitted on a cut.",
           "items": {
             "$ref": "#/definitions/support_node"
           },
@@ -925,6 +953,29 @@
       ],
       "type": "object"
     },
+    "sibling_claim": {
+      "description": "One direct sibling under one shared strategy.",
+      "properties": {
+        "element_id": {
+          "description": "ID of the other claim.",
+          "type": "string"
+        },
+        "strategy_id": {
+          "description": "ID of the shared parent strategy or argument.",
+          "type": "string"
+        },
+        "text": {
+          "description": "The other claim's full statement.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "strategy_id",
+        "text"
+      ],
+      "type": "object"
+    },
     "strategy_element": {
       "description": "A strategy or reasoning element connected to the selected element.",
       "properties": {
@@ -957,6 +1008,11 @@
       "type": "object"
     },
     "support_node": {
+      "dependencies": {
+        "other_evidence_omitted": [
+          "other_evidence_ids"
+        ]
+      },
       "description": "An element the selected evidence is used to establish, or an intermediate element on a route to it.",
       "properties": {
         "citation_unavailable": {
@@ -978,6 +1034,21 @@
         "module": {
           "description": "The module the element is in, where the tool has modules.",
           "type": "string"
+        },
+        "other_evidence_ids": {
+          "description": "On each supported_claims item, list the IDs of its other immediate supporting evidence in argument order, once per ID. Exclude the selected evidence and away evidence on a via route to it. Include other direct away evidence by local ID. Ignore context, challenges and indirect support. Supply [] for a known empty list. Omit the field only when direct links are unknown or on intermediates.",
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "other_evidence_omitted": {
+          "description": "Only with a cut other_evidence_ids list, the number of additional IDs left out for this item. Include the list even when the budget leaves room for zero IDs. Sum counts across sent items under SUPPORTED_CLAIMS.omitted.other_evidence_ids and report partial.",
+          "minimum": 1,
+          "type": "integer"
         },
         "support_origins": {
           "description": "In a justification review, list every starting element whose support reaches this item, once in argument order. Include the selected justification ID for its own support and each contributing qualified ID for the underlying argument. These IDs indicate reachability only. Omit in other reviews.",
@@ -1025,7 +1096,7 @@
       "type": "object"
     }
   },
-  "description": "The content a tool sends for each data package, generated from the catalogue's field_types and item_types. Check a package's content against definitions/<package id>, for example definitions/PARENT. A list is never longer than the package's max_items; a tool that held more reports the package as partial. A field's type in field_types, and a field's type in an item type, is string, boolean, positive integer (a whole number of 1 or more), the id of an item type, or list of any of these, such as list of element. A list is a JSON array, and an item type is a JSON object. A package or an item may carry fields the catalogue does not name, for a tool's own use; a review is not required to read them, and they do not count towards whether a package is populated.",
+  "description": "The content a tool sends for each data package, generated from the catalogue's field_types and item_types. Check a package's content against definitions/<package id>, for example definitions/PARENT. A list respects its package or item field limit. A tool that held more reports the package as partial. A field's type in field_types, and a field's type in an item type, is string, boolean, positive integer (a whole number of 1 or more), the id of an item type, or list of any of these, such as list of element. A list is a JSON array, and an item type is a JSON object. A package or an item may carry fields the catalogue does not name, for a tool's own use; a review is not required to read them, and they do not count towards whether a package is populated.",
   "document": {
     "license": {
       "id": "CC-BY-4.0",
@@ -1034,10 +1105,10 @@
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
     "sccg_version": "0.15.0",
-    "schema_version": "5.0.0",
+    "schema_version": "5.1.0",
     "title": "Safety Case Core Guidelines"
   },
   "sccg_version": "0.15.0",
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "title": "SCCG data package payloads"
 }

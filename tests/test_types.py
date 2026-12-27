@@ -131,3 +131,36 @@ def test_the_released_types_validate() -> None:
 def test_the_validator_rejects_types_that_do_not_resolve(edit, problem: str) -> None:
     errors = _edited(edit)
     assert any(problem in error for error in errors), errors
+
+
+@pytest.mark.parametrize("invalid", [
+    {"other_evidence_ids": ["E1", "E2", "E3", "E4", "E5"]},
+    {"other_evidence_ids": ["E1", "E1"]},
+    {"other_evidence_ids": [""]},
+    {"other_evidence_ids": [], "other_evidence_omitted": 0},
+    {"other_evidence_omitted": 2},
+])
+def test_direct_evidence_limits_and_counts(invalid):
+    target = dict(element("G"), via=["E"])
+    assert not errors_for("support_node", dict(target, other_evidence_ids=[], other_evidence_omitted=1))
+    assert errors_for("support_node", dict(target, **invalid))
+
+
+def test_sibling_limit_and_required_fields():
+    row = {"strategy_id": "S", "element_id": "G", "text": "A claim."}
+    assert errors_for("SIBLING_CLAIMS", {"siblings": [dict(row, element_id=str(i)) for i in range(7)]})
+    for key in row:
+        assert errors_for("sibling_claim", {k: v for k, v in row.items() if k != key})
+
+
+def test_item_limits_require_a_list():
+    errors = _edited(lambda m: _item(m, "element")["fields"]["text"].update(max_items=4))
+    assert any("which is not a list" in error for error in errors)
+
+
+def test_intermediates_do_not_carry_target_inventories():
+    step = dict(element("S"), element_type="GSN Strategy", via=["E"])
+    packet = {"supported_claims": [], "intermediates": [step], "unresolved_references": []}
+    assert not errors_for("SUPPORTED_CLAIMS", packet)
+    step["other_evidence_ids"] = []
+    assert errors_for("SUPPORTED_CLAIMS", packet)
