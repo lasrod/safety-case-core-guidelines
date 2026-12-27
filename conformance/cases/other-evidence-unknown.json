@@ -1,0 +1,56 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "other-evidence-unknown",
+  "description": "Direct evidence cannot be enumerated. The tool must not assert an empty inventory.",
+  "covers": [],
+  "tags": [
+    "structure",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "G1",
+        "direct_evidence_unknown": true
+      },
+      {
+        "id": "E0",
+        "type": "GSN Solution",
+        "text": "E0"
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "E0",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "E0",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "available",
+        "payload": {
+          "supported_claims": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "G1",
+              "via": [
+                "E0"
+              ]
+            }
+          ],
+          "intermediates": [],
+          "unresolved_references": []
+        }
+      }
+    ]
+  }
+}

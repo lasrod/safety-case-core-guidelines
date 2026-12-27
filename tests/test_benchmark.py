@@ -164,3 +164,9 @@ def test_cli_historical_citations_are_separate_and_missing_is_not_zero(tmp_path)
     assert result["historical_citations_0.10.0"]["EV.10"] is None
     assert result["counts"] == {"hit": 1, "unscored": 91}
     assert "comparison" not in result
+
+
+@pytest.mark.parametrize("guideline", ["LF.5", "LF.7"])
+def test_coverage_probes_score_the_sufficiency_pass(guideline):
+    for variant in ("defect", "control"):
+        assert KEY[case_id(guideline, variant)]["pass_id"] == "sufficiency"

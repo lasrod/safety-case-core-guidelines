@@ -1,0 +1,158 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "siblings-limit",
+  "description": "Six rows across two strategies. The last row is omitted.",
+  "covers": [],
+  "tags": [
+    "structure",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "S1"
+      },
+      {
+        "id": "S2",
+        "type": "GSN Strategy",
+        "text": "S2"
+      },
+      {
+        "id": "G0",
+        "type": "GSN Goal",
+        "text": "G0"
+      },
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "G1"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "G2"
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "G3"
+      },
+      {
+        "id": "G4",
+        "type": "GSN Goal",
+        "text": "G4"
+      },
+      {
+        "id": "G5",
+        "type": "GSN Goal",
+        "text": "G5"
+      },
+      {
+        "id": "G6",
+        "type": "GSN Goal",
+        "text": "G6"
+      },
+      {
+        "id": "G7",
+        "type": "GSN Goal",
+        "text": "G7"
+      }
+    ],
+    "links": [
+      {
+        "from": "S1",
+        "to": "G0",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G1",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G3",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G4",
+        "type": "supported_by"
+      },
+      {
+        "from": "S2",
+        "to": "G0",
+        "type": "supported_by"
+      },
+      {
+        "from": "S2",
+        "to": "G5",
+        "type": "supported_by"
+      },
+      {
+        "from": "S2",
+        "to": "G6",
+        "type": "supported_by"
+      },
+      {
+        "from": "S2",
+        "to": "G7",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "G0",
+        "package": "SIBLING_CLAIMS",
+        "state": "partial",
+        "payload": {
+          "siblings": [
+            {
+              "strategy_id": "S1",
+              "element_id": "G1",
+              "text": "G1"
+            },
+            {
+              "strategy_id": "S1",
+              "element_id": "G2",
+              "text": "G2"
+            },
+            {
+              "strategy_id": "S1",
+              "element_id": "G3",
+              "text": "G3"
+            },
+            {
+              "strategy_id": "S1",
+              "element_id": "G4",
+              "text": "G4"
+            },
+            {
+              "strategy_id": "S2",
+              "element_id": "G5",
+              "text": "G5"
+            },
+            {
+              "strategy_id": "S2",
+              "element_id": "G6",
+              "text": "G6"
+            }
+          ]
+        },
+        "omitted": {
+          "siblings": 1
+        }
+      }
+    ]
+  }
+}

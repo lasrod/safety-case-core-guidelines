@@ -1,4 +1,4 @@
-schema_version: 5.0.0
+schema_version: 5.1.0
 category:
   id: RD
   title: RD. Rhetorical device rules
@@ -157,11 +157,15 @@ guidelines:
   - id: AR.6
     note: Cite AR.6 when what is missing is the subject, meaning, or scope of the claim itself. Cite RD.3 when it is a known limit of the support or its coverage.
   - id: SU.1
-    note: A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence.
+    note: Cite RD.3 when the text says what is excluded, not covered or unresolved and the claim hides it. Cite SU.1 for a distinct overlooked challenge. A narrower test range alone gives no SU.1 finding.
   - id: EV.10
     note: Cite RD.3 when a known limitation is hidden from the reader of the claim. Cite EV.10 for unnecessary work product detail. Keep numbers that express a limitation visible.
   - id: LF.5
-    note: Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only.
+    note: Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization.
+  - id: LF.7
+    note: Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered.
+  - id: LF.2
+    note: Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5.
   tool:
     applicable_elements:
     - GSN Goal

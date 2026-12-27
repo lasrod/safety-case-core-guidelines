@@ -1,4 +1,4 @@
-schema_version: 5.0.0
+schema_version: 5.1.0
 review_profile_diagram_layout:
   canvas:
     width: 1600
@@ -34,6 +34,9 @@ review_profile_diagram_layout:
   - id: DIRECT_CONTEXT
     x: 267
     y: 806
+  - id: SIBLING_CLAIMS
+    x: 143
+    y: 682
   - id: USER_REVIEW_INTENT
     x: 143
     y: 682

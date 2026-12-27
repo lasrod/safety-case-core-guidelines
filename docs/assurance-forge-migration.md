@@ -1,15 +1,48 @@
 # Assurance Forge migration to SCCG contract 5
 
-Use the catalogue and both generated schemas from the same revision. The first content version with this contract is 0.14.0. Update the packet builder, review adapter, storage and coverage display together.
+Use the catalogue and both generated schemas from the same revision. Content 0.14.0 introduced contract 5.0.0. Content 0.15.0 uses contract 5.1.0. Update the packet builder, review adapter, storage and coverage display together.
 
 ## Upgrade from 0.14.0 to 0.15.0
 
-Keep contract 5.0.0 and the existing packet shapes. Load the new catalogue and both generated schemas together. The result validator pins the content version, so keep the previous validator for historical results. Refresh cached prompts, including `review_result.instruction` in every request, the package descriptions and rationales, and each guideline's `distinguish_from` notes.
+Use contract 5.1.0. Replace both validators, catalogue and cached prompts as a unit. Rebuild packets even for a cached 0.15.0 development snapshot on contract 5.0.0. Keep historical validators with their results. Send the shorter `review_result.instruction` and the relevant package guidance and neighbour notes in every applicable pass.
 
-- **Claim review (#108).** A parent strategy appears in `PARENT`. The selected claim's `STRATEGY` looks downward. Neither inventories siblings. Evaluate the division of cases at the strategy using its own `CHILDREN`.
-- **Evidence review (#107).** Use `SUPPORTED_CLAIMS` to identify what the selected item supports. Review the claim's `EVIDENCE_PATH` separately to assess combined support. Siblings and other evidence outside these lists do not count as truncation.
-- **Evidence controls (#105).** Forward the pre-check interpretation even on `clear`. Keep the existing trigger. An empty `missing_fields` on a clear result carries no completeness judgment. Check each attribute against the citation and linked controls before concluding that it is absent.
-- **Attribution (#106).** Keep the cross-pass notes in both requests. For an unsupported generalization, report LF.5 in reasoning. The sufficiency pass must avoid repeating that defect under RD.3 or SU.1. Preserve independent findings.
+### Rebuild claim passes (#106, #110)
+
+Read `claim_review.review_passes` from the new catalogue. Keep the four pass IDs. Move LF.5 and LF.7 from `reasoning` to `sufficiency` alongside RD.3 and SU.1. Send all four together with their neighbour notes so one reviewer can choose a single guideline for the same defect. Refresh both questions and the sufficiency display name. The pass sizes are 9 for wording, 9 for structure, 11 for sufficiency and 6 for reasoning.
+
+For tools already using the 11-guideline sufficiency pass, keep the same assignments. Refresh the sufficiency question and first LF.7 review prompt verbatim. Keep LF.2 in reasoning. Include both LF.2 neighbour notes there and the reciprocal notes with LF.5 and RD.3 in sufficiency, even when the neighbour is outside the request. Check the delivered text against [claim-review-wording.json](../tests/fixtures/claim-review-wording.json).
+
+Rebuild request lists, pass-specific response constraints, the review result validator and benchmark scoring keys. Reject assessments sent to the former pass, including retained results after a timeout. Restart in-flight reviews when switching revisions. Keep old results paired with their original validator. Key development caches by revision or catalogue digest because earlier snapshots can carry the same version numbers.
+
+### Claim review (#108)
+
+Register optional `SIBLING_CLAIMS` and record its availability on performed reviews. From the full graph, follow support links up one step to every strategy or CAE argument, then down one step to other claims. Ignore context links. Deduplicate (strategy ID, claim ID) pairs, sort by strategy then child in argument order and send the first six rows across all parents. Keep the same sibling under both strategies when shared. For example, when reviewing the departure claim G2, send the restart claim G4 as follows.
+
+```json
+{"siblings":[{"strategy_id":"S1","element_id":"G4","text":"Restart leaves departure inhibited."}]}
+```
+
+With no parent strategy or no sibling, send an empty array and state `empty`. Use `not_implemented` or `withheld` when appropriate. For eight rows with six sent record `{"state":"partial","omitted":{"siblings":2}}`. Send the SIBLING_CLAIMS rationale with the statements. If G4 describes the restart case in other words, G2 has no gap for that case. If the assignment is uncertain, leave that question to the strategy review.
+
+### Evidence review (#107)
+
+For every sent `supported_claims` target, inspect its immediate supporting evidence children before truncating any routes. Exclude the selected evidence and local away references leading to it. Keep distinct remaining IDs in argument order, including other local away evidence. Skip strategies, descendants and contextual attachments. Omit both new fields on intermediates.
+
+| What the adapter knows | Fields on the target |
+| --- | --- |
+| No other direct evidence | `"other_evidence_ids":[]` |
+| Direct inventory unknown | Omit both fields. The target and its via links still count as supplied. |
+| Two other items | `"other_evidence_ids":["E2","E3"]` |
+| Six others, four sent | `"other_evidence_ids":["E2","E3","E4","E5"],"other_evidence_omitted":2` |
+
+For cuts, mark `SUPPORTED_CLAIMS` partial. Sum per-target counts into `package_availability.SUPPORTED_CLAIMS.omitted.other_evidence_ids`. Count a dropped target only under `supported_claims`. Never infer the absence of indirect support from a direct inventory.
+
+### Packet budget and judgments
+
+Measure the serialized request including instructions and metadata against 64,000 characters before sending. The list limits are ceilings. Send shorter prefixes as needed, retaining whole statements, per-target counts and package state. Even a zero-length prefix with counted omissions is partial. Reserve space for counts and remeasure. If necessary use the existing pass split and signal failure if required content still cannot fit. Never silently clip JSON.
+
+- Forward the EV.7 pre-check interpretation even on clear. Check ownership and each control in the citation and linked records (#105).
+- In sufficiency, use RD.3 only for a hidden statement of what is excluded, not covered or unresolved. If comparing a reported range, sample or date with the claim reveals overgeneralization, use LF.5. LF.7 needs an unanswered adverse result. Reserve SU.1 for a distinct overlooked challenge.
 
 ## Retained assessments (#82)
 
@@ -35,8 +68,8 @@ For example, report E covers indoor detection. Indoor claim GI uses it through S
 ```json
 {
   "supported_claims": [
-    {"element_id": "GI", "element_type": "GSN Goal", "text": "Indoor latency is at most 80 ms.", "via": ["SI"]},
-    {"element_id": "GO", "element_type": "GSN Goal", "text": "Outdoor latency is at most 80 ms.", "via": ["SO"]}
+    {"element_id": "GI", "element_type": "GSN Goal", "text": "Indoor latency is at most 80 ms.", "via": ["SI"], "other_evidence_ids": []},
+    {"element_id": "GO", "element_type": "GSN Goal", "text": "Outdoor latency is at most 80 ms.", "via": ["SO"], "other_evidence_ids": []}
   ],
   "intermediates": [
     {"element_id": "SI", "element_type": "GSN Strategy", "text": "Use indoor trials.", "via": ["E"]},
@@ -91,7 +124,7 @@ A subject withheld before review needs no supporting packets.
 
 ```json
 {
-  "sccg_version": "0.14.0",
+  "sccg_version": "0.15.0",
   "profile_id": "claim_review",
   "element_id": "G1",
   "element_type": "GSN Goal",
@@ -106,7 +139,7 @@ A completed single-pass review can record both a blocked judgment and an optiona
 
 ```json
 {
-  "sccg_version": "0.14.0",
+  "sccg_version": "0.15.0",
   "profile_id": "challenge_review",
   "element_id": "CC1",
   "element_type": "GSN Counter Claim",

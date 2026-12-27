@@ -600,7 +600,26 @@
       "role": "selected_element"
     },
     {
-      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. This list does not enumerate sibling claims under that strategy.",
+      "description": "For each strategy or CAE argument directly supported by the selected claim, take its other direct claim children by support links only. Use the full graph before cutting PARENT. Include away claims by local ID. Exclude the selected ID. Use these statements only to locate coverage of a case. Review only the selected claim.",
+      "display_name": "Sibling claims",
+      "field_meanings": {
+        "siblings": "One row per distinct strategy and sibling pair, ordered by parent then child in argument order. A sibling shared through two strategies appears under both. No parent strategy or no siblings gives [] and empty. Apply one limit across parents. Report partial and count omitted rows in omitted.siblings on any cut."
+      },
+      "field_types": {
+        "siblings": "list of sibling_claim"
+      },
+      "id": "SIBLING_CLAIMS",
+      "max_items": {
+        "siblings": 6
+      },
+      "optional_fields": [],
+      "required_fields": [
+        "siblings"
+      ],
+      "role": "supporting"
+    },
+    {
+      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.",
       "display_name": "Parent elements",
       "field_meanings": {
         "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead."
@@ -712,7 +731,7 @@
       "role": "supporting"
     },
     {
-      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed. For a selected claim, look in PARENT for a strategy above it. Neither package inventories that strategy's other sub-claims.",
+      "description": "The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed. For a selected claim, look in PARENT for a strategy above it.",
       "display_name": "Connecting strategies",
       "field_meanings": {
         "strategy_elements": "Each connecting strategy or reasoning element, once, in argument order, as element_id, element_type, text, and strategy_context (the context, assumptions, and justifications attached to that strategy, in the same shape). Empty when there is none, as for a claim supported directly by evidence."
@@ -775,11 +794,11 @@
       "role": "supporting"
     },
     {
-      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. SUPPORTED_CLAIMS traces uses of the selected evidence. It does not list other evidence for the same claims. Never infer from this list that the selected item is the only support.",
+      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. For each returned target inspect its direct evidence links independently of route limits. Other evidence IDs show presence only. An absent inventory is unknown even on an available package. An empty complete inventory rules out other direct evidence only.",
       "display_name": "Supported claims",
       "field_meanings": {
         "intermediates": "Each intervening strategy or away evidence reference once, with via links toward the selected evidence.",
-        "supported_claims": "The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies.",
+        "supported_claims": "The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies. Include other_evidence_ids per target when known, with other_evidence_omitted on a cut.",
         "unresolved_references": "If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution."
       },
       "field_types": {
@@ -938,7 +957,7 @@
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
     "sccg_version": "0.15.0",
-    "schema_version": "5.0.0",
+    "schema_version": "5.1.0",
     "title": "Safety Case Core Guidelines"
   },
   "guidelines": [
@@ -3009,11 +3028,11 @@
         },
         {
           "id": "RD.3",
-          "note": "A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence."
+          "note": "Cite RD.3 when the text says what is excluded, not covered or unresolved and the claim hides it. Cite SU.1 for a distinct overlooked challenge. A narrower test range alone gives no SU.1 finding."
         },
         {
           "id": "LF.5",
-          "note": "Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5."
+          "note": "Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge."
         }
       ],
       "examples": {
@@ -3862,6 +3881,16 @@
     },
     {
       "category": "LF",
+      "distinguish_from": [
+        {
+          "id": "LF.5",
+          "note": "Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance."
+        },
+        {
+          "id": "RD.3",
+          "note": "Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5."
+        }
+      ],
       "examples": {
         "bad": "Claim: Brake fault handling is acceptable.\nEvidence: Brake fault handling requirements are documented.",
         "good": "Claim: Brake fault handling is acceptable.\nSub-claims:\n- Brake fault handling requirements are correctly defined.\n- Implemented brake fault handling satisfies the defined requirements.\nEvidence:\n- Brake fault handling requirements specification BRS-04.\n- Brake fault handling verification report BVR-09.",
@@ -4094,11 +4123,15 @@
         },
         {
           "id": "RD.3",
-          "note": "Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only."
+          "note": "Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization."
         },
         {
           "id": "SU.1",
-          "note": "Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5."
+          "note": "Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge."
+        },
+        {
+          "id": "LF.2",
+          "note": "Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance."
         }
       ],
       "examples": {
@@ -4235,6 +4268,10 @@
         {
           "id": "SU.11",
           "note": "Cite SU.11 when the unanswered material is a raised challenge, such as a counter claim or defeater. Cite LF.7 when it is an unfavourable result in the evidence."
+        },
+        {
+          "id": "RD.3",
+          "note": "Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered."
         }
       ],
       "examples": {
@@ -4250,7 +4287,7 @@
         }
       ],
       "review_prompts": [
-        "Does the case contain results, failures, exclusions, or anomalies that run against this claim?",
+        "Does the case contain unfavourable results, failures, or anomalies that run against this claim?",
         "Is the evidence cited selectively, for example only the passing runs or a chosen subset?",
         "Is each unfavourable result answered, by explanation, a narrower claim, or added support?",
         "Would the claim still read the same way if the unfavourable results were placed next to it?"
@@ -4481,7 +4518,7 @@
         },
         {
           "id": "SU.1",
-          "note": "A limitation stated only in cited evidence counts as known. Cite RD.3 when that qualification is hidden from the claim reader. Cite SU.1 for an unconsidered doubt. Cite LF.5 for generalizing beyond the evidence."
+          "note": "Cite RD.3 when the text says what is excluded, not covered or unresolved and the claim hides it. Cite SU.1 for a distinct overlooked challenge. A narrower test range alone gives no SU.1 finding."
         },
         {
           "id": "EV.10",
@@ -4489,7 +4526,15 @@
         },
         {
           "id": "LF.5",
-          "note": "Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only."
+          "note": "Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization."
+        },
+        {
+          "id": "LF.7",
+          "note": "Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered."
+        },
+        {
+          "id": "LF.2",
+          "note": "Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5."
         }
       ],
       "examples": {
@@ -4876,6 +4921,17 @@
       "description": "An element the selected evidence is used to establish, or an intermediate element on a route to it.",
       "extends": "path_element",
       "fields": {
+        "other_evidence_ids": {
+          "max_items": 4,
+          "meaning": "On each supported_claims item, list the IDs of its other immediate supporting evidence in argument order, once per ID. Exclude the selected evidence and away evidence on a via route to it. Include other direct away evidence by local ID. Ignore context, challenges and indirect support. Supply [] for a known empty list. Omit the field only when direct links are unknown or on intermediates.",
+          "required": false,
+          "type": "list of string"
+        },
+        "other_evidence_omitted": {
+          "meaning": "Only with a cut other_evidence_ids list, the number of additional IDs left out for this item. Include the list even when the budget leaves room for zero IDs. Sum counts across sent items under SUPPORTED_CLAIMS.omitted.other_evidence_ids and report partial.",
+          "required": false,
+          "type": "positive integer"
+        },
         "via": {
           "meaning": "IDs one step toward the selected evidence on these routes, once in argument order. Use the selected evidence ID for a direct step. Keep IDs even if a list limit removes the referenced node.",
           "required": true,
@@ -4883,6 +4939,27 @@
         }
       },
       "id": "support_node"
+    },
+    {
+      "description": "One direct sibling under one shared strategy.",
+      "fields": {
+        "element_id": {
+          "meaning": "ID of the other claim.",
+          "required": true,
+          "type": "string"
+        },
+        "strategy_id": {
+          "meaning": "ID of the shared parent strategy or argument.",
+          "required": true,
+          "type": "string"
+        },
+        "text": {
+          "meaning": "The other claim's full statement.",
+          "required": true,
+          "type": "string"
+        }
+      },
+      "id": "sibling_claim"
     },
     {
       "description": "A project term and its definition.",
@@ -5315,6 +5392,10 @@
       "data_rationale": {
         "optional": [
           {
+            "id": "SIBLING_CLAIMS",
+            "rationale": "Review only the selected claim. A case covered by a sibling under the same strategy, even in other words, is not a gap in this claim. If coverage is uncertain, including when the list is incomplete, do not report the gap here. The strategy review checks the full division of cases."
+          },
+          {
             "id": "EVIDENCE_ITEM",
             "rationale": "Metadata for terminal evidence helps confirm that the traced support is precise and controlled where the claim's credibility depends on the cited artifact (EV.1, EV.3)."
           },
@@ -5342,7 +5423,7 @@
           },
           {
             "id": "PARENT",
-            "rationale": "The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment. A case named by the parent may belong to a sibling. Check the full decomposition at the parent."
+            "rationale": "The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment."
           },
           {
             "id": "CHILDREN",
@@ -5411,6 +5492,7 @@
       ],
       "id": "claim_review",
       "optional_data": [
+        "SIBLING_CLAIMS",
         "EVIDENCE_ITEM",
         "EVIDENCE_BASIS",
         "PROJECT_GLOSSARY",
@@ -5461,7 +5543,7 @@
           "question": "Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence?"
         },
         {
-          "display_name": "Sufficiency",
+          "display_name": "Sufficiency and coverage",
           "guideline_ids": [
             "SU.1",
             "SU.2",
@@ -5471,10 +5553,12 @@
             "SU.7",
             "SU.8",
             "SU.11",
-            "RD.3"
+            "RD.3",
+            "LF.5",
+            "LF.7"
           ],
           "id": "sufficiency",
-          "question": "Is the claim's support good enough, and are its assumptions, limitations, and challenges visible?"
+          "question": "Is the claim's support sufficient for its scope? Examine assumptions, limitations, remaining uncertainty, challenges and adverse evidence. Assess each guideline independently before assigning each distinct defect to one guideline."
         },
         {
           "display_name": "Reasoning",
@@ -5483,13 +5567,11 @@
             "LF.2",
             "LF.3",
             "LF.4",
-            "LF.5",
             "LF.6",
-            "LF.7",
             "RD.1"
           ],
           "id": "reasoning",
-          "question": "Is the reasoning from support to claim sound, free of fallacies, and signposted?"
+          "question": "Is the inference clear and sound, with relevant premises, justified comparisons and warranted precision?"
         }
       ]
     },
@@ -5613,7 +5695,7 @@
           },
           {
             "id": "SUPPORTED_CLAIMS",
-            "rationale": "Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns. State what this item supports and where it falls short. Other evidence may contribute to the same claim."
+            "rationale": "Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns. State what this item supports and where it falls short. Use other_evidence_ids to identify additional direct support. IDs alone cannot establish what those items prove."
           }
         ]
       },
@@ -5928,7 +6010,7 @@
         "meaning": "The guideline could not be assessed on the data supplied. Return the supporting package ID (package) and explain why the data was insufficient (reason). Even an available package can leave a question open. The tool records the state once in package_availability."
       }
     ],
-    "instruction": "Return one assessment for every guideline in this request, with one of the assessment codes sent with this request, and nothing for a guideline that is not in this request. Where one defect fits two guidelines in this request, cite only the guideline their distinguish_from notes assign it to. A finding cites one guideline by its id without restating the guideline's text, says what the problem is and why it matters for this element, and suggests a repair where one fits, using the guideline's repair where it has one. Two different defects under one guideline are two findings. When the same context or assumption ID appears in DIRECT_CONTEXT and INHERITED_CONTEXT, treat it as one item and preserve both attachments. Repeated attachment alone neither corroborates a premise nor establishes a defect. For a selected claim, PARENT identifies its parents without listing sibling claims. Judge the cases assigned to this claim. Do not report a gap solely because a case named by the parent strategy could be assigned to a sibling and is absent here. SUPPORTED_CLAIMS traces uses of the selected evidence. It does not list other evidence for the same claims. Never infer from this list that the selected item is the only support. For EV.7, a clear control pre-check can reflect a single marker. Check owner, date, status, stable location and revision or live reassessment trigger individually, including linked controls. Write no prose for no_finding or not_applicable.",
+    "instruction": "Return one assessment per requested guideline using the supplied codes. Assess only those guidelines. For one defect that fits several guidelines, follow distinguish_from and cite it once. Give separate findings for distinct defects. Cite the guideline ID without repeating its text. Explain the problem and its impact on this element and suggest a repair where applicable, using the guideline's repair when supplied. Treat one ID in DIRECT_CONTEXT and INHERITED_CONTEXT as one item with both attachments. Repetition alone provides no corroboration and establishes no defect. Write no prose for no_finding or not_applicable.",
     "pass_states": [
       {
         "id": "completed",
@@ -5955,7 +6037,7 @@
     ]
   },
   "sccg_version": "0.15.0",
-  "schema_version": "5.0.0",
+  "schema_version": "5.1.0",
   "selectable_elements": [
     {
       "basis": "GSN Community Standard v3 core element (Goal).",

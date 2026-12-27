@@ -1,4 +1,4 @@
-schema_version: 5.0.0
+schema_version: 5.1.0
 category:
   id: LF
   title: LF. Logical fallacy rules
@@ -71,6 +71,11 @@ guidelines:
     - 5.3.3.1(a)
     - 5.3.3.2(a)
     - 5.3.2.1(a)(1)
+  distinguish_from:
+  - id: LF.5
+    note: Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
+  - id: RD.3
+    note: Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5.
   tool:
     applicable_elements:
     - GSN Solution
@@ -259,9 +264,11 @@ guidelines:
   - id: EV.5
     note: Cite EV.5 when the argument does not state what makes its evidence sufficient. Cite LF.5 when it does, or the evidence shows it, and the sample is too small or unrepresentative for the claim.
   - id: RD.3
-    note: Cite LF.5 when the claim generalizes beyond the evidence, even if the evidence states its limits. Cite RD.3 when a known qualification of the support is hidden where the claim is read. Assign the same coverage gap to LF.5 only.
+    note: Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization.
   - id: SU.1
-    note: Cite LF.5 when the sample or conditions do not justify the scope claimed. Cite SU.1 for a distinct plausible challenge the argument has overlooked. A narrower test range alone belongs to LF.5.
+    note: Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge.
+  - id: LF.2
+    note: Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
   tool:
     applicable_elements:
     - GSN Solution
@@ -344,7 +351,7 @@ guidelines:
   short_rule: Do not cite only favourable results; answer the unfavourable results the case contains.
   rationale: A safety case becomes misleading when it presents only the supporting part of its evidence and leaves unanswered the results that could weaken, limit, or challenge the claim. The recognisable shape is a result or statement in the case that runs against the claim, with nothing in the argument responding to it, or evidence cited as a selected subset of a larger result set. Evidence that is favourable but too narrow for the claim is LF.5.
   review_prompts:
-  - Does the case contain results, failures, exclusions, or anomalies that run against this claim?
+  - Does the case contain unfavourable results, failures, or anomalies that run against this claim?
   - Is the evidence cited selectively, for example only the passing runs or a chosen subset?
   - Is each unfavourable result answered, by explanation, a narrower claim, or added support?
   - Would the claim still read the same way if the unfavourable results were placed next to it?
@@ -371,6 +378,8 @@ guidelines:
     note: Cite SU.6 when the unanswered material is operational feedback dismissed because it caused no harm or could not be reproduced. Cite LF.7 for other unfavourable results.
   - id: SU.11
     note: Cite SU.11 when the unanswered material is a raised challenge, such as a counter claim or defeater. Cite LF.7 when it is an unfavourable result in the evidence.
+  - id: RD.3
+    note: Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered.
   tool:
     applicable_elements:
     - GSN Solution

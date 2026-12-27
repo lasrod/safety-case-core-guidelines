@@ -1,4 +1,4 @@
-schema_version: 5.0.0
+schema_version: 5.1.0
 availability_states:
 - id: available
   display_name: Available
@@ -117,6 +117,30 @@ item_types:
       type: list of string
       required: true
       meaning: IDs one step toward the selected evidence on these routes, once in argument order. Use the selected evidence ID for a direct step. Keep IDs even if a list limit removes the referenced node.
+    other_evidence_ids:
+      type: list of string
+      required: false
+      max_items: 4
+      meaning: On each supported_claims item, list the IDs of its other immediate supporting evidence in argument order, once per ID. Exclude the selected evidence and away evidence on a via route to it. Include other direct away evidence by local ID. Ignore context, challenges and indirect support. Supply [] for a known empty list. Omit the field only when direct links are unknown or on intermediates.
+    other_evidence_omitted:
+      type: positive integer
+      required: false
+      meaning: Only with a cut other_evidence_ids list, the number of additional IDs left out for this item. Include the list even when the budget leaves room for zero IDs. Sum counts across sent items under SUPPORTED_CLAIMS.omitted.other_evidence_ids and report partial.
+- id: sibling_claim
+  description: One direct sibling under one shared strategy.
+  fields:
+    strategy_id:
+      type: string
+      required: true
+      meaning: ID of the shared parent strategy or argument.
+    element_id:
+      type: string
+      required: true
+      meaning: ID of the other claim.
+    text:
+      type: string
+      required: true
+      meaning: The other claim's full statement.
 - id: term
   description: A project term and its definition.
   fields:
@@ -397,10 +421,23 @@ data_packages:
     undeveloped: Whether the element is deliberately marked undeveloped, as true or false.
     tags: Labels the tool or the author attached to the element.
     notes: Free-text notes attached to the element that are not part of its text.
+- id: SIBLING_CLAIMS
+  role: supporting
+  display_name: Sibling claims
+  description: >-
+    For each strategy or CAE argument directly supported by the selected claim, take its other direct claim children by support links only. Use the full graph before cutting PARENT. Include away claims by local ID. Exclude the selected ID. Use these statements only to locate coverage of a case. Review only the selected claim.
+  required_fields: [siblings]
+  optional_fields: []
+  field_types:
+    siblings: list of sibling_claim
+  field_meanings:
+    siblings: One row per distinct strategy and sibling pair, ordered by parent then child in argument order. A sibling shared through two strategies appears under both. No parent strategy or no siblings gives [] and empty. Apply one limit across parents. Report partial and count omitted rows in omitted.siblings on any cut.
+  max_items:
+    siblings: 6
 - id: PARENT
   role: supporting
   display_name: Parent elements
-  description: Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. This list does not enumerate sibling claims under that strategy.
+  description: Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.
   required_fields:
   - parent_elements
   optional_fields: []
@@ -482,7 +519,7 @@ data_packages:
 - id: STRATEGY
   role: supporting
   display_name: Connecting strategies
-  description: The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed. For a selected claim, look in PARENT for a strategy above it. Neither package inventories that strategy's other sub-claims.
+  description: The strategies or reasoning elements connecting a claim to the claims that support it. For a selected claim or challenge, those directly below it, through which it is developed; for any other selected element, those directly above it. A claim may be developed through several strategies, for example one by hazard and one by life-cycle phase, and each is listed. Distinct from SELECTED_STRATEGY, which is the strategy being reviewed. For a selected claim, look in PARENT for a strategy above it.
   required_fields:
   - strategy_elements
   optional_fields: []
@@ -534,7 +571,7 @@ data_packages:
   role: supporting
   display_name: Supported claims
   description: >-
-    Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. SUPPORTED_CLAIMS traces uses of the selected evidence. It does not list other evidence for the same claims. Never infer from this list that the selected item is the only support.
+    Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. For each returned target inspect its direct evidence links independently of route limits. Other evidence IDs show presence only. An absent inventory is unknown even on an available package. An empty complete inventory rules out other direct evidence only.
   required_fields:
   - supported_claims
   - intermediates
@@ -545,7 +582,7 @@ data_packages:
     intermediates: list of support_node
     unresolved_references: list of path_element
   field_meanings:
-    supported_claims: The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies.
+    supported_claims: The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies. Include other_evidence_ids per target when known, with other_evidence_omitted on a cut.
     intermediates: Each intervening strategy or away evidence reference once, with via links toward the selected evidence.
     unresolved_references: If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution.
   max_items:

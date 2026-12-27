@@ -1,0 +1,175 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "other-evidence-limit",
+  "description": "Cut each target separately and total the three omitted links.",
+  "covers": [],
+  "tags": [
+    "structure",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "G1"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "G2"
+      },
+      {
+        "id": "E0",
+        "type": "GSN Solution",
+        "text": "E0"
+      },
+      {
+        "id": "E1",
+        "type": "GSN Solution",
+        "text": "E1"
+      },
+      {
+        "id": "E2",
+        "type": "GSN Solution",
+        "text": "E2"
+      },
+      {
+        "id": "E3",
+        "type": "GSN Solution",
+        "text": "E3"
+      },
+      {
+        "id": "E4",
+        "type": "GSN Solution",
+        "text": "E4"
+      },
+      {
+        "id": "E5",
+        "type": "GSN Solution",
+        "text": "E5"
+      },
+      {
+        "id": "E6",
+        "type": "GSN Solution",
+        "text": "E6"
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "E6",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "E5",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "E4",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "E3",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "E2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "E1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "E0",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "E0",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "E1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "E2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "E3",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "E4",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "E5",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "E0",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "partial",
+        "payload": {
+          "supported_claims": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "G1",
+              "via": [
+                "E0"
+              ],
+              "other_evidence_ids": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ],
+              "other_evidence_omitted": 2
+            },
+            {
+              "element_id": "G2",
+              "element_type": "GSN Goal",
+              "text": "G2",
+              "via": [
+                "E0"
+              ],
+              "other_evidence_ids": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ],
+              "other_evidence_omitted": 1
+            }
+          ],
+          "intermediates": [],
+          "unresolved_references": []
+        },
+        "omitted": {
+          "other_evidence_ids": 3
+        }
+      }
+    ]
+  }
+}

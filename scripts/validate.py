@@ -420,7 +420,7 @@ def _validate_tool_contract(model: dict[str, Any]) -> list[str]:
                 if name in inherited:
                     errors.append(f"[item_types] {item['id']}: field {name!r} is already a field of {item['extends']!r}")
         for name, spec in own.items():
-            check_type(f"[item_types] {item['id']}.{name}", spec["type"])
+            check_type(f"[item_types] {item['id']}.{name}", spec["type"], spec.get("max_items"))
     for package in model["data_packages"]:
         fields = package["required_fields"] + package["optional_fields"]
         types = package.get("field_types", {})

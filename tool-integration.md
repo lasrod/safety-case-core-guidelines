@@ -142,6 +142,7 @@ What each field of each package carries. Use these names for package contents an
 | `SELECTED_CHALLENGE` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_CHALLENGE` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_CHALLENGE` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
+| `SIBLING_CLAIMS` | `siblings` | yes | list of sibling_claim | One row per distinct strategy and sibling pair, ordered by parent then child in argument order. A sibling shared through two strategies appears under both. No parent strategy or no siblings gives [] and empty. Apply one limit across parents. Report partial and count omitted rows in omitted.siblings on any cut. |
 | `PARENT` | `parent_elements` | yes | list of parent_element | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead. |
 | `CHILDREN` | `child_elements` | yes | list of child_element | Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere). |
 | `CHILDREN` | `relationship_types` | no | list of string | The kind of link from the selected element to each child, in the same order as child_elements, and cut with it. |
@@ -162,7 +163,7 @@ What each field of each package carries. Use these names for package contents an
 | `EVIDENCE_ITEM` | `date` | no | string | The date of the cited version, such as its approval or release date. |
 | `EVIDENCE_ITEM` | `location` | no | string | Where the cited version can be retrieved, such as a repository path or a document-control identifier. |
 | `EVIDENCE_ITEM` | `cited_section` | no | string | The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier. |
-| `SUPPORTED_CLAIMS` | `supported_claims` | yes | list of support_node | The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies. |
+| `SUPPORTED_CLAIMS` | `supported_claims` | yes | list of support_node | The first claim, challenge or justification element on each branch, once, with its element_type saying which it is. Its via links preserve direct and indirect uses, including multiple routes through different strategies. Include other_evidence_ids per target when known, with other_evidence_omitted on a cut. |
 | `SUPPORTED_CLAIMS` | `intermediates` | yes | list of support_node | Each intervening strategy or away evidence reference once, with via links toward the selected evidence. |
 | `SUPPORTED_CLAIMS` | `unresolved_references` | yes | list of path_element | If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution. |
 | `EVIDENCE_PATH` | `path_elements` | yes | list of path_element | The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link. |
@@ -228,6 +229,11 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `support_node` | `module` | no | string | The module the element is in, where the tool has modules. |
 | `support_node` | `support_origins` | no | list of string | In a justification review, list every starting element whose support reaches this item, once in argument order. Include the selected justification ID for its own support and each contributing qualified ID for the underlying argument. These IDs indicate reachability only. Omit in other reviews. |
 | `support_node` | `via` | yes | list of string | IDs one step toward the selected evidence on these routes, once in argument order. Use the selected evidence ID for a direct step. Keep IDs even if a list limit removes the referenced node. |
+| `support_node` | `other_evidence_ids` | no | list of string | On each supported_claims item, list the IDs of its other immediate supporting evidence in argument order, once per ID. Exclude the selected evidence and away evidence on a via route to it. Include other direct away evidence by local ID. Ignore context, challenges and indirect support. Supply [] for a known empty list. Omit the field only when direct links are unknown or on intermediates. Maximum 4 per item. |
+| `support_node` | `other_evidence_omitted` | no | positive integer | Only with a cut other_evidence_ids list, the number of additional IDs left out for this item. Include the list even when the budget leaves room for zero IDs. Sum counts across sent items under SUPPORTED_CLAIMS.omitted.other_evidence_ids and report partial. |
+| `sibling_claim` | `element_id` | yes | string | ID of the other claim. |
+| `sibling_claim` | `strategy_id` | yes | string | ID of the shared parent strategy or argument. |
+| `sibling_claim` | `text` | yes | string | The other claim's full statement. |
 | `term` | `definition` | yes | string | The project's definition of the term. |
 | `term` | `term` | yes | string | The term as the project writes it. |
 | `linked_requirement` | `requirement_id` | yes | string | The identifier of the requirement or clause, with its standard, such as ISO 26262-8:2018 clause 9.4. |
@@ -264,6 +270,7 @@ What a tool sends for one element would otherwise grow with the case: a claim ma
 
 | Package | Field | Most items sent |
 | --- | --- | --- |
+| `SIBLING_CLAIMS` | `siblings` | 6 |
 | `PARENT` | `parent_elements` | 20 |
 | `CHILDREN` | `child_elements` | 100 |
 | `CHILDREN` | `relationship_types` | 100 |
@@ -301,7 +308,7 @@ For a partial package copy the packet's `omitted` counts under its entry. For ea
 
 A completed review can include blocked judgments. A `cannot_judge` assessment references a supporting package of this profile and explains why it was insufficient. Read its state from the root. Validate stored results against the schema for their own `sccg_version`. See the [Assurance Forge migration guide](docs/assurance-forge-migration.md) for complete examples.
 
-With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "Return one assessment for every guideline in this request, with one of the assessment codes sent with this request, and nothing for a guideline that is not in this request. Where one defect fits two guidelines in this request, cite only the guideline their distinguish_from notes assign it to. A finding cites one guideline by its id without restating the guideline's text, says what the problem is and why it matters for this element, and suggests a repair where one fits, using the guideline's repair where it has one. Two different defects under one guideline are two findings. When the same context or assumption ID appears in DIRECT_CONTEXT and INHERITED_CONTEXT, treat it as one item and preserve both attachments. Repeated attachment alone neither corroborates a premise nor establishes a defect. For a selected claim, PARENT identifies its parents without listing sibling claims. Judge the cases assigned to this claim. Do not report a gap solely because a case named by the parent strategy could be assigned to a sibling and is absent here. SUPPORTED_CLAIMS traces uses of the selected evidence. It does not list other evidence for the same claims. Never infer from this list that the selected item is the only support. For EV.7, a clear control pre-check can reflect a single marker. Check owner, date, status, stable location and revision or live reassessment trigger individually, including linked controls. Write no prose for no_finding or not_applicable."
+With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "Return one assessment per requested guideline using the supplied codes. Assess only those guidelines. For one defect that fits several guidelines, follow distinguish_from and cite it once. Give separate findings for distinct defects. Cite the guideline ID without repeating its text. Explain the problem and its impact on this element and suggest a repair where applicable, using the guideline's repair when supplied. Treat one ID in DIRECT_CONTEXT and INHERITED_CONTEXT as one item with both attachments. Repetition alone provides no corroboration and establishes no defect. Write no prose for no_finding or not_applicable."
 
 Each guideline of a pass gets one assessment, with one of these codes:
 
@@ -434,7 +441,9 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
 
-Changes in content `0.15.0`, from `0.14.0`, with contract `5.0.0`. Refresh the catalogue, generated schemas and cached reviewer instructions. Send the updated `review_result` instruction in every pass. In `claim_review`, PARENT and STRATEGY do not enumerate sibling claims (#108). In `evidence_review`, SUPPORTED_CLAIMS does not enumerate other supporting evidence (#107). Keep the existing check-evidence-control-attributes trigger and send its interpretation. A clear result still requires an individual EV.7 control review (#105). Deliver the updated LF.5, RD.3 and SU.1 distinctions in their respective passes so that a single coverage gap is reported once (#106).
+Changes in contract `5.1.0`, from `5.0.0`. Add the optional SIBLING_CLAIMS package to claim reviews and record its availability even if unimplemented. Read the new optional fields on support_node. Item fields can now specify max_items. Include per-target cut counts and their sum in the package omission record. Existing fields keep their shapes. See the [Assurance Forge migration guide](docs/assurance-forge-migration.md).
+
+Changes in content `0.15.0`, from `0.14.0`, with contract `5.1.0`. Refresh both validators, the catalogue and cached prompts, including the shorter review_result instruction. In claim_review, PARENT identifies strategies above a claim and STRATEGY looks below it. Send SIBLING_CLAIMS as up to six sibling_claim rows across parent strategies (#108). In evidence_review, extend each SUPPORTED_CLAIMS target (support_node) with up to four other direct evidence IDs when known (#107). Test against siblings-by-strategy, siblings-limit, other-evidence-shared, other-evidence-unknown and other-evidence-limit. Forward check-evidence-control-attributes interpretation even on clear and check each EV.7 control including owner (#105). Rebuild claim_review requests, response validators and scoring keys from review_passes. Move LF.5 and LF.7 from reasoning to sufficiency alongside RD.3 and SU.1. Refresh the pass labels and questions, including the sufficiency instruction to assess each guideline independently. Send the reciprocal LF.2 notes with LF.5 and RD.3, and refresh the first LF.7 prompt. The claim-review-wording fixture checks the exact text. Distinguish a hidden explicit exclusion from an unsupported generalization, an unanswered adverse result or a separate overlooked challenge (#106, #110). Deliver the SIBLING_CLAIMS rationale on equivalent wording and uncertain coverage. The siblings-by-strategy fixture now describes restart in different words (#108).
 
 Changes in contract `5.0.0`, from `4.0.0` (#78, #80, #81, #87, #93). Add INHERITED_CONTEXT to challenge_review packets and their availability records (#79). For evidence reviews, replace EVIDENCE_PATH with required SUPPORTED_CLAIMS and follow support_node links toward the evidence. Use `support_origins` on justification path items (#97). Accept positive omitted counts for any supporting list, including lists without a published size limit. Replace the interim `partial_packages` map and assessment states with one required `package_availability` map. Record every profile package for a performed review. Require an available selected element or report `not_performed`. Each `cannot_judge` now requires a supporting package ID and reason. Upgrade the adapter and stored result reader using the [Assurance Forge migration guide](https://github.com/lasrod/safety-case-core-guidelines/blob/main/docs/assurance-forge-migration.md). Check that element types and passes match the profile and that complete reviews include each pass exactly once.
 
@@ -600,7 +609,7 @@ Complete review of a selected claim (goal), covering wording, context, decomposi
 - Applies to: GSN Goal, CAE Claim
 - Selected element package: `SELECTED_CLAIM`
 - Required data: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH, CONFIDENCE_OF
-- Optional data: EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
+- Optional data: SIBLING_CLAIMS, EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/claim_review.svg)
 
@@ -616,8 +625,8 @@ Merging the passes: A finding counts only for the pass that carries its guidelin
 | --- | --- | --- |
 | Wording (`wording`) | Is the claim stated well, as one falsifiable and unambiguous proposition, bounded, plainly worded, and no more confident than its support? | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, RD.2, RD.4, RD.5 |
 | Structure (`structure`) | Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence? | AR.1, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10 |
-| Sufficiency (`sufficiency`) | Is the claim's support good enough, and are its assumptions, limitations, and challenges visible? | SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, RD.3 |
-| Reasoning (`reasoning`) | Is the reasoning from support to claim sound, free of fallacies, and signposted? | LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1 |
+| Sufficiency and coverage (`sufficiency`) | Is the claim's support sufficient for its scope? Examine assumptions, limitations, remaining uncertainty, challenges and adverse evidence. Assess each guideline independently before assigning each distinct defect to one guideline. | SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, RD.3, LF.5, LF.7 |
+| Reasoning (`reasoning`) | Is the inference clear and sound, with relevant premises, justified comparisons and warranted precision? | LF.1, LF.2, LF.3, LF.4, LF.6, RD.1 |
 
 
 #### Data package rationale
@@ -625,7 +634,7 @@ Merging the passes: A finding counts only for the pass that carries its guidelin
 Required data:
 - `SELECTED_CLAIM`: The selected claim is the subject of the whole review. Its wording drives CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, RD.2, RD.4, and LF.6, and its scope drives every structural, evidential, and sufficiency check applied to the claim.
 
-- `PARENT`: The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment. A case named by the parent may belong to a sibling. Check the full decomposition at the parent.
+- `PARENT`: The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment.
 
 - `CHILDREN`: Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level.
 
@@ -641,6 +650,8 @@ Required data:
 
 
 Optional data:
+- `SIBLING_CLAIMS`: Review only the selected claim. A case covered by a sibling under the same strategy, even in other words, is not a gap in this claim. If coverage is uncertain, including when the list is incomplete, do not report the gap here. The strategy review checks the full division of cases.
+
 - `EVIDENCE_ITEM`: Metadata for terminal evidence helps confirm that the traced support is precise and controlled where the claim's credibility depends on the cited artifact (EV.1, EV.3).
 
 - `EVIDENCE_BASIS`: Coverage, thresholds, scenarios, and limitations help judge whether the evidence is sufficient for the claim's scope, not merely relevant (LF.5, SU.8), and expose unfavourable results the argument must answer (LF.7).
@@ -713,7 +724,7 @@ Required data:
 
 - `INHERITED_CONTEXT`: The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
 
-- `SUPPORTED_CLAIMS`: Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns. State what this item supports and where it falls short. Other evidence may contribute to the same claim.
+- `SUPPORTED_CLAIMS`: Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns. State what this item supports and where it falls short. Use other_evidence_ids to identify additional direct support. IDs alone cannot establish what those items prove.
 
 
 Optional data:

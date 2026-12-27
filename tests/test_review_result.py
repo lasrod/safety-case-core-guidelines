@@ -471,3 +471,33 @@ def test_retained_assessments_are_unique_by_guideline(profile_id):
             for duplicate in (first, finding):
                 entry["assessments"] = [first, *rest[:-1], duplicate]
                 assert _errors(result), (profile_id, entry["pass_id"], duplicate)
+
+
+@pytest.mark.parametrize("profile,package,field", [
+    ("claim_review", "SIBLING_CLAIMS", "siblings"),
+    ("evidence_review", "SUPPORTED_CLAIMS", "other_evidence_ids"),
+])
+def test_review_records_packet_cuts(profile, package, field):
+    result = _result(profile)
+    states = result["package_availability"]
+    states.pop(package)
+    assert _errors(result)
+    states[package] = {"state": "not_implemented"}
+    assert not _errors(result)
+    states[package] = {"state": "partial", "omitted": {field: 2}}
+    assert not _errors(result)
+    states[package]["omitted"][field] = 0
+    assert _errors(result)
+
+
+@pytest.mark.parametrize("guideline", ["LF.5", "LF.7"])
+def test_retained_claim_assessment_must_follow_current_pass(guideline):
+    result = _result("claim_review")
+    result["status"] = "incomplete"
+    result["passes"] = [{
+        "profile_id": "claim_review", "pass_id": "sufficiency", "status": "failed",
+        "reason": "Timeout", "assessments": [{"guideline_id": guideline, "code": "no_finding"}],
+    }]
+    assert not _errors(result)
+    result["passes"][0]["pass_id"] = "reasoning"
+    assert _errors(result)

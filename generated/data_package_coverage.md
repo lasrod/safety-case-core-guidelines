@@ -15,6 +15,7 @@ Required data:
 - CONFIDENCE_OF
 
 Optional data:
+- SIBLING_CLAIMS
 - EVIDENCE_ITEM
 - EVIDENCE_BASIS
 - PROJECT_GLOSSARY
@@ -132,6 +133,10 @@ Optional data:
 ### SELECTED_CHALLENGE
 
 - challenge_review
+
+### SIBLING_CLAIMS
+
+- claim_review
 
 ### PARENT
 

@@ -1,0 +1,165 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "siblings-by-strategy",
+  "description": "G2 shares G4 through two strategies. The evidence child is not a sibling. G6 is alone and G7 has no parent strategy.",
+  "covers": [],
+  "tags": [
+    "structure",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "Consider departure, loss of lock and controller restart."
+      },
+      {
+        "id": "S2",
+        "type": "GSN Strategy",
+        "text": "S2"
+      },
+      {
+        "id": "S3",
+        "type": "GSN Strategy",
+        "text": "S3"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Departure"
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "Lock loss"
+      },
+      {
+        "id": "G4",
+        "type": "GSN Goal",
+        "text": "Departure stays inhibited when the controller boots again."
+      },
+      {
+        "id": "G6",
+        "type": "GSN Goal",
+        "text": "G6"
+      },
+      {
+        "id": "G7",
+        "type": "GSN Goal",
+        "text": "G7"
+      },
+      {
+        "id": "E1",
+        "type": "GSN Solution",
+        "text": "E1"
+      }
+    ],
+    "links": [
+      {
+        "from": "S2",
+        "to": "G4",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G4",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G3",
+        "type": "supported_by"
+      },
+      {
+        "from": "S2",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "E1",
+        "type": "supported_by"
+      },
+      {
+        "from": "S3",
+        "to": "G6",
+        "type": "supported_by"
+      },
+      {
+        "from": "G7",
+        "to": "G2",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [],
+    "packets": [
+      {
+        "element": "G2",
+        "package": "SIBLING_CLAIMS",
+        "state": "available",
+        "payload": {
+          "siblings": [
+            {
+              "strategy_id": "S1",
+              "element_id": "G3",
+              "text": "Lock loss"
+            },
+            {
+              "strategy_id": "S1",
+              "element_id": "G4",
+              "text": "Departure stays inhibited when the controller boots again."
+            },
+            {
+              "strategy_id": "S2",
+              "element_id": "G4",
+              "text": "Departure stays inhibited when the controller boots again."
+            }
+          ]
+        }
+      },
+      {
+        "element": "G3",
+        "package": "SIBLING_CLAIMS",
+        "state": "available",
+        "payload": {
+          "siblings": [
+            {
+              "strategy_id": "S1",
+              "element_id": "G2",
+              "text": "Departure"
+            },
+            {
+              "strategy_id": "S1",
+              "element_id": "G4",
+              "text": "Departure stays inhibited when the controller boots again."
+            }
+          ]
+        }
+      },
+      {
+        "element": "G6",
+        "package": "SIBLING_CLAIMS",
+        "state": "empty",
+        "payload": {
+          "siblings": []
+        }
+      },
+      {
+        "element": "G7",
+        "package": "SIBLING_CLAIMS",
+        "state": "empty",
+        "payload": {
+          "siblings": []
+        }
+      }
+    ]
+  }
+}
