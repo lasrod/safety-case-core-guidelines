@@ -1,0 +1,61 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "cl1-requirement-clear",
+  "description": "A clear check leaves topic labels and other languages to review. Ignore markers in other roles.",
+  "covers": [
+    "check-claim-requirement-phrasing",
+    "check-challenge-requirement-phrasing"
+  ],
+  "tags": [
+    "negative",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The brake engages within 0.5 s."
+      },
+      {
+        "id": "C1",
+        "type": "CAE Claim",
+        "text": "Brake monitor safety"
+      },
+      {
+        "id": "H1",
+        "type": "GSN Counter Claim",
+        "text": "The sensor fails in shallow water."
+      },
+      {
+        "id": "D1",
+        "type": "CAE Defeater",
+        "text": "The interlock fails during muster."
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "ブレーキは0.5秒以内に作動しなければならない。"
+      },
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "Argue by checking what the operator must do."
+      },
+      {
+        "id": "E1",
+        "type": "CAE Evidence",
+        "text": "Report on the shall clauses of R1."
+      },
+      {
+        "id": "N1",
+        "type": "Unknown",
+        "text": "The controller needs to stop."
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": []
+  }
+}

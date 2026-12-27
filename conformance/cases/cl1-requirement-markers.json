@@ -1,0 +1,57 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "cl1-requirement-markers",
+  "description": "All four English markers across both roles and notations. A repeated marker yields one candidate.",
+  "covers": [
+    "check-claim-requirement-phrasing",
+    "check-challenge-requirement-phrasing"
+  ],
+  "tags": [
+    "positive"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The brake SHALL engage within 0.5 s."
+      },
+      {
+        "id": "C1",
+        "type": "CAE Claim",
+        "text": "Operators must be trained and must hold a licence."
+      },
+      {
+        "id": "H1",
+        "type": "GSN Counter Claim",
+        "text": "A failed sensor is required to trigger a warning."
+      },
+      {
+        "id": "D1",
+        "type": "CAE Defeater",
+        "text": "The controller needs to reject stale data."
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-claim-requirement-phrasing",
+        "element": "G1"
+      },
+      {
+        "check": "check-claim-requirement-phrasing",
+        "element": "C1"
+      },
+      {
+        "check": "check-challenge-requirement-phrasing",
+        "element": "H1"
+      },
+      {
+        "check": "check-challenge-requirement-phrasing",
+        "element": "D1"
+      }
+    ]
+  }
+}

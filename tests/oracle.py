@@ -91,6 +91,18 @@ def matches_any(terms: list[str], text: str) -> bool:
     return any(re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, flags=re.IGNORECASE) for term in terms)
 
 
+# Mask complete, non-nested spans with punctuation so words cannot join
+# across a quote. Any delimiter left over makes the whole input suspect.
+_QUOTED = re.compile(r'"[^"“”「」]*"|“[^"“”「」]*”|「[^"“”「」]*」')
+
+
+def requirement_phrasing(terms: list[str], text: str) -> bool:
+    outside = _QUOTED.sub("|", text)
+    if not any(c in outside for c in '"“”「」') and any(c.isalnum() for c in outside):
+        text = outside
+    return matches_any(terms, " ".join(text.split()))
+
+
 # What evidence is used to establish, so where SUPPORTED_CLAIMS stops: a claim, a counter claim or
 # defeater, or a confidence argument, warrant or side-claim.
 ESTABLISHED_ROLES = ("claim", "challenge", "justification")
@@ -298,6 +310,11 @@ class Case:
         self.gaps: list[dict[str, str]] = []
         found: list[dict[str, Any]] = []
         for node_id in self.nodes:
+            role = self.role(node_id)
+            if role in ("claim", "challenge") and requirement_phrasing(
+                self.markers[("CL.1", "requirement_phrasing")], self.text(node_id)
+            ):
+                found.append({"check": f"check-{role}-requirement-phrasing", "element": node_id})
             if self.explicit_strategy(node_id):
                 found.append({"check": "check-explicit-strategy", "element": node_id})
             try:

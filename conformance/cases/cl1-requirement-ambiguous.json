@@ -1,0 +1,40 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "cl1-requirement-ambiguous",
+  "description": "The force of must is ambiguous. Both candidates are deterministic even though a reviewer may find factual assertions.",
+  "covers": [
+    "check-claim-requirement-phrasing",
+    "check-challenge-requirement-phrasing"
+  ],
+  "tags": [
+    "ambiguous",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The threshold that must be exceeded is 3 m/s²."
+      },
+      {
+        "id": "D1",
+        "type": "CAE Defeater",
+        "text": "A value above the limit must indicate a sensor failure."
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-claim-requirement-phrasing",
+        "element": "G1"
+      },
+      {
+        "check": "check-challenge-requirement-phrasing",
+        "element": "D1"
+      }
+    ]
+  }
+}

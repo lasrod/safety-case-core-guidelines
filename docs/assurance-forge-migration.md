@@ -20,6 +20,19 @@ Replace the empty-string fallback in packet construction. Check whether the sour
 
 Compare [packet-element-types](../conformance/cases/packet-element-types.json) against the adapter. None of its five children should trigger `check-explicit-strategy`. Retest [module](../conformance/cases/ev1-module-reference-interface.json) and [contract](../conformance/cases/ev1-contract-reference.json) traversal. See [the rationale](architecture.md#can-a-packet-mention-something-you-cannot-select).
 
+### Check requirement phrasing (#65)
+
+Register two `boolean_candidate` checks for [Assurance Forge #1179](https://github.com/lasrod/assurance-forge/issues/1179). Read only the selected element’s `text`.
+
+| Package | Types | Pre-check |
+| --- | --- | --- |
+| `SELECTED_CLAIM` | GSN Goal, CAE Claim | `check-claim-requirement-phrasing` |
+| `SELECTED_CHALLENGE` | GSN Counter Claim, CAE Defeater | `check-challenge-requirement-phrasing` |
+
+Use one matcher driven by CL.1’s `requirement_phrasing` terms and the [published rule](../tool-integration.md#claim-contains-requirement-phrasing). Mask embedded quotes without joining phrases across them. Run the same English markers in every locale. Show the interpretation with the candidate and keep CL.1 in the review even when the check is clear. Leave `check-claim-is-proposition` as a suggested check.
+
+Verify [all four markers](../conformance/cases/cl1-requirement-markers.json), [quotes](../conformance/cases/cl1-requirement-quotes.json), [clear cases including Japanese](../conformance/cases/cl1-requirement-clear.json) and [ambiguous uses of must](../conformance/cases/cl1-requirement-ambiguous.json). Both ambiguous statements trigger a candidate. The reviewer decides whether either warrants a finding.
+
 ### Update claim passes (#66)
 
 Refresh the catalogue, both generated validators, authoring rules and cached prompts together. Keep the 0.15.0 validator for historical results. The trigger for `check-explicit-strategy` is unchanged.
