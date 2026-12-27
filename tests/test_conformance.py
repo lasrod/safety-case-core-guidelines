@@ -761,6 +761,11 @@ def test_requirement_phrasing_uses_the_same_catalogue_markers_for_each_type(kind
     for term in case.markers[key]:
         case.nodes["X"]["text"] = f"The device {term.upper()} stop."
         assert {"check": f"check-{role}-requirement-phrasing", "element": "X"} in case.prechecks()
+    # The fixture comparison uses sets, so check multiplicity here.
+    case.nodes["X"]["text"] = "The device must stop and shall remain stopped."
+    hits = [p for p in case.prechecks() if p["check"].endswith("-requirement-phrasing")]
+    assert hits == [{"check": f"check-{role}-requirement-phrasing", "element": "X"}]
+
     case.markers[key] = ["ought to"]
     case.nodes["X"]["text"] = "The device ought to stop."
     assert {"check": f"check-{role}-requirement-phrasing", "element": "X"} in case.prechecks()
