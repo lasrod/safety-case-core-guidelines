@@ -1751,6 +1751,10 @@ A common defect is to attach true or relevant material to the wrong claim, so th
 - Is the evidence only relevant to a different or neighboring claim?
 - Is the missing support actually a different intermediate claim that has not been stated?
 
+**Not to be confused with**
+- [LF.5](#lf5): Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
+- [RD.3](#rd3): Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5.
+
 **Example**
 
 *Bad*
@@ -1887,6 +1891,7 @@ A small or skewed data set can support only a correspondingly narrow claim.
 - [EV.5](#ev5): Cite EV.5 when the argument does not state what makes its evidence sufficient. Cite LF.5 when it does, or the evidence shows it, and the sample is too small or unrepresentative for the claim.
 - [RD.3](#rd3): Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization.
 - [SU.1](#su1): Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge.
+- [LF.2](#lf2): Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
 
 **Example**
 
@@ -1978,7 +1983,7 @@ Do not present only the favourable part of the evidence. Where the cited evidenc
 A safety case becomes misleading when it presents only the supporting part of its evidence and leaves unanswered the results that could weaken, limit, or challenge the claim. The recognisable shape is a result or statement in the case that runs against the claim, with nothing in the argument responding to it, or evidence cited as a selected subset of a larger result set. Evidence that is favourable but too narrow for the claim is LF.5.
 
 **Review prompts**
-- Does the case contain results, failures, exclusions, or anomalies that run against this claim?
+- Does the case contain unfavourable results, failures, or anomalies that run against this claim?
 - Is the evidence cited selectively, for example only the passing runs or a chosen subset?
 - Is each unfavourable result answered, by explanation, a narrower claim, or added support?
 - Would the claim still read the same way if the unfavourable results were placed next to it?
@@ -2124,6 +2129,7 @@ A claim can appear stronger or broader than the argument supports when its known
 - [EV.10](#ev10): Cite RD.3 when a known limitation is hidden from the reader of the claim. Cite EV.10 for unnecessary work product detail. Keep numbers that express a limitation visible.
 - [LF.5](#lf5): Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization.
 - [LF.7](#lf7): Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered.
+- [LF.2](#lf2): Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5.
 
 **Example**
 

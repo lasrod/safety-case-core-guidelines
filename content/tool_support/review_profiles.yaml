@@ -175,7 +175,7 @@ review_profiles:
     - EV.10
   - id: sufficiency
     display_name: Sufficiency and coverage
-    question: Does the evidence cover the claim's scope? Are assumptions and stated limits visible, and are challenges and unfavourable results addressed? Choose one guideline per defect.
+    question: Is the claim's support sufficient for its scope? Examine assumptions, limitations, remaining uncertainty, challenges and adverse evidence. Assess each guideline independently before assigning each distinct defect to one guideline.
     guideline_ids:
     - SU.1
     - SU.2

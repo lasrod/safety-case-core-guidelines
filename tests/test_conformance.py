@@ -702,3 +702,17 @@ def test_direct_inventory_excludes_indirect_support_and_away_routes_to_selected_
     target, = packet["supported_claims"]
     assert target["other_evidence_ids"] == ["Else"]
     assert all("other_evidence_ids" not in item for item in packet["intermediates"])
+
+
+def test_claim_review_delivers_evaluated_wording():
+    expected = json.loads((ROOT / "tests/fixtures/claim-review-wording.json").read_text(encoding="utf-8"))
+    claim = next(p for p in CATALOGUE["review_profiles"] if p["id"] == "claim_review")
+    passes = {p["id"]: p for p in claim["review_passes"]}
+    assert passes["sufficiency"]["question"] == expected["sufficiency_question"]
+    assert "LF.2" in passes["reasoning"]["guideline_ids"]
+    guidelines = {g["id"]: g for g in CATALOGUE["guidelines"]}
+    assert guidelines["LF.7"]["review_prompts"][0] == expected["lf7_first_prompt"]
+    for neighbour, text in expected["lf2_neighbours"].items():
+        for source, target in [("LF.2", neighbour), (neighbour, "LF.2")]:
+            notes = guidelines[source]["distinguish_from"]
+            assert [n["note"] for n in notes if n["id"] == target] == [text]

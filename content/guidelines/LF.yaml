@@ -71,6 +71,11 @@ guidelines:
     - 5.3.3.1(a)
     - 5.3.3.2(a)
     - 5.3.2.1(a)(1)
+  distinguish_from:
+  - id: LF.5
+    note: Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
+  - id: RD.3
+    note: Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5.
   tool:
     applicable_elements:
     - GSN Solution
@@ -262,6 +267,8 @@ guidelines:
     note: Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization.
   - id: SU.1
     note: Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge.
+  - id: LF.2
+    note: Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
   tool:
     applicable_elements:
     - GSN Solution
@@ -344,7 +351,7 @@ guidelines:
   short_rule: Do not cite only favourable results; answer the unfavourable results the case contains.
   rationale: A safety case becomes misleading when it presents only the supporting part of its evidence and leaves unanswered the results that could weaken, limit, or challenge the claim. The recognisable shape is a result or statement in the case that runs against the claim, with nothing in the argument responding to it, or evidence cited as a selected subset of a larger result set. Evidence that is favourable but too narrow for the claim is LF.5.
   review_prompts:
-  - Does the case contain results, failures, exclusions, or anomalies that run against this claim?
+  - Does the case contain unfavourable results, failures, or anomalies that run against this claim?
   - Is the evidence cited selectively, for example only the passing runs or a chosen subset?
   - Is each unfavourable result answered, by explanation, a narrower claim, or added support?
   - Would the claim still read the same way if the unfavourable results were placed next to it?

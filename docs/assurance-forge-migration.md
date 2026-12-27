@@ -10,6 +10,8 @@ Use contract 5.1.0. Replace both validators, catalogue and cached prompts as a u
 
 Read `claim_review.review_passes` from the new catalogue. Keep the four pass IDs. Move LF.5 and LF.7 from `reasoning` to `sufficiency` alongside RD.3 and SU.1. Send all four together with their neighbour notes so one reviewer can choose a single guideline for the same defect. Refresh both questions and the sufficiency display name. The pass sizes are 9 for wording, 9 for structure, 11 for sufficiency and 6 for reasoning.
 
+For tools already using the 11-guideline sufficiency pass, keep the same assignments. Refresh the sufficiency question and first LF.7 review prompt verbatim. Keep LF.2 in reasoning. Include both LF.2 neighbour notes there and the reciprocal notes with LF.5 and RD.3 in sufficiency, even when the neighbour is outside the request. Check the delivered text against [claim-review-wording.json](../tests/fixtures/claim-review-wording.json).
+
 Rebuild request lists, pass-specific response constraints, the review result validator and benchmark scoring keys. Reject assessments sent to the former pass, including retained results after a timeout. Restart in-flight reviews when switching revisions. Keep old results paired with their original validator. Key development caches by revision or catalogue digest because earlier snapshots can carry the same version numbers.
 
 ### Claim review (#108)
