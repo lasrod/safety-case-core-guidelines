@@ -1,0 +1,111 @@
+---
+title: SCCG architecture and design decisions
+layout: default
+---
+
+# Why SCCG asks for these facts
+
+A report can be relevant to one claim and inadequate for another. How much of the safety case should a reviewer see to tell the difference?
+
+SCCG starts with **one selected element**. A tool reconstructs the relationships needed to review it. A reviewer judges the argument those relationships express. The result records both what the reviewer concluded and how much of the review was possible.
+
+This guide explains decisions in [SCCG 0.15.0, contract 5.1.0](https://github.com/lasrod/safety-case-core-guidelines/releases/tag/0.15.0). Use the [integration guide](../tool-integration.md) for field definitions and the [migration guide](assurance-forge-migration.md) for adapter changes.
+
+## Follow one report through a review
+
+In [the shared report case](../conformance/cases/supported-claims-shared-report.json), both claims promise detection within 80 ms. Each arrow points from an element to its support. The two routes share one indoor report.
+
+```text
+GI  Indoor detection  ──→ SI  Indoor testing  ──┐
+                                               ├──→ E   Indoor report
+GO  Outdoor detection ──→ SO  Outdoor testing ──┘
+                                └─────────────────→ E2  Outdoor trial log
+```
+
+1. **Select E.** The tool maps its GSN Solution type to the evidence role and selects `evidence_review`. A CAE Evidence element uses the same profile. The profile fixes which questions apply before the reviewer sees any answer.
+2. **Build the packet.** The tool takes a snapshot of the case. `SELECTED_EVIDENCE` identifies E and `EVIDENCE_ITEM` gives its citation. `PARENT` returns SI and SO. `SUPPORTED_CLAIMS` returns GI via SI and GO via SO. `INHERITED_CONTEXT` is empty in this fixture. The tool records the state of each requested package, including optional ones.
+3. **Run pre-checks.** The reference implementation finds a section number in E, so the citation precision check stays silent. The control check flags missing metadata. The reviewer can inspect linked controls before deciding whether EV.7 warrants a finding. Conversely, detecting just a date can silence this check while the owner remains unknown.
+4. **Judge each use.** Suppose the report measured the required latency indoors. The property is relevant. Extending those results to outdoor operation still needs justification. A reviewer can identify GO as the affected use under LF.5 without disputing GI. A report that measured only power consumption would raise a different question under LF.2. The fixture establishes the routes. These judgments depend on the report and the argument.
+5. **Account for the review.** This profile has a single pass covering 18 guidelines. A complete response supplies one assessment per guideline. If a necessary detail is missing, the reviewer can return `cannot_judge` with the supporting package and a reason. The tool can report a completed pass while showing that open question separately.
+
+**Why does GO have an empty list of other direct evidence?** E2 supports SO, one step below GO. The direct list answers a narrower question than “what else supports GO anywhere in the case?” To see the combined support, select GO and inspect its `EVIDENCE_PATH`. This distinction matters even when the packet is complete.
+
+## Why three views of support?
+
+[Issue #78](https://github.com/lasrod/safety-case-core-guidelines/issues/78) and [PR #96](https://github.com/lasrod/safety-case-core-guidelines/pull/96) considered how a reviewer could judge relevance when a strategy sits between a claim and its evidence.
+
+| Design | Consequence for E |
+| --- | --- |
+| Broaden `PARENT` to include remote claims | SI and GI would appear together even though only SI directly uses E. Consumers would have to reconstruct adjacency. |
+| Reverse `EVIDENCE_PATH` | Walking upward without a stopping rule can reach a top-level safety claim. It would be easy to fault a latency report for failing to establish the whole safety case. |
+| Keep `PARENT` immediate and add `SUPPORTED_CLAIMS` | Follow each branch to the first assertion the item helps establish. Preserve every route to that assertion through `via`. |
+
+Stopping **on each path** matters. If GI used E directly, a search stopping at the first depth with any claim would miss GO through SO. A counterclaim or justification can also end a branch. Continuing to the assertion it challenges or qualifies would change what the reviewer thinks E is supposed to establish.
+
+Shared steps appear once with links to their neighbours. A tool can visit each node once and keep links to previously seen nodes. This bounds traversal in cycles and avoids spelling out every path through a series of branching and rejoining arguments. Consumers must also guard against cycles when following those links.
+
+### What reviewers could not see
+
+[PR #109](https://github.com/lasrod/safety-case-core-guidelines/pull/109) warned reviewers about information outside the packet. The follow-up reports in [#107](https://github.com/lasrod/safety-case-core-guidelines/issues/107) and [#108](https://github.com/lasrod/safety-case-core-guidelines/issues/108) describe mistakes even when reviewers received those warnings. Two different arguments could produce identical input for the selected element. [PR #111](https://github.com/lasrod/safety-case-core-guidelines/pull/111) added two small views in contract 5.1.
+
+- **Other direct evidence.** In [the two-claim fixture](../conformance/cases/other-evidence-shared.json), E0 is shared. G1 also cites E1 directly. G2 has only E0. IDs reveal the presence of additional support without copying whole reports or implying they are adequate. A missing inventory means unknown. A complete empty list means no other direct evidence. A cut list retains a count for that target.
+- **Sibling claims.** In [the restart fixture](../conformance/cases/siblings-by-strategy.json), G4 says what happens when the controller boots again. A reviewer of G2 can recognise that G4 covers restart, even though the wording differs. A statement is needed here because an ID alone cannot convey scope. The strategy ID keeps separate decompositions apart. An uncertain division of cases belongs in the strategy review.
+
+These examples show what the packet exposes. Measuring how often reviewers use those facts correctly requires a separate evaluation.
+
+## Why a controlled record can still be a poor citation
+
+Suppose an owner approves a live test page and every change triggers reassessment of the affected claims. That process can satisfy EV.7. If each edit overwrites the previous results, a reviewer still cannot reconstruct the decision made last month. EV.8 asks whether the reviewed state is retrievable. Linking to a retained snapshot answers that question. A date alone can silence a mechanical check without preserving the page. See [PR #104](https://github.com/lasrod/safety-case-core-guidelines/pull/104) and [the paired scenarios](../benchmark/README.md#supplemental-review-cases-for-ev7-and-ev8).
+
+## Confidence in evidence has its own support
+
+In [the gate case](../conformance/cases/supported-claims-other-elements.json), G1 says the gate stays closed while the cart moves. Interlock test Sn3 supports G1. Confidence argument CA1 uses the test rig's calibration to explain why the interlock test is trustworthy.
+
+```text
+G1  Gate claim ──────────────────→ Sn3  Interlock test
+                    ↑
+            CA1 qualifies this link
+             │
+             └──→ S1  Calibration argument ──→ Sn2  Calibration record
+```
+
+Selecting Sn2 traces up to CA1. Selecting CA1 traces down from both CA1 and the qualified claim. Sn2 carries `support_origins: ["CA1"]` and Sn3 carries `support_origins: ["G1"]`. The assertion about calibration would look unsupported if Sn2 disappeared. Using Sn3 to establish its own trustworthiness could introduce circular reasoning.
+
+One list of origins preserves a shared record once, even when both walks reach it. Separate lists could truncate the same record differently. A single flag could not say which of several qualified elements reached it. Origins describe reachability. The reviewer decides whether the rationale needs independent evidence and whether the record supplies it. See [#97](https://github.com/lasrod/safety-case-core-guidelines/issues/97) and [PR #99](https://github.com/lasrod/safety-case-core-guidelines/pull/99).
+
+## One identity can have several uses
+
+In [the challenge fixture](../conformance/cases/challenge-target-scope.json), H disputes the assumption A1 that the robot reaches shelter before heavy rain. H carries it directly and inherits it through G2 and G3. Dropping either attachment would hide part of the argument. Keep the minimum distance and both contributing parents, even when the routes differ in length. Exclude the selected element from its own ancestry, including self-loops.
+
+Each package can be withheld or cut independently. The display can show A1 once with both relationships. Repetition adds no corroboration. Conversely, two assumptions with identical text and different IDs may have different owners or scopes. See [#83](https://github.com/lasrod/safety-case-core-guidelines/issues/83) and [PR #101](https://github.com/lasrod/safety-case-core-guidelines/pull/101).
+
+## What was available, and what was decided?
+
+The tool knows what it supplied. Only the reviewer knows whether those facts suffice for a particular judgment. Contract 5.0 records availability once at the result root so different passes cannot give conflicting accounts of the same snapshot. When the snapshot changes, start a new review. See [PR #92](https://github.com/lasrod/safety-case-core-guidelines/pull/92) for #80, #81 and #87.
+
+| Observation | What follows |
+| --- | --- |
+| [No path](../conformance/cases/ev1-no-evidence-path.json) from a developed claim | A completed search with no evidence raises an EV.1 candidate. A reachable but vague citation raises a separate EV.4 question. |
+| [A module is unavailable](../conformance/cases/ev1-citation-not-available.json) | Preserve AG1's citation to G99 and mark the inaccessible step. The path can be available while the reviewer still cannot settle EV.1. |
+| [A list was cut](../conformance/generated/scale-wide-300.json) | Report the package as partial. The tool left out 101 path elements and 200 evidence items. A missing item in this view cannot prove a gap in the case. |
+| A tool skipped candidates during search | Count unchecked candidates once alongside omitted items, even if the returned list is empty. Their relevance remains unknown. |
+| The selected element itself is unavailable | The tool records `not_performed` with a reason and no passes. Missing supporting data instead calls for judgment about the affected guidelines. |
+
+The distinction between an inaccessible citation and a missing path is recorded in [#77 and PR #91](https://github.com/lasrod/safety-case-core-guidelines/pull/91). [#93 and PR #94](https://github.com/lasrod/safety-case-core-guidelines/pull/94) extend omission accounting beyond lists with fixed limits. Limits bound item counts. A consuming tool must still measure the serialized request, allow for metadata and preserve omission counts when reducing it.
+
+### Why split claim reviews?
+
+A claim has 35 questions in this release. Four passes let a reviewer focus on wording, structure, sufficiency and reasoning. Splitting also creates a risk that two reviewers describe the same defect independently. The sufficiency pass groups RD.3, LF.5, LF.7 and SU.1 so one reviewer can distinguish a hidden exclusion, an unjustified generalization, an unanswered adverse result and a separate challenge. Reciprocal notes also reach LF.2 in reasoning. A premise can be relevant and still cover too few conditions. See [#110](https://github.com/lasrod/safety-case-core-guidelines/issues/110) and [the evaluated wording](../tests/fixtures/claim-review-wording.json).
+
+If a pass times out, preserve distinct assessments for diagnosis. Count none of that pass's guidelines as reviewed. Allowing two outcomes for the same guideline would let display order decide the conclusion. Several defects under one guideline belong together in its findings array. The [result tests](../tests/test_review_result.py) exercise this distinction from [#82 and PR #102](https://github.com/lasrod/safety-case-core-guidelines/pull/102).
+
+## Keeping this guide current
+
+When changing a decision, describe the concrete case, the alternative considered and the trade-off. Link the issue, PR, first applicable release and a fixture that distinguishes the alternatives. Keep field tables and limits in the generated reference. Check the worked routes from the repository root with the development dependencies installed.
+
+```sh
+python -m pytest -q tests/test_conformance.py tests/test_review_result.py
+python scripts/release_diff.py
+```
+
+The [conformance suite](../conformance/README.md) checks packet construction and mechanical signals. Use the [benchmark](../benchmark/README.md) and reviewed cases to evaluate judgments separately. Record the catalogue revision, inputs and limitations of each comparison.

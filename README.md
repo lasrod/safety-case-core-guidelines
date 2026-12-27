@@ -4,6 +4,8 @@ Published site: https://lasrod.github.io/safety-case-core-guidelines/
 
 This repository contains the authored source, generated website page, and tool-facing distribution files for the Safety Case Core Guidelines (SCCG).
 
+[SCCG architecture and design decisions](docs/architecture.md) follows one shared report through a review and explains why the tool and reviewer need different information.
+
 ## Repository structure
 
 - [content/](content/) is the authored source of truth.

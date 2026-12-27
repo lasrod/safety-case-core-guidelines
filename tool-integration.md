@@ -7,6 +7,8 @@ description: Secondary documentation for engineers integrating SCCG into review 
 
 This page is for engineers who want to integrate SCCG into a tool. The main guidelines remain on the home page; this page explains the machine-readable assets, how to carry SCCG into an authoring or AI-assisted workflow, and the generated review-profile documentation that sits behind them.
 
+[SCCG architecture and design decisions](docs/architecture.md) follows one shared report through a review and explains why the tool and reviewer need different information.
+
 ## What this page covers
 
 - Which generated files tools should consume.
