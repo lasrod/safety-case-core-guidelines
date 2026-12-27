@@ -4,7 +4,10 @@ Published site: https://lasrod.github.io/safety-case-core-guidelines/
 
 This repository contains the authored source, generated website page, and tool-facing distribution files for the Safety Case Core Guidelines (SCCG).
 
-[SCCG architecture and design decisions](docs/architecture.md) follows one shared report through a review and explains why the tool and reviewer need different information.
+- [Guidelines](index.md) — look up a rule, its rationale and examples.
+- [Review approach](docs/review-approach.md) — review a shared test report and interpret the result.
+- [Architecture & rationale](docs/architecture.md) — explore why the review needs particular facts.
+- [Tool integration](tool-integration.md) — implement profiles, data packages and review results.
 
 ## Repository structure
 

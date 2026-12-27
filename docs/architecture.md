@@ -1,17 +1,24 @@
 ---
-title: SCCG architecture and design decisions
+title: Architecture & rationale
+description: Why SCCG asks for these facts and where the decisions belong.
 layout: default
 ---
 
-# Why SCCG asks for these facts
+## Design principles
 
 A report can be relevant to one claim and inadequate for another. How much of the safety case should a reviewer see to tell the difference?
 
 SCCG starts with **one selected element**. A tool reconstructs the relationships needed to review it. A reviewer judges the argument those relationships express. The result records both what the reviewer concluded and how much of the review was possible.
 
-This guide explains decisions in [SCCG 0.15.0, contract 5.1.0](https://github.com/lasrod/safety-case-core-guidelines/releases/tag/0.15.0). Use the [integration guide](../tool-integration.md) for field definitions and the [migration guide](assurance-forge-migration.md) for adapter changes.
+Three principles guide the design.
 
-## Where the decisions live
+- **Choose questions by role.** A GSN Solution and CAE Evidence can play the same role. A review profile associates that role with a set of guidelines, regardless of the labels in the editor.
+- **Request bounded context.** Each data package answers a particular question about the selected element. Keeping those questions separate makes it possible to tell which facts are missing when a tool cannot supply one package.
+- **Keep judgments traceable.** Record the selection, versions, assessed guidelines and limits of the review. A later reviewer needs to distinguish an inaccessible record from a record that was inspected and found inadequate.
+
+Start with the [review walkthrough](review-approach.md) to see these principles in use. This guide explains decisions in [SCCG 0.15.0, contract 5.1.0](https://github.com/lasrod/safety-case-core-guidelines/releases/tag/0.15.0). Use the [integration guide](../tool-integration.md#data-package-fields) for field definitions and the [migration guide](assurance-forge-migration.md) for adapter changes.
+
+## Architecture and responsibilities
 
 | Who | Decision | Why it belongs there |
 | --- | --- | --- |
@@ -38,16 +45,28 @@ Case snapshot + selected ID ──→ tool assembles the packet and runs checks
 
 The [catalogue](../dist/sccg.full.json) carries the wording and assignments. The [packet schema](../dist/data_package_payloads.schema.json) checks local shapes. The [result schema](../dist/review_result.schema.json) checks assignments and coverage. A valid result can still contain a mistaken judgment. A valid packet can still omit a link the source graph contains. That is why the project tests graph traversal separately from review quality.
 
-## Follow one report through a review
+## Two views of the shared report
 
-In [the shared report case](../conformance/cases/supported-claims-shared-report.json), both claims promise detection within 80 ms. Each arrow points from an element to its support. The two routes share one indoor report.
+[![GI and GO both cite E directly. GO also cites E2. Each latency claim sits below its testing strategy and both share justification J.](../assets/illustrations/shared-evidence.svg)](../assets/illustrations/shared-evidence.svg)
 
-```text
-GI  Indoor detection  ──→ SI  Indoor testing  ──┐
-                                               ├──→ E   Indoor report
-GO  Outdoor detection ──→ SO  Outdoor testing ──┘
-                                └─────────────────→ E2  Outdoor trial log
-```
+*E and J each appear twice, once per use. Open the figure to enlarge it. The [editable Assurance Forge case](examples/shared-evidence/shared-evidence.sacm.xmi) accompanies the [walkthrough](review-approach.md#read-the-case). Follow the links from E back to its users.*
+
+Why stop at GI and GO? These claims specify the 80 ms bound that the report is being used to establish. Continuing past the testing strategies to TI and TO would lose that detail. Conversely, selecting GO and following its support down reveals both the report and the outdoor log.
+
+The [conformance fixture](../conformance/cases/supported-claims-shared-report.json) tests a different arrangement. It puts the strategies **between** the latency claims and the reports. Assurance Forge requires goals under strategies in GSN, so the illustration places the strategies **above** GI and GO. The [mapping notes](examples/shared-evidence/README.md) explain the adaptation tracked in [#114](https://github.com/lasrod/safety-case-core-guidelines/issues/114).
+
+| Question | Assurance Forge drawing | Conformance fixture |
+| --- | --- | --- |
+| Who directly uses E? | GI and GO | SI and SO |
+| Which claims does E support first? | GI and GO directly | GI via SI and GO via SO |
+| What other evidence directly supports GO? | E2 | None. SO links to E2. |
+| Which evidence can GO reach? | E and E2 | E and E2 through SO |
+
+This comparison explains the limits of an empty list. Even a complete inventory of direct evidence cannot rule out support further down the argument.
+
+## From fixture to assessment
+
+The remaining steps use the **conformance fixture**. Its support links run from GI through SI to E and from GO through SO to both E and E2.
 
 1. **Select E.** The tool maps its GSN Solution type to the evidence role and selects `evidence_review`. A CAE Evidence element uses the same profile. The profile fixes which questions apply before the reviewer sees any answer.
 2. **Build the packet.** The tool takes a snapshot of the case. `SELECTED_EVIDENCE` identifies E and `EVIDENCE_ITEM` gives its citation. `PARENT` returns SI and SO. `SUPPORTED_CLAIMS` returns GI via SI and GO via SO. `INHERITED_CONTEXT` is empty in this fixture. The tool records the state of each requested package, including optional ones.
@@ -111,7 +130,7 @@ Suppose an owner approves a live test page and every change triggers reassessmen
 
 ## Why an attached justification is a separate relationship
 
-Return to GI and GO. Both carry justification J, which says the sensor configuration was identical in the two runs. That statement explains why the author thinks a comparison is meaningful. Counting J as a test result would turn the author's explanation into evidence for itself.
+Return to GI and GO in the conformance fixture. Both carry justification J, which says the sensor configuration was identical in the two runs. That statement explains why the author thinks a comparison is meaningful. Counting J as a test result would turn the author's explanation into evidence for itself.
 
 | Selected element | What the tool retrieves | What the reviewer can ask |
 | --- | --- | --- |
@@ -158,7 +177,7 @@ The tool also distinguishes a package for which it has no source (`not_implement
 
 See [#77](https://github.com/lasrod/safety-case-core-guidelines/issues/77) and [PR #91](https://github.com/lasrod/safety-case-core-guidelines/pull/91) for inaccessible citations. [#93](https://github.com/lasrod/safety-case-core-guidelines/issues/93) and [PR #94](https://github.com/lasrod/safety-case-core-guidelines/pull/94) extend omission accounting beyond lists with fixed limits. Limits bound item counts. A consuming tool must still measure the serialized request, allow for metadata and preserve omission counts when reducing it.
 
-### Why split claim reviews?
+## Why split claim reviews?
 
 The claim profile assigns 35 guidelines in this release. Four passes let a reviewer focus on wording, structure, sufficiency and reasoning. Splitting also creates a risk that two reviewers describe the same defect independently. The sufficiency pass groups RD.3, LF.5, LF.7 and SU.1 so one reviewer can distinguish a hidden exclusion, an unjustified generalization, an unanswered adverse result and a separate challenge. Reciprocal notes also reach LF.2 in reasoning. A premise can be relevant and still cover too few conditions. See [#110](https://github.com/lasrod/safety-case-core-guidelines/issues/110) and [the evaluated wording](../tests/fixtures/claim-review-wording.json).
 

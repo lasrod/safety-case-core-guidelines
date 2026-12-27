@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sacm:AssuranceCasePackage xmlns:sacm="http://www.omg.org/spec/SACM/20220301" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmi:id="shared">
+  <name content="Shared evidence"/>
+  <argumentPackage xmi:id="latency">
+    <name content="Detection latency"/>
+    <argumentElement xmi:type="sacm:Claim" xmi:id="GI">
+      <name content="GI"/>
+      <description xmi:id="d_GI"><content><value lang="en" content="Indoor detection latency is at most 80 ms."/></content></description>
+    </argumentElement>
+    <argumentElement xmi:type="sacm:Claim" xmi:id="GO">
+      <name content="GO"/>
+      <description xmi:id="d_GO"><content><value lang="en" content="Outdoor detection latency is at most 80 ms."/></content></description>
+    </argumentElement>
+    <argumentElement xmi:type="sacm:ArgumentReasoning" xmi:id="SI">
+      <name content="SI"/>
+      <description xmi:id="d_SI"><content><value lang="en" content="Argue by indoor testing."/></content></description>
+    </argumentElement>
+    <argumentElement xmi:type="sacm:ArgumentReasoning" xmi:id="SO">
+      <name content="SO"/>
+      <description xmi:id="d_SO"><content><value lang="en" content="Argue by outdoor testing."/></content></description>
+    </argumentElement>
+    <argumentElement xmi:type="sacm:ArtifactReference" xmi:id="E">
+      <name content="E"/>
+      <description xmi:id="d_E"><content><value lang="en" content="Indoor detection report VR-042, section 6.3."/></content></description>
+    </argumentElement>
+    <argumentElement xmi:type="sacm:ArtifactReference" xmi:id="E2">
+      <name content="E2"/>
+      <description xmi:id="d_E2"><content><value lang="en" content="Outdoor trial log VR-051, table 2."/></content></description>
+    </argumentElement>
+    <argumentElement xmi:type="sacm:Claim" xmi:id="J" assertionDeclaration="axiomatic">
+      <name content="J"/>
+      <description xmi:id="d_J"><content><value lang="en" content="The sensor configuration is identical in both test runs."/></content></description>
+    </argumentElement>
+    <argumentElement xmi:type="sacm:Claim" xmi:id="TI">
+      <name content="TI"/>
+      <description xmi:id="d_TI"><content><value lang="en" content="Indoor detection meets the timing requirement."/></content></description>
+    </argumentElement>
+    <argumentElement xmi:type="sacm:Claim" xmi:id="TO">
+      <name content="TO"/>
+      <description xmi:id="d_TO"><content><value lang="en" content="Outdoor detection meets the timing requirement."/></content></description>
+    </argumentElement>
+    <argumentElement xmi:type="sacm:AssertedInference" xmi:id="TI_GI" source="GI" target="TI" reasoning="SI"><name content="TI_GI"/></argumentElement>
+    <argumentElement xmi:type="sacm:AssertedInference" xmi:id="TO_GO" source="GO" target="TO" reasoning="SO"><name content="TO_GO"/></argumentElement>
+    <argumentElement xmi:type="sacm:AssertedEvidence" xmi:id="GI_E" source="E" target="GI"><name content="GI_E"/></argumentElement>
+    <argumentElement xmi:type="sacm:AssertedEvidence" xmi:id="GO_E" source="E" target="GO"><name content="GO_E"/></argumentElement>
+    <argumentElement xmi:type="sacm:AssertedEvidence" xmi:id="GO_E2" source="E2" target="GO"><name content="GO_E2"/></argumentElement>
+    <argumentElement xmi:type="sacm:AssertedContext" xmi:id="GI_J" source="J" target="GI"><name content="GI_J"/></argumentElement>
+    <argumentElement xmi:type="sacm:AssertedContext" xmi:id="GO_J" source="J" target="GO"><name content="GO_J"/></argumentElement>
+  </argumentPackage>
+</sacm:AssuranceCasePackage>

@@ -170,7 +170,7 @@
   toggle.type = "button";
   toggle.className = "sccg-nav-toggle";
   toggle.setAttribute("aria-controls", "sccg-nav");
-  toggle.textContent = "☰  Guideline navigation";
+  toggle.textContent = "☰  SCCG navigation";
   layout.insertBefore(toggle, nav);
 
   var backdrop = document.createElement("div");
@@ -181,7 +181,7 @@
   var closeButton = document.createElement("button");
   closeButton.type = "button";
   closeButton.className = "sccg-nav-close";
-  closeButton.setAttribute("aria-label", "Close guideline navigation");
+  closeButton.setAttribute("aria-label", "Close SCCG navigation");
   closeButton.textContent = "✕  Close";
   var closeHost = nav.querySelector(".sccg-nav-search") || nav.querySelector(".sccg-nav-inner") || nav;
   closeHost.insertBefore(closeButton, closeHost.firstChild);

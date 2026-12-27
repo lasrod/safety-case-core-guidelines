@@ -7,7 +7,7 @@ description: Secondary documentation for engineers integrating SCCG into review 
 
 This page is for engineers who want to integrate SCCG into a tool. The main guidelines remain on the home page; this page explains the machine-readable assets, how to carry SCCG into an authoring or AI-assisted workflow, and the generated review-profile documentation that sits behind them.
 
-[SCCG architecture and design decisions](docs/architecture.md) follows one shared report through a review and explains why the tool and reviewer need different information.
+Start with the [review approach](docs/review-approach.md) for a worked example. Before implementing traversal, compare [two arrangements of the same evidence](docs/architecture.md#two-views-of-the-shared-report) and [why PARENT, SUPPORTED_CLAIMS and EVIDENCE_PATH answer different questions](docs/architecture.md#why-three-views-of-support).
 
 ## What this page covers
 
@@ -433,7 +433,7 @@ What a tool may rely on being stable within a `schema_version` major:
 
 A tool should check the major of `schema_version` only. A minor version adds to the contract without changing what a tool already reads.
 
-Releases from `0.12.0` on are made by the [Release workflow](.github/workflows/release.yml) from a version tag on `main`. Each GitHub release carries `sccg.full.json`, `data_package_payloads.schema.json`, `review_result.schema.json`, the schemas that validate the catalogue, `manifest.json` (the versions, the commit and each file's SHA-256) and `SHA256SUMS`, and each file has a build provenance attestation. A tool that vendors the catalogue can check where a file came from before loading it:
+Releases from `0.12.0` on are made by the [Release workflow](https://github.com/lasrod/safety-case-core-guidelines/blob/main/.github/workflows/release.yml) from a version tag on `main`. Each GitHub release carries `sccg.full.json`, `data_package_payloads.schema.json`, `review_result.schema.json`, the schemas that validate the catalogue, `manifest.json` (the versions, the commit and each file's SHA-256) and `SHA256SUMS`, and each file has a build provenance attestation. A tool that vendors the catalogue can check where a file came from before loading it:
 
 ```
 gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \

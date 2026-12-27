@@ -104,6 +104,8 @@ Why the guideline matters for argument quality and review quality.
 
 ## How to use the guidelines in reviews
 
+[Follow a review from a test report to a finding](docs/review-approach.md) or explore [why SCCG asks for particular information](docs/architecture.md).
+
 Example review comments:
 
 - `CL.4`: Claim is structurally ambiguous. Reword so the object and property are clear.
