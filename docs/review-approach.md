@@ -51,6 +51,9 @@ Ask which passes completed and which judgments remain open before interpreting a
 
 ## Continue with a claim
 
-Selecting GO changes the question. Review its wording, structure, sufficiency and reasoning in four passes. Consider the reports together when assessing sufficiency. A sibling claim can explain who covers a particular case. Check the full division when reviewing the strategy.
+Select GO to review its wording, structure, sufficiency and reasoning in four passes. Consider both reports when assessing sufficiency.
 
-See [why the chosen element changes the evidence you see](architecture.md#two-views-of-the-shared-report), [why claim reviews use several passes](architecture.md#why-split-claim-reviews) and [how tools record results](../tool-integration.md#review-results).
+- [Why does selecting GO change the evidence you see?](architecture.md#two-views-of-the-shared-report)
+- [When does a sibling cover a missing case?](architecture.md#who-covers-restart)
+- [How do you choose between similar findings?](architecture.md#why-split-claim-reviews)
+- [How does a tool record the result?](../tool-integration.md#review-results)
