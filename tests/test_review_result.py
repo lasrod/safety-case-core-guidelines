@@ -488,3 +488,16 @@ def test_review_records_packet_cuts(profile, package, field):
     assert not _errors(result)
     states[package]["omitted"][field] = 0
     assert _errors(result)
+
+
+@pytest.mark.parametrize("guideline", ["LF.5", "LF.7"])
+def test_retained_claim_assessment_must_follow_current_pass(guideline):
+    result = _result("claim_review")
+    result["status"] = "incomplete"
+    result["passes"] = [{
+        "profile_id": "claim_review", "pass_id": "sufficiency", "status": "failed",
+        "reason": "Timeout", "assessments": [{"guideline_id": guideline, "code": "no_finding"}],
+    }]
+    assert not _errors(result)
+    result["passes"][0]["pass_id"] = "reasoning"
+    assert _errors(result)

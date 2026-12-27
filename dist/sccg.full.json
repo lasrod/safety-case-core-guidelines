@@ -3028,11 +3028,11 @@
         },
         {
           "id": "RD.3",
-          "note": "Cite RD.3 for an explicit limitation in the case or cited evidence hidden where the claim is read. Cite SU.1 for a distinct unconsidered challenge. A narrower test range alone is never a second SU.1 finding."
+          "note": "Cite RD.3 when the text says what is excluded, not covered or unresolved and the claim hides it. Cite SU.1 for a distinct overlooked challenge. A narrower test range alone gives no SU.1 finding."
         },
         {
           "id": "LF.5",
-          "note": "Cite LF.5 when comparison alone reveals an unstated coverage gap. An explicit exclusion hidden at the claim belongs to RD.3. Cite SU.1 only for a distinct overlooked challenge."
+          "note": "Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge."
         }
       ],
       "examples": {
@@ -4113,11 +4113,11 @@
         },
         {
           "id": "RD.3",
-          "note": "Cite RD.3 when the case or cited evidence explicitly states a limitation or exclusion that the claim and its local context hide. Cite LF.5 when the limitation is unstated and emerges only by comparing the claim with the evidence. Test conditions alone do not state an exclusion."
+          "note": "Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization."
         },
         {
           "id": "SU.1",
-          "note": "Cite LF.5 when comparison alone reveals an unstated coverage gap. An explicit exclusion hidden at the claim belongs to RD.3. Cite SU.1 only for a distinct overlooked challenge."
+          "note": "Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge."
         }
       ],
       "examples": {
@@ -4254,6 +4254,10 @@
         {
           "id": "SU.11",
           "note": "Cite SU.11 when the unanswered material is a raised challenge, such as a counter claim or defeater. Cite LF.7 when it is an unfavourable result in the evidence."
+        },
+        {
+          "id": "RD.3",
+          "note": "Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered."
         }
       ],
       "examples": {
@@ -4500,7 +4504,7 @@
         },
         {
           "id": "SU.1",
-          "note": "Cite RD.3 for an explicit limitation in the case or cited evidence hidden where the claim is read. Cite SU.1 for a distinct unconsidered challenge. A narrower test range alone is never a second SU.1 finding."
+          "note": "Cite RD.3 when the text says what is excluded, not covered or unresolved and the claim hides it. Cite SU.1 for a distinct overlooked challenge. A narrower test range alone gives no SU.1 finding."
         },
         {
           "id": "EV.10",
@@ -4508,7 +4512,11 @@
         },
         {
           "id": "LF.5",
-          "note": "Cite RD.3 when the case or cited evidence explicitly states a limitation or exclusion that the claim and its local context hide. Cite LF.5 when the limitation is unstated and emerges only by comparing the claim with the evidence. Test conditions alone do not state an exclusion."
+          "note": "Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization."
+        },
+        {
+          "id": "LF.7",
+          "note": "Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered."
         }
       ],
       "examples": {
@@ -5367,7 +5375,7 @@
         "optional": [
           {
             "id": "SIBLING_CLAIMS",
-            "rationale": "Use siblings only to see which claim covers which case under each strategy. Assess the selected claim's own scope. An incomplete list cannot establish a gap."
+            "rationale": "Review only the selected claim. A case covered by a sibling under the same strategy, even in other words, is not a gap in this claim. If coverage is uncertain, including when the list is incomplete, do not report the gap here. The strategy review checks the full division of cases."
           },
           {
             "id": "EVIDENCE_ITEM",
@@ -5517,7 +5525,7 @@
           "question": "Does the claim sit correctly in the argument, in its role, its context, its level of detail, its scope across decomposition, and its path to evidence?"
         },
         {
-          "display_name": "Sufficiency",
+          "display_name": "Sufficiency and coverage",
           "guideline_ids": [
             "SU.1",
             "SU.2",
@@ -5527,10 +5535,12 @@
             "SU.7",
             "SU.8",
             "SU.11",
-            "RD.3"
+            "RD.3",
+            "LF.5",
+            "LF.7"
           ],
           "id": "sufficiency",
-          "question": "Is the claim's support good enough, and are its assumptions, limitations, and challenges visible?"
+          "question": "Does the evidence cover the claim's scope? Are assumptions and stated limits visible, and are challenges and unfavourable results addressed? Choose one guideline per defect."
         },
         {
           "display_name": "Reasoning",
@@ -5539,13 +5549,11 @@
             "LF.2",
             "LF.3",
             "LF.4",
-            "LF.5",
             "LF.6",
-            "LF.7",
             "RD.1"
           ],
           "id": "reasoning",
-          "question": "Is the reasoning from support to claim sound, free of fallacies, and signposted?"
+          "question": "Is the inference clear and sound, with relevant premises, justified comparisons and warranted precision?"
         }
       ]
     },

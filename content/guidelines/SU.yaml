@@ -43,9 +43,9 @@ guidelines:
   - id: SU.11
     note: Cite SU.11 when a challenge has already been raised, in review or as a challenge element, and is not carried to a visible resolution. Cite SU.1 when a plausible doubt about the claim, reasoning, or evidence has not been raised in the argument at all.
   - id: RD.3
-    note: Cite RD.3 for an explicit limitation in the case or cited evidence hidden where the claim is read. Cite SU.1 for a distinct unconsidered challenge. A narrower test range alone is never a second SU.1 finding.
+    note: Cite RD.3 when the text says what is excluded, not covered or unresolved and the claim hides it. Cite SU.1 for a distinct overlooked challenge. A narrower test range alone gives no SU.1 finding.
   - id: LF.5
-    note: Cite LF.5 when comparison alone reveals an unstated coverage gap. An explicit exclusion hidden at the claim belongs to RD.3. Cite SU.1 only for a distinct overlooked challenge.
+    note: Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge.
   tool:
     applicable_elements:
     - GSN Goal

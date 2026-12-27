@@ -259,9 +259,9 @@ guidelines:
   - id: EV.5
     note: Cite EV.5 when the argument does not state what makes its evidence sufficient. Cite LF.5 when it does, or the evidence shows it, and the sample is too small or unrepresentative for the claim.
   - id: RD.3
-    note: Cite RD.3 when the case or cited evidence explicitly states a limitation or exclusion that the claim and its local context hide. Cite LF.5 when the limitation is unstated and emerges only by comparing the claim with the evidence. Test conditions alone do not state an exclusion.
+    note: Cite RD.3 only when the case or cited evidence says what is excluded, not covered or unresolved and the claim and its local context hide it. A reported range, sample or date describes test conditions. Cite LF.5 when comparing those conditions with the claim reveals overgeneralization.
   - id: SU.1
-    note: Cite LF.5 when comparison alone reveals an unstated coverage gap. An explicit exclusion hidden at the claim belongs to RD.3. Cite SU.1 only for a distinct overlooked challenge.
+    note: Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge.
   tool:
     applicable_elements:
     - GSN Solution
@@ -371,6 +371,8 @@ guidelines:
     note: Cite SU.6 when the unanswered material is operational feedback dismissed because it caused no harm or could not be reproduced. Cite LF.7 for other unfavourable results.
   - id: SU.11
     note: Cite SU.11 when the unanswered material is a raised challenge, such as a counter claim or defeater. Cite LF.7 when it is an unfavourable result in the evidence.
+  - id: RD.3
+    note: Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered.
   tool:
     applicable_elements:
     - GSN Solution

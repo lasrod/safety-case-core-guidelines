@@ -12,7 +12,7 @@
       {
         "id": "S1",
         "type": "GSN Strategy",
-        "text": "S1"
+        "text": "Consider departure, loss of lock and controller restart."
       },
       {
         "id": "S2",
@@ -37,7 +37,7 @@
       {
         "id": "G4",
         "type": "GSN Goal",
-        "text": "Restart"
+        "text": "Departure stays inhibited when the controller boots again."
       },
       {
         "id": "G6",
@@ -115,12 +115,12 @@
             {
               "strategy_id": "S1",
               "element_id": "G4",
-              "text": "Restart"
+              "text": "Departure stays inhibited when the controller boots again."
             },
             {
               "strategy_id": "S2",
               "element_id": "G4",
-              "text": "Restart"
+              "text": "Departure stays inhibited when the controller boots again."
             }
           ]
         }
@@ -139,7 +139,7 @@
             {
               "strategy_id": "S1",
               "element_id": "G4",
-              "text": "Restart"
+              "text": "Departure stays inhibited when the controller boots again."
             }
           ]
         }

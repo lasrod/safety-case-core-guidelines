@@ -6,6 +6,12 @@ Use the catalogue and both generated schemas from the same revision. Content 0.1
 
 Use contract 5.1.0. Replace both validators, catalogue and cached prompts as a unit. Rebuild packets even for a cached 0.15.0 development snapshot on contract 5.0.0. Keep historical validators with their results. Send the shorter `review_result.instruction` and the relevant package guidance and neighbour notes in every applicable pass.
 
+### Rebuild claim passes (#106, #110)
+
+Read `claim_review.review_passes` from the new catalogue. Keep the four pass IDs. Move LF.5 and LF.7 from `reasoning` to `sufficiency` alongside RD.3 and SU.1. Send all four together with their neighbour notes so one reviewer can choose a single guideline for the same defect. Refresh both questions and the sufficiency display name. The pass sizes are 9 for wording, 9 for structure, 11 for sufficiency and 6 for reasoning.
+
+Rebuild request lists, pass-specific response constraints, the review result validator and benchmark scoring keys. Reject assessments sent to the former pass, including retained results after a timeout. Restart in-flight reviews when switching revisions. Keep old results paired with their original validator. Key development caches by revision or catalogue digest because earlier snapshots can carry the same version numbers.
+
 ### Claim review (#108)
 
 Register optional `SIBLING_CLAIMS` and record its availability on performed reviews. From the full graph, follow support links up one step to every strategy or CAE argument, then down one step to other claims. Ignore context links. Deduplicate (strategy ID, claim ID) pairs, sort by strategy then child in argument order and send the first six rows across all parents. Keep the same sibling under both strategies when shared. For example, when reviewing the departure claim G2, send the restart claim G4 as follows.
@@ -14,7 +20,7 @@ Register optional `SIBLING_CLAIMS` and record its availability on performed revi
 {"siblings":[{"strategy_id":"S1","element_id":"G4","text":"Restart leaves departure inhibited."}]}
 ```
 
-With no parent strategy or no sibling, send an empty array and state `empty`. Use `not_implemented` or `withheld` when appropriate. For eight rows with six sent record `{"state":"partial","omitted":{"siblings":2}}`. Use these statements only to understand case allocation. Review G2 alone.
+With no parent strategy or no sibling, send an empty array and state `empty`. Use `not_implemented` or `withheld` when appropriate. For eight rows with six sent record `{"state":"partial","omitted":{"siblings":2}}`. Send the SIBLING_CLAIMS rationale with the statements. If G4 describes the restart case in other words, G2 has no gap for that case. If the assignment is uncertain, leave that question to the strategy review.
 
 ### Evidence review (#107)
 
@@ -34,7 +40,7 @@ For cuts, mark `SUPPORTED_CLAIMS` partial. Sum per-target counts into `package_a
 Measure the serialized request including instructions and metadata against 64,000 characters before sending. The list limits are ceilings. Send shorter prefixes as needed, retaining whole statements, per-target counts and package state. Even a zero-length prefix with counted omissions is partial. Reserve space for counts and remeasure. If necessary use the existing pass split and signal failure if required content still cannot fit. Never silently clip JSON.
 
 - Forward the EV.7 pre-check interpretation even on clear. Check ownership and each control in the citation and linked records (#105).
-- Deliver the same distinction to the reasoning and sufficiency passes (#106, #110). An explicit exclusion hidden from the claim reader belongs to RD.3. A reported test temperature alone states a condition. If comparison with the claim reveals an unstated coverage gap, cite LF.5. Reserve SU.1 for a distinct overlooked challenge.
+- In sufficiency, use RD.3 only for a hidden statement of what is excluded, not covered or unresolved. If comparing a reported range, sample or date with the claim reveals overgeneralization, use LF.5. LF.7 needs an unanswered adverse result. Reserve SU.1 for a distinct overlooked challenge.
 
 ## Retained assessments (#82)
 

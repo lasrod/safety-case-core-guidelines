@@ -174,8 +174,8 @@ review_profiles:
     - EV.9
     - EV.10
   - id: sufficiency
-    display_name: Sufficiency
-    question: Is the claim's support good enough, and are its assumptions, limitations, and challenges visible?
+    display_name: Sufficiency and coverage
+    question: Does the evidence cover the claim's scope? Are assumptions and stated limits visible, and are challenges and unfavourable results addressed? Choose one guideline per defect.
     guideline_ids:
     - SU.1
     - SU.2
@@ -186,17 +186,17 @@ review_profiles:
     - SU.8
     - SU.11
     - RD.3
+    - LF.5
+    - LF.7
   - id: reasoning
     display_name: Reasoning
-    question: Is the reasoning from support to claim sound, free of fallacies, and signposted?
+    question: Is the inference clear and sound, with relevant premises, justified comparisons and warranted precision?
     guideline_ids:
     - LF.1
     - LF.2
     - LF.3
     - LF.4
-    - LF.5
     - LF.6
-    - LF.7
     - RD.1
   required_data:
   - SELECTED_CLAIM
@@ -243,7 +243,7 @@ review_profiles:
     optional:
     - id: SIBLING_CLAIMS
       rationale: >-
-        Use siblings only to see which claim covers which case under each strategy. Assess the selected claim's own scope. An incomplete list cannot establish a gap.
+        Review only the selected claim. A case covered by a sibling under the same strategy, even in other words, is not a gap in this claim. If coverage is uncertain, including when the list is incomplete, do not report the gap here. The strategy review checks the full division of cases.
     - id: EVIDENCE_ITEM
       rationale: >-
         Metadata for terminal evidence helps confirm that the traced support is precise and controlled where the claim's credibility depends on the cited artifact (EV.1, EV.3).

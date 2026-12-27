@@ -646,23 +646,31 @@ def test_clear_control_check_leaves_owner_for_review():
         assert "clear" in guidance and "owner" in guidance
 
 
-def test_scope_attribution_notes_reach_both_claim_passes():
+def test_claim_coverage_guidelines_are_assigned_once_to_sufficiency():
     guidelines = {g["id"]: g for g in CATALOGUE["guidelines"]}
     profile = next(p for p in CATALOGUE["review_profiles"] if p["id"] == "claim_review")
-    passes = {g: p["id"] for p in profile["review_passes"] for g in p["guideline_ids"]}
-    assert passes["LF.5"] == "reasoning"
-    assert passes["RD.3"] == passes["SU.1"] == "sufficiency"
-    group = {"LF.5", "RD.3", "SU.1"}
+    passes = {p["id"]: p["guideline_ids"] for p in profile["review_passes"]}
+    assigned = [g for ids in passes.values() for g in ids]
+    assert len(assigned) == len(set(assigned))
+    assert sorted(assigned) == sorted(profile["guideline_ids"])
+    group = {"LF.5", "LF.7", "RD.3", "SU.1"}
+    assert group <= set(passes["sufficiency"])
     notes = {g: {n["id"]: n["note"] for n in guidelines[g]["distinguish_from"]} for g in group}
-    for source in group:
-        for target in group - {source}:
-            note = notes[source][target]
-            assert source in note and target in note
-            assert note == notes[target][source]
-    boundary = notes["LF.5"]["RD.3"]
-    assert "explicitly states" in boundary and "unstated" in boundary
-    assert "LF.5 only" not in boundary
+    for source, target in [("RD.3", "LF.5"), ("RD.3", "LF.7"), ("RD.3", "SU.1"), ("SU.1", "LF.5")]:
+        note = notes[source][target]
+        assert source in note and target in note
+        assert note == notes[target][source]
+    assert "range, sample or date" in notes["RD.3"]["LF.5"]
+    assert "excluded, not covered or unresolved" in notes["RD.3"]["LF.5"]
+    assert "unfavourable result" in notes["RD.3"]["LF.7"]
     assert "distinct" in notes["SU.1"]["LF.5"]
+
+
+def test_sibling_guidance_addresses_equivalent_and_uncertain_coverage():
+    profile = next(p for p in CATALOGUE["review_profiles"] if p["id"] == "claim_review")
+    rationale = next(r["rationale"] for r in profile["data_rationale"]["optional"] if r["id"] == "SIBLING_CLAIMS")
+    assert "even in other words" in rationale and "not a gap" in rationale
+    assert "uncertain" in rationale and "do not report" in rationale and "strategy review" in rationale
 
 
 def test_common_instruction_leaves_profile_specific_advice_to_profiles():
