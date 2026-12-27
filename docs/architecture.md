@@ -76,9 +76,9 @@ A well-controlled live report can still overwrite yesterday's results. [EV.8](..
 
 A brake controller is claimed to be safe. Its only sub-claim says hazard H1 is mitigated. Why would that establish safety? The [pre-check](../conformance/cases/ar2-claim-to-sub-claim.json) detects the direct link. A reviewer decides whether the case explains the inference.
 
-A missing strategy cannot be selected for review. In 0.15.0, only a strategy review could report [AR.2](../index.md#ar2), so the claim reviewer had no way to record that finding. Since 0.16.0 the [Structure pass](../tool-integration.md#claim-review) owns missing explanations for direct sub-claims. An existing strategy or CAE argument owns its own explanation. This keeps one assessment per requested guideline without an exception to the result validator.
+A missing strategy cannot be selected for review. In 0.15.0, only a strategy review could report [AR.2](../index.md#ar2), so the claim reviewer had no way to record that finding. Since 0.16.0 the [Structure pass](../tool-integration.md#claim-review) owns missing explanations for direct sub-claims. If a GSN strategy or CAE argument exists, assess its explanation when reviewing that element. This keeps one assessment per requested guideline without an exception to the result validator.
 
-Apply this rule [branch by branch](../conformance/cases/ar2-mixed-branches.json). A strategy on one branch leaves the other branch to check. [Direct evidence alone](../conformance/cases/ar2-direct-evidence-only.json) needs no decomposition rule. Use [AR.1](../index.md#ar1) for reasoning placed in the wrong element and AR.2 for a missing or unclear inference. See [#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66).
+Apply this rule [branch by branch](../conformance/cases/ar2-mixed-branches.json). A strategy on one branch can coexist with a direct sub-claim on another. [Direct evidence alone](../conformance/cases/ar2-direct-evidence-only.json) needs no decomposition rule. Use [AR.1](../index.md#ar1) for reasoning placed in the wrong element and AR.2 for a missing or unclear inference. See [#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66) and [PR #117](https://github.com/lasrod/safety-case-core-guidelines/pull/117).
 
 ## Who covers restart?
 
