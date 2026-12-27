@@ -1,5 +1,5 @@
-schema_version: 5.1.0
-selectable_elements:
+schema_version: 6.0.0
+element_types:
 - element: GSN Goal
   notation: GSN
   element_role: claim
@@ -68,6 +68,19 @@ selectable_elements:
   notation: CAE
   element_role: challenge
   basis: CAE-with-defeaters element used for explicit challenges; the CAE analogue of a GSN Counter Claim.
+- element: GSN Choice
+  notation: GSN
+  basis: A pattern junction for alternatives or multiplicity.
+- element: GSN Module Reference
+  notation: GSN
+  basis: A reference to an argument module.
+- element: GSN Contract Reference
+  notation: GSN
+  basis: A reference to a contract module.
+- element: Unknown
+  basis: The source does not establish a type. Do not infer one from the statement.
+- element: Other
+  basis: A known type without an SCCG mapping. Preserve its name in source_type.
 review_pass_instruction: 'This request is one pass of a review that is split into several passes. The question for this pass is: {question} Review the selected element only against the guidelines in this request, and do not report a finding under any other guideline; the other passes cover them. Where a note in this request says to cite a guideline that is not in this request for some defect, that defect is not a finding in this pass: another pass reports it if this review applies that guideline, and otherwise it is outside this review.'
 review_pass_merge: A finding counts only for the pass that carries its guideline. A finding that a pass cites under a guideline outside that pass is discarded, and a tool may record that it discarded it but does not report it as a finding. A review in which any pass did not complete is incomplete, not a review that found nothing in that pass.
 review_result:

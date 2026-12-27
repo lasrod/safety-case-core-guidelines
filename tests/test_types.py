@@ -164,3 +164,46 @@ def test_intermediates_do_not_carry_target_inventories():
     assert not errors_for("SUPPORTED_CLAIMS", packet)
     step["other_evidence_ids"] = []
     assert errors_for("SUPPORTED_CLAIMS", packet)
+
+
+@pytest.mark.parametrize("kind", ["", "ModuleRef", "GSN ChoiCe", None])
+def test_unpublished_element_types_are_rejected(kind):
+    assert errors_for("CHILDREN", {"child_elements": [dict(element("X"), element_type=kind)]})
+
+
+def test_only_other_requires_the_original_type():
+    other = dict(element("X"), element_type="Other")
+    assert not errors_for("element", dict(other, source_type="Vendor.Group"))
+    assert errors_for("element", other)
+    assert errors_for("element", dict(other, source_type="  "))
+    for kind in ("Unknown", "GSN Choice", "GSN Goal"):
+        assert errors_for("element", dict(other, element_type=kind, source_type="Vendor.Group"))
+
+
+def test_selected_packages_accept_exactly_the_types_of_their_role():
+    for package in MODEL["data_packages"]:
+        if package["role"] != "selected_element":
+            continue
+        definition = PAYLOADS["definitions"][package["id"]]
+        allowed = definition["properties"]["element_type"]["enum"]
+        assert set(allowed) == {
+            entry["element"] for entry in MODEL["element_types"]
+            if entry.get("element_role") == package["element_role"]
+        }
+    assert errors_for("SELECTED_CLAIM", dict(element("S"), element_type="GSN Strategy"))
+
+
+@pytest.mark.parametrize("kind", ["GSN Choice", "GSN Module Reference", "GSN Contract Reference", "Unknown", "Other"])
+def test_supporting_types_cannot_become_claims_strategies_or_evidence(kind):
+    item = dict(element("X"), element_type=kind)
+    if kind == "Other":
+        item["source_type"] = "Vendor.Group"
+    assert not errors_for("CHILDREN", {"child_elements": [item]})
+    assert not errors_for("EVIDENCE_PATH", {"path_elements": [item], "evidence_items": []})
+    assert errors_for("EVIDENCE_PATH", {"path_elements": [], "evidence_items": [item]})
+    assert errors_for("STRATEGY", {"strategy_elements": [dict(item, strategy_context=[])]})
+    assert errors_for("SELECTED_CLAIM", item)
+    assert errors_for("EVIDENCE_ITEM", item)
+    assert errors_for("SUPPORTED_CLAIMS", {
+        "supported_claims": [dict(item, via=["E"])], "intermediates": [], "unresolved_references": [],
+    })

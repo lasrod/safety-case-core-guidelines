@@ -4,7 +4,7 @@ SCCG tool support is authored under [content/tool_support/](../content/tool_supp
 
 The source files are:
 
-- [content/tool_support/review_profiles.yaml](../content/tool_support/review_profiles.yaml) declares the selectable element vocabulary and maps review intents to guideline IDs and data package IDs.
+- [content/tool_support/review_profiles.yaml](../content/tool_support/review_profiles.yaml) declares the element vocabulary and maps review intents to guideline IDs and data package IDs.
 - [content/tool_support/data_packages.yaml](../content/tool_support/data_packages.yaml) defines context packages a tool may provide to a review workflow, and the availability states a tool reports when it cannot provide one.
 - [content/tool_support/prechecks.yaml](../content/tool_support/prechecks.yaml) defines deterministic candidate checks.
 - [content/tool_support/authoring_guidance.yaml](../content/tool_support/authoring_guidance.yaml) names the guidelines a tool should deliver while an author or an AI agent is writing.
@@ -15,11 +15,11 @@ Validation ensures every review profile and pre-check references existing guidel
 
 ## Element vocabulary
 
-`selectable_elements` is the complete set of elements a review profile may apply to, named in GSN and CAE because those are the notations authors and reviewers see. Each entry carries an `element_role`: `claim`, `strategy`, `evidence`, `context`, `assumption`, `justification`, or `challenge`.
+`element_types` names the types a packet can describe. [Supporting elements](../tool-integration.md#element-vocabulary) may have no review profile. Only selectable entries carry an `element_role` of `claim`, `strategy`, `evidence`, `context`, `assumption`, `justification`, or `challenge`.
 
 `element_role` is the mapping point for a tool whose internal model is neither GSN nor CAE. Map the tool's own element types onto the role, present element names in the notation the user sees, and match profiles by those names. The same roles are used by selected-element data packages and by `tool.repair`, so one mapping serves element selection, profile selection, and repair rendering.
 
-A guideline's `tool.applicable_elements` may only use names from this vocabulary, and lists exactly the elements on which the guideline is judged when selected: those whose review profile applies it. A guideline that bears on an element only as surrounding context, such as SU.2 on the context a claim depends on, does not list it.
+A guideline's `tool.applicable_elements` may only use selectable names, and lists exactly the elements on which the guideline is judged when selected: those whose review profile applies it. A guideline that bears on an element only as surrounding context, such as SU.2 on the context a claim depends on, does not list it.
 
 ## Data packages
 

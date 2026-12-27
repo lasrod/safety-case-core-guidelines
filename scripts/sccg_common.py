@@ -182,7 +182,7 @@ def load_content_model() -> dict[str, Any]:
         "guidelines": guidelines,
         "retired_guidelines": sccg["retired_guidelines"],
         "review_profiles": review_profiles["review_profiles"],
-        "selectable_elements": review_profiles["selectable_elements"],
+        "element_types": review_profiles["element_types"],
         "review_pass_instruction": review_profiles["review_pass_instruction"],
         "review_pass_merge": review_profiles["review_pass_merge"],
         "review_result": review_profiles["review_result"],
@@ -266,6 +266,11 @@ def value_schema(model: dict[str, Any], type_name: str, max_items: int | None = 
     return {"$ref": f"#/definitions/{type_name}"}
 
 
+def review_roles(model: dict[str, Any]) -> dict[str, str]:
+    """Only entries with a role can be selected for review."""
+    return {entry["element"]: entry["element_role"] for entry in model["element_types"] if "element_role" in entry}
+
+
 def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
     """dist/data_package_payloads.schema.json: what a tool sends in each package, as JSON Schema.
 
@@ -274,6 +279,12 @@ def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
     name are allowed, as value_types says.
     """
     definitions: dict[str, Any] = {}
+    roles = review_roles(model)
+    names = [entry["element"] for entry in model["element_types"]]
+
+    def names_for(*allowed: str) -> list[str]:
+        return [name for name, assigned in roles.items() if assigned in allowed]
+
     for item in model["item_types"]:
         fields = item_type_fields(model, item["id"])
         definitions[item["id"]] = {
@@ -285,6 +296,16 @@ def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
                 for name, spec in fields.items()
             },
         }
+        if "element_type" in fields:
+            item_schema = definitions[item["id"]]
+            props = item_schema["properties"]
+            props["element_type"]["enum"] = names_for("strategy") if item["id"] == "strategy_element" else names
+            props["source_type"]["pattern"] = r"\S"
+            item_schema.update({
+                "if": {"properties": {"element_type": {"const": "Other"}}},
+                "then": {"required": ["source_type"]},
+                "else": {"not": {"required": ["source_type"]}},
+            })
     # The inventory is optional when unknown. A cut always carries the retained prefix.
     support = definitions["support_node"]
     support["dependencies"] = {"other_evidence_omitted": ["other_evidence_ids"]}
@@ -303,11 +324,26 @@ def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
                 for name in package["required_fields"] + package["optional_fields"]
             },
         }
-    # Only route endpoints have an inventory. Draft 7 ignores siblings of $ref.
+        if "element_type" in package["field_types"]:
+            # EVIDENCE_ITEM describes the evidence selected for review.
+            role = "evidence" if package["id"] == "EVIDENCE_ITEM" else package["element_role"]
+            definition = definitions[package["id"]]
+            definition["properties"]["element_type"]["enum"] = names_for(role)
+            definition["not"] = {"required": ["source_type"]}
+
+    # Shared item types have narrower meanings in these lists. Draft 7 ignores
+    # siblings of $ref, so combine the item and its field constraint with allOf.
+    def restrict_items(package: str, field: str, *allowed: str) -> None:
+        prop = definitions[package]["properties"][field]
+        constraint = {"properties": {"element_type": {"enum": names_for(*allowed)}}}
+        prop["items"] = {"allOf": [prop["items"], constraint]}
+
+    restrict_items("SUPPORTED_CLAIMS", "supported_claims", "claim", "challenge", "justification")
+    restrict_items("SUPPORTED_CLAIMS", "intermediates", "strategy", "evidence")
+    restrict_items("SUPPORTED_CLAIMS", "unresolved_references", "evidence")
+    restrict_items("EVIDENCE_PATH", "evidence_items", "evidence")
     intermediate = definitions["SUPPORTED_CLAIMS"]["properties"]["intermediates"]
-    intermediate["items"] = {
-        "allOf": [intermediate["items"], {"not": {"required": ["other_evidence_ids"]}}]
-    }
+    intermediate["items"]["allOf"].append({"not": {"required": ["other_evidence_ids"]}})
     return {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "title": "SCCG data package payloads",
@@ -571,7 +607,7 @@ def review_result_schema(model: dict[str, Any]) -> dict[str, Any]:
             "sccg_version": {"description": "The catalogue version the review applied.", "const": model["sccg_version"]},
             "profile_id": {"type": "string", "enum": [profile["id"] for profile in model["review_profiles"]]},
             "element_id": {"type": "string", "minLength": 1},
-            "element_type": {"type": "string", "enum": [entry["element"] for entry in model["selectable_elements"]]},
+            "element_type": {"type": "string", "enum": list(review_roles(model))},
             "status": {"type": "string", "enum": _ids(result["review_states"])},
             "reason": {"description": "Why the review was not performed.", "type": "string", "pattern": r"\S"},
             "performed_by": {

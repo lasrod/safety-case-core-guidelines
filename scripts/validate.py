@@ -40,6 +40,7 @@ from sccg_common import (
     load_json,
     load_yaml,
     parse_json,
+    review_roles,
     slugify_anchor,
     value_schema,
 )
@@ -288,20 +289,20 @@ def _validate_cross_references(model: dict[str, Any]) -> list[str]:
         if len(profile_ids) > 1:
             errors.append(
                 f"[review_profiles] element {element!r} is claimed by multiple profiles "
-                f"{sorted(profile_ids)!r}; each element type must map to exactly one review profile"
+                f"{sorted(profile_ids)!r}; each selectable element type must map to exactly one review profile"
             )
 
-    selectable = model.get("selectable_elements", [])
-    for duplicate_element in _duplicates([entry["element"] for entry in selectable]):
-        errors.append(f"[selectable_elements] duplicate element {duplicate_element!r}")
-    selectable_ids = {entry["element"] for entry in selectable}
-    # Every clickable element must resolve to exactly one profile (totality of the tool lookup).
-    for entry in selectable:
-        element = entry["element"]
+    types = model["element_types"]
+    for duplicate_element in _duplicates([entry["element"] for entry in types]):
+        errors.append(f"[element_types] duplicate element {duplicate_element!r}")
+    for missing in sorted({"Other", "Unknown"} - {entry["element"] for entry in types}):
+        errors.append(f"[element_types] missing fallback {missing!r}")
+    selectable_ids = set(review_roles(model))
+    for element in sorted(selectable_ids):
         mapped = element_usage.get(element, [])
         if not mapped:
             errors.append(
-                f"[selectable_elements] element {element!r} maps to no review profile; every selectable "
+                f"[element_types] element {element!r} maps to no review profile; every selectable "
                 "element must be reviewable via exactly one profile"
             )
     # Every element a profile claims must be a declared selectable element (no strays or typos).
@@ -309,8 +310,8 @@ def _validate_cross_references(model: dict[str, Any]) -> list[str]:
         for element in profile.get("applies_to", []):
             if element not in selectable_ids:
                 errors.append(
-                    f"[review_profiles] {profile['id']}: applies_to element {element!r} is not declared in "
-                    "selectable_elements"
+                    f"[review_profiles] {profile['id']}: applies_to element {element!r} has no review role in "
+                    "element_types"
                 )
 
     suggested_check_ids = {
@@ -366,9 +367,7 @@ def _validate_tool_contract(model: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     guideline_ids = {guideline["id"] for guideline in model["guidelines"]}
     package_by_id = {package["id"]: package for package in model["data_packages"]}
-    role_by_element = {
-        element["element"]: element["element_role"] for element in model["selectable_elements"]
-    }
+    role_by_element = review_roles(model)
     selectable_names = set(role_by_element)
 
     for duplicate_id in _duplicates([state["id"] for state in model["availability_states"]]):

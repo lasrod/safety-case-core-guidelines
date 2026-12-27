@@ -1,4 +1,4 @@
-schema_version: 5.1.0
+schema_version: 6.0.0
 availability_states:
 - id: available
   display_name: Available
@@ -29,7 +29,11 @@ item_types:
     element_type:
       type: string
       required: true
-      meaning: The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.
+      meaning: The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.
+    source_type:
+      type: string
+      required: false
+      meaning: Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.
     text:
       type: string
       required: true
@@ -244,7 +248,7 @@ data_packages:
     notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
-    element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
+    element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     undeveloped: Whether the element is deliberately marked undeveloped, as true or false.
@@ -274,7 +278,7 @@ data_packages:
     notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
-    element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
+    element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     undeveloped: Whether the element is deliberately marked undeveloped, as true or false.
@@ -304,7 +308,7 @@ data_packages:
     notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
-    element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
+    element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     undeveloped: Whether the element is deliberately marked undeveloped, as true or false.
@@ -332,7 +336,7 @@ data_packages:
     notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
-    element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
+    element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     tags: Labels the tool or the author attached to the element.
@@ -359,7 +363,7 @@ data_packages:
     notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
-    element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
+    element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     tags: Labels the tool or the author attached to the element.
@@ -386,7 +390,7 @@ data_packages:
     notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
-    element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
+    element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     tags: Labels the tool or the author attached to the element.
@@ -415,7 +419,7 @@ data_packages:
     notes: string
   field_meanings:
     element_id: The identifier of the selected element in the tool's model.
-    element_type: The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.
+    element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     undeveloped: Whether the element is deliberately marked undeveloped, as true or false.
@@ -451,7 +455,7 @@ data_packages:
   role: supporting
   display_name: Child elements
   description: >-
-    Immediate supporting claims, strategies, solutions, or evidence links below the selected element. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.
+    Immediate supporting elements below the selection, including references and pattern junctions. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.
   required_fields:
   - child_elements
   optional_fields:
@@ -558,7 +562,7 @@ data_packages:
     cited_section: string
   field_meanings:
     element_id: The identifier of the evidence element that cites the artifact.
-    element_type: The notation element type of that evidence element, named as in selectable_elements.
+    element_type: The exact name from element_types with the evidence role.
     text: The full text of that evidence element.
     artifact_type: The kind of artifact cited, such as test report, analysis, or review record.
     owner: The person or team responsible for the artifact.

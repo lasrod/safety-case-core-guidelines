@@ -22,14 +22,16 @@ Start with an [editable example](../docs/examples/index.md) to check an import. 
 
 In GSN authoring, a strategy leads to goals. The three structural tests above deliberately put solutions under strategies. [Mixed citations](cases/ev1-mixed-citations.json) also puts a second strategy under S1 to test a shared path to inaccessible references. Preserve those inputs when testing traversal. The [brake drawing](../docs/examples/availability/availability.sacm.xmi) has a local log and cannot exercise that boundary.
 
-A node type identifies its review role. It does not certify the graph against a notation. An editor can reject a relationship at authoring time while its adapter can still process the graph for review. For another notation, document the mapping to SCCG roles and links and check it against an example from that notation. The `structure` tag alone says nothing about editor support.
+A node type can have a review role or appear only in supporting data. It does not certify the graph against a notation. An editor can reject a relationship at authoring time while its adapter can still process the graph for review. For another notation, document the mapping to SCCG roles and links and check it against an example from that notation. The `structure` tag alone says nothing about editor support.
 
 ## Format
 
 A fixture has a `case` and an `expect`.
 
-**The case.** `nodes` each have an `id`, a `type` that is one of the catalogue's `selectable_elements` (such as `GSN Goal` or `CAE Evidence`), and a `text`. A node may have:
+**The case.** `nodes` each have an `id`, a `type` that is one of the catalogue's `element_types` (such as `GSN Goal` or `GSN Choice`), and a `text`. A node may have:
 
+- `source_type` for `Other` only. Preserve the original name. If the source gives no type, use `Unknown` without `source_type`.
+- `cites_module` for a module or contract reference. Compare the resulting `cites` in [packet-element-types](cases/packet-element-types.json).
 - `module`: the module it is in. A node without one is in the case's only module.
 - `undeveloped: true`: deliberately marked undeveloped.
 - `cites`: it is an away element, standing for the named node in another module. An away element has no role of its own.

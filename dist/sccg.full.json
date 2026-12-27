@@ -363,7 +363,7 @@
       "element_role": "claim",
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
-        "element_type": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+        "element_type": "The exact name from element_types with the review role of this selected package.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -399,7 +399,7 @@
       "element_role": "strategy",
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
-        "element_type": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+        "element_type": "The exact name from element_types with the review role of this selected package.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -435,7 +435,7 @@
       "element_role": "evidence",
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
-        "element_type": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+        "element_type": "The exact name from element_types with the review role of this selected package.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -471,7 +471,7 @@
       "element_role": "context",
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
-        "element_type": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+        "element_type": "The exact name from element_types with the review role of this selected package.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -504,7 +504,7 @@
       "element_role": "assumption",
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
-        "element_type": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+        "element_type": "The exact name from element_types with the review role of this selected package.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -537,7 +537,7 @@
       "element_role": "justification",
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
-        "element_type": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+        "element_type": "The exact name from element_types with the review role of this selected package.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -570,7 +570,7 @@
       "element_role": "challenge",
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
-        "element_type": "The notation element type of the selected element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+        "element_type": "The exact name from element_types with the review role of this selected package.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -639,7 +639,7 @@
       "role": "supporting"
     },
     {
-      "description": "Immediate supporting claims, strategies, solutions, or evidence links below the selected element. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.",
+      "description": "Immediate supporting elements below the selection, including references and pattern junctions. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.",
       "display_name": "Child elements",
       "field_meanings": {
         "child_elements": "Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere).",
@@ -758,7 +758,7 @@
         "cited_section": "The part of the artifact that carries the support, such as a section, table, figure, dataset, or test identifier.",
         "date": "The date of the cited version, such as its approval or release date.",
         "element_id": "The identifier of the evidence element that cites the artifact.",
-        "element_type": "The notation element type of that evidence element, named as in selectable_elements.",
+        "element_type": "The exact name from element_types with the evidence role.",
         "location": "Where the cited version can be retrieved, such as a repository path or a document-control identifier.",
         "owner": "The person or team responsible for the artifact.",
         "status": "The approval status of the cited artifact, such as draft, in review, approved, or released.",
@@ -958,9 +958,136 @@
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
     "sccg_version": "0.16.0",
-    "schema_version": "5.1.0",
+    "schema_version": "6.0.0",
     "title": "Safety Case Core Guidelines"
   },
+  "element_types": [
+    {
+      "basis": "GSN Community Standard v3 core element (Goal).",
+      "element": "GSN Goal",
+      "element_role": "claim",
+      "notation": "GSN"
+    },
+    {
+      "basis": "GSN Community Standard v3 core element (Strategy).",
+      "element": "GSN Strategy",
+      "element_role": "strategy",
+      "notation": "GSN"
+    },
+    {
+      "basis": "GSN Community Standard v3 core element (Solution).",
+      "element": "GSN Solution",
+      "element_role": "evidence",
+      "notation": "GSN"
+    },
+    {
+      "basis": "GSN Community Standard v3 core element (Context).",
+      "element": "GSN Context",
+      "element_role": "context",
+      "notation": "GSN"
+    },
+    {
+      "basis": "GSN Community Standard v3 core element (Assumption).",
+      "element": "GSN Assumption",
+      "element_role": "assumption",
+      "notation": "GSN"
+    },
+    {
+      "basis": "GSN Community Standard v3 core element (Justification).",
+      "element": "GSN Justification",
+      "element_role": "justification",
+      "notation": "GSN"
+    },
+    {
+      "basis": "GSN Community Standard v3 assurance claim point (Part 1, section 5). A confidence argument written as text documents the reasons for confidence in the relationship or artefact its assurance claim point marks, which is what a justification does, so it is reviewed as one. A confidence argument written as a goal is a GSN Goal, reviewed as a claim; CONFIDENCE_OF says, for either, what it is about.",
+      "element": "GSN Confidence Argument",
+      "element_role": "justification",
+      "notation": "GSN"
+    },
+    {
+      "basis": "Dialectic extension used for explicit challenges; referenced by SU.11.",
+      "element": "GSN Counter Claim",
+      "element_role": "challenge",
+      "notation": "GSN"
+    },
+    {
+      "basis": "Claims-Arguments-Evidence core element (Claim).",
+      "element": "CAE Claim",
+      "element_role": "claim",
+      "notation": "CAE"
+    },
+    {
+      "basis": "Claims-Arguments-Evidence core element (Argument / reasoning).",
+      "element": "CAE Argument",
+      "element_role": "strategy",
+      "notation": "CAE"
+    },
+    {
+      "basis": "Claims-Arguments-Evidence core element (Evidence).",
+      "element": "CAE Evidence",
+      "element_role": "evidence",
+      "notation": "CAE"
+    },
+    {
+      "basis": "Claims-Arguments-Evidence contextual element (Context).",
+      "element": "CAE Context",
+      "element_role": "context",
+      "notation": "CAE"
+    },
+    {
+      "basis": "Claims-Arguments-Evidence contextual element (Assumption).",
+      "element": "CAE Assumption",
+      "element_role": "assumption",
+      "notation": "CAE"
+    },
+    {
+      "basis": "CAE building block for the reasoning warrant / rationale; the CAE analogue of a GSN Justification.",
+      "element": "CAE Warrant",
+      "element_role": "justification",
+      "notation": "CAE"
+    },
+    {
+      "basis": "CAE building block that backs a warrant with additional rationale.",
+      "element": "CAE Side-warrant",
+      "element_role": "justification",
+      "notation": "CAE"
+    },
+    {
+      "basis": "CAE building block that supports a warrant with a subsidiary claim.",
+      "element": "CAE Side-claim",
+      "element_role": "justification",
+      "notation": "CAE"
+    },
+    {
+      "basis": "CAE-with-defeaters element used for explicit challenges; the CAE analogue of a GSN Counter Claim.",
+      "element": "CAE Defeater",
+      "element_role": "challenge",
+      "notation": "CAE"
+    },
+    {
+      "basis": "A pattern junction for alternatives or multiplicity.",
+      "element": "GSN Choice",
+      "notation": "GSN"
+    },
+    {
+      "basis": "A reference to an argument module.",
+      "element": "GSN Module Reference",
+      "notation": "GSN"
+    },
+    {
+      "basis": "A reference to a contract module.",
+      "element": "GSN Contract Reference",
+      "notation": "GSN"
+    },
+    {
+      "basis": "The source does not establish a type. Do not infer one from the statement.",
+      "element": "Unknown"
+    },
+    {
+      "basis": "A known type without an SCCG mapping. Preserve its name in source_type.",
+      "element": "Other"
+    }
+  ],
   "guidelines": [
     {
       "category": "CL",
@@ -4818,8 +4945,13 @@
           "type": "string"
         },
         "element_type": {
-          "meaning": "The notation element type of the element, named as in selectable_elements, such as GSN Goal or CAE Claim.",
+          "meaning": "The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.",
           "required": true,
+          "type": "string"
+        },
+        "source_type": {
+          "meaning": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
+          "required": false,
           "type": "string"
         },
         "text": {
@@ -6058,111 +6190,7 @@
     ]
   },
   "sccg_version": "0.16.0",
-  "schema_version": "5.1.0",
-  "selectable_elements": [
-    {
-      "basis": "GSN Community Standard v3 core element (Goal).",
-      "element": "GSN Goal",
-      "element_role": "claim",
-      "notation": "GSN"
-    },
-    {
-      "basis": "GSN Community Standard v3 core element (Strategy).",
-      "element": "GSN Strategy",
-      "element_role": "strategy",
-      "notation": "GSN"
-    },
-    {
-      "basis": "GSN Community Standard v3 core element (Solution).",
-      "element": "GSN Solution",
-      "element_role": "evidence",
-      "notation": "GSN"
-    },
-    {
-      "basis": "GSN Community Standard v3 core element (Context).",
-      "element": "GSN Context",
-      "element_role": "context",
-      "notation": "GSN"
-    },
-    {
-      "basis": "GSN Community Standard v3 core element (Assumption).",
-      "element": "GSN Assumption",
-      "element_role": "assumption",
-      "notation": "GSN"
-    },
-    {
-      "basis": "GSN Community Standard v3 core element (Justification).",
-      "element": "GSN Justification",
-      "element_role": "justification",
-      "notation": "GSN"
-    },
-    {
-      "basis": "GSN Community Standard v3 assurance claim point (Part 1, section 5). A confidence argument written as text documents the reasons for confidence in the relationship or artefact its assurance claim point marks, which is what a justification does, so it is reviewed as one. A confidence argument written as a goal is a GSN Goal, reviewed as a claim; CONFIDENCE_OF says, for either, what it is about.",
-      "element": "GSN Confidence Argument",
-      "element_role": "justification",
-      "notation": "GSN"
-    },
-    {
-      "basis": "Dialectic extension used for explicit challenges; referenced by SU.11.",
-      "element": "GSN Counter Claim",
-      "element_role": "challenge",
-      "notation": "GSN"
-    },
-    {
-      "basis": "Claims-Arguments-Evidence core element (Claim).",
-      "element": "CAE Claim",
-      "element_role": "claim",
-      "notation": "CAE"
-    },
-    {
-      "basis": "Claims-Arguments-Evidence core element (Argument / reasoning).",
-      "element": "CAE Argument",
-      "element_role": "strategy",
-      "notation": "CAE"
-    },
-    {
-      "basis": "Claims-Arguments-Evidence core element (Evidence).",
-      "element": "CAE Evidence",
-      "element_role": "evidence",
-      "notation": "CAE"
-    },
-    {
-      "basis": "Claims-Arguments-Evidence contextual element (Context).",
-      "element": "CAE Context",
-      "element_role": "context",
-      "notation": "CAE"
-    },
-    {
-      "basis": "Claims-Arguments-Evidence contextual element (Assumption).",
-      "element": "CAE Assumption",
-      "element_role": "assumption",
-      "notation": "CAE"
-    },
-    {
-      "basis": "CAE building block for the reasoning warrant / rationale; the CAE analogue of a GSN Justification.",
-      "element": "CAE Warrant",
-      "element_role": "justification",
-      "notation": "CAE"
-    },
-    {
-      "basis": "CAE building block that backs a warrant with additional rationale.",
-      "element": "CAE Side-warrant",
-      "element_role": "justification",
-      "notation": "CAE"
-    },
-    {
-      "basis": "CAE building block that supports a warrant with a subsidiary claim.",
-      "element": "CAE Side-claim",
-      "element_role": "justification",
-      "notation": "CAE"
-    },
-    {
-      "basis": "CAE-with-defeaters element used for explicit challenges; the CAE analogue of a GSN Counter Claim.",
-      "element": "CAE Defeater",
-      "element_role": "challenge",
-      "notation": "CAE"
-    }
-  ],
+  "schema_version": "6.0.0",
   "source_policy": {
     "summary": "These guidelines draw on several source classes. The wording in this\ndocument is intended to paraphrase source material and established\npractice rather than reproduce source text."
   },
