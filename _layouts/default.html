@@ -15,22 +15,39 @@
   <body>
     <a id="skip-to-content" href="#content">Skip to the content.</a>
 
-    <header class="page-header" role="banner">
-      <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
-      <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
-      {% if site.github.is_project_page %}
-        <a href="{{ site.github.repository_url }}" class="btn">View on GitHub</a>
-      {% endif %}
-      {% if site.show_downloads %}
-        <a href="{{ site.github.zip_url }}" class="btn">Download .zip</a>
-        <a href="{{ site.github.tar_url }}" class="btn">Download .tar.gz</a>
-      {% endif %}
+    <header class="masthead">
+      <div class="brand-row">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 8v8M6 24v-8h20v8" stroke="#81ded0" stroke-width="2.5"/>
+            <rect x="10" y="2" width="12" height="9" rx="2" fill="white"/>
+            <circle cx="6" cy="25" r="5" fill="#81ded0"/>
+            <circle cx="26" cy="25" r="5" fill="#81ded0"/>
+          </svg>
+          SCCG
+        </a>
+        <span class="brand-title">Safety Case Core Guidelines</span>
+        <span class="version">v{{ site.data.toc.version }}</span>
+        <a href="https://github.com/lasrod/safety-case-core-guidelines">GitHub</a>
+      </div>
+      <nav aria-label="Pages">
+        {% assign home_url = '/' | relative_url %}
+        <ul class="sccg-nav-pages">
+          <li><a href="{{ home_url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Guidelines</a></li>
+          <li><a href="{{ '/docs/review-approach.html' | relative_url }}"{% if page.url == '/docs/review-approach.html' %} aria-current="page"{% endif %}>Review approach</a></li>
+          <li><a href="{{ '/docs/architecture.html' | relative_url }}"{% if page.url == '/docs/architecture.html' %} aria-current="page"{% endif %}>Architecture &amp; rationale</a></li>
+          <li><a href="{{ '/tool-integration.html' | relative_url }}"{% if page.url == '/tool-integration.html' %} aria-current="page"{% endif %}>Tool integration</a></li>
+        </ul>
+      </nav>
     </header>
 
     <div class="sccg-layout">
       {% include sccg-nav.html %}
 
       <main id="content" class="main-content" role="main">
+        {% unless content contains '<h1' %}
+        <h1>{{ page.title | escape }}</h1>
+        {% endunless %}
         {{ content }}
 
         <footer class="site-footer">
@@ -42,6 +59,7 @@
       </main>
     </div>
 
+    <script src="{{ '/assets/js/reader.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/toc.js' | relative_url }}" defer></script>
   </body>
 </html>

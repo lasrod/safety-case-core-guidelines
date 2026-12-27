@@ -120,22 +120,24 @@ Engineers integrating SCCG into tools should use the generated [tool integration
 <!-- BEGIN GENERATED: quick-index -->
 ## Quick index
 
+<div class="quick-index" markdown="1">
+
 
 ### CL. Claim guidance
 
 
 
-- `CL.1` [Write each claim as a falsifiable proposition](#cl1)
+- [`CL.1` Write each claim as a falsifiable proposition](#cl1)
 
-- `CL.2` [Put one main claim in one goal](#cl2)
+- [`CL.2` Put one main claim in one goal](#cl2)
 
-- `CL.3` [Avoid the essay-in-the-box](#cl3)
+- [`CL.3` Avoid the essay-in-the-box](#cl3)
 
-- `CL.4` [Avoid ambiguity and overloaded wording](#cl4)
+- [`CL.4` Avoid ambiguity and overloaded wording](#cl4)
 
-- `CL.5` [Bound vague and universal qualifiers](#cl5)
+- [`CL.5` Bound vague and universal qualifiers](#cl5)
 
-- `CL.6` [Do not mix different logical steps in one claim](#cl6)
+- [`CL.6` Do not mix different logical steps in one claim](#cl6)
 
 
 
@@ -143,21 +145,21 @@ Engineers integrating SCCG into tools should use the generated [tool integration
 
 
 
-- `AR.1` [Let structure carry the argument](#ar1)
+- [`AR.1` Let structure carry the argument](#ar1)
 
-- `AR.2` [State the inference step explicitly](#ar2)
+- [`AR.2` State the inference step explicitly](#ar2)
 
-- `AR.4` [Match claim precision to the level of the argument](#ar4)
+- [`AR.4` Match claim precision to the level of the argument](#ar4)
 
-- `AR.5` [Keep scope and terminology consistent across decomposition](#ar5)
+- [`AR.5` Keep scope and terminology consistent across decomposition](#ar5)
 
-- `AR.6` [Provide the context needed to interpret the claim](#ar6)
+- [`AR.6` Provide the context needed to interpret the claim](#ar6)
 
-- `AR.7` [Make claim qualifiers explicit and maintainable](#ar7)
+- [`AR.7` Make claim qualifiers explicit and maintainable](#ar7)
 
-- `AR.8` [Do not use rationale as hidden support](#ar8)
+- [`AR.8` Do not use rationale as hidden support](#ar8)
 
-- `AR.9` [Match each rationale to the element or inference it explains](#ar9)
+- [`AR.9` Match each rationale to the element or inference it explains](#ar9)
 
 
 
@@ -165,25 +167,25 @@ Engineers integrating SCCG into tools should use the generated [tool integration
 
 
 
-- `EV.1` [Make the evidence-support path explicit for every claim](#ev1)
+- [`EV.1` Make the evidence-support path explicit for every claim](#ev1)
 
-- `EV.2` [Use evidence types that can be independently reviewed](#ev2)
+- [`EV.2` Use evidence types that can be independently reviewed](#ev2)
 
-- `EV.3` [Claim the fact supported by the evidence, not the document](#ev3)
+- [`EV.3` Claim the fact supported by the evidence, not the document](#ev3)
 
-- `EV.4` [Cite precise evidence locations; avoid annex dumping](#ev4)
+- [`EV.4` Cite precise evidence locations; avoid annex dumping](#ev4)
 
-- `EV.5` [Make the basis for evidence sufficiency explicit](#ev5)
+- [`EV.5` Make the basis for evidence sufficiency explicit](#ev5)
 
-- `EV.6` [Explain how the evidence supports or refutes the claim](#ev6)
+- [`EV.6` Explain how the evidence supports or refutes the claim](#ev6)
 
-- `EV.7` [Keep evidence controlled: owner, version, date, status, repository](#ev7)
+- [`EV.7` Keep evidence controlled: owner, version, date, status, repository](#ev7)
 
-- `EV.8` [Cite fixed evidence, not live mutable content](#ev8)
+- [`EV.8` Cite fixed evidence, not live mutable content](#ev8)
 
-- `EV.9` [Do not argue directly from undocumented system knowledge](#ev9)
+- [`EV.9` Do not argue directly from undocumented system knowledge](#ev9)
 
-- `EV.10` [Name and locate the evidence; do not restate it](#ev10)
+- [`EV.10` Name and locate the evidence; do not restate it](#ev10)
 
 
 
@@ -191,25 +193,25 @@ Engineers integrating SCCG into tools should use the generated [tool integration
 
 
 
-- `SU.1` [Identify and address plausible challenges to claims, reasoning, and evidence](#su1)
+- [`SU.1` Identify and address plausible challenges to claims, reasoning, and evidence](#su1)
 
-- `SU.2` [Make assumptions explicit and justify why they are reasonable](#su2)
+- [`SU.2` Make assumptions explicit and justify why they are reasonable](#su2)
 
-- `SU.3` [Do not rely on uncorroborated expert judgment alone](#su3)
+- [`SU.3` Do not rely on uncorroborated expert judgment alone](#su3)
 
-- `SU.4` [Monitor claims that cannot be fully supported at design time](#su4)
+- [`SU.4` Monitor claims that cannot be fully supported at design time](#su4)
 
-- `SU.5` [Do not reuse safety credit from another context without showing it still applies](#su5)
+- [`SU.5` Do not reuse safety credit from another context without showing it still applies](#su5)
 
-- `SU.6` [Do not dismiss operational feedback because it is non-reproducible or non-injury](#su6)
+- [`SU.6` Do not dismiss operational feedback because it is non-reproducible or non-injury](#su6)
 
-- `SU.7` [Do not argue low risk from operational experience or unvalidated simulation alone](#su7)
+- [`SU.7` Do not argue low risk from operational experience or unvalidated simulation alone](#su7)
 
-- `SU.8` [Do not assume human data or human-designed tests cover autonomy-specific failures](#su8)
+- [`SU.8` Do not assume human data or human-designed tests cover autonomy-specific failures](#su8)
 
-- `SU.10` [Keep assumptions bounded, specific, and monitorable](#su10)
+- [`SU.10` Keep assumptions bounded, specific, and monitorable](#su10)
 
-- `SU.11` [Make plausible reviewer challenges explicit and resolve them](#su11)
+- [`SU.11` Make plausible reviewer challenges explicit and resolve them](#su11)
 
 
 
@@ -220,19 +222,19 @@ These guideline entries identify reasoning errors that weaken safety arguments. 
 
 
 
-- `LF.1` [Avoid circular reasoning](#lf1)
+- [`LF.1` Avoid circular reasoning](#lf1)
 
-- `LF.2` [Avoid irrelevant premises](#lf2)
+- [`LF.2` Avoid irrelevant premises](#lf2)
 
-- `LF.3` [Avoid arguing from ignorance](#lf3)
+- [`LF.3` Avoid arguing from ignorance](#lf3)
 
-- `LF.4` [Avoid unjustified comparison or unjustified distinction](#lf4)
+- [`LF.4` Avoid unjustified comparison or unjustified distinction](#lf4)
 
-- `LF.5` [Avoid sample-size and representativeness fallacies](#lf5)
+- [`LF.5` Avoid sample-size and representativeness fallacies](#lf5)
 
-- `LF.6` [Avoid pseudo-precision](#lf6)
+- [`LF.6` Avoid pseudo-precision](#lf6)
 
-- `LF.7` [Avoid cherry-picking and ignoring counter-evidence](#lf7)
+- [`LF.7` Avoid cherry-picking and ignoring counter-evidence](#lf7)
 
 
 
@@ -243,27 +245,38 @@ These guideline entries identify presentation choices that affect how safety arg
 
 
 
-- `RD.1` [Use explicit signposting of argument element roles](#rd1)
+- [`RD.1` Use explicit signposting of argument element roles](#rd1)
 
-- `RD.2` [Use qualified confidence language](#rd2)
+- [`RD.2` Use qualified confidence language](#rd2)
 
-- `RD.3` [Keep known limitations visible where the claim is read](#rd3)
+- [`RD.3` Keep known limitations visible where the claim is read](#rd3)
 
-- `RD.4` [Avoid promotional and inflated language](#rd4)
+- [`RD.4` Avoid promotional and inflated language](#rd4)
 
-- `RD.5` [Avoid passive voice when it hides agency](#rd5)
+- [`RD.5` Avoid passive voice when it hides agency](#rd5)
+
+
+
+
+</div>
 <!-- END GENERATED: quick-index -->
 
 <!-- BEGIN GENERATED: guidelines -->
 ## CL. Claim rules
 
+<section class="rule" data-rule="CL.1" markdown="1">
+
 <a id="cl1"></a>
 
 ### CL.1: Write each claim as a falsifiable proposition
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 State each claim as a sentence that can in principle be shown true or false.
+
+</div>
 
 **Why**
 
@@ -277,29 +290,53 @@ A safety case is built from claims that can be challenged, supported, or refuted
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Brake monitor safety
+
+</div>
+
+<div class="problem" markdown="1">
 
 *Problem*
 
 This is a topic label, not a falsifiable proposition. A reviewer cannot tell what would have to be true or false to accept or reject it.
 
+</div>
+
+<div class="good" markdown="1">
+
 *Good*
 
 Brake monitor response time meets the defined acceptance criterion.
+
+</div>
+
+<div class="references" markdown="1">
 
 **References**
 
 ISO/IEC/IEEE 15026-2:2022, OMG SACM 2.3, CAE guidance, UL 4600 4.2.9; 5.2.3.1(a), GSN v3 1:2.3.2
 
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="CL.2" markdown="1">
+
 <a id="cl2"></a>
 
 ### CL.2: Put one main claim in one goal
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not bundle multiple distinct properties, conclusions, or obligations into one goal.
+
+</div>
 
 **Why**
 
@@ -312,13 +349,23 @@ Bundled claims hide missing decomposition, make evidence assignment unclear, and
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Planning software is safe and secure.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The claim bundles two distinct properties (safety and cybersecurity) that need different evidence and review treatment, hiding missing decomposition.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -328,17 +375,31 @@ And separately:
 
 Planning software cybersecurity is acceptable.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 ISO/IEC/IEEE 15026-2:2022, OMG SACM 2.3, CAE guidance, UL 4600 5.2.3, GSN v3 1:2.3.2
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="CL.3" markdown="1">
 
 <a id="cl3"></a>
 
 ### CL.3: Avoid the essay-in-the-box
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not pack argument structure, scope, decomposition topics, and caveats into a single claim. Keep the claim short, and express the rest through context, strategy, assumptions, and sub-claims.
+
+</div>
 
 **Why**
 
@@ -350,18 +411,32 @@ When a claim contains the whole story, reviewers cannot clearly see what is bein
 - Are included topics listed in the claim instead of being expressed as sub-claims?
 - Would the argument become clearer if the parent claim were shortened and the included topics moved into strategy and child claims?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [EV.10](#ev10): Cite CL.3 when a claim packs in scope, reasoning or several topics. Cite EV.10 when it reproduces the work product, even in a short list.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 The product concept and system design, including faults, failures, interfaces, dependencies, degraded operation and transitions to safe states, are acceptably safe for operation within the defined ODD.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The claim packs scope, decomposition topics, and caveats into one sentence, hiding the argument structure that should be visible through context, strategy, and sub-claims.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -376,17 +451,31 @@ Sub-claims:
 - Degraded operation safety is acceptable.
 - Transitions to safe states are acceptable.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.2.3; 5.3.2.1(a), GSN v3 1:2.3.3
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="CL.4" markdown="1">
 
 <a id="cl4"></a>
 
 ### CL.4: Avoid ambiguity and overloaded wording
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Write claims so that their meaning is clear enough that competent reviewers are likely to understand them in the same way.
+
+</div>
 
 **Why**
 
@@ -397,35 +486,63 @@ Ambiguous claims undermine review, traceability, and evidence relevance. This gu
 - Is the object of the claim clear?
 - Is the property being claimed clear?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [CL.5](#cl5): Cite CL.5 when the problem is one evaluative or universal word left unbounded, such as safe, timely, or all. Cite CL.4 when the subject or the property of the claim could be read as different things altogether.
 - [AR.4](#ar4): Cite AR.4 when the meaning is clear but the detail is wrong for the claim's level in the argument. Cite CL.4 when competent readers could take the claim to mean different things.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Software requirements development is acceptably safe.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 Both the object (development activity vs. resulting requirements) and the property (safe vs. controlled) are ambiguous, so competent reviewers may interpret the claim differently.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
 The process used to develop software functional requirements satisfies the defined safety assurance criteria.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Greenwell et al. 2006, NPSA CAE Concepts, UL 4600 5.2.3; 5.2.3.1(d), GSN v3 2:5.4.1-2:5.4.3
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="CL.5" markdown="1">
 
 <a id="cl5"></a>
 
 ### CL.5: Bound vague and universal qualifiers
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not leave broad evaluative terms or universal qualifiers unbounded. This includes terms such as safe, timely, effective, normal, robust, all, every, and never.
+
+</div>
 
 **Why**
 
@@ -438,35 +555,63 @@ Terms such as safe, timely, effective, normal, robust, all, every, and never can
 - Would the claim remain reviewable if read on its own?
 - In a context element, are terms such as normal, nominal, or typical conditions bounded by a definition?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [CL.4](#cl4): Cite CL.4 when the subject or the property of the claim could be read as different things altogether. Cite CL.5 when one evaluative or universal word is left unbounded.
 - [RD.2](#rd2): Cite CL.5 when an evaluative or universal term, such as safe or all, is left without a bound. Cite RD.2 when the wording asserts more certainty than the support gives, such as completely, proven, guaranteed or no risk. One claim can have both.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 The monitor provides timely mitigation.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 "Timely" is an unbounded evaluative qualifier; without a defined threshold or condition it cannot be reviewed consistently.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
 Upon detection of condition C4, the monitor initiates minimum risk maneuver entry within the defined threshold.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Greenwell et al. 2006, NPSA CAE Concepts, UL 4600 5.2.3; 5.2.3.1(d), GSN v3 2:5.5.1-2:5.6.1
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="CL.6" markdown="1">
 
 <a id="cl6"></a>
 
 ### CL.6: Do not mix different logical steps in one claim
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not combine identification, adequacy, implementation, validation, and sufficiency in one claim unless the claim is intentionally kept at a higher level and the need for later decomposition is explicit
+
+</div>
 
 **Why**
 
@@ -479,13 +624,23 @@ These are different claim types with different evidence and different review que
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 All identified hazards have been mitigated and validated.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The claim chains identification, implementation, and validation steps into one sentence; each step needs different evidence and a different review question.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -495,19 +650,33 @@ Sub-claims:
 - Defined mitigations are implemented.
 - Validation evidence is sufficient.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 ISO/IEC/IEEE 15026-2:2022, OMG SACM 2.3, CAE guidance, UL 4600 5.2.3; 5.3.1; 5.3.2, GSN v3 1:2.3.2-1:2.3.3
 
+</div>
+
+</section>
+
 ## AR. Argument structure and decomposition rules
+
+<section class="rule" data-rule="AR.1" markdown="1">
 
 <a id="ar1"></a>
 
 ### AR.1: Let structure carry the argument
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Use the assurance case structure to make each element's role clear. Claims state propositions to be established; argument elements explain the reasoning, decomposition approach, or inference rule; context and assumptions define scope and dependencies when needed; and evidence elements identify the artefacts or observations used as support.
+
+</div>
 
 **Why**
 
@@ -523,13 +692,23 @@ When one assurance case element is used to do another element's job, the argumen
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: We argue that functional design safety is acceptable by decomposing into autonomy hazard topics, given that the ISO 26262 functional design scope applies and the project requires ISO 26262 compliance, supported by the functional safety requirements, safety mechanisms, and interfaces being defined.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The single statement bundles claim, strategy, context, justification, and sub-claims; each element's role is hidden inside one sentence rather than carried by the structure.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -542,17 +721,31 @@ Sub-claims:
 - Required safety mechanisms are defined.
 - Safety-relevant interfaces are defined.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 OMG SACM 2.3, ONR, EASA guidance, NPSA CAE Concepts, UL 4600 5.2.3; 5.3.2.1(a), GSN v3 1:2.2.10-1:2.2.19; 1:2.3.2-1:2.3.6
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="AR.2" markdown="1">
 
 <a id="ar2"></a>
 
 ### AR.2: State the inference step explicitly
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 State how the parent claim is being decomposed or argued; do not make the reviewer infer the decomposition rule from wording alone.
+
+</div>
 
 **Why**
 
@@ -565,13 +758,23 @@ A hidden reasoning step is a common source of argument gaps.
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Perception, planning, control, timing, and interfaces are adequately addressed.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The decomposition rule is not stated; a reviewer cannot tell why these specific children were chosen or whether they together support the parent.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -589,17 +792,31 @@ Sub-claims:
 - Actuation safety is acceptable.
 - Timing safety is acceptable.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 OMG SACM 2.3, ONR, EASA guidance, NPSA CAE Concepts, UL 4600 5.3.2.1(a); 5.3.2.1(a)(1), GSN v3 1:2.3.3, CAE guidance
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="AR.4" markdown="1">
 
 <a id="ar4"></a>
 
 ### AR.4: Match claim precision to the level of the argument
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Keep upper-level claims short and stable; make evidence-facing claims precise enough to assess.
+
+</div>
 
 **Why**
 
@@ -610,18 +827,32 @@ Top-level claims need readability and stability. Lower-level claims need assessa
 - Is a leaf claim too vague to assess against evidence?
 - Could the claim stay short because linked criteria already make it objective?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [CL.4](#cl4): Cite CL.4 when competent readers could take the claim to mean different things, at any level. Cite AR.4 when the meaning is clear but the detail is wrong for where the claim sits, overloaded near the top or too vague to assess at a leaf.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Upper-level claim: Detection timing meets the defined acceptance criterion.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 Using an evidence-facing precision at the top of the argument makes the upper level brittle and tied to specific measurements; upper-level claims should remain short and stable while leaf claims carry the precision needed to assess against evidence.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -629,17 +860,31 @@ Upper level: Functional design safety is acceptable.
 Lower level: Sensing-related hazards are identified.
 Evidence-facing level: Detection timing meets the defined acceptance criterion.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.2.3; 5.4.2.1(b), GSN v3 Part 2 §2:2
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="AR.5" markdown="1">
 
 <a id="ar5"></a>
 
 ### AR.5: Keep scope and terminology consistent across decomposition
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not silently redefine the object, scope, or meaning of key terms as the argument decomposes.
+
+</div>
 
 **Why**
 
@@ -653,6 +898,8 @@ Silent redefinition can leave higher-level claims only partially supported while
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Parent claim: Software safety is acceptable.
@@ -661,9 +908,17 @@ Child claims:
 - Application software safety is acceptable.
 - Middleware software safety is acceptable.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The parent claim refers to all software, but the child claims silently narrow the scope to only part of the software. The branch appears complete while leaving other software out of scope without saying so.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -676,17 +931,31 @@ Child claims:
 - Platform software safety is acceptable.
 - Driver software safety is acceptable.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.2.3, GSN v3 1:2.2.11; 2:5.5.3
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="AR.6" markdown="1">
 
 <a id="ar6"></a>
 
 ### AR.6: Provide the context needed to interpret the claim
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Provide the context a reviewer needs to interpret the claim, that is, what its subject is, what it means, what scope it covers, and how its key terms are defined.
+
+</div>
 
 **Why**
 
@@ -698,38 +967,66 @@ This guideline is about whether the information needed to read the claim is pres
 - Is the scope the claim covers explicit?
 - Would two independent reviewers understand the claim in the same way?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [AR.7](#ar7): Cite AR.7 when the context is present but carried inside the claim text. Cite AR.6 when it is missing from the branch altogether.
 - [SU.2](#su2): Cite SU.2 when what is missing is a condition that must hold for the claim to be true. Cite AR.6 when it is information needed to understand what the claim means.
 - [RD.3](#rd3): Cite RD.3 when what is missing is a known limit of the support or its coverage. Cite AR.6 when it is the subject, meaning, or scope of the claim itself.
 - [RD.2](#rd2): Cite RD.2 when the wording claims more certainty than the support gives. Cite AR.6 when the branch states the claim's scope nowhere, neither in the claim nor in its context, however the claim is worded.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Perception performance is acceptable.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 Perception performance is not defined, so different reviewers may understand different outputs, measures, or success conditions.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
 Claim: Perception performance is acceptable.
 Definition: Perception performance refers to object detection, classification, and tracking performance as defined in Specification PER-01.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 OMG SACM 2.3, ONR, EASA guidance, NPSA CAE Concepts, UL 4600 5.2.3, GSN v3 1:2.2.10-1:2.2.11; 1:2.3.5
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="AR.7" markdown="1">
 
 <a id="ar7"></a>
 
 ### AR.7: Make claim qualifiers explicit and maintainable
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not hide scope, operating conditions, qualifiers, definitions, interface conditions, or dependency clauses in claim text in a way that obscures scope or support. Use separate context or assumption structures where available; otherwise make the qualifiers deliberate, clear, and consistently phrased.
+
+</div>
 
 **Why**
 
@@ -742,18 +1039,32 @@ This guideline is about placement, clarity, and maintainability. A claim such as
 - Could the core claim remain stable if a configuration, interface condition, or dependency changed?
 - Are dependencies explicit and traceable rather than hidden inside readable but overloaded claim text?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [AR.6](#ar6): Cite AR.6 when the context is missing from the branch altogether. Cite AR.7 when it is present but written into the claim text.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Planner safety is acceptable with valid localization and nominal interface timing.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 Qualifiers ("with valid localization", "nominal interface timing") are buried in the claim text, blurring the role of each element and making scope and dependency changes harder to see.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -763,17 +1074,31 @@ Dependencies:
 - Valid localization is available.
 - Nominal interface timing conditions apply.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 OMG SACM 2.3, ONR, EASA guidance, NPSA CAE Concepts, UL 4600 5.2.3; 5.3.2.1(a); 5.4.1.3(a)(11), GSN v3 1:2.2.10-1:2.2.18, CAE guidance
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="AR.8" markdown="1">
 
 <a id="ar8"></a>
 
 ### AR.8: Do not use rationale as hidden support
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Use rationale, warrant, or justification text to explain why a wording, boundary, decomposition, or inference choice is acceptable; do not use it as the proof that a claim is true.
+
+</div>
 
 **Why**
 
@@ -785,14 +1110,24 @@ Rationale can explain local reasoning choices, but it cannot replace sub-claims,
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Brake hazards are adequately addressed.
 Rationale: The verification campaign passed all planned brake fault tests.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The rationale is being used as proof. The test results should be cited as evidence and linked to the claim through clear sub-claims or reasoning.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -804,17 +1139,31 @@ Sub-claims:
 Evidence: Brake hazard verification report BVR-09.
 Rationale for grouping: Hazards are grouped by actuator path because that grouping matches the mitigation architecture.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 OMG SACM 2.3, ONR, EASA guidance, NPSA CAE Concepts, UL 4600 5.2.3; 5.3.2.1(a), GSN v3 1:2.2.14; 1:2.3.6
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="AR.9" markdown="1">
 
 <a id="ar9"></a>
 
 ### AR.9: Match each rationale to the element or inference it explains
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Any rationale, warrant, or justification shall address the exact claim, argument, or inference step to which it is attached and shall not explain a different issue elsewhere in the branch.
+
+</div>
 
 **Why**
 
@@ -827,14 +1176,24 @@ Misaligned rationale creates false confidence and often reveals that the real co
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Sensor faults are adequately addressed.
 Rationale: The item is intended for highway use.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The rationale does not explain why this exact claim, breakdown, or reasoning step is acceptable; "intended for highway use" is scope information that belongs elsewhere and could be pasted onto many unrelated elements.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -842,19 +1201,33 @@ Claim: Sensor faults are adequately addressed.
 Scope: Applies to the highway operational design domain.
 Local rationale: Sensor faults are grouped by detection mechanism because the mitigation set is organized along the same lines.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 OMG SACM 2.3, ONR, EASA guidance, NPSA CAE Concepts, UL 4600 5.2.3, GSN v3 1:2.2.14-1:2.2.19
 
+</div>
+
+</section>
+
 ## EV. Evidence rules
+
+<section class="rule" data-rule="EV.1" markdown="1">
 
 <a id="ev1"></a>
 
 ### EV.1: Make the evidence-support path explicit for every claim
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Show, for each claim, the evidence path that supports it, either directly or through stated sub-claims and intermediate arguments.
+
+</div>
 
 **Why**
 
@@ -865,18 +1238,32 @@ A safety case without traceability cannot be effectively reviewed or maintained.
 - Is it clear which evidence path ultimately supports this claim?
 - Would two reviewers follow the same trace to the same evidence?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [EV.4](#ev4): Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Claim: Detection timing is acceptable.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The claim has no supporting links and is not marked undeveloped. A reviewer has no path to evidence for the timing claim.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -884,17 +1271,31 @@ Claim: Detection timing is acceptable.
 Sub-claim: Detection latency meets acceptance criterion AC-DET-07 for scenarios S1-S12.
 Solution: System validation report SVR-04, section 6.3, table 12 (scenarios S1-S12).
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 ONR, UNECE ADS safety case clauses, UL 4600 5.4.1.1(a); 5.4.1.6.1, GSN v3 2:3.7.3
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="EV.2" markdown="1">
 
 <a id="ev2"></a>
 
 ### EV.2: Use evidence types that can be independently reviewed
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not use evidence unless its artifact type is defined for safety case use and the artifact meets the criteria required for that type, so that it can be reviewed and assessed consistently.
+
+</div>
 
 **Why**
 
@@ -909,14 +1310,24 @@ A reviewer should be able to recognize what kind of evidence is being used, what
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Perception validation evidence is sufficient for this claim.
 Evidence: Engineer working file WF-27.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 WF-27 is an engineer working file, not an approved evidence type for this claim. The reviewer cannot tell how to assess it.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -925,17 +1336,31 @@ Evidence: Perception validation report PVR-08, rev B.
 Evidence type: A validation report is an approved evidence type for this kind of claim.
 Evidence basis: PVR-08 meets the defined criteria for that evidence type.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Weaver et al., Hawkins et al., CAE Concepts / Building Blocks, UL 4600 5.2.2; 5.2.2.1(a)-(b)
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="EV.3" markdown="1">
 
 <a id="ev3"></a>
 
 ### EV.3: Claim the fact supported by the evidence, not the document
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Write the claim as the fact or property being supported; do not make the goal say that a report, analysis, or test proves the safety conclusion.
+
+</div>
 
 **Why**
 
@@ -948,29 +1373,53 @@ Evidence usually supports a specific fact or bounded property, not the whole saf
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 TR-21 proves the braking controller is safe.
+
+</div>
+
+<div class="problem" markdown="1">
 
 *Problem*
 
 A test report supports a specific bounded property, not a whole safety conclusion; making the document the subject of the claim overreaches what the cited artifact can show.
 
+</div>
+
+<div class="good" markdown="1">
+
 *Good*
 
 Braking controller stopping distance meets acceptance criterion AC-BRK-04.
+
+</div>
+
+<div class="references" markdown="1">
 
 **References**
 
 UL 4600 5.4.2.1(c)(1), GSN v3 1:2.3.4; 2:3.7.3
 
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="EV.4" markdown="1">
+
 <a id="ev4"></a>
 
 ### EV.4: Cite precise evidence locations; avoid annex dumping
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Reference the exact section, figure, table, dataset, or artifact portion that supports the claim when practical.
+
+</div>
 
 **Why**
 
@@ -981,35 +1430,63 @@ Broad references to whole reports create the illusion of support without making 
 - Is the cited location precise enough?
 - Is the reference proportionate to the actual support being used?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [EV.1](#ev1): Cite EV.1 when the support path is missing or unclear. Cite EV.4 when the path reaches the intended report but the relevant material within it is hard to locate.
 - [EV.10](#ev10): Cite EV.4 when the reader cannot locate the support within the artifact. Cite EV.10 when the element reproduces work product detail, even if it gives a precise location.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 See validation report.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 A whole-report citation creates the appearance of support without making the evidential link easy to review; the reviewer cannot find the relevant material quickly.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
 See validation report VR-04, section 6.3, table 12, scenarios S14-S21.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 ONR, UNECE ADS safety case clauses, UL 4600 5.4.1.1(a); 5.4.2.1(c)(1), GSN v3 2:3.7.4
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="EV.5" markdown="1">
 
 <a id="ev5"></a>
 
 ### EV.5: Make the basis for evidence sufficiency explicit
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 When a claim is supported by evidence, make clear what makes that evidence sufficient for that claim.
+
+</div>
 
 **Why**
 
@@ -1022,19 +1499,33 @@ A reviewer should not have to guess why a cited test, analysis, dataset, or revi
 - Are known limitations or uncovered conditions explicit?
 - Is the branch showing only that the evidence is relevant, or also that it is enough?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [LF.5](#lf5): Cite LF.5 when the argument states what makes its evidence sufficient, or the evidence shows it, and the sample is too small or unrepresentative for the claim. Cite EV.5 when the argument does not state a sufficiency basis at all.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Claim: Perception performance is acceptable.
 Evidence: Perception validation report PVR-08.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The report is cited, but the argument does not state what coverage, thresholds, configurations, or limitations make that report sufficient for this claim.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1043,17 +1534,31 @@ Evidence: Perception validation report PVR-08.
 Context: Applies to software build SB-14 and sensor configuration C3.
 Justification: Sufficiency is based on scenario coverage SC-21, acceptance thresholds AC-PER-04 to AC-PER-07, and the stated exclusion of dense fog conditions.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Weaver et al., Hawkins et al., CAE Concepts / Building Blocks, UL 4600 5.4.2.1(b)-(c); 5.3.2.1(a)(1)
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="EV.6" markdown="1">
 
 <a id="ev6"></a>
 
 ### EV.6: Explain how the evidence supports or refutes the claim
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Ensure the inferential link between claim and evidence is explicitly documented and reviewable. The documentation shall explain how the cited evidence supports the claim, and where relevant how it reveals limitations or possible refutation.
+
+</div>
 
 **Why**
 
@@ -1067,14 +1572,24 @@ Evidence does not speak for itself. The safety case or linked assessment record 
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Detection timing meets acceptance criterion AC-DET-07.
 Solution: Timing test report TR-18, section 5.2.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The evidence is linked, but the reason it supports the claim is not explicitly documented anywhere reviewable; relevance, coverage, and limitations remain implicit.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1082,17 +1597,31 @@ Claim: Detection timing meets acceptance criterion AC-DET-07.
 Solution: Timing test report TR-18, section 5.2.
 Inferential explanation: TR-18 shows measured detection latency below AC-DET-07 for scenarios S1-S12 in configuration C4. This supports the claim for that scenario set and configuration. Degraded sensor mode D3 is not covered and remains outside the supported scope.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Weaver et al., Hawkins et al., CAE Concepts / Building Blocks, UL 4600 5.4.2.1(c)(1)-(2)
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="EV.7" markdown="1">
 
 <a id="ev7"></a>
 
 ### EV.7: Keep evidence controlled: owner, version, date, status, repository
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Identify the owner, date, status and stable retrieval location of controlled evidence. Name the cited revision or, for a live source, specify how each change triggers reassessment of the affected claims. EV.8 separately requires the reviewed content to remain retrievable.
+
+</div>
 
 **Why**
 
@@ -1105,34 +1634,62 @@ Uncontrolled or mutable evidence is hard to verify, maintain, and re-assess. If 
 - If the citation follows a changing source, does each edit explicitly trigger reassessment of the affected claims?
 - Is its status clear, for example draft, in review, approved, or released?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [EV.8](#ev8): Cite EV.7 for missing control information or unmanaged changes. Cite EV.8 when the reviewed content cannot be retrieved again. A controlled page with reassessment on every edit but no retained history fails EV.8 alone.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Evidence: Test summary on team wiki.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The cited source has no fixed revision, no clear approval state, and no stable retrieval point for future review; the argument may silently lose validity if the page changes.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
 Evidence: Test summary TSR-11, rev D, approved 2026-03-14, owner Safety Validation Team, stored in the controlled evidence repository.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 RA 1205, ONR, AVSC CSE 3.8; 6.1; Table 2, UL 4600 5.2.2; 5.4.2.1(b)
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="EV.8" markdown="1">
 
 <a id="ev8"></a>
 
 ### EV.8: Cite fixed evidence, not live mutable content
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not cite live mutable content as evidence unless the cited state is fixed, versioned, archived, or otherwise controlled so that the reviewed argument always refers to the same content.
+
+</div>
 
 **Why**
 
@@ -1144,18 +1701,32 @@ Reassessment checks whether a claim still holds after a change. Future reviewers
 - Can a future reviewer retrieve the exact same content that was reviewed?
 - After an edit and reassessment, can the reviewer still follow the original citation to the earlier content?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [EV.7](#ev7): Cite EV.7 for missing control information or unmanaged changes. Cite EV.8 when the reviewed content cannot be retrieved again. A controlled page with reassessment on every edit but no retained history fails EV.8 alone.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 See braking verification page in Confluence.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The cited page is mutable; future reviewers cannot retrieve the same content that was originally reviewed, which breaks reproducibility and configuration control.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1163,17 +1734,31 @@ See Braking Verification Plan BVP-04, rev C, approved 2026-03-11.
 
 Or, equivalently: See archived snapshot of Confluence page CP-118, version 17, captured 2026-03-11.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 RA 1205, ONR, AVSC CSE 3.8; 6.1; Table 2, UL 4600 5.1.1.1(b)-(c); 5.2.2; 5.4.1.1(a)
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="EV.9" markdown="1">
 
 <a id="ev9"></a>
 
 ### EV.9: Do not argue directly from undocumented system knowledge
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not support claims by relying on undocumented engineering knowledge, design understanding, or verbal explanation. Claims about system behavior, design, interfaces, mitigations, or operating limits should be grounded in controlled documentation or other identified evidence.
+
+</div>
 
 **Why**
 
@@ -1187,14 +1772,24 @@ A safety case should argue from reviewable evidence, not from what engineers hap
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Unsafe torque requests are prevented during degraded localization.
 The safety case includes a free-text explanation of the controller behavior, but the relevant design basis is not identified through context and no supporting artifacts are linked.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The claim relies on undocumented system knowledge instead of controlled artifacts.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1202,17 +1797,31 @@ Claim: Unsafe torque requests are prevented during degraded localization.
 Design basis: Braking control design specification BCS-02, degraded-mode requirements DMR-04, and interface definition IFD-07.
 Evidence: Verification report VFR-11 shows that the specified behavior is implemented and verified.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.1.1.2(e); 5.3.2.1(a)(2); 5.7.1.6.1, GSN v3 2:3.7.3, CAE guidance
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="EV.10" markdown="1">
 
 <a id="ev10"></a>
 
 ### EV.10: Name and locate the evidence; do not restate it
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Keep each element at the level of the argument. A claim states what is true, a strategy states how the claim is broken down, and an evidence element names its work product and where it is. Counts, file lists, requirement identifiers, and mechanisms stay in the work product, where a reader who needs them goes.
+
+</div>
 
 **Why**
 
@@ -1223,38 +1832,66 @@ An element that carries its work product's content is hard to read and to review
 - Could the detail be removed from the element without changing what the argument says?
 - Would a precise location in the work product serve the reader better than the detail in the element?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [EV.4](#ev4): Cite EV.4 when the element does not say where in the work product the support is. Cite EV.10 when the element carries the work product's content; a precise location is the remedy for both, more text is the remedy for neither.
 - [RD.3](#rd3): Cite RD.3 when a known limitation of the support is not visible where the claim is read. A limitation stays visible even when it is a number; EV.10 is about detail the argument does not need.
 - [CL.3](#cl3): Cite CL.3 when a claim is too long because it packs scope, reasoning, or several topics into one statement. Cite EV.10 when an element carries the content of its work product, whatever its length.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 W3C XML Conformance Test Suite 20130923 in CI: each of the 1,017 selected not-well-formed cases of XML 1.0 (fifth edition) and Namespaces 1.0 is refused without a panic; 484 are excluded by name: 309 for earlier editions only, 172 for XML 1.1 or Namespaces 1.1, and 3 Namespaces 1.0 cases, each with its reason (LIB-SEC-006, crates/sacm/tests/w3c_xml_conformance.rs). Hostile input that ends in a refusal, for G6.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The evidence element restates its test suite's selection, exclusions and counts. At the level of the argument it says that every selected not-well-formed case is refused; the selection and the exclusions are in the test file, where a reader who needs them goes, and the copy in the element goes stale when the suite changes.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
 W3C XML conformance tests: every selected not-well-formed case is refused (crates/sacm/tests/w3c_xml_conformance.rs).
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 GSN v3, Hawkins et al.
 
+</div>
+
+</section>
+
 ## SU. Sufficiency, uncertainty, and pitfall rules
+
+<section class="rule" data-rule="SU.1" markdown="1">
 
 <a id="su1"></a>
 
 ### SU.1: Identify and address plausible challenges to claims, reasoning, and evidence
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Where a reviewer could reasonably question whether a claim, reasoning step, evidence item, assumption, or stated scope is valid, complete, applicable, or sufficiently reliable, make that challenge explicit and address it where needed.
+
+</div>
 
 **Why**
 
@@ -1268,21 +1905,35 @@ A credible safety case should not only present supporting material. It should al
 - Are important doubts visible in the argument, or left unstated?
 - For an assumption, context, or justification, could it fail to hold, be wrong or too narrow for the claim it qualifies, or, though true, not be a reason for what it justifies?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [SU.11](#su11): Cite SU.11 when a challenge has already been raised, in review or as a challenge element, and is not carried to a visible resolution. Cite SU.1 when a plausible doubt about the claim, reasoning, or evidence has not been raised in the argument at all.
 - [RD.3](#rd3): Cite RD.3 when the text says what is excluded, not covered or unresolved and the claim hides it. Cite SU.1 for a distinct overlooked challenge. A narrower test range alone gives no SU.1 finding.
 - [LF.5](#lf5): Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Claim: Hazard analysis is complete for the defined ODD.
 Evidence: Hazard analysis report HAR-03.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 A reviewer could reasonably ask whether the analysis covered scenarios introduced after the most recent ODD revision, whether the chosen method has known coverage limits for emergent multi-actor interactions, and whether the ODD assumptions still hold. None of these challenges are visible in the argument.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1293,17 +1944,31 @@ Response: Change-impact review CIR-12 confirms newly added scenarios were re-exa
 Challenge: The chosen method has known coverage limits for emergent multi-actor interactions.
 Response: Supplementary scenario-based analysis SBA-04 addresses that gap.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 CAE Review and Challenge, CAE Defeaters, RA 1205, UL 4600 5.3.2.2(a); 5.4.2.2(b), GSN v3
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="SU.2" markdown="1">
 
 <a id="su2"></a>
 
 ### SU.2: Make assumptions explicit and justify why they are reasonable
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not rely on hidden assumptions. When a claim or reasoning step depends on a condition that must hold, state it explicitly at the point where it constrains the argument, explain why it is reasonable, and ensure it is monitored or otherwise controlled where needed. If the condition should be shown rather than assumed, argue it as a sub-claim instead.
+
+</div>
 
 **Why**
 
@@ -1315,19 +1980,33 @@ Unstated or weakly founded assumptions are a common cause of later argument inva
 - Why is this assumption reasonable, and how would we know if it became false?
 - Is this really an assumption, or should it instead be represented as context, a claim, or evidence?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [AR.6](#ar6): Cite AR.6 when what is missing is information needed to understand what the claim means. Cite SU.2 when it is a condition that must hold for the claim to be true.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Claim: Localization accuracy is acceptable within the defined ODD.
 Hidden assumption (not stated): Map data used at runtime is current.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 A reviewer cannot judge whether the assumption is reasonable, whether it is monitored, or what would invalidate it. If the assumption fails, the affected claim may silently lose support.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1336,17 +2015,31 @@ Assumption: Map data used at runtime is no more than 7 days out of date.
 Justification: Map update process MAP-PROC-02 enforces a 7-day refresh cycle and is monitored by KPI MAP-KPI-01.
 Re-assessment trigger: Sustained KPI breach or change to the map update process.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.4.1.3(a)(11); 5.4.2.2(a)(3); 5.4.1.6.2, GSN v3 0:4.6; 1:2.2.12; 1:2.2.17
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="SU.3" markdown="1">
 
 <a id="su3"></a>
 
 ### SU.3: Do not rely on uncorroborated expert judgment alone
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not rely on expert judgment alone unless its basis, limits, and corroborating support are stated, or the residual uncertainty is monitored over the lifecycle where appropriate.
+
+</div>
 
 **Why**
 
@@ -1359,14 +2052,24 @@ Expert opinion may be useful, but unsupported opinion is weak support and can ea
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Residual risk is acceptable.
 Evidence: Safety review board statement that residual risk is considered acceptable.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 Expert judgment is being used as the sole basis for the claim, with no analysis, data, or independent corroboration that a reviewer can examine.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1377,17 +2080,31 @@ Evidence:
 Expert review: Safety review board record SRB-2026-04 confirming the analysis method, inputs, and conclusion are consistent with established practice.
 Note: Expert review is corroborating, not substituting for, the underlying analysis and data.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.4.2.2(a)(1); 5.4.2.6.3, AVSC CSE 6.1-6.3
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="SU.4" markdown="1">
 
 <a id="su4"></a>
 
 ### SU.4: Monitor claims that cannot be fully supported at design time
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 When a claim asserts something only operation can confirm, such as a rate, a rarity, or behaviour over the service life that no design-time test can reproduce, and its support is design-time evidence, state the uncertainty that remains and define lifecycle monitoring and re-assessment triggers that can confirm or challenge the claim during operation.
+
+</div>
 
 **Why**
 
@@ -1400,10 +2117,16 @@ Some claims depend partly on assumptions, limited evidence, or expected field be
 - Is lifecycle monitoring defined for that uncertainty?
 - Are reassessment triggers identified?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [LF.5](#lf5): Cite LF.5 when more or better design-time evidence could close the gap between the claim and its data. Cite SU.4 when only operational experience can close it, so the claim needs monitoring and re-assessment triggers.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
@@ -1411,9 +2134,17 @@ Claim: Unexpected roadside object class X is sufficiently rare that residual ris
 Evidence: Design-time analysis suggesting object class X is rare.
 Justification: The design-time rarity assumption is treated as fully proven; no operational follow-up is defined.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The available data does not fully establish the operational frequency of object class X, but the remaining uncertainty is not made explicit and no lifecycle monitoring is defined to confirm or challenge the claim during operation.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1422,17 +2153,31 @@ Acknowledged uncertainty: The rarity assumption is not fully confirmed at design
 Field monitoring: Occurrence of roadside object class X is monitored in operation.
 Reassessment trigger: Observed frequency or associated incidents exceed threshold T.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 ISO 21448:2022 12.3-12.4; 13.1-13.4, UL 4600 5.4.2.2(a); 5.4.2.3(c)
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="SU.5" markdown="1">
 
 <a id="su5"></a>
 
 ### SU.5: Do not reuse safety credit from another context without showing it still applies
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not rely on safety credit from proven-in-use technology, legacy technology, COTS, prior assessments, standard conformance, or prior practice unless you show that the original context is sufficiently comparable to the current one.
+
+</div>
 
 **Why**
 
@@ -1446,13 +2191,23 @@ Safety confidence gained in one context does not automatically remain valid in a
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 This camera is proven in use and is therefore acceptable for autonomous truck operation.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The claim takes safety credit from another context (passenger vehicle ADAS use) without showing that the original application, operating conditions, interfaces, and safety role are sufficiently comparable to autonomous heavy truck operation.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1468,17 +2223,31 @@ Sub-claims:
 - The original and current safety roles and failure consequences are sufficiently comparable.
 - Any non-comparable differences are addressed by additional evidence or explicit limitations.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.3.3.2(c); 5.3.2.2(b)-(c)
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="SU.6" markdown="1">
 
 <a id="su6"></a>
 
 ### SU.6: Do not dismiss operational feedback because it is non-reproducible or non-injury
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 When a claim relies on operational experience, field monitoring, incident history, or proven-in-use style reasoning, do not dismiss incidents, near misses, anomalies, or failure reports merely because they have not recurred, cannot yet be reproduced, or did not lead to harm.
+
+</div>
 
 **Why**
 
@@ -1491,10 +2260,16 @@ Operational feedback is often used to support claims about residual risk, rarity
 - Is the argument considering the combined signal from multiple incidents or anomalies?
 - Is adverse operational evidence explicitly recorded, evaluated, and addressed?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [LF.7](#lf7): Cite SU.6 when field feedback is dismissed because it caused no harm or could not be reproduced. Cite LF.7 for other unfavourable results left unanswered.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
@@ -1502,9 +2277,17 @@ Claim: Residual risk from unexpected roadside object encounters is acceptable in
 Support: field incident history and operational monitoring.
 Note: Three roadside-object anomalies were reported, but none caused injury and none could be reproduced, so they are not safety-relevant.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The argument uses operational feedback but dismisses adverse signals simply because they were non-injury and non-reproducible; together they may indicate the rarity assumption is less reliable than it appears.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1512,17 +2295,31 @@ Claim: Residual risk from unexpected roadside object encounters is acceptable in
 Support: field incident history and operational monitoring.
 Treatment: The three anomalies are recorded, grouped, and evaluated as negative field feedback. The argument explains whether they challenge the rarity assumption, whether they show a gap in object coverage, and whether more analysis or mitigation is needed.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 RA 1205, ONR SAPs, UL 4600 5.3.3.2(d)
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="SU.7" markdown="1">
 
 <a id="su7"></a>
 
 ### SU.7: Do not argue low risk from operational experience or unvalidated simulation alone
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not infer low risk for a known hazard solely from uneventful operational history or from simulation whose credibility for the claim has not been demonstrated.
+
+</div>
 
 **Why**
 
@@ -1536,15 +2333,25 @@ Operational exposure can miss catastrophic but rare outcomes. Simulation can mis
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Collision risk with cut-in vehicles is low.
 Evidence: Simulation results SIM-12.
 Justification: No collisions were observed in the simulation results, therefore the risk is low.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The branch treats simulation results alone as sufficient proof that risk is low, without showing that the simulation is valid for this claim, that the modeled scenarios are adequate, or that important model limitations are understood.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1555,17 +2362,31 @@ Evidence:
 - Field incident review FR-03.
 Argument: Why SIM-12 is valid for this hazard and what scenario space it covers; what limitations remain in the simulation model; how TR-08 corroborates important behaviors in representative test conditions; how FR-03 is used to check whether operational experience challenges the claim.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UNECE ADS safety case clauses, ISO 21448:2022, UL 4600 5.3.3.2(i)-(j); 5.4.2.1(c)
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="SU.8" markdown="1">
 
 <a id="su8"></a>
 
 ### SU.8: Do not assume human data or human-designed tests cover autonomy-specific failures
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not assume that human-operated data sets or human-designed test plans are sufficient to cover autonomy-specific failures or edge cases.
+
+</div>
 
 **Why**
 
@@ -1579,15 +2400,25 @@ Autonomous systems can encounter operating situations and failure combinations t
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Planning failure modes are adequately covered by the test set.
 Evidence: Scenario Selection Report SSR-04.
 Justification: The scenario set is based on human-driven fleet data and therefore covers relevant road situations.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The branch assumes that human-driven data is enough to cover planning failures, but the autonomous planner may enter unusual states or produce behaviors that human drivers would not normally create.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1598,17 +2429,31 @@ Evidence:
 - Edge Case Test Specification ETS-07.
 Justification: Coverage is based not only on human-driven scenarios, but also on autonomy-specific planner failure analysis and identified edge cases.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 ISO 21448:2022 7.1-7.4; 9.1-9.3; 10-11, UL 4600 5.3.3.2(e); 5.3.3.2(g); 5.4.2.2(b)
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="SU.10" markdown="1">
 
 <a id="su10"></a>
 
 ### SU.10: Keep assumptions bounded, specific, and monitorable
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not use assumptions that are broader than the claim scope or so vague that they cannot be checked, challenged, or monitored.
+
+</div>
 
 **Why**
 
@@ -1622,14 +2467,24 @@ Over-broad assumptions can make a claim appear closed while removing most of its
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Traffic signal interpretation is sufficiently reliable for safe intersection handling.
 Assumption: Infrastructure behaves correctly.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The assumption is too broad; it does not identify which infrastructure, which behaviors, which authorities, or what kinds of failure are being assumed away, so it cannot be checked, challenged, or monitored.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1641,17 +2496,31 @@ Or, if several dependencies are involved, split into multiple assumptions:
 - Traffic signal installations in the defined ODD conform to the referenced control standard.
 - Detected traffic signal anomalies are captured through field feedback.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.4.2.2(a)(3); 10.5.1.2(b),(h); 12.5.1.2(c)(1); 12.5.2.2(b), GSN v3 1:2.2.12; 1:2.2.17
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="SU.11" markdown="1">
 
 <a id="su11"></a>
 
 ### SU.11: Make plausible reviewer challenges explicit and resolve them
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 When review raises a plausible What if X? challenge, make that challenge explicit and resolve it visibly in the safety case. Depending on the method, this may be represented as a GSN Counter Claim, a CAE defeater, or another explicit challenge element. The resolution may reject the challenge, narrow or revise the original claim, add supporting evidence, introduce assumptions and monitoring, or leave a visible open issue if the matter is not yet resolved.
+
+</div>
 
 **Why**
 
@@ -1664,11 +2533,17 @@ A credible safety case should not leave plausible challenges only in review comm
 - If sustained, has the original branch been updated appropriately?
 - If unresolved, is the open issue visible and traceable?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [SU.1](#su1): Cite SU.1 when a plausible doubt has not been raised in the argument at all. Cite SU.11 when a challenge has been raised, in review or as a challenge element, and is not carried to a visible resolution.
 - [LF.7](#lf7): Cite SU.11 when a raised challenge remains unresolved. Cite LF.7 when the argument overlooks an unfavourable result in the evidence.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
@@ -1677,9 +2552,17 @@ Claim: Fallback behavior is acceptably safe.
 Reviewer challenge raised informally: What if localization drops out during fallback?
 The challenge is not promoted into the safety case and remains in review notes only.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 A plausible reviewer challenge has been left in review comments and reviewer intuition rather than made explicit in the safety case, so it cannot be tracked, resolved, or shown as an open issue.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1694,21 +2577,35 @@ Possible resolutions:
 - Challenge partly sustained: Add dependency "Localization continuity is maintained during fallback" plus monitoring of continuity violations.
 - Not yet resolved: Open Issue "Impact of localization dropout during fallback remains unresolved and requires additional analysis."
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 CAE Review and Challenge, CAE Defeaters, RA 1205, UL 4600 5.3.2.2(a); 5.3.2.3(c)(1)-(2); 5.4.2.2(b); 5.4.2.3(a), GSN v3
+
+</div>
+
+</section>
 
 ## LF. Logical fallacy rules
 
 These guideline entries identify reasoning errors that weaken safety arguments. They are intended to support the development and review of safety cases by helping authors and reviewers examine whether claims, strategies, and evidence are argued soundly.
 
+<section class="rule" data-rule="LF.1" markdown="1">
+
 <a id="lf1"></a>
 
 ### LF.1: Avoid circular reasoning
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not support a claim by restating it, renaming it, or assuming it in the support.
+
+</div>
 
 **Why**
 
@@ -1720,29 +2617,53 @@ Circular support creates the appearance of argument without adding any new suppo
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 The system is acceptably safe because the safety case shows acceptable safety.
+
+</div>
+
+<div class="problem" markdown="1">
 
 *Problem*
 
 The support restates the claim using different words; it provides no independent grounds for the conclusion.
 
+</div>
+
+<div class="good" markdown="1">
+
 *Good*
 
 The system is acceptably safe because hazards H1-H12 are mitigated by controls C1-C8, and the controls are verified by reports VR-01 to VR-08 against acceptance criteria AC-01 to AC-12.
+
+</div>
+
+<div class="references" markdown="1">
 
 **References**
 
 Greenwell et al. 2006, UL 4600 5.3.3.1(a); 5.3.3.2(a); 5.3.3
 
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="LF.2" markdown="1">
+
 <a id="lf2"></a>
 
 ### LF.2: Avoid irrelevant premises
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not use evidence or supporting statements that may be true but do not support the immediate claim being made.
+
+</div>
 
 **Why**
 
@@ -1753,20 +2674,34 @@ A common defect is to attach true or relevant material to the wrong claim, so th
 - Is the evidence only relevant to a different or neighboring claim?
 - Is the missing support actually a different intermediate claim that has not been stated?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [LF.5](#lf5): Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
 - [RD.3](#rd3): Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 Claim: Brake fault handling is acceptable.
 Evidence: Brake fault handling requirements are documented.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 Documented requirements may be necessary, but they do not by themselves show that brake fault handling is acceptable; the inferential link between requirements existing and acceptable fault handling is missing.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1778,17 +2713,31 @@ Evidence:
 - Brake fault handling requirements specification BRS-04.
 - Brake fault handling verification report BVR-09.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Greenwell et al. 2006, UL 4600 5.3.3.1(a); 5.3.3.2(a); 5.3.2.1(a)(1)
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="LF.3" markdown="1">
 
 <a id="lf3"></a>
 
 ### LF.3: Avoid arguing from ignorance
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not treat lack of discovered evidence against a claim as positive evidence for the claim.
+
+</div>
 
 **Why**
 
@@ -1801,15 +2750,25 @@ Not finding a problem is not the same as showing that the problem does not exist
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: No other credible hazards exist.
 Evidence: HARA report HAR-03.
 Justification: The HARA identified all relevant hazards, and no further hazards were found.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The branch treats absence of newly discovered hazards as proof that no other credible hazards exist, rather than as a bounded completeness claim about the search.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1821,17 +2780,31 @@ Evidence:
 - Hazard review record HRR-07.
 Justification: Complementary hazard identification methods and review coverage have been applied for the defined scope.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Greenwell et al. 2006, UL 4600 5.3.3.1(a); 5.3.3.2(a); 5.4.2.3(a)
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="LF.4" markdown="1">
 
 <a id="lf4"></a>
 
 ### LF.4: Avoid unjustified comparison or unjustified distinction
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not claim that one case is equivalent to, safer than, better than, or different from another unless the basis of comparison or distinction is explicit and relevant to the claim being made.
+
+</div>
 
 **Why**
 
@@ -1845,15 +2818,25 @@ Comparison-based arguments can look persuasive while hiding differences in scope
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: The autonomous vehicle is safer than a human driver.
 Evidence: Simulation report SIM-09.
 Justification: The autonomous vehicle had fewer simulated collisions than the human-driver baseline.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The comparison may be unjustified if the simulation conditions, scenario coverage, driver model, metrics, and confidence are not shown to be appropriate and comparable.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1865,17 +2848,31 @@ Evidence:
 - Scenario validity report SVR-04.
 Justification: The compared cases use matched scope, scenarios, metrics, and confidence basis.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Greenwell et al. 2006, UL 4600 5.3.3.1(a); 5.3.3.2(a); 5.3.3.2(c)
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="LF.5" markdown="1">
 
 <a id="lf5"></a>
 
 ### LF.5: Avoid sample-size and representativeness fallacies
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not generalize too far from too little data, or from data that does not match the operating context being claimed.
+
+</div>
 
 **Why**
 
@@ -1887,6 +2884,8 @@ A small or skewed data set can support only a correspondingly narrow claim.
 - Is the claim broader than the sample supports?
 - Does the evidence cover the conditions the claim names, or is a kind of evidence a critical reviewer would expect for those conditions absent?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [SU.4](#su4): Cite SU.4 when only operational experience can close the gap, so the claim needs monitoring and re-assessment triggers. Cite LF.5 when more or better design-time evidence could close it.
 - [LF.7](#lf7): Cite LF.7 when the case contains unfavourable results or anomalies that the argument leaves unanswered. Cite LF.5 when the evidence is favourable but too narrow, or of the wrong kind, for the breadth of the claim.
@@ -1895,7 +2894,11 @@ A small or skewed data set can support only a correspondingly narrow claim.
 - [SU.1](#su1): Cite LF.5 when the claim generalizes beyond the reported test conditions. Cite SU.1 only for a distinct overlooked challenge.
 - [LF.2](#lf2): Cite LF.2 when the premise concerns a different property, event or inference from the one the immediate claim requires. Cite LF.5 when the evidence bears on that property or event but its sample or operating conditions do not justify the claimed breadth. Insufficient coverage alone is not irrelevance.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
@@ -1903,9 +2906,17 @@ Claim: The item is acceptably safe across the defined ODD.
 Evidence: Road test report RTR-05 covering 12 daylight highway runs in dry conditions.
 Justification: No safety-critical events were observed during testing.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The claim covers the full ODD, but the evidence covers only a small and narrow subset of operating conditions; the sample is too limited in size and representativeness to support the broader claim.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1923,17 +2934,31 @@ Evidence:
 - Edge-case test report ETR-02.
 Justification: The combined evidence set provides coverage across the claimed ODD, including relevant distributions and edge cases.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Greenwell et al. 2006
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="LF.6" markdown="1">
 
 <a id="lf6"></a>
 
 ### LF.6: Avoid pseudo-precision
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not present numerical precision beyond what the evidence, model, assumptions, or method can justify.
+
+</div>
 
 **Why**
 
@@ -1947,14 +2972,24 @@ A highly precise number can give a false impression of certainty. When uncertain
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 Claim: Residual collision risk is 3.742 x 10^-7 per hour.
 Evidence: Quantitative risk analysis report QRA-05.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The stated value suggests a level of certainty that may not be justified by the model assumptions, input data quality, scenario coverage, or confidence bounds.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -1968,17 +3003,31 @@ Claim: Residual collision risk is estimated to be on the order of 10^-7 per hour
 Context: Estimate is subject to the assumptions, uncertainty, and confidence limits stated in QRA-05.
 Evidence: Quantitative risk analysis report QRA-05.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Greenwell et al. 2006
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="LF.7" markdown="1">
 
 <a id="lf7"></a>
 
 ### LF.7: Avoid cherry-picking and ignoring counter-evidence
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not present only the favourable part of the evidence. Where the cited evidence, its stated limitations, or other material in the case contains unfavourable results, failures, or anomalies relevant to the claim, answer them in the argument, by explaining why they do not undermine the claim, narrowing the claim, or adding support.
+
+</div>
 
 **Why**
 
@@ -1990,13 +3039,19 @@ A safety case becomes misleading when it presents only the supporting part of it
 - Is each unfavourable result answered, by explanation, a narrower claim, or added support?
 - Would the claim still read the same way if the unfavourable results were placed next to it?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [LF.5](#lf5): Cite LF.5 when the evidence is favourable but too narrow, or of the wrong kind, for the breadth of the claim. Cite LF.7 when the case contains unfavourable results that the argument leaves unanswered.
 - [SU.6](#su6): Cite SU.6 when the unanswered material is operational feedback dismissed because it caused no harm or could not be reproduced. Cite LF.7 for other unfavourable results.
 - [SU.11](#su11): Cite SU.11 when the unanswered material is a raised challenge, such as a counter claim or defeater. Cite LF.7 when it is an unfavourable result in the evidence.
 - [RD.3](#rd3): Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
@@ -2004,9 +3059,17 @@ Claim: Emergency braking stopping distance meets acceptance criterion AC-BRK-04.
 Evidence: Braking test report BTR-06, section 4, passing runs.
 The same report, section 5, records three low-friction runs in which stopping distance exceeded AC-BRK-04.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The argument cites the favourable runs and leaves unanswered the failing runs recorded in the same report; a reviewer is left to discover that the evidence partly contradicts the claim.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -2018,21 +3081,35 @@ Open issue: Low-friction braking is argued in the separate branch for friction-l
 Or, if the failing runs are explained rather than excluded:
 Justification: The three low-friction runs in BTR-06 section 5 used a tyre set outside the vehicle specification; repeat runs with specified tyres, BTR-07 section 2, meet AC-BRK-04.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 Greenwell et al. 2006
+
+</div>
+
+</section>
 
 ## RD. Rhetorical device rules
 
 These guideline entries identify presentation choices that affect how safety arguments are understood and reviewed. They help distinguish between wording that improves clarity and wording that increases confidence without increasing support.
 
+<section class="rule" data-rule="RD.1" markdown="1">
+
 <a id="rd1"></a>
 
 ### RD.1: Use explicit signposting of argument element roles
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Make it clear whether a statement is functioning as a claim, evidence reference, context, assumption, or justification.
+
+</div>
 
 **Why**
 
@@ -2045,13 +3122,23 @@ Review becomes harder when the reader must infer the role of a statement. Clear 
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 The braking controller is safe in automated mode with valid localization because tests passed.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The sentence mixes claim, context, assumption, and evidential reasoning in one statement; the reader must infer the role of each part.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -2061,17 +3148,31 @@ Dependency: Valid localization is available.
 Evidence: Brake controller verification report BVR-09.
 Reasoning: The cited verification evidence is relevant to the defined operating conditions.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.3.3.1(b); 5.3.3.2(b), GSN v3 1:2.2.10-1:2.2.19; 1:2.3.2-1:2.3.6
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="RD.2" markdown="1">
 
 <a id="rd2"></a>
 
 ### RD.2: Use qualified confidence language
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Use confidence language that reflects the actual support and any open issues, not absolute assurance.
+
+</div>
 
 **Why**
 
@@ -2082,19 +3183,33 @@ Safety cases should communicate justified confidence, not absolute assurance whe
 - Does the wording overstate closure while issues remain open?
 - Does the confidence language match the actual support?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [AR.6](#ar6): Cite AR.6 when the branch states the claim's scope nowhere, neither in the claim nor in its context. Cite RD.2 when the wording claims more certainty than the support gives, wherever the scope is stated.
 - [CL.5](#cl5): Cite CL.5 when an evaluative or universal term, such as safe or all, is left without a bound. Cite RD.2 when the wording asserts more certainty than the support gives, such as completely, proven, guaranteed or no risk. One claim can have both.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
 The item is proven to be completely safe.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 "Proven" and "completely" claim a certainty the support cannot give: the wording overstates closure and hides any unresolved uncertainty.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -2103,17 +3218,31 @@ Context: Daytime urban operation in ODD-A; acceptably safe means residual risk m
 Assumptions: A1-A4.
 Open issue: OI-03, night rain behaviour, is not yet closed.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 UL 4600 5.3.3.1(b); 5.3.3.2(b); 5.2.3.3(d)
+
+</div>
+
+</section>
+
+<section class="rule" data-rule="RD.3" markdown="1">
 
 <a id="rd3"></a>
 
 ### RD.3: Keep known limitations visible where the claim is read
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Make known limitations of a claim's support, such as excluded conditions, partial coverage, and open issues, visible at the claim they qualify, through its wording, its context, or an explicit open issue. Do not leave them only in appendices, footnotes, or text that is not connected to the claim.
+
+</div>
 
 **Why**
 
@@ -2125,6 +3254,8 @@ A claim can appear stronger or broader than the argument supports when its known
 - Would a reviewer reading only the main branch be misled about the claim's scope?
 - Is unresolved doubt made visible through a narrower claim, context, monitoring, or an open issue?
 
+<div class="neighbours" markdown="1">
+
 **Not to be confused with**
 - [AR.6](#ar6): Cite AR.6 when what is missing is the subject, meaning, or scope of the claim itself. Cite RD.3 when it is a known limit of the support or its coverage.
 - [SU.1](#su1): Cite RD.3 when the text says what is excluded, not covered or unresolved and the claim hides it. Cite SU.1 for a distinct overlooked challenge. A narrower test range alone gives no SU.1 finding.
@@ -2133,7 +3264,11 @@ A claim can appear stronger or broader than the argument supports when its known
 - [LF.7](#lf7): Cite RD.3 for a hidden limitation when the text says what is excluded, not covered or unresolved. A stated exclusion is not an unfavourable result. Cite LF.7 when the evidence records an adverse result that the argument leaves unanswered.
 - [LF.2](#lf2): Cite RD.3 when a stated limitation of relevant support is hidden at the claim. Cite LF.2 when the premise concerns a different property or event. A stated exclusion alone does not establish irrelevance. If the limitation is visible but the claim still overgeneralizes, assess LF.5.
 
+</div>
+
 **Example**
+
+<div class="bad" markdown="1">
 
 *Bad*
 
@@ -2141,9 +3276,17 @@ Claim: Perception robustness is acceptable.
 Evidence: Perception validation report PVR-08.
 A later appendix states that the reported results exclude heavy rain, dense fog, and severe occlusion.
 
+</div>
+
+<div class="problem" markdown="1">
+
 *Problem*
 
 The main claim appears broad, but important limiting conditions are only visible outside the main branch; a reviewer reading only the claim would be misled about its scope.
+
+</div>
+
+<div class="good" markdown="1">
 
 *Good*
 
@@ -2152,17 +3295,31 @@ Context: Claim excludes heavy rain, dense fog, and severe occlusion beyond the t
 Evidence: Perception validation report PVR-08.
 Open issue: Robustness under severe occlusion remains unresolved and requires additional evidence.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 CAE Review and Challenge, CAE Defeaters, RA 1205, ONR, EASA guidance, UNECE ADS safety case clauses
+
+</div>
+
+</section>
+
+<section class="rule alternate" data-rule="RD.4" markdown="1">
 
 <a id="rd4"></a>
 
 ### RD.4: Avoid promotional and inflated language
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not use promotional, boastful, or image-enhancing language in the safety case.
+
+</div>
 
 **Why**
 
@@ -2175,29 +3332,53 @@ Safety arguments should build confidence through explicit claims, reasoning, and
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 A world-class, cutting-edge safety architecture delivers outstanding assurance.
+
+</div>
+
+<div class="problem" markdown="1">
 
 *Problem*
 
 The wording uses promotional adjectives intended to impress the reader rather than to make a reviewable claim; removing the promotional language would lose nothing argumentative.
 
+</div>
+
+<div class="good" markdown="1">
+
 *Good*
 
 The architecture prevents hazardous actuation for fault classes F1-F4 under assumptions A1-A3.
+
+</div>
+
+<div class="references" markdown="1">
 
 **References**
 
 CAE guidance, OMG SACM 2.3, EASA guidance, RA 1205
 
+</div>
+
+</section>
+
+<section class="rule" data-rule="RD.5" markdown="1">
+
 <a id="rd5"></a>
 
 ### RD.5: Avoid passive voice when it hides agency
 
+<div class="statement" markdown="1">
+
 **Guideline**
 
 Do not use passive wording when the identity of the actor matters to understanding, reviewing, or challenging the argument.
+
+</div>
 
 **Why**
 
@@ -2210,21 +3391,39 @@ When a review, judgment, approval, or decision is stated without naming who perf
 
 **Example**
 
+<div class="bad" markdown="1">
+
 *Bad*
 
 It was determined that the claim is adequately supported.
+
+</div>
+
+<div class="problem" markdown="1">
 
 *Problem*
 
 The passive wording hides who performed the determination; the reviewer cannot identify the responsible actor or hold the judgment to account.
 
+</div>
+
+<div class="good" markdown="1">
+
 *Good*
 
 Safety review board SRB-02 reviewed evidence E12-E19 and concluded that the claim is adequately supported.
 
+</div>
+
+<div class="references" markdown="1">
+
 **References**
 
 RA 1205, HSE review guidance
+
+</div>
+
+</section>
 
 ## Retired guidelines
 

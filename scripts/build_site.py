@@ -143,6 +143,7 @@ def render_toc(index_text: str, model: dict) -> str:
     category_titles = {cat["title"] for cat in model["categories"]}
     return yaml_text(
         {
+            "version": model["sccg_version"],
             "sections": _page_sections(index_text, category_titles),
             "categories": categories,
         }
