@@ -46,7 +46,7 @@ The edition each source was consulted in, which the clause numbers cited in the 
 - **OMG SACM 2.3**: *Structured Assurance Case Metamodel (SACM)*. Edition consulted: Version 2.3. <https://www.omg.org/spec/SACM/>
 - **GSN v3**: *Goal Structuring Notation Community Standard*. Edition consulted: Version 3 (2021). SCSC-141C. <https://scsc.uk/scsc-141c>
 - **UNECE ADS safety case clauses**: *UNECE WP.29 / GRVA requirements and guidance for automated driving systems*. The document and its version are not recorded. The ADS regulation, its global technical regulation and the GRVA guidance on safety cases have each been revised; the clauses cited are on safety cases, simulation credibility and assumptions.
-- **CAE guidance**: *Claims, Arguments and Evidence (CAE) framework*. A website, cited as a whole; the date consulted is not recorded. <https://claimsargumentsevidence.org/>
+- **CAE guidance**: *Claims, Arguments and Evidence (CAE) framework*. Edition consulted: Unversioned website, reconsulted on 27 December 2026 (original consultation date unknown). <https://claimsargumentsevidence.org/>
 - **CAE Concepts / Building Blocks**: *CAE concepts and building blocks*. The publisher, document and version are not recorded.
 - **CAE Defeaters**: *CAE defeaters*. The publisher, document and version are not recorded.
 - **CAE Review and Challenge**: *CAE review and challenge*. The publisher, document and version are not recorded.
