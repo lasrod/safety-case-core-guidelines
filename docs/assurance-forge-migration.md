@@ -18,7 +18,14 @@ Contract 6.1.0 adds fields for four facts that Assurance Forge sends today in it
 3. Keep `check-evidence-trace` on the graph. Its result does not depend on the new list or on the package state.
 4. Send the profile's `CHALLENGES` rationale with the package.
 
+5. For a challenge to a relationship, send both ends in `PARENT` with `challenged_relationships`. Build `INHERITED_CONTEXT` from the end the relationship leaves.
+6. Request SU.11 in `evidence_review` ([#120](https://github.com/lasrod/safety-case-core-guidelines/issues/120)). Expect `not_applicable` when the evidence challenges nothing. Do not treat an empty `SUPPORTED_CLAIMS` as unattached evidence when `PARENT` has a challenged target.
+
 Compare [challenges-by-target](../conformance/cases/challenges-by-target.json), [undeveloped-below](../conformance/cases/undeveloped-below.json) and [element-names](../conformance/cases/element-names.json).
+
+### Match Japanese markers (#119)
+
+Replace the matcher for CL.1, EV.4, EV.7 and EV.8 with the rule in `marker_matching`. Run all terms on all text and do not detect the language. Mask quotations for CL.1 before matching either language. Compare [cl1-requirement-japanese](../conformance/cases/cl1-requirement-japanese.json) and [evidence-japanese](../conformance/cases/evidence-japanese.json). Earlier results on Japanese evidence can change in both directions.
 
 ## Upgrade from 0.15.0 to 0.16.0
 

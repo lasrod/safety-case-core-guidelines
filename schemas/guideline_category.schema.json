@@ -60,7 +60,7 @@
           "items": { "type": "string", "minLength": 1 }
         },
         "markers": {
-          "description": "Lexical signals published so that a tool does not have to invent its own word list. A marker hit is a candidate signal, never a finding on its own. Terms are English, lower case, and matched case-insensitively on word or phrase boundaries.",
+          "description": "Lexical signals published so that a tool does not have to invent its own word list. A marker hit is a candidate signal, never a finding on its own. Match them as marker_matching in the pre-check registry says.",
           "type": "array",
           "items": {
             "type": "object",
@@ -74,9 +74,25 @@
                 "enum": ["candidate", "suppress", "expected"]
               },
               "terms": {
+                "description": "The English terms, in lower case.",
                 "type": "array",
                 "minItems": 1,
                 "items": { "type": "string", "minLength": 1 }
+              },
+              "localized_terms": {
+                "description": "Terms in other languages, grouped by language and by how they are matched. They have the same effect as terms.",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["language", "match", "terms"],
+                  "properties": {
+                    "language": { "description": "An ISO 639 language code.", "type": "string", "pattern": "^[a-z]{2,3}$" },
+                    "match": { "type": "string", "enum": ["substring", "after_number", "before_number"] },
+                    "terms": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+                  }
+                }
               }
             }
           }

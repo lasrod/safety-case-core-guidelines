@@ -578,6 +578,7 @@ guidelines:
   - Has the challenge been rejected, sustained, or left unresolved?
   - If sustained, has the original branch been updated appropriately?
   - If unresolved, is the open issue visible and traceable?
+  - For evidence that challenges an element directly, is that challenge answered, accepted, or visibly open?
   examples:
     bad: |-
       Initial branch:
@@ -616,8 +617,10 @@ guidelines:
     applicable_elements:
     - GSN Goal
     - GSN Counter Claim
+    - GSN Solution
     - CAE Claim
     - CAE Defeater
+    - CAE Evidence
     detection_hints:
     - Look for plausible reviewer challenges that have not been promoted into the safety case.
     suggested_checks:

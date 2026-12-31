@@ -193,6 +193,7 @@ def load_content_model() -> dict[str, Any]:
         "value_types": data_packages["value_types"],
         "item_types": data_packages["item_types"],
         "review_profile_diagram_layout": data_package_diagram_layout["review_profile_diagram_layout"],
+        "marker_matching": prechecks["marker_matching"],
         "prechecks": prechecks["prechecks"],
         "authoring_guidance": authoring_guidance["authoring_guidance"],
         "_category_files": category_files,

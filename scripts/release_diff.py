@@ -84,6 +84,7 @@ IMPACT_RULES: dict[str, list[tuple[str, str]]] = {
     "when_unavailable": [("*", REVIEW)],
     "when_partial": [("*", REVIEW)],
     "value_types": [("*", TOOL)],
+    "marker_matching": [("*", TOOL)],
     "item_types": [("*", TOOL)],
     "authoring_guidance": [("*", REVIEW)],
 }

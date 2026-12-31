@@ -54,6 +54,11 @@ item_types:
       type: string
       required: false
       meaning: The module the parent is in, where the tool has modules.
+    challenged_relationships:
+      type: list of challenged_relationship
+      required: false
+      max_items: 20
+      meaning: For a parent that is an end of a relationship the selected element challenges, each such relationship once, in argument order of from_id and then to_id. The other end is a parent too. Omit the field when no relationship is challenged.
 - id: child_element
   description: An element directly below the selected element in the argument.
   extends: element
@@ -501,14 +506,14 @@ data_packages:
 - id: PARENT
   role: supporting
   display_name: Parent elements
-  description: Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.
+  description: Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges, or both ends of a relationship it challenges. Evidence can challenge directly as counter-evidence, and its target is then listed in the same way. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.
   required_fields:
   - parent_elements
   optional_fields: []
   field_types:
     parent_elements: list of parent_element
   field_meanings:
-    parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.
+    parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.
   max_items:
     parent_elements: 20
 - id: CHALLENGES
@@ -567,7 +572,7 @@ data_packages:
 - id: INHERITED_CONTEXT
   role: supporting
   display_name: Inherited context
-  description: Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.
+  description: Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent. For a challenge to a relationship, start only at the element the relationship leaves, because the scope of the relationship comes through it. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.
   required_fields:
   - ancestor_context
   - ancestor_assumptions
@@ -649,7 +654,7 @@ data_packages:
   role: supporting
   display_name: Supported claims
   description: >-
-    Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. For each returned target inspect its direct evidence links independently of route limits. Other evidence IDs show presence only. An absent inventory is unknown even on an available package. An empty complete inventory rules out other direct evidence only.
+    Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. For each returned target inspect its direct evidence links independently of route limits. Evidence used only to challenge supports nothing, so its list is empty. Its targets are in PARENT, and it is not unattached. Other evidence IDs show presence only. An absent inventory is unknown even on an available package. An empty complete inventory rules out other direct evidence only.
   required_fields:
   - supported_claims
   - intermediates

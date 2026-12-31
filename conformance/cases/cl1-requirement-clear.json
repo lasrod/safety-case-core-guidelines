@@ -1,7 +1,7 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "cl1-requirement-clear",
-  "description": "A clear check leaves topic labels and other languages to review. Ignore markers in other roles.",
+  "description": "A clear check leaves topic labels and languages without published terms to review. Ignore markers in other roles.",
   "covers": [
     "check-claim-requirement-phrasing",
     "check-challenge-requirement-phrasing"
@@ -35,7 +35,7 @@
       {
         "id": "G2",
         "type": "GSN Goal",
-        "text": "ブレーキは0.5秒以内に作動しなければならない。"
+        "text": "Die Bremse muss innerhalb von 0,5 s greifen."
       },
       {
         "id": "S1",

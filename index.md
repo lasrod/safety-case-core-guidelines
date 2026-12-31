@@ -46,7 +46,7 @@ The edition each source was consulted in, which the clause numbers cited in the 
 - **OMG SACM 2.3**: *Structured Assurance Case Metamodel (SACM)*. Edition consulted: Version 2.3. <https://www.omg.org/spec/SACM/>
 - **GSN v3**: *Goal Structuring Notation Community Standard*. Edition consulted: Version 3 (2021). SCSC-141C. <https://scsc.uk/scsc-141c>
 - **UNECE ADS safety case clauses**: *UNECE WP.29 / GRVA requirements and guidance for automated driving systems*. The document and its version are not recorded. The ADS regulation, its global technical regulation and the GRVA guidance on safety cases have each been revised; the clauses cited are on safety cases, simulation credibility and assumptions.
-- **CAE guidance**: *Claims, Arguments and Evidence (CAE) framework*. A website, cited as a whole; the date consulted is not recorded. <https://claimsargumentsevidence.org/>
+- **CAE guidance**: *Claims, Arguments and Evidence (CAE) framework*. Edition consulted: Unversioned website, reconsulted on 27 December 2026 (original consultation date unknown). <https://claimsargumentsevidence.org/>
 - **CAE Concepts / Building Blocks**: *CAE concepts and building blocks*. The publisher, document and version are not recorded.
 - **CAE Defeaters**: *CAE defeaters*. The publisher, document and version are not recorded.
 - **CAE Review and Challenge**: *CAE review and challenge*. The publisher, document and version are not recorded.
@@ -318,7 +318,7 @@ Brake monitor response time meets the defined acceptance criterion.
 
 **References**
 
-ISO/IEC/IEEE 15026-2:2022, OMG SACM 2.3, CAE guidance, UL 4600 4.2.9; 5.2.3.1(a), GSN v3 1:2.3.2
+ISO/IEC/IEEE 15026-2:2022, OMG SACM 2.3, CAE guidance, UL 4600 4.2.9; 5.2.3.1(a), GSN v3 1:2.3.2; 1:6.4.2; 1:6.4.4
 
 </div>
 
@@ -1587,6 +1587,7 @@ Evidence does not speak for itself. The safety case or linked assessment record 
 - Is the inferential link documented in a reviewable form?
 - Does the documentation explain only support, or also limitations and possible refutation?
 - Has confirmation bias been considered?
+- For evidence that challenges an element directly, is it clear what the evidence shows against that element?
 
 **Example**
 
@@ -1621,7 +1622,7 @@ Inferential explanation: TR-18 shows measured detection latency below AC-DET-07 
 
 **References**
 
-Weaver et al., Hawkins et al., CAE Concepts / Building Blocks, UL 4600 5.4.2.1(c)(1)-(2)
+Weaver et al., Hawkins et al., CAE Concepts / Building Blocks, GSN v3 1:6.4.3-1:6.4.4, UL 4600 5.4.2.1(c)(1)-(2)
 
 </div>
 
@@ -2550,6 +2551,7 @@ A credible safety case should not leave plausible challenges only in review comm
 - Has the challenge been rejected, sustained, or left unresolved?
 - If sustained, has the original branch been updated appropriately?
 - If unresolved, is the open issue visible and traceable?
+- For evidence that challenges an element directly, is that challenge answered, accepted, or visibly open?
 
 <div class="neighbours" markdown="1">
 

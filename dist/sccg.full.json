@@ -207,6 +207,7 @@
           "SU.6",
           "SU.7",
           "SU.8",
+          "SU.11",
           "LF.2",
           "LF.5",
           "LF.7",
@@ -641,10 +642,10 @@
       "role": "supporting"
     },
     {
-      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.",
+      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges, or both ends of a relationship it challenges. Evidence can challenge directly as counter-evidence, and its target is then listed in the same way. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.",
       "display_name": "Parent elements",
       "field_meanings": {
-        "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead."
+        "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead."
       },
       "field_types": {
         "parent_elements": "list of parent_element"
@@ -730,7 +731,7 @@
       "role": "supporting"
     },
     {
-      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.",
+      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent. For a challenge to a relationship, start only at the element the relationship leaves, because the scope of the relationship comes through it. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.",
       "display_name": "Inherited context",
       "field_meanings": {
         "ancestor_assumptions": "Each inherited assumption once, following the same identity, attachment, distance and ordering rules as ancestor_context.",
@@ -835,7 +836,7 @@
       "role": "supporting"
     },
     {
-      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. For each returned target inspect its direct evidence links independently of route limits. Other evidence IDs show presence only. An absent inventory is unknown even on an available package. An empty complete inventory rules out other direct evidence only.",
+      "description": "Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. For each returned target inspect its direct evidence links independently of route limits. Evidence used only to challenge supports nothing, so its list is empty. Its targets are in PARENT, and it is not unattached. Other evidence IDs show presence only. An absent inventory is unknown even on an available package. An empty complete inventory rules out other direct evidence only.",
       "display_name": "Supported claims",
       "field_meanings": {
         "intermediates": "Each intervening strategy or away evidence reference once, with via links toward the selected evidence.",
@@ -1162,7 +1163,9 @@
         },
         {
           "clauses": [
-            "1:2.3.2"
+            "1:2.3.2",
+            "1:6.4.2",
+            "1:6.4.4"
           ],
           "source_id": "GSN-v3"
         }
@@ -1192,6 +1195,26 @@
           {
             "effect": "candidate",
             "kind": "requirement_phrasing",
+            "localized_terms": [
+              {
+                "language": "ja",
+                "match": "substring",
+                "terms": [
+                  "なければならない",
+                  "なければなりません",
+                  "なくてはならない",
+                  "なくてはなりません",
+                  "ねばならない",
+                  "ねばなりません",
+                  "べきである",
+                  "べきです",
+                  "ものとする",
+                  "ものとします",
+                  "必要がある",
+                  "必要があります"
+                ]
+              }
+            ],
             "terms": [
               "shall",
               "must",
@@ -2696,6 +2719,41 @@
           {
             "effect": "expected",
             "kind": "citation_precision_marker",
+            "localized_terms": [
+              {
+                "language": "ja",
+                "match": "after_number",
+                "terms": [
+                  "節",
+                  "章",
+                  "条",
+                  "項",
+                  "頁",
+                  "ページ"
+                ]
+              },
+              {
+                "language": "ja",
+                "match": "before_number",
+                "terms": [
+                  "表",
+                  "図",
+                  "付録",
+                  "附属書",
+                  "別紙",
+                  "シナリオ"
+                ]
+              },
+              {
+                "language": "ja",
+                "match": "substring",
+                "terms": [
+                  "データセット",
+                  "試験ID",
+                  "テストID"
+                ]
+              }
+            ],
             "terms": [
               "section",
               "clause",
@@ -2836,6 +2894,12 @@
         },
         {
           "clauses": [
+            "1:6.4.3-1:6.4.4"
+          ],
+          "source_id": "GSN-v3"
+        },
+        {
+          "clauses": [
             "5.4.2.1(c)(1)-(2)"
           ],
           "source_id": "UL4600"
@@ -2845,7 +2909,8 @@
         "Is it explicit why this evidence matters for this claim?",
         "Is the inferential link documented in a reviewable form?",
         "Does the documentation explain only support, or also limitations and possible refutation?",
-        "Has confirmation bias been considered?"
+        "Has confirmation bias been considered?",
+        "For evidence that challenges an element directly, is it clear what the evidence shows against that element?"
       ],
       "short_rule": "Document why the cited evidence bears on this claim, including what it does not cover.",
       "statement": "Ensure the inferential link between claim and evidence is explicitly documented and reviewable. The documentation shall explain how the cited evidence supports the claim, and where relevant how it reveals limitations or possible refutation.",
@@ -2934,6 +2999,31 @@
           {
             "effect": "expected",
             "kind": "control_attribute_marker",
+            "localized_terms": [
+              {
+                "language": "ja",
+                "match": "substring",
+                "terms": [
+                  "責任者",
+                  "版数",
+                  "改訂",
+                  "バージョン",
+                  "承認済み",
+                  "承認日",
+                  "発行済み",
+                  "発行日",
+                  "日付",
+                  "リポジトリ"
+                ]
+              },
+              {
+                "language": "ja",
+                "match": "after_number",
+                "terms": [
+                  "版"
+                ]
+              }
+            ],
             "terms": [
               "owner",
               "rev",
@@ -3035,6 +3125,22 @@
           {
             "effect": "candidate",
             "kind": "mutable_source_marker",
+            "localized_terms": [
+              {
+                "language": "ja",
+                "match": "substring",
+                "terms": [
+                  "最新",
+                  "現行",
+                  "現在の",
+                  "随時更新",
+                  "メインブランチ",
+                  "ウィキ",
+                  "ウェブページ",
+                  "チームページ"
+                ]
+              }
+            ],
             "terms": [
               "wiki",
               "confluence",
@@ -3052,6 +3158,32 @@
           {
             "effect": "suppress",
             "kind": "fixing_marker",
+            "localized_terms": [
+              {
+                "language": "ja",
+                "match": "substring",
+                "terms": [
+                  "版数",
+                  "改訂",
+                  "バージョン",
+                  "スナップショット",
+                  "アーカイブ",
+                  "ベースライン",
+                  "承認済み",
+                  "承認日",
+                  "発行日",
+                  "取得日",
+                  "日付"
+                ]
+              },
+              {
+                "language": "ja",
+                "match": "after_number",
+                "terms": [
+                  "版"
+                ]
+              }
+            ],
             "terms": [
               "rev",
               "revision",
@@ -4005,7 +4137,8 @@
         "Should this challenge be made explicit as a Counter Claim, defeater, or other challenge element?",
         "Has the challenge been rejected, sustained, or left unresolved?",
         "If sustained, has the original branch been updated appropriately?",
-        "If unresolved, is the open issue visible and traceable?"
+        "If unresolved, is the open issue visible and traceable?",
+        "For evidence that challenges an element directly, is that challenge answered, accepted, or visibly open?"
       ],
       "short_rule": "Raise a plausible reviewer challenge as an explicit element and resolve it visibly.",
       "statement": "When review raises a plausible What if X? challenge, make that challenge explicit and resolve it visibly in the safety case. Depending on the method, this may be represented as a GSN Counter Claim, a CAE defeater, or another explicit challenge element. The resolution may reject the challenge, narrow or revise the original claim, add supporting evidence, introduce assumptions and monitoring, or leave a visible open issue if the matter is not yet resolved.",
@@ -4014,8 +4147,10 @@
         "applicable_elements": [
           "GSN Goal",
           "GSN Counter Claim",
+          "GSN Solution",
           "CAE Claim",
-          "CAE Defeater"
+          "CAE Defeater",
+          "CAE Evidence"
         ],
         "detection_hints": [
           "Look for plausible reviewer challenges that have not been promoted into the safety case."
@@ -5051,6 +5186,12 @@
       "description": "An element the selected element is directly attached to.",
       "extends": "element",
       "fields": {
+        "challenged_relationships": {
+          "max_items": 20,
+          "meaning": "For a parent that is an end of a relationship the selected element challenges, each such relationship once, in argument order of from_id and then to_id. The other end is a parent too. Omit the field when no relationship is challenged.",
+          "required": false,
+          "type": "list of challenged_relationship"
+        },
         "module": {
           "meaning": "The module the parent is in, where the tool has modules.",
           "required": false,
@@ -5357,6 +5498,7 @@
       "id": "baseline"
     }
   ],
+  "marker_matching": "Run every term of a marker, in every language, on all text. Do not detect the language first, so mixed text needs no special case. A marker is present when any of its terms matches. Match each English term in terms without regard to case, as a whole word or phrase: the character on either side is not a letter, digit or underscore. Han characters, Hiragana and Katakana do not count as letters here, because Japanese is written without spaces, so wiki matches in 最新のwiki. Before matching localized_terms, apply Unicode normalization form NFKC, so ４ is 4. Then follow match. substring: the term occurs anywhere. after_number: the term follows a digit 0 to 9, or 第 and one or more of 一二三四五六七八九十百, with optional spaces between, as in 第4節. before_number: a digit 0 to 9, or one letter A to Z that no other letter A to Z or a to z follows, comes after the term, with optional spaces between, and no Han character stands directly before the term. 表3 matches and 代表3名 does not. English terms are published for every marker, and Japanese terms only for the markers a pre-check uses. In any other language a check sees only the terms that happen to occur, so a clear result there says nothing, and a missing expected term is weak evidence of a gap.",
   "method_application_guidance": {
     "recommendations": [
       {
@@ -5413,7 +5555,7 @@
         "SELECTED_EVIDENCE",
         "EVIDENCE_ITEM"
       ],
-      "fires_when": "Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers), and neither a file path in the text nor the evidence item's location names a file that is itself the supporting portion. A file that is not a document, such as a test, a source file, or a dataset, is that portion. A document is a file whose extension is one of pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, or pptx, and its path cites the whole document unless a fragment after a '#' identifies a part of it. A file path in the text is as check-evidence-restated defines it, so a URL's host is never the file. The location is read as a path whether or not it has a separator, except that a location with no slash or backslash whose first full-stop-separated part is www, or whose last is com, org, net, edu, gov, int, or mil, such as intranet.example.com, is a host name and names no file. Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than \"see the hazard analysis\" is a candidate.",
+      "fires_when": "Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers, matched as marker_matching says), and neither a file path in the text nor the evidence item's location names a file that is itself the supporting portion. A file that is not a document, such as a test, a source file, or a dataset, is that portion. A document is a file whose extension is one of pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, or pptx, and its path cites the whole document unless a fragment after a '#' identifies a part of it. A file path in the text is as check-evidence-restated defines it, so a URL's host is never the file. The location is read as a path whether or not it has a separator, except that a location with no slash or backslash whose first full-stop-separated part is www, or whose last is com, org, net, edu, gov, int, or mil, such as intranet.example.com, is a host name and names no file. Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than \"see the hazard analysis\" is a candidate.",
       "id": "check-evidence-citation-precision",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [
@@ -5428,7 +5570,7 @@
         "SELECTED_EVIDENCE",
         "EVIDENCE_ITEM"
       ],
-      "fires_when": "The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.",
+      "fires_when": "The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text (see EV.7's control_attribute_marker, matched as marker_matching says). An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.",
       "id": "check-evidence-control-attributes",
       "interpretation": "A candidate means no control attributes were detected. A clear result means at least one attribute or control attribute marker was detected. An empty missing_fields list on clear gives no assurance of completeness. Check owner, date, status, stable location and revision or explicit reassessment trigger in the citation and linked controls.",
       "related_guideline_ids": [
@@ -5443,7 +5585,7 @@
         "SELECTED_EVIDENCE",
         "EVIDENCE_ITEM"
       ],
-      "fires_when": "The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.",
+      "fires_when": "The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers, matched as marker_matching says), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.",
       "id": "check-evidence-state-fixed",
       "interpretation": "Candidate finding only; reviewer or AI judgment is still required.",
       "related_guideline_ids": [
@@ -5471,9 +5613,9 @@
       "expected_data": [
         "SELECTED_CLAIM"
       ],
-      "fires_when": "The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match the English terms regardless of language, ignoring case and treating runs of whitespace as one space. Match whole words or phrases only (letters, numbers and underscore count as word characters). Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.",
+      "fires_when": "The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match its English and Japanese terms as marker_matching says, treating runs of whitespace as one space. Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.",
       "id": "check-claim-requirement-phrasing",
-      "interpretation": "Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in other languages.",
+      "interpretation": "Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in languages other than English and Japanese.",
       "related_guideline_ids": [
         "CL.1"
       ],
@@ -5485,9 +5627,9 @@
       "expected_data": [
         "SELECTED_CHALLENGE"
       ],
-      "fires_when": "The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match the English terms regardless of language, ignoring case and treating runs of whitespace as one space. Match whole words or phrases only (letters, numbers and underscore count as word characters). Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.",
+      "fires_when": "The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match its English and Japanese terms as marker_matching says, treating runs of whitespace as one space. Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.",
       "id": "check-challenge-requirement-phrasing",
-      "interpretation": "Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in other languages.",
+      "interpretation": "Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in languages other than English and Japanese.",
       "related_guideline_ids": [
         "CL.1"
       ],
@@ -5545,7 +5687,7 @@
     },
     {
       "display_name": "CAE guidance",
-      "edition_not_recorded": "A website, cited as a whole; the date consulted is not recorded.",
+      "edition": "Unversioned website, reconsulted on 27 December 2026 (original consultation date unknown)",
       "id": "CAE",
       "title": "Claims, Arguments and Evidence (CAE) framework",
       "type": "guidance",
@@ -5903,7 +6045,7 @@
         "optional": [
           {
             "id": "CHALLENGES",
-            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. It can be against the strategy or against a relationship it is an end of. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. It can be against the strategy or against a relationship it is an end of. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
           },
           {
             "id": "INHERITED_CONTEXT",
@@ -5981,7 +6123,7 @@
         "optional": [
           {
             "id": "CHALLENGES",
-            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. A challenge to the relationship between a claim and this evidence disputes the use of the evidence, not the evidence itself. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. A challenge to the relationship between a claim and this evidence disputes the use of the evidence, not the evidence itself. SU.11 in this review is about a challenge that this evidence makes. Whether a challenge listed here is resolved is judged in its own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
           },
           {
             "id": "EVIDENCE_BASIS",
@@ -6015,7 +6157,7 @@
           },
           {
             "id": "PARENT",
-            "rationale": "Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy."
+            "rationale": "Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy. A parent with the relationship challenges, or with challenged_relationships, is what this evidence disputes: here it is counter-evidence. Judge EV.1 and LF.2 against that target instead of a supported claim, EV.6 by whether a reader can see what the evidence shows against it, and SU.11 by whether the challenge is visibly resolved or open. Return not_applicable for SU.11 when the evidence challenges nothing."
           },
           {
             "id": "INHERITED_CONTEXT",
@@ -6044,6 +6186,7 @@
         "SU.6",
         "SU.7",
         "SU.8",
+        "SU.11",
         "LF.2",
         "LF.5",
         "LF.7",
@@ -6075,7 +6218,7 @@
         "optional": [
           {
             "id": "CHALLENGES",
-            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
           },
           {
             "id": "PARENT",
@@ -6141,7 +6284,7 @@
         "optional": [
           {
             "id": "CHALLENGES",
-            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
           },
           {
             "id": "INHERITED_CONTEXT",
@@ -6224,7 +6367,7 @@
         "optional": [
           {
             "id": "CHALLENGES",
-            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
           },
           {
             "id": "PROJECT_GLOSSARY",

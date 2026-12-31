@@ -165,6 +165,10 @@ def test_fixture_is_well_formed(name: str) -> None:
             assert nodes[claim].get("module") == module["id"], f"{claim} is not in module {module['id']}"
     for link in fixture["case"]["links"]:
         assert link["from"] in nodes and link["to"] in nodes, f"link {link} names a node that is not there"
+    links = [(link["from"], link["to"], link["type"]) for link in fixture["case"]["links"]]
+    for entry in fixture["case"].get("relationship_challenges", []):
+        assert entry["challenge"] in nodes
+        assert (entry["from_id"], entry["to_id"], entry["relationship_type"]) in links, f"{entry} challenges no link of the case"
 
     expect = fixture["expect"]
     assert set(fixture["covers"]) <= set(PRECHECK_IDS)
@@ -777,7 +781,11 @@ def test_requirement_phrasing_uses_the_same_catalogue_markers_for_each_type(kind
     ('「X must stop」 “Y shall stop”', True),
     ('“X must stop” and the device needs to reset.', True),
     ('規則: The pump must stop.', True),
-    ('shall_1 must2 αmust shall運転', False),
+    ('shall_1 must2 αmust', False),
+    ('shall運転', True),
+    ('ブレーキは作動しなければ\nならない。', False),  # whitespace becomes a space, and does not join Japanese
+    ('「ブレーキは作動しなければならない」は満たされている。', False),
+    ('「ブレーキは作動しなければならない」', True),
     ('R1 is required together with R2.', False),
     ('The term “must” is followed by an unmatched 「.', True),
     ('"The brake SHALL stop."', True),
@@ -814,3 +822,33 @@ def test_a_justification_says_which_start_reaches_an_undeveloped_claim():
     case.nodes["U"]["undeveloped"] = True
     item, = case.payload("J", "EVIDENCE_PATH")["undeveloped_elements"]
     assert item["support_origins"] == ["G"]
+
+
+def test_a_repeated_challenge_is_one_row_but_two_targets_are_two():
+    ends = {"relationship_type": "supported_by", "from_id": "G", "to_id": "E"}
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "E", "type": "GSN Solution", "text": "E"},
+                  {"id": "H", "type": "GSN Counter Claim", "text": "H"}],
+        "links": [{"from": "G", "to": "E", "type": "supported_by"}] + [{"from": "H", "to": "G", "type": "challenges"}] * 25,
+        "relationship_challenges": [{"challenge": "H", **ends}] * 2,
+    }, CATALOGUE)
+    rows = case.payload("G", "CHALLENGES")["challenges"]
+    assert [row.get("relationship") for row in rows] == [None, ends]
+    assert case.state("G", "CHALLENGES") == "available"
+    parents = case.payload("H", "PARENT")["parent_elements"]
+    assert [(p["element_id"], p["relationship_type"], p["challenged_relationships"]) for p in parents] == [
+        ("G", "challenges", [ends]), ("E", "challenged_relationship_end", [ends])]
+
+
+@pytest.mark.parametrize("key", [("CL.1", "requirement_phrasing"), ("EV.4", "citation_precision_marker"),
+                                 ("EV.7", "control_attribute_marker"), ("EV.8", "mutable_source_marker"), ("EV.8", "fixing_marker")])
+def test_every_marker_a_precheck_uses_has_japanese_terms_that_match(key):
+    case = Case.load({"nodes": [], "links": []}, CATALOGUE)
+    frame = {"substring": "これは{}。", "after_number": "第4{}を参照", "before_number": "の{}3を参照"}
+    groups = case.localized[key]
+    assert {group["language"] for group in groups} == {"ja"}
+    for group in groups:
+        for term in group["terms"]:
+            assert case.marked(*key, frame[group["match"]].format(term)), term
+            if group["match"] != "substring":
+                assert not case.marked(*key, f"これは{term}です"), term

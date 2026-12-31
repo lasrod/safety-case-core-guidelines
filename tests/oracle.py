@@ -15,6 +15,7 @@ case does not exhaust the stack.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Any
@@ -87,8 +88,25 @@ def locates_portion(path: str, need_separator: bool = True) -> bool:
 
 
 def matches_any(terms: list[str], text: str) -> bool:
-    """Word-boundary, case-insensitive, as tool-integration.md tells a tool to match markers."""
-    return any(re.search(rf"(?<!\w){re.escape(term)}(?!\w)", text, flags=re.IGNORECASE) for term in terms)
+    """English terms as marker_matching says: whole words, where Japanese characters are not letters."""
+    return any(re.search(rf"(?<!{_LETTER}){re.escape(term)}(?!{_LETTER})", text, flags=re.IGNORECASE) for term in terms)
+
+
+_HAN = "\u3005\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
+_LETTER = rf"[^\W{_HAN}\u3040-\u30ff\u31f0-\u31ff\uff66-\uff9f]"
+_LOCALIZED = {
+    "substring": "{term}",
+    "after_number": r"(?:[0-9]|第[一二三四五六七八九十百]+)\s*{term}",
+    "before_number": rf"(?<![{_HAN}]){{term}}\s*(?:[0-9]|[A-Z](?![A-Za-z]))",
+}
+
+
+def matches_localized(groups: list[dict[str, Any]], text: str) -> bool:
+    text = unicodedata.normalize("NFKC", text)
+    return any(
+        re.search(_LOCALIZED[group["match"]].replace("{term}", re.escape(term)), text)
+        for group in groups for term in group["terms"]
+    )
 
 
 # Mask complete, non-nested spans with punctuation so words cannot join
@@ -96,16 +114,21 @@ def matches_any(terms: list[str], text: str) -> bool:
 _QUOTED = re.compile(r'"[^"“”「」]*"|“[^"“”「」]*”|「[^"“”「」]*」')
 
 
-def requirement_phrasing(terms: list[str], text: str) -> bool:
+def requirement_phrasing(terms: list[str], groups: list[dict[str, Any]], text: str) -> bool:
     outside = _QUOTED.sub("|", text)
     if not any(c in outside for c in '"“”「」') and any(c.isalnum() for c in outside):
         text = outside
-    return matches_any(terms, " ".join(text.split()))
+    text = " ".join(text.split())
+    return matches_any(terms, text) or matches_localized(groups, text)
 
 
 # What evidence is used to establish, so where SUPPORTED_CLAIMS stops: a claim, a counter claim or
 # defeater, or a confidence argument, warrant or side-claim.
 ESTABLISHED_ROLES = ("claim", "challenge", "justification")
+
+
+# How a challenge to a relationship is attached: scope reaches the relationship through the end it leaves.
+REL_FROM, REL_TO = "relationship_from", "relationship_to"
 
 
 @dataclass
@@ -114,6 +137,7 @@ class Case:
     links: list[dict[str, str]]
     roles: dict[str, str]
     markers: dict[tuple[str, str], list[str]]
+    localized: dict[tuple[str, str], list[dict[str, Any]]] = field(default_factory=dict)
     thresholds: dict[tuple[str, str], float] = field(default_factory=dict)
     children: dict[str, list[str]] = field(default_factory=dict)
     parents: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
@@ -138,6 +162,11 @@ class Case:
             for marker in guideline.get("tool", {}).get("markers", [])
         }
         built = cls({node["id"]: node for node in case["nodes"]}, case["links"], roles, markers)
+        built.localized = {
+            (guideline["id"], marker["kind"]): marker["localized_terms"]
+            for guideline in catalogue["guidelines"]
+            for marker in guideline.get("tool", {}).get("markers", []) if "localized_terms" in marker
+        }
         built.thresholds = {
             (guideline["id"], threshold["id"]): threshold["value"]
             for guideline in catalogue["guidelines"]
@@ -164,6 +193,7 @@ class Case:
                 built._add_challenge(link["to"], link["from"], None, link.get("resolution"))
         for entry in case.get("relationship_challenges", []):
             ends = {name: entry[name] for name in ("relationship_type", "from_id", "to_id")}
+            built.parents.setdefault(entry["challenge"], []).extend([(entry["from_id"], REL_FROM), (entry["to_id"], REL_TO)])
             for end in dict.fromkeys((entry["from_id"], entry["to_id"])):
                 built._add_challenge(end, entry["challenge"], ends, entry.get("resolution"))
         for rows in built.challenged.values():
@@ -176,7 +206,14 @@ class Case:
         return built
 
     def _add_challenge(self, target: str, by: str, relationship: dict[str, str] | None, resolution: str | None) -> None:
-        self.challenged.setdefault(target, []).append({"id": by, "relationship": relationship, "resolution": resolution})
+        """One row per challenging element and target, however often the source records it."""
+        rows = self.challenged.setdefault(target, [])
+        if not any(row["id"] == by and row["relationship"] == relationship for row in rows):
+            rows.append({"id": by, "relationship": relationship, "resolution": resolution})
+
+    def disputed(self, node_id: str, end: str) -> list[dict[str, str]]:
+        """The relationships with this end that the node challenges."""
+        return [row["relationship"] for row in self.challenged.get(end, []) if row["id"] == node_id and row["relationship"]]
 
     def role(self, node_id: str) -> str | None:
         node = self.nodes[node_id]
@@ -186,6 +223,10 @@ class Case:
 
     def text(self, node_id: str) -> str:
         return self.nodes[node_id].get("text", "")
+
+    def marked(self, guideline: str, kind: str, text: str) -> bool:
+        key = (guideline, kind)
+        return matches_any(self.markers[key], text) or matches_localized(self.localized.get(key, []), text)
 
     # Pre-checks ---------------------------------------------------------
 
@@ -270,8 +311,7 @@ class Case:
         item = self._item(node_id)
         if item is None:
             return False
-        terms = self.markers[("EV.4", "citation_precision_marker")]
-        if _populated(item.get("cited_section")) or matches_any(terms, self.text(node_id)):
+        if _populated(item.get("cited_section")) or self.marked("EV.4", "citation_precision_marker", self.text(node_id)):
             return False
         if any(locates_portion(token) for token in tokens(self.text(node_id))):
             return False
@@ -305,7 +345,7 @@ class Case:
             return None
         if any(_populated(item.get(name)) for name in CONTROL_FIELDS):
             return None
-        if matches_any(self.markers[("EV.7", "control_attribute_marker")], self.text(node_id)):
+        if self.marked("EV.7", "control_attribute_marker", self.text(node_id)):
             return None
         return list(CONTROL_FIELDS)
 
@@ -315,8 +355,8 @@ class Case:
         if item is None:
             return False
         reference = " ".join([self.text(node_id), str(item.get("location", ""))])
-        mutable = matches_any(self.markers[("EV.8", "mutable_source_marker")], reference)
-        fixed = matches_any(self.markers[("EV.8", "fixing_marker")], reference)
+        mutable = self.marked("EV.8", "mutable_source_marker", reference)
+        fixed = self.marked("EV.8", "fixing_marker", reference)
         return mutable and not fixed and not _populated(item.get("version")) and not _populated(item.get("date"))
 
     def prechecks(self) -> list[dict[str, Any]]:
@@ -326,7 +366,7 @@ class Case:
         for node_id in self.nodes:
             role = self.role(node_id)
             if role in ("claim", "challenge") and requirement_phrasing(
-                self.markers[("CL.1", "requirement_phrasing")], self.text(node_id)
+                self.markers[("CL.1", "requirement_phrasing")], self.localized.get(("CL.1", "requirement_phrasing"), []), self.text(node_id)
             ):
                 found.append({"check": f"check-{role}-requirement-phrasing", "element": node_id})
             if self.explicit_strategy(node_id):
@@ -360,9 +400,9 @@ class Case:
 
     def upward(self, node_id: str) -> list[str]:
         """Parents, or at the top of a confidence argument the elements standing in for them."""
-        parents = self.parent_ids(node_id)
+        parents = {parent for parent, link in self.parents.get(node_id, []) if link != REL_TO}
         if parents:
-            return parents
+            return sorted(parents, key=self.order.__getitem__)
         return list(dict.fromkeys(acp.get("from", acp["to"]) for acp in self.points_naming(node_id)))
 
     def inherited(self, node_id: str) -> dict[str, list[dict[str, Any]]]:
@@ -442,7 +482,8 @@ class Case:
             if self.role(node_id) in ("claim", "challenge"):
                 candidates = [child for child in self.children.get(node_id, []) if self.role(child) == "strategy"]
             else:
-                candidates = [parent for parent, _ in self.parents.get(node_id, []) if self.role(parent) == "strategy"]
+                candidates = [parent for parent, link in self.parents.get(node_id, [])
+                              if link not in (REL_FROM, REL_TO) and self.role(parent) == "strategy"]
             return {"strategy_elements": sorted(dict.fromkeys(candidates), key=self.order.__getitem__)}
         if package == "SUPPORTED_CLAIMS":
             return self.supported_claims(node_id)[0]
@@ -641,7 +682,11 @@ class Case:
             parents = []
             for parent in sent["parent_elements"]:
                 item = self.element(parent)
-                item["relationship_type"] = kinds[parent]
+                kind = kinds[parent]
+                item["relationship_type"] = "challenged_relationship_end" if kind in (REL_FROM, REL_TO) else kind
+                disputed = self.disputed(node_id, parent)[: self.limits["parent_element"]["challenged_relationships"]]
+                if disputed:
+                    item["challenged_relationships"] = disputed
                 if self.nodes[parent].get("module"):
                     item["module"] = self.nodes[parent]["module"]
                 parents.append(item)

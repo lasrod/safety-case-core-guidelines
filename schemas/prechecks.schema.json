@@ -3,9 +3,14 @@
   "title": "SCCG pre-check registry",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "prechecks"],
+  "required": ["schema_version", "marker_matching", "prechecks"],
   "properties": {
     "schema_version": { "const": "6.1.0" },
+    "marker_matching": {
+      "description": "How a tool matches a guideline's published marker terms, for every pre-check and suggested check, and what the published languages cover.",
+      "type": "string",
+      "minLength": 1
+    },
     "prechecks": {
       "type": "array",
       "items": {

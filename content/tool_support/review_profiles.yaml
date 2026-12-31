@@ -321,7 +321,7 @@ review_profiles:
     optional:
     - id: CHALLENGES
       rationale: >-
-        A challenge listed here has been raised, so do not report the same doubt again under SU.1. It can be against the strategy or against a relationship it is an end of. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. It can be against the strategy or against a relationship it is an end of. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: INHERITED_CONTEXT
       rationale: >-
         Inherited scope and assumptions help confirm that the strategy does not silently override ancestor terminology or boundaries (AR.2 consistency).
@@ -358,6 +358,7 @@ review_profiles:
   - SU.6
   - SU.7
   - SU.8
+  - SU.11
   - LF.2
   - LF.5
   - LF.7
@@ -385,7 +386,7 @@ review_profiles:
         Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8). For EV.7, a clear control pre-check can reflect a single marker. Check owner, date, status, stable location and revision or live reassessment trigger individually, including linked controls.
     - id: PARENT
       rationale: >-
-        Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy.
+        Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy. A parent with the relationship challenges, or with challenged_relationships, is what this evidence disputes: here it is counter-evidence. Judge EV.1 and LF.2 against that target instead of a supported claim, EV.6 by whether a reader can see what the evidence shows against it, and SU.11 by whether the challenge is visibly resolved or open. Return not_applicable for SU.11 when the evidence challenges nothing.
     - id: INHERITED_CONTEXT
       rationale: >-
         The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
@@ -395,7 +396,7 @@ review_profiles:
     optional:
     - id: CHALLENGES
       rationale: >-
-        A challenge listed here has been raised, so do not report the same doubt again under SU.1. A challenge to the relationship between a claim and this evidence disputes the use of the evidence, not the evidence itself. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. A challenge to the relationship between a claim and this evidence disputes the use of the evidence, not the evidence itself. SU.11 in this review is about a challenge that this evidence makes. Whether a challenge listed here is resolved is judged in its own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: EVIDENCE_BASIS
       rationale: >-
         Scope, coverage, thresholds, scenarios, configurations, and limitations let the review judge whether the evidence is actually adequate for the claim, not only whether the argument states a basis (LF.5, SU.7, SU.8), and expose unfavourable results the argument must answer (LF.7). Many tools cannot build it, because the data lives in test reports and evidence registers rather than in the argument. Without it every guideline is still assessed from the argument: a missing sufficiency basis is reported under EV.5, and coverage or representativeness is judged only as far as the argument itself states it.
@@ -448,7 +449,7 @@ review_profiles:
     optional:
     - id: CHALLENGES
       rationale: >-
-        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: PARENT
       rationale: >-
         The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2), and whether it may fail to hold where each claim it qualifies relies on it (SU.1).
@@ -506,7 +507,7 @@ review_profiles:
     optional:
     - id: CHALLENGES
       rationale: >-
-        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: INHERITED_CONTEXT
       rationale: >-
         The scope and assumptions in force where the justification is attached show whether its rationale holds within them, or relies on conditions the argument above does not state or contradicts (SU.1, SU.3). For a confidence argument written as text, the context comes through its assurance claim point, so it is judged within the scope of what it is about.
@@ -563,7 +564,7 @@ review_profiles:
     optional:
     - id: CHALLENGES
       rationale: >-
-        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: PROJECT_GLOSSARY
       rationale: >-
         Controlled definitions confirm that terms introduced or relied on by the context are bounded and used consistently across the branch (CL.5, AR.5, AR.6).

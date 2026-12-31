@@ -1,0 +1,74 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "cl1-requirement-japanese",
+  "description": "Japanese obligations, mixed text and quotations. G1, G2 and H1 state obligations. G3 has an English marker with no space around it. G4 quotes the requirement it is about, G5 is a proposition and G6 a topic label: all clear, and G6 is left to the review.",
+  "covers": [
+    "check-claim-requirement-phrasing",
+    "check-challenge-requirement-phrasing"
+  ],
+  "tags": [
+    "positive",
+    "negative",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "ブレーキは0.5秒以内に作動しなければならない。"
+      },
+      {
+        "id": "G2",
+        "type": "CAE Claim",
+        "text": "操作員は毎日点検を行う必要がある。"
+      },
+      {
+        "id": "H1",
+        "type": "GSN Counter Claim",
+        "text": "氷上では停止距離を延ばすべきである。"
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "ブレーキはshall作動。"
+      },
+      {
+        "id": "G4",
+        "type": "GSN Goal",
+        "text": "要件「ブレーキは0.5秒以内に作動しなければならない」は満たされている。"
+      },
+      {
+        "id": "G5",
+        "type": "GSN Goal",
+        "text": "ブレーキは0.5秒以内に作動する。"
+      },
+      {
+        "id": "G6",
+        "type": "GSN Goal",
+        "text": "ブレーキ監視の安全性"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-claim-requirement-phrasing",
+        "element": "G1"
+      },
+      {
+        "check": "check-claim-requirement-phrasing",
+        "element": "G2"
+      },
+      {
+        "check": "check-claim-requirement-phrasing",
+        "element": "G3"
+      },
+      {
+        "check": "check-challenge-requirement-phrasing",
+        "element": "H1"
+      }
+    ]
+  }
+}

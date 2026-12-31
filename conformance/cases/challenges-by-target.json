@@ -1,7 +1,7 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "challenges-by-target",
-  "description": "CG1 and counter-evidence CSn1 challenge G1. CG2 challenges the relationship from G1 to Sn1, so both ends list it. CG3 challenges CG1 and is not listed for G1. No case record says where CSn1 stands, so it has no resolution. G2 has no challenge: an empty list.",
+  "description": "CG1 and counter-evidence CSn1 challenge G1. CG2 challenges the relationship from G1 to Sn1, so both ends list it. CG3 challenges CG1 and is not listed for G1. No case record says where CSn1 stands, so it has no resolution. G2 has no challenge: an empty list. In CG2's own review both ends are parents, and scope is inherited through G1 only. CSn1 is counter-evidence: it supports nothing, and PARENT names its target.",
   "covers": [],
   "tags": [
     "structure"
@@ -42,6 +42,11 @@
         "id": "CG3",
         "type": "GSN Counter Claim",
         "text": "The vehicle never operates on ice."
+      },
+      {
+        "id": "C1",
+        "type": "GSN Context",
+        "text": "Dry and wet surfaces, not ice."
       }
     ],
     "links": [
@@ -71,6 +76,11 @@
         "to": "CG1",
         "type": "challenges",
         "resolution": "answered"
+      },
+      {
+        "from": "G1",
+        "to": "C1",
+        "type": "in_context_of"
       }
     ],
     "relationship_challenges": [
@@ -161,6 +171,105 @@
         "omitted": {},
         "payload": {
           "challenges": []
+        }
+      },
+      {
+        "element": "CG2",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenged_relationship_end",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "G1",
+                  "to_id": "Sn1"
+                }
+              ]
+            },
+            {
+              "element_id": "Sn1",
+              "element_type": "GSN Solution",
+              "text": "Braking test report BTR-06, section 4.",
+              "relationship_type": "challenged_relationship_end",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "G1",
+                  "to_id": "Sn1"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG2",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C1",
+              "element_type": "GSN Context",
+              "text": "Dry and wet surfaces, not ice.",
+              "distance": 1,
+              "through": [
+                "G1"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      {
+        "element": "CSn1",
+        "package": "PARENT",
+        "state": "available",
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenges"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CSn1",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "empty",
+        "payload": {
+          "supported_claims": [],
+          "intermediates": [],
+          "unresolved_references": []
+        }
+      },
+      {
+        "element": "CSn1",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C1",
+              "element_type": "GSN Context",
+              "text": "Dry and wet surfaces, not ice.",
+              "distance": 1,
+              "through": [
+                "G1"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
         }
       }
     ]

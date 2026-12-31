@@ -31,6 +31,8 @@ guidelines:
   - source_id: GSN-v3
     clauses:
     - 1:2.3.2
+    - 1:6.4.2
+    - 1:6.4.4
   tool:
     applicable_elements:
     - GSN Goal
@@ -49,6 +51,22 @@ guidelines:
       - must
       - is required to
       - needs to
+      localized_terms:
+      - language: ja
+        match: substring
+        terms:
+        - なければならない
+        - なければなりません
+        - なくてはならない
+        - なくてはなりません
+        - ねばならない
+        - ねばなりません
+        - べきである
+        - べきです
+        - ものとする
+        - ものとします
+        - 必要がある
+        - 必要があります
     suggested_checks:
     - id: check-claim-requirement-phrasing
       description: Check claim text for any requirement_phrasing marker using the published quotation rule.

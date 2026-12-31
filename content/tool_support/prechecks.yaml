@@ -1,4 +1,13 @@
 schema_version: 6.1.0
+marker_matching: >-
+  Run every term of a marker, in every language, on all text. Do not detect the language first, so mixed text needs no special case.
+  A marker is present when any of its terms matches.
+  Match each English term in terms without regard to case, as a whole word or phrase: the character on either side is not a letter, digit or underscore. Han characters, Hiragana and Katakana do not count as letters here, because Japanese is written without spaces, so wiki matches in 最新のwiki.
+  Before matching localized_terms, apply Unicode normalization form NFKC, so ４ is 4. Then follow match.
+  substring: the term occurs anywhere.
+  after_number: the term follows a digit 0 to 9, or 第 and one or more of 一二三四五六七八九十百, with optional spaces between, as in 第4節.
+  before_number: a digit 0 to 9, or one letter A to Z that no other letter A to Z or a to z follows, comes after the term, with optional spaces between, and no Han character stands directly before the term. 表3 matches and 代表3名 does not.
+  English terms are published for every marker, and Japanese terms only for the markers a pre-check uses. In any other language a check sees only the terms that happen to occur, so a clear result there says nothing, and a missing expected term is weak evidence of a gap.
 prechecks:
 - id: check-explicit-strategy
   display_name: Claim has sub-claims but no explicit reasoning step
@@ -32,7 +41,7 @@ prechecks:
   - EVIDENCE_ITEM
   result_type: boolean_candidate
   description: Detects candidate cases where an evidence element cites a broad artifact without a precise location.
-  fires_when: Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers), and neither a file path in the text nor the evidence item's location names a file that is itself the supporting portion. A file that is not a document, such as a test, a source file, or a dataset, is that portion. A document is a file whose extension is one of pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, or pptx, and its path cites the whole document unless a fragment after a '#' identifies a part of it. A file path in the text is as check-evidence-restated defines it, so a URL's host is never the file. The location is read as a path whether or not it has a separator, except that a location with no slash or backslash whose first full-stop-separated part is www, or whose last is com, org, net, edu, gov, int, or mil, such as intranet.example.com, is a host name and names no file. Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than "see the hazard analysis" is a candidate.
+  fires_when: Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers, matched as marker_matching says), and neither a file path in the text nor the evidence item's location names a file that is itself the supporting portion. A file that is not a document, such as a test, a source file, or a dataset, is that portion. A document is a file whose extension is one of pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, or pptx, and its path cites the whole document unless a fragment after a '#' identifies a part of it. A file path in the text is as check-evidence-restated defines it, so a URL's host is never the file. The location is read as a path whether or not it has a separator, except that a location with no slash or backslash whose first full-stop-separated part is www, or whose last is com, org, net, edu, gov, int, or mil, such as intranet.example.com, is a host name and names no file. Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than "see the hazard analysis" is a candidate.
   interpretation: Candidate finding only; reviewer or AI judgment is still required.
 - id: check-evidence-control-attributes
   display_name: Evidence missing control attributes
@@ -43,7 +52,7 @@ prechecks:
   - EVIDENCE_ITEM
   result_type: missing_fields
   description: Detects evidence references without useful control attributes such as owner, version, status, date, or location.
-  fires_when: The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.
+  fires_when: The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text (see EV.7's control_attribute_marker, matched as marker_matching says). An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.
   interpretation: >-
     A candidate means no control attributes were detected. A clear result means at least one attribute or control attribute marker was detected. An empty missing_fields list on clear gives no assurance of completeness. Check owner, date, status, stable location and revision or explicit reassessment trigger in the citation and linked controls.
 - id: check-evidence-state-fixed
@@ -55,7 +64,7 @@ prechecks:
   - EVIDENCE_ITEM
   result_type: boolean_candidate
   description: Detects evidence references that appear to point to mutable live documents without a fixed version.
-  fires_when: The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.
+  fires_when: The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers, matched as marker_matching says), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.
   interpretation: Candidate finding only; reviewer or AI judgment is still required.
 - id: check-evidence-restated
   display_name: Evidence element restates its work product
@@ -77,15 +86,14 @@ prechecks:
   description: Flags a possible obligation in a claim.
   fires_when: &requirement_phrasing >-
     The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker.
-    Match the English terms regardless of language, ignoring case and treating runs of whitespace as one space.
-    Match whole words or phrases only (letters, numbers and underscore count as word characters).
+    Match its English and Japanese terms as marker_matching says, treating runs of whitespace as one space.
     Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs.
     Pair straight double quotes consecutively from left to right.
     Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text.
     Apostrophes are ordinary punctuation. Report once per element.
   interpretation: &requirement_interpretation >-
     Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion.
-    A clear check cannot establish CL.1, especially for topic labels or wording in other languages.
+    A clear check cannot establish CL.1, especially for topic labels or wording in languages other than English and Japanese.
 - id: check-challenge-requirement-phrasing
   display_name: Challenge contains requirement phrasing
   related_guideline_ids:
