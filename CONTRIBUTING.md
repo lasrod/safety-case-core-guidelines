@@ -83,7 +83,7 @@ That makes them part of the published contract:
 
 Three optional `tool` fields exist so that tools do not have to invent their own:
 
-- `markers` publishes the lexical signals for a guideline. Each entry has a `kind`, an `effect`, and lower-case English `terms` matched case-insensitively on word or phrase boundaries. `candidate` means presence is a candidate signal, `suppress` means presence cancels one, and `expected` means absence is the signal. An `expected` list must match something in the guideline's own good example, which validation enforces.
+- `markers` publishes the lexical signals for a guideline. Each entry has a `kind`, an `effect`, and lower-case English `terms`, matched as `marker_matching` in [prechecks.yaml](content/tool_support/prechecks.yaml) says. `localized_terms` adds terms in another language. Add them for every marker of a pre-check at once, with a fixture in that language. `candidate` means presence is a candidate signal, `suppress` means presence cancels one, and `expected` means absence is the signal. An `expected` list must match something in the guideline's own good example, which validation enforces.
 - `thresholds` publishes numeric parameters, such as a word count or a number of significant digits. Publish one only where a check genuinely needs a number, and say in the `note` what the number means.
 - `repair` states the repair the guideline prescribes, using the actions `add_element`, `split_element`, `reword_element`, `move_text`, `define_term`, and `mark_undeveloped`, and the notation-neutral element roles. `add_element` must name the `element_role` it adds.
 

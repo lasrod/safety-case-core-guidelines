@@ -86,7 +86,7 @@ A well-controlled live report can still overwrite yesterday's results. [EV.8](..
 
 SCCG 0.16.0 uses one set of [CL.1](../index.md#cl1) markers and two [pre-checks](prechecks.md). Each check identifies one selected package, so a tool can attach the candidate to the claim or the challenge that contains the wording. Combining both packages in one check would leave the selection ambiguous.
 
-A claim can quote a requirement and assert that it was met. Ignore the [embedded quotation](../conformance/cases/cl1-requirement-quotes.json), but keep checking a requirement quoted on its own. A reviewer still decides what the sentence asserts. Even “Brake monitor safety” gives a [clear result](../conformance/cases/cl1-requirement-clear.json) despite being a topic label. See [#65](https://github.com/lasrod/safety-case-core-guidelines/issues/65) and [PR #121](https://github.com/lasrod/safety-case-core-guidelines/pull/121).
+A claim can quote a requirement and assert that it was met. Ignore the [embedded quotation](../conformance/cases/cl1-requirement-quotes.json), but keep checking a requirement quoted on its own. A reviewer still decides what the sentence asserts. Even “Brake monitor safety” gives a [clear result](../conformance/cases/cl1-requirement-clear.json) despite being a topic label. Since 0.18.0 the markers include Japanese terms. See [#65](https://github.com/lasrod/safety-case-core-guidelines/issues/65) and [PR #121](https://github.com/lasrod/safety-case-core-guidelines/pull/121).
 
 ## Who reviews a missing reasoning step?
 
@@ -123,6 +123,39 @@ Compare [direct support](../conformance/cases/supported-claims-confidence-gsn.js
 ### One identity can have several uses
 
 In the [challenge case](../conformance/cases/challenge-target-scope.json), H carries assumption A1 directly and inherits it through G2 and G3. Preserve both relationships, contributing parents and minimum distance. Merging by text could erase distinct assumptions. Counting repeated IDs as corroboration would inflate support. See [#83](https://github.com/lasrod/safety-case-core-guidelines/issues/83) and [PR #101](https://github.com/lasrod/safety-case-core-guidelines/pull/101).
+
+## What must a packet say about the case around it?
+
+**Has anyone already raised this doubt?** In the [challenge example](../conformance/cases/challenges-by-target.json), CG1 names G1 as its parent. Before contract 6.1, nothing in G1's packet named CG1. A reviewer of G1 could report as missing a doubt that the case already records.
+
+`CHALLENGES` is a package of its own, not a field of the selected element. Its availability state then separates "the case records none" (`empty`) from "the tool cannot say" (`not_implemented`), and a cut list can count what it left out.
+
+**Is the support below complete?** `EVIDENCE_PATH` follows routes to evidence, so a claim left undeveloped disappeared from it. The [undeveloped example](../conformance/cases/undeveloped-below.json) lists such claims beside the evidence. They say where support is unfinished and are not defects by themselves.
+
+See [#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126).
+
+## Who reviews counter-evidence?
+
+GSN v3 §1:6.4 asks that a counter goal claim a challenge, that a solution used against the argument reference evidence that challenges it, and that the crux of the challenge be clear. Three things need different reviews. The table is the audit for [#120](https://github.com/lasrod/safety-case-core-guidelines/issues/120), using a braking case.
+
+| In the case | Defect | Guideline | Reviewed in |
+| --- | --- | --- | --- |
+| Counter claim "Ice braking" | States no proposition | CL.1 | `challenge_review` |
+| Counter claim "Stopping distance exceeds AC-BRK-04 on ice", never answered | Unresolved challenge | SU.11 | `challenge_review`, and `claim_review` of its target |
+| Evidence under that counter claim | Does not bear on it | LF.2 | `evidence_review`, with the counter claim in `SUPPORTED_CLAIMS` |
+| "Braking test report BTR-06" challenging the claim directly | Unclear what it shows against the claim | EV.6 | `evidence_review` |
+| The same evidence, never answered | Unresolved challenge | SU.11 | `evidence_review` since 0.18.0 |
+| Failed runs in a cited report, with no challenge raised | Adverse result left unanswered | LF.7 | `claim_review` and `evidence_review` |
+
+Before 0.18.0, no review of the evidence asked whether its own challenge was answered. Its target was also easy to miss, because `SUPPORTED_CLAIMS` is empty for it. The alternative was to give such evidence the challenge role. That would drop the checks on its citation and control, which counter-evidence needs as much as any other evidence. See [the packet case](../conformance/cases/challenges-by-target.json).
+
+## Why publish Japanese terms with their own matching rule?
+
+English terms are matched as whole words. Japanese has no spaces, so an added term such as なければならない would never match inside a sentence. Missing terms also failed in two directions: an obligation passed unseen, while a precise citation such as 第4節 was reported as vague.
+
+The alternative was to match short terms anywhere. 表 (table) also occurs in 代表 (representative), and would hide vague citations. Terms such as 表 and 節 therefore count only beside a number. Running every language on all text avoids guessing the language of mixed text.
+
+The audit for [#119](https://github.com/lasrod/safety-case-core-guidelines/issues/119) covers every marker. Only the markers of CL.1, EV.4, EV.7 and EV.8 decide a pre-check, and they have Japanese terms. The others support suggested checks and remain English only.
 
 ## What was available?
 

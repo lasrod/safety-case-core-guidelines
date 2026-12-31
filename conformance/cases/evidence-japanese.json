@@ -1,0 +1,138 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "evidence-japanese",
+  "description": "Evidence references in Japanese. E1 names a section and a version. E2 names neither. E3 is a live source. E4: 代表3名 (three representatives) is not table 3. E5: wiki matches with no space after it, and 図2 locates the support. E6: the full-width digit in 第５版 fixes the state but locates nothing. E7: 第四節 locates the support.",
+  "covers": [
+    "check-evidence-citation-precision",
+    "check-evidence-control-attributes",
+    "check-evidence-state-fixed"
+  ],
+  "tags": [
+    "positive",
+    "negative",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "E1",
+        "type": "GSN Solution",
+        "text": "ブレーキ試験報告書 BTR-06 第4節、第3版、承認済み"
+      },
+      {
+        "id": "E2",
+        "type": "GSN Solution",
+        "text": "ブレーキ試験報告書"
+      },
+      {
+        "id": "E3",
+        "type": "GSN Solution",
+        "text": "最新のハザードログ"
+      },
+      {
+        "id": "E4",
+        "type": "GSN Solution",
+        "text": "代表3名の意見書"
+      },
+      {
+        "id": "E5",
+        "type": "CAE Evidence",
+        "text": "wikiの図2"
+      },
+      {
+        "id": "E6",
+        "type": "GSN Solution",
+        "text": "最新のハザードログ 第５版"
+      },
+      {
+        "id": "E7",
+        "type": "CAE Evidence",
+        "text": "ハザード分析書 第四節"
+      }
+    ],
+    "links": []
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "E2"
+      },
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "E3"
+      },
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "E4"
+      },
+      {
+        "check": "check-evidence-citation-precision",
+        "element": "E6"
+      },
+      {
+        "check": "check-evidence-control-attributes",
+        "element": "E2",
+        "missing": [
+          "owner",
+          "version",
+          "status",
+          "date",
+          "location"
+        ]
+      },
+      {
+        "check": "check-evidence-control-attributes",
+        "element": "E3",
+        "missing": [
+          "owner",
+          "version",
+          "status",
+          "date",
+          "location"
+        ]
+      },
+      {
+        "check": "check-evidence-control-attributes",
+        "element": "E4",
+        "missing": [
+          "owner",
+          "version",
+          "status",
+          "date",
+          "location"
+        ]
+      },
+      {
+        "check": "check-evidence-control-attributes",
+        "element": "E5",
+        "missing": [
+          "owner",
+          "version",
+          "status",
+          "date",
+          "location"
+        ]
+      },
+      {
+        "check": "check-evidence-control-attributes",
+        "element": "E7",
+        "missing": [
+          "owner",
+          "version",
+          "status",
+          "date",
+          "location"
+        ]
+      },
+      {
+        "check": "check-evidence-state-fixed",
+        "element": "E3"
+      },
+      {
+        "check": "check-evidence-state-fixed",
+        "element": "E5"
+      }
+    ]
+  }
+}

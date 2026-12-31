@@ -67,6 +67,7 @@
 - SU.6
 - SU.7
 - SU.8
+- SU.11
 - LF.2
 - LF.5
 - LF.7
@@ -285,6 +286,7 @@
 ### SU.11
 
 - claim_review
+- evidence_review
 - challenge_review
 
 ### LF.1

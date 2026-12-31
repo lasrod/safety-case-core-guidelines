@@ -1,4 +1,4 @@
-schema_version: 6.0.0
+schema_version: 6.1.0
 category:
   id: EV
   title: EV. Evidence rules
@@ -214,6 +214,31 @@ guidelines:
       - test id
       - scenario
       - item
+      localized_terms:
+      - language: ja
+        match: after_number
+        terms:
+        - 節
+        - 章
+        - 条
+        - 項
+        - 頁
+        - ページ
+      - language: ja
+        match: before_number
+        terms:
+        - 表
+        - 図
+        - 付録
+        - 附属書
+        - 別紙
+        - シナリオ
+      - language: ja
+        match: substring
+        terms:
+        - データセット
+        - 試験ID
+        - テストID
     suggested_checks:
     - id: check-evidence-citation-precision
       description: Check whether evidence references are specific enough to be quickly verified. Candidate when an evidence reference names an artifact, carries no citation precision marker, and names no file that is itself the supporting portion, such as a test or a dataset, rather than a document.
@@ -296,6 +321,7 @@ guidelines:
   - Is the inferential link documented in a reviewable form?
   - Does the documentation explain only support, or also limitations and possible refutation?
   - Has confirmation bias been considered?
+  - For evidence that challenges an element directly, is it clear what the evidence shows against that element?
   examples:
     bad: |-
       Claim: Detection timing meets acceptance criterion AC-DET-07.
@@ -309,6 +335,9 @@ guidelines:
   - source_id: Weaver
   - source_id: Hawkins
   - source_id: CAE-Concepts
+  - source_id: GSN-v3
+    clauses:
+    - 1:6.4.3-1:6.4.4
   - source_id: UL4600
     clauses:
     - 5.4.2.1(c)(1)-(2)
@@ -377,6 +406,24 @@ guidelines:
       - status
       - dated
       - repository
+      localized_terms:
+      - language: ja
+        match: substring
+        terms:
+        - 責任者
+        - 版数
+        - 改訂
+        - バージョン
+        - 承認済み
+        - 承認日
+        - 発行済み
+        - 発行日
+        - 日付
+        - リポジトリ
+      - language: ja
+        match: after_number
+        terms:
+        - 版
     - kind: uncontrolled_source_marker
       effect: candidate
       terms:
@@ -448,6 +495,18 @@ guidelines:
       - trunk
       - web page
       - team page
+      localized_terms:
+      - language: ja
+        match: substring
+        terms:
+        - 最新
+        - 現行
+        - 現在の
+        - 随時更新
+        - メインブランチ
+        - ウィキ
+        - ウェブページ
+        - チームページ
     - kind: fixing_marker
       effect: suppress
       terms:
@@ -462,6 +521,25 @@ guidelines:
       - commit
       - approved
       - dated
+      localized_terms:
+      - language: ja
+        match: substring
+        terms:
+        - 版数
+        - 改訂
+        - バージョン
+        - スナップショット
+        - アーカイブ
+        - ベースライン
+        - 承認済み
+        - 承認日
+        - 発行日
+        - 取得日
+        - 日付
+      - language: ja
+        match: after_number
+        terms:
+        - 版
     suggested_checks:
     - id: check-evidence-state-fixed
       description: Check whether the cited content state is fixed, versioned, or archived. Candidate when a mutable source marker is present and no fixing marker accompanies it.

@@ -193,6 +193,7 @@ def load_content_model() -> dict[str, Any]:
         "value_types": data_packages["value_types"],
         "item_types": data_packages["item_types"],
         "review_profile_diagram_layout": data_package_diagram_layout["review_profile_diagram_layout"],
+        "marker_matching": prechecks["marker_matching"],
         "prechecks": prechecks["prechecks"],
         "authoring_guidance": authoring_guidance["authoring_guidance"],
         "_category_files": category_files,
@@ -302,10 +303,12 @@ def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
             props["element_type"]["enum"] = names_for("strategy") if item["id"] == "strategy_element" else names
             props["source_type"]["pattern"] = r"\S"
             item_schema.update({
-                "if": {"properties": {"element_type": {"const": "Other"}}},
+                "if": {"properties": {"element_type": {"const": "Other"}}, "required": ["element_type"]},
                 "then": {"required": ["source_type"]},
                 "else": {"not": {"required": ["source_type"]}},
             })
+    for item_id in ("challenge", "parent_element", "relationship_challenge"):
+        definitions[item_id]["properties"]["resolution"]["enum"] = ["open", "answered", "sustained"]
     # The inventory is optional when unknown. A cut always carries the retained prefix.
     support = definitions["support_node"]
     support["dependencies"] = {"other_evidence_omitted": ["other_evidence_ids"]}
@@ -342,6 +345,7 @@ def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
     restrict_items("SUPPORTED_CLAIMS", "intermediates", "strategy", "evidence")
     restrict_items("SUPPORTED_CLAIMS", "unresolved_references", "evidence")
     restrict_items("EVIDENCE_PATH", "evidence_items", "evidence")
+    restrict_items("EVIDENCE_PATH", "undeveloped_elements", "claim", "strategy")
     intermediate = definitions["SUPPORTED_CLAIMS"]["properties"]["intermediates"]
     intermediate["items"]["allOf"].append({"not": {"required": ["other_evidence_ids"]}})
     return {

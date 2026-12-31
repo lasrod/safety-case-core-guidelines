@@ -1,0 +1,134 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "element-names",
+  "description": "C10 defines a term that only its name states. Its name travels with it as the selected element, as direct context and as inherited context. C11 has no name, so the field is absent. EV.1 and the other pre-checks read text only.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "Every trust boundary checks its input.",
+        "name": "Boundary checks"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "The parser rejects malformed input."
+      },
+      {
+        "id": "C10",
+        "type": "GSN Context",
+        "text": "A place where data or control passes between parts of the product with different privileges.",
+        "name": "Trust boundary"
+      },
+      {
+        "id": "C11",
+        "type": "GSN Context",
+        "text": "The product as released in version 1.0."
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "C10",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G1",
+        "to": "C11",
+        "type": "in_context_of"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "C10",
+        "package": "SELECTED_CONTEXT",
+        "state": "available",
+        "payload": {
+          "element_id": "C10",
+          "element_type": "GSN Context",
+          "text": "A place where data or control passes between parts of the product with different privileges.",
+          "name": "Trust boundary"
+        }
+      },
+      {
+        "element": "C10",
+        "package": "PARENT",
+        "state": "available",
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Every trust boundary checks its input.",
+              "name": "Boundary checks",
+              "relationship_type": "in_context_of"
+            }
+          ]
+        }
+      },
+      {
+        "element": "G1",
+        "package": "DIRECT_CONTEXT",
+        "state": "available",
+        "payload": {
+          "context_elements": [
+            {
+              "element_id": "C10",
+              "element_type": "GSN Context",
+              "text": "A place where data or control passes between parts of the product with different privileges.",
+              "name": "Trust boundary"
+            },
+            {
+              "element_id": "C11",
+              "element_type": "GSN Context",
+              "text": "The product as released in version 1.0."
+            }
+          ],
+          "assumptions": [],
+          "justifications": []
+        }
+      },
+      {
+        "element": "G2",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C10",
+              "element_type": "GSN Context",
+              "text": "A place where data or control passes between parts of the product with different privileges.",
+              "name": "Trust boundary",
+              "distance": 1,
+              "through": [
+                "G1"
+              ]
+            },
+            {
+              "element_id": "C11",
+              "element_type": "GSN Context",
+              "text": "The product as released in version 1.0.",
+              "distance": 1,
+              "through": [
+                "G1"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      }
+    ]
+  }
+}

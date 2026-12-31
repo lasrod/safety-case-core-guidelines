@@ -1,0 +1,180 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "undeveloped-below",
+  "description": "G3 and G5 are left undeveloped and are on no path to evidence, so path_elements omits them. G6 is marked undeveloped although evidence is attached: it is in both lists. Nearest first: G6, then G3, then G5. G3's own mark is not listed when G3 is selected. S1 reaches no evidence but has undeveloped claims, so its package is available while evidence_items is empty. No claim here marked undeveloped is a candidate, and G4 is one because its own mark is absent.",
+  "covers": [
+    "check-evidence-trace"
+  ],
+  "tags": [
+    "structure",
+    "boundary"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The product is secure."
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Input is validated."
+      },
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "Argue over each stored key."
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "The signing key is protected.",
+        "undeveloped": true
+      },
+      {
+        "id": "G4",
+        "type": "GSN Goal",
+        "text": "The session key is protected."
+      },
+      {
+        "id": "G5",
+        "type": "GSN Goal",
+        "text": "Session keys are erased after use.",
+        "undeveloped": true
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Input test report ITR-2, table 3."
+      },
+      {
+        "id": "G6",
+        "type": "GSN Goal",
+        "text": "Releases are signed.",
+        "undeveloped": true
+      },
+      {
+        "id": "Sn2",
+        "type": "GSN Solution",
+        "text": "Signing log SL-1, section 2."
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "S1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "G6",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G3",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G4",
+        "type": "supported_by"
+      },
+      {
+        "from": "G4",
+        "to": "G5",
+        "type": "supported_by"
+      },
+      {
+        "from": "G2",
+        "to": "Sn1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G6",
+        "to": "Sn2",
+        "type": "supported_by"
+      }
+    ]
+  },
+  "expect": {
+    "prechecks": [
+      {
+        "check": "check-evidence-trace",
+        "element": "G4"
+      }
+    ],
+    "packets": [
+      {
+        "element": "G1",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "omitted": {},
+        "order": "exact",
+        "ids": {
+          "path_elements": [
+            "G2",
+            "G6"
+          ],
+          "evidence_items": [
+            "Sn1",
+            "Sn2"
+          ],
+          "undeveloped_elements": [
+            "G6",
+            "G3",
+            "G5"
+          ]
+        }
+      },
+      {
+        "element": "S1",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "path_elements": [],
+          "evidence_items": [],
+          "undeveloped_elements": [
+            {
+              "element_id": "G3",
+              "element_type": "GSN Goal",
+              "text": "The signing key is protected."
+            },
+            {
+              "element_id": "G5",
+              "element_type": "GSN Goal",
+              "text": "Session keys are erased after use."
+            }
+          ]
+        }
+      },
+      {
+        "element": "G2",
+        "package": "EVIDENCE_PATH",
+        "state": "available",
+        "order": "exact",
+        "ids": {
+          "evidence_items": [
+            "Sn1"
+          ],
+          "undeveloped_elements": []
+        }
+      },
+      {
+        "element": "G3",
+        "package": "EVIDENCE_PATH",
+        "state": "empty",
+        "ids": {
+          "undeveloped_elements": []
+        }
+      }
+    ]
+  }
+}

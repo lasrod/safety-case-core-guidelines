@@ -28,4 +28,4 @@ Two version numbers are published, and they answer different questions.
 - `schema_version` is the version of the published contract: the files under [dist/](../dist/), the catalogue's top-level keys, and their field names. A major change means a consumer may need to change code. It appears in each authored YAML file and at the root of all three files in `dist/`.
 - `sccg_version` in [content/sccg.yaml](../content/sccg.yaml) is the version of the guideline content, and moves whenever guidelines, examples, profiles, or checks change.
 
-The current contract is `6.0.0`. What changed in each major, and what a consumer has to do about it, is recorded in the versioning section of [tool-integration.md](../tool-integration.md).
+The current contract is `6.1.0`. What changed in each major, and what a consumer has to do about it, is recorded in the versioning section of [tool-integration.md](../tool-integration.md).

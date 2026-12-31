@@ -207,3 +207,26 @@ def test_supporting_types_cannot_become_claims_strategies_or_evidence(kind):
     assert errors_for("SUPPORTED_CLAIMS", {
         "supported_claims": [dict(item, via=["E"])], "intermediates": [], "unresolved_references": [],
     })
+
+
+def _finding(**extra):
+    return {"prior_findings": [{"guideline_ids": ["EV.4"], "status": "open", "problem": "No section.", **extra}]}
+
+
+def test_a_prior_finding_can_say_the_type_it_was_filed_on() -> None:
+    assert not errors_for("CHANGE_HISTORY", _finding())
+    assert not errors_for("CHANGE_HISTORY", _finding(element_type="GSN Solution"))
+    assert not errors_for("CHANGE_HISTORY", _finding(element_type="Other", source_type="Note"))
+    assert errors_for("CHANGE_HISTORY", _finding(element_type="Other"))
+    assert errors_for("CHANGE_HISTORY", _finding(element_type="Solution"))
+    assert errors_for("CHANGE_HISTORY", _finding(source_type="Note"))
+
+
+def test_challenge_rows_are_typed() -> None:
+    row = {"element_id": "H", "element_type": "GSN Solution", "text": "Failed runs."}
+    ends = {"relationship_type": "supported_by", "from_id": "G", "to_id": "Sn"}
+    assert not errors_for("CHALLENGES", {"challenges": []})
+    assert not errors_for("CHALLENGES", {"challenges": [{**row, "resolution": "open", "relationship": ends}]})
+    assert errors_for("CHALLENGES", {"challenges": [{**row, "resolution": "defeated"}]})
+    assert errors_for("CHALLENGES", {"challenges": [{**row, "relationship": {"from_id": "G"}}]})
+    assert errors_for("CHALLENGES", {"challenges": [row] * 21})

@@ -1,4 +1,4 @@
-schema_version: 6.0.0
+schema_version: 6.1.0
 availability_states:
 - id: available
   display_name: Available
@@ -38,6 +38,10 @@ item_types:
       type: string
       required: true
       meaning: The full text of the element as the author wrote it.
+    name:
+      type: string
+      required: false
+      meaning: The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.
 - id: parent_element
   description: An element the selected element is directly attached to.
   extends: element
@@ -50,6 +54,14 @@ item_types:
       type: string
       required: false
       meaning: The module the parent is in, where the tool has modules.
+    resolution:
+      type: string
+      required: false
+      meaning: Only when the selected element challenges this parent itself, where that challenge stands, with the same values and rule as resolution on the challenge item.
+    challenged_relationships:
+      type: list of relationship_challenge
+      required: false
+      meaning: For a parent that is an end of a relationship the selected element challenges, each such relationship once, in argument order of from_id and then to_id. The other end is a parent too. Omit the field when no relationship is challenged.
 - id: child_element
   description: An element directly below the selected element in the argument.
   extends: element
@@ -130,6 +142,41 @@ item_types:
       type: positive integer
       required: false
       meaning: Only with a cut other_evidence_ids list, the number of additional IDs left out for this item. Include the list even when the budget leaves room for zero IDs. Sum counts across sent items under SUPPORTED_CLAIMS.omitted.other_evidence_ids and report partial.
+- id: challenged_relationship
+  description: A relationship of the argument that a challenge disputes, named by its two ends.
+  fields:
+    relationship_type:
+      type: string
+      required: true
+      meaning: The kind of link challenged, such as supported by, in context of, or challenges.
+    from_id:
+      type: string
+      required: true
+      meaning: The ID of the element the relationship leaves, such as the claim supported or put in context.
+    to_id:
+      type: string
+      required: true
+      meaning: The ID of the element the relationship reaches, such as the supporting element or the context.
+- id: relationship_challenge
+  description: A relationship the selected element challenges, and where that challenge stands.
+  extends: challenged_relationship
+  fields:
+    resolution:
+      type: string
+      required: false
+      meaning: Where the challenge to this relationship stands, with the same values and rule as resolution on the challenge item.
+- id: challenge
+  description: One challenge to the selected element, or to one relationship it is an end of. The element fields describe the challenging element, such as a counter claim, a defeater, or evidence used directly as counter-evidence.
+  extends: element
+  fields:
+    relationship:
+      type: challenged_relationship
+      required: false
+      meaning: The relationship challenged. Omit it when the challenge is to the selected element itself.
+    resolution:
+      type: string
+      required: false
+      meaning: Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, and never infer open from a missing record.
 - id: sibling_claim
   description: One direct sibling under one shared strategy.
   fields:
@@ -197,6 +244,14 @@ item_types:
       type: string
       required: true
       meaning: The problem the finding states.
+    element_type:
+      type: string
+      required: false
+      meaning: The element's type when the finding was filed, as an exact name from element_types. Send it whenever the tool knows it. If its role differs from the element's role now, the finding was judged under another profile. It then settles no guideline of this review, so assess each one afresh. An absent field means the tool does not say.
+    source_type:
+      type: string
+      required: false
+      meaning: Required only when element_type is Other and forbidden otherwise. The nonblank original type name.
     element_id:
       type: string
       required: false
@@ -234,6 +289,7 @@ data_packages:
   - element_type
   - text
   optional_fields:
+  - name
   - status
   - undeveloped
   - tags
@@ -242,6 +298,7 @@ data_packages:
     element_id: string
     element_type: string
     text: string
+    name: string
     status: string
     undeveloped: boolean
     tags: list of string
@@ -250,6 +307,7 @@ data_packages:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
+    name: The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     undeveloped: Whether the element is deliberately marked undeveloped, as true or false.
     tags: Labels the tool or the author attached to the element.
@@ -264,6 +322,7 @@ data_packages:
   - element_type
   - text
   optional_fields:
+  - name
   - status
   - undeveloped
   - tags
@@ -272,6 +331,7 @@ data_packages:
     element_id: string
     element_type: string
     text: string
+    name: string
     status: string
     undeveloped: boolean
     tags: list of string
@@ -280,6 +340,7 @@ data_packages:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
+    name: The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     undeveloped: Whether the element is deliberately marked undeveloped, as true or false.
     tags: Labels the tool or the author attached to the element.
@@ -294,6 +355,7 @@ data_packages:
   - element_type
   - text
   optional_fields:
+  - name
   - status
   - undeveloped
   - tags
@@ -302,6 +364,7 @@ data_packages:
     element_id: string
     element_type: string
     text: string
+    name: string
     status: string
     undeveloped: boolean
     tags: list of string
@@ -310,6 +373,7 @@ data_packages:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
+    name: The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     undeveloped: Whether the element is deliberately marked undeveloped, as true or false.
     tags: Labels the tool or the author attached to the element.
@@ -324,6 +388,7 @@ data_packages:
   - element_type
   - text
   optional_fields:
+  - name
   - status
   - tags
   - notes
@@ -331,6 +396,7 @@ data_packages:
     element_id: string
     element_type: string
     text: string
+    name: string
     status: string
     tags: list of string
     notes: string
@@ -338,6 +404,7 @@ data_packages:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
+    name: The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     tags: Labels the tool or the author attached to the element.
     notes: Free-text notes attached to the element that are not part of its text.
@@ -351,6 +418,7 @@ data_packages:
   - element_type
   - text
   optional_fields:
+  - name
   - status
   - tags
   - notes
@@ -358,6 +426,7 @@ data_packages:
     element_id: string
     element_type: string
     text: string
+    name: string
     status: string
     tags: list of string
     notes: string
@@ -365,6 +434,7 @@ data_packages:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
+    name: The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     tags: Labels the tool or the author attached to the element.
     notes: Free-text notes attached to the element that are not part of its text.
@@ -378,6 +448,7 @@ data_packages:
   - element_type
   - text
   optional_fields:
+  - name
   - status
   - tags
   - notes
@@ -385,6 +456,7 @@ data_packages:
     element_id: string
     element_type: string
     text: string
+    name: string
     status: string
     tags: list of string
     notes: string
@@ -392,6 +464,7 @@ data_packages:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
+    name: The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     tags: Labels the tool or the author attached to the element.
     notes: Free-text notes attached to the element that are not part of its text.
@@ -405,6 +478,7 @@ data_packages:
   - element_type
   - text
   optional_fields:
+  - name
   - status
   - undeveloped
   - tags
@@ -413,6 +487,7 @@ data_packages:
     element_id: string
     element_type: string
     text: string
+    name: string
     status: string
     undeveloped: boolean
     tags: list of string
@@ -421,6 +496,7 @@ data_packages:
     element_id: The identifier of the selected element in the tool's model.
     element_type: The exact name from element_types with the review role of this selected package.
     text: The full text of the selected element as the author wrote it.
+    name: The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.
     status: The element's lifecycle status in the tool, such as draft, in review, or approved.
     undeveloped: Whether the element is deliberately marked undeveloped, as true or false.
     tags: Labels the tool or the author attached to the element.
@@ -441,16 +517,30 @@ data_packages:
 - id: PARENT
   role: supporting
   display_name: Parent elements
-  description: Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.
+  description: Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges, or both ends of a relationship it challenges. Evidence can challenge directly as counter-evidence, and its target is then listed in the same way. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.
   required_fields:
   - parent_elements
   optional_fields: []
   field_types:
     parent_elements: list of parent_element
   field_meanings:
-    parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.
+    parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), resolution (where the selected element challenges the parent itself), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.
   max_items:
     parent_elements: 20
+- id: CHALLENGES
+  role: supporting
+  display_name: Challenges
+  description: >-
+    Every challenge recorded in the argument against the selected element, or against a relationship it is an end of, followed one challenges link up from the target. This is the other direction of PARENT for a challenge. Include counter claims, defeaters and evidence that challenges directly. When a challenge is selected, include the challenges to it. Leave out challenges to other elements. An empty list means the tool looked and the case records none. A tool that cannot look reports the package as not implemented, which says nothing about the case.
+  required_fields:
+  - challenges
+  optional_fields: []
+  field_types:
+    challenges: list of challenge
+  field_meanings:
+    challenges: One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id.
+  max_items:
+    challenges: 20
 - id: CHILDREN
   role: supporting
   display_name: Child elements
@@ -493,7 +583,7 @@ data_packages:
 - id: INHERITED_CONTEXT
   role: supporting
   display_name: Inherited context
-  description: Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.
+  description: Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent. For a challenge to a relationship, start only at the element the relationship leaves, because the scope of the relationship comes through it. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.
   required_fields:
   - ancestor_context
   - ancestor_assumptions
@@ -575,7 +665,7 @@ data_packages:
   role: supporting
   display_name: Supported claims
   description: >-
-    Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. For each returned target inspect its direct evidence links independently of route limits. Other evidence IDs show presence only. An absent inventory is unknown even on an available package. An empty complete inventory rules out other direct evidence only.
+    Starting at the selected evidence, follow incoming support links through strategies and incoming away evidence citations across loaded modules. Stop each branch at the first element the evidence is used to establish, even when another branch reaches one sooner. That is a claim, a challenge such as a counter claim or defeater, or an element with the justification role such as a confidence argument, warrant or side-claim. Do not go on from it to what it challenges, qualifies or supports. Ignore context, challenge and confidence links. Keep only routes reaching such an element. Visit each node once and retain each distinct link, including links into already visited nodes. Follow via toward the evidence without revisiting a node on the same route. Order each list by fewest steps from the evidence, then argument order. If a necessary module is inaccessible, preserve the known citation and never infer that the evidence is unattached from an incomplete view. For each returned target inspect its direct evidence links independently of route limits. Evidence used only to challenge supports nothing, so its list is empty. Its targets are in PARENT, and it is not unattached. Other evidence IDs show presence only. An absent inventory is unknown even on an available package. An empty complete inventory rules out other direct evidence only.
   required_fields:
   - supported_claims
   - intermediates
@@ -600,16 +690,20 @@ data_packages:
   required_fields:
   - path_elements
   - evidence_items
-  optional_fields: []
+  optional_fields:
+  - undeveloped_elements
   field_types:
     path_elements: list of path_element
     evidence_items: list of path_element
+    undeveloped_elements: list of path_element
   field_meanings:
     path_elements: The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link.
     evidence_items: The evidence elements reached from the starting points, once, in the same shape, nearest the start first by the fewest links down, then in argument order.
+    undeveloped_elements: Each claim or strategy below the starting points that is deliberately marked undeveloped, once, in the same shape and order, whether or not it is on a path to evidence. Follow the same links and citations. Leave out the starting points, because the selected element's own mark is in its undeveloped field. An empty list means none was found in the support the tool could follow. An absent field means the tool does not say. These elements are not evidence, so a populated list here never establishes a path to evidence.
   max_items:
     path_elements: 200
     evidence_items: 100
+    undeveloped_elements: 50
 - id: EVIDENCE_BASIS
   role: supporting
   display_name: Evidence basis

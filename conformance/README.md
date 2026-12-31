@@ -34,10 +34,11 @@ A fixture has a `case` and an `expect`.
 - `cites_module` for a module or contract reference. Compare the resulting `cites` in [packet-element-types](cases/packet-element-types.json).
 - `module`: the module it is in. A node without one is in the case's only module.
 - `undeveloped: true`: deliberately marked undeveloped.
+- `name`: its name, apart from its text and its id.
 - `cites`: it is an away element, standing for the named node in another module. An away element has no role of its own.
 - `evidence_item`: what an evidence element cites, in `EVIDENCE_ITEM`'s optional fields. Its presence means the element names an artifact.
 
-`links` go `from` an element `to` another, as `supported_by`, `in_context_of` (context, assumptions and justifications are attached this way), or `challenges`.
+`links` go `from` an element `to` another, as `supported_by`, `in_context_of` (context, assumptions and justifications are attached this way), or `challenges`. A `challenges` link can have a `resolution`. A challenge to a relationship is listed under `relationship_challenges`, with the relationship's kind and its two ends.
 
 **What to compare.** Expectations are of four kinds:
 
@@ -50,9 +51,9 @@ A fixture has a `case` and an `expect`.
 
 Where the catalogue's words allow more than one reading, the fixtures take the one below. Each is a candidate for clearer wording in the catalogue.
 
-- **Markers** match whole words, case-insensitively, as [tool-integration.md](../tool-integration.md) says: `sections` is not `section`, and `currently` is not `current`.
+- **Markers** match as `marker_matching` in the catalogue says. English terms are whole words in any case: `sections` is not `section`, and `currently` is not `current`. Japanese terms have their own rules.
 - **Argument order** is the order in which the case lists its nodes. `CHILDREN`, `DIRECT_CONTEXT`, `PARENT` and `STRATEGY` are in argument order; `INHERITED_CONTEXT` and `EVIDENCE_PATH` nearest first, then in argument order. A cut keeps the first items in that order.
-- **PARENT** of an element is every element it is attached to: those above it by `supported_by`, the one it is in the context of by `in_context_of`, and for a challenge the element it `challenges`.
+- **PARENT** of an element is every element it is attached to: those above it by `supported_by`, the one it is in the context of by `in_context_of`, and for a challenge the element it `challenges`, or both ends of a relationship it challenges, with `relationship_type` `challenged_relationship_end`.
 - **STRATEGY** for a selected claim is every strategy below it, between the claim and its sub-claims, which is what `check-explicit-strategy` needs. For any other element it is every strategy above it.
 - **INHERITED_CONTEXT** is the context and assumptions of every ancestor along every upward path, each once, never the selected element itself; it stops at a cycle. An item's `distance` is the fewest links up to an ancestor it is attached to, and `through` includes every immediate parent reaching any ancestor carrying the item, once in parent order. In `challenge-target-scope`, G2 contributes a link at distance 1 and G3 a route at distance 2. Both appear in `through` for the shared context and assumption, each with `distance` 1. The challenge also carries C1 and A1 directly. Compare both packages independently. The report has no direct attachments and retains the same inherited origins. Exclude the selected element itself from the initial inheritance frontier even for a self-loop.
 - **Modules**: an away element `cites` an element of another module; a module or contract reference has `cites_module`, and enters that module at the claims of its `interface`, listed under the case's `modules`, or else at its top claims. A `cites` naming an element the case does not hold is a module the tool does not have.
@@ -61,6 +62,9 @@ Where the catalogue's words allow more than one reading, the fixtures take the o
 - In a justification's `EVIDENCE_PATH`, compare `support_origins` with the map from each sent path element and evidence item to all contributing starts in argument order. Include the selected justification for its own support. In `supported-claims-other-elements`, CA1 reaches S1 and Sn2, G1 reaches Sn3, and W1 reaches Ev1.
 - In `EVIDENCE_PATH`, keep paths to unavailable citations too. Where a fixture states `unavailable_citations`, compare it with the complete map from each sent element marked `citation_unavailable: true` to its `cites` value. An empty map expects no markers.
 - **EVIDENCE_PATH**'s `evidence_items` is every evidence element reached by `supported_by` links at any depth, each once, nearest first by the fewest links down.
+
+- **CHALLENGES** lists each challenge once per target: the selected element, or a relationship it is an end of. A challenge to a challenge belongs to the challenge it targets.
+- **Optional fields**: `name`, `resolution` and `undeveloped_elements` can be left out by a tool that does not hold them. Such a tool ignores them when it compares, and `EVIDENCE_PATH` is then `empty` where only `undeveloped_elements` is populated.
 
 ## Ambiguities settled
 

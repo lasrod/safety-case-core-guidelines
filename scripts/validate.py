@@ -5,6 +5,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -583,6 +584,16 @@ def _validate_tool_contract(model: dict[str, Any]) -> list[str]:
                     errors.append(
                         f"[guidelines] {guideline_id}: marker term {term!r} must be lower case and trimmed"
                     )
+            groups = entry.get("localized_terms", [])
+            for duplicate_group in _duplicates([f"{group['language']} {group['match']}" for group in groups]):
+                errors.append(f"[guidelines] {guideline_id}: marker {entry['kind']} repeats the group {duplicate_group}")
+            for language in sorted({group["language"] for group in groups}):
+                terms = [term for group in groups if group["language"] == language for term in group["terms"]]
+                for duplicate_term in _duplicates(terms):
+                    errors.append(f"[guidelines] {guideline_id}: marker {entry['kind']} repeats term {duplicate_term!r}")
+                for term in terms:
+                    if term != unicodedata.normalize("NFKC", term).strip():
+                        errors.append(f"[guidelines] {guideline_id}: marker term {term!r} must be trimmed and in NFKC form")
         for entry in tool.get("markers", []):
             # An `expected` list says its terms are what a compliant element
             # looks like, so the guideline's own good example has to contain at

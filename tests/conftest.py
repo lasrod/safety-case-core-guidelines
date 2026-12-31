@@ -56,6 +56,7 @@ def git(path: Path, *args: str) -> str:
         env=GIT_ENV,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=True,
     )
     return result.stdout

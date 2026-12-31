@@ -108,6 +108,7 @@ What each field of each package carries. Use these names for package contents an
 | `SELECTED_CLAIM` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
 | `SELECTED_CLAIM` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_CLAIM` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_CLAIM` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `SELECTED_CLAIM` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_CLAIM` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_CLAIM` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
@@ -115,6 +116,7 @@ What each field of each package carries. Use these names for package contents an
 | `SELECTED_STRATEGY` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
 | `SELECTED_STRATEGY` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_STRATEGY` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_STRATEGY` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `SELECTED_STRATEGY` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_STRATEGY` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_STRATEGY` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
@@ -122,6 +124,7 @@ What each field of each package carries. Use these names for package contents an
 | `SELECTED_EVIDENCE` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
 | `SELECTED_EVIDENCE` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_EVIDENCE` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_EVIDENCE` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `SELECTED_EVIDENCE` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_EVIDENCE` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_EVIDENCE` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
@@ -129,30 +132,35 @@ What each field of each package carries. Use these names for package contents an
 | `SELECTED_CONTEXT` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
 | `SELECTED_CONTEXT` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_CONTEXT` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_CONTEXT` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `SELECTED_CONTEXT` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_CONTEXT` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_CONTEXT` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SELECTED_ASSUMPTION` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
 | `SELECTED_ASSUMPTION` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_ASSUMPTION` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_ASSUMPTION` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `SELECTED_ASSUMPTION` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_ASSUMPTION` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_ASSUMPTION` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SELECTED_JUSTIFICATION` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
 | `SELECTED_JUSTIFICATION` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_JUSTIFICATION` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_JUSTIFICATION` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `SELECTED_JUSTIFICATION` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_JUSTIFICATION` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_JUSTIFICATION` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SELECTED_CHALLENGE` | `element_id` | yes | string | The identifier of the selected element in the tool's model. |
 | `SELECTED_CHALLENGE` | `element_type` | yes | string | The exact name from element_types with the review role of this selected package. |
 | `SELECTED_CHALLENGE` | `text` | yes | string | The full text of the selected element as the author wrote it. |
+| `SELECTED_CHALLENGE` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `SELECTED_CHALLENGE` | `status` | no | string | The element's lifecycle status in the tool, such as draft, in review, or approved. |
 | `SELECTED_CHALLENGE` | `undeveloped` | no | boolean | Whether the element is deliberately marked undeveloped, as true or false. |
 | `SELECTED_CHALLENGE` | `tags` | no | list of string | Labels the tool or the author attached to the element. |
 | `SELECTED_CHALLENGE` | `notes` | no | string | Free-text notes attached to the element that are not part of its text. |
 | `SIBLING_CLAIMS` | `siblings` | yes | list of sibling_claim | One row per distinct strategy and sibling pair, ordered by parent then child in argument order. A sibling shared through two strategies appears under both. No parent strategy or no siblings gives [] and empty. Apply one limit across parents. Report partial and count omitted rows in omitted.siblings on any cut. |
-| `PARENT` | `parent_elements` | yes | list of parent_element | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead. |
+| `PARENT` | `parent_elements` | yes | list of parent_element | Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), resolution (where the selected element challenges the parent itself), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead. |
+| `CHALLENGES` | `challenges` | yes | list of challenge | One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id. |
 | `CHILDREN` | `child_elements` | yes | list of child_element | Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere). |
 | `CHILDREN` | `relationship_types` | no | list of string | The kind of link from the selected element to each child, in the same order as child_elements, and cut with it. |
 | `DIRECT_CONTEXT` | `context_elements` | yes | list of element | Each context element attached directly to the selected element, once, in argument order, as element_id, element_type, and text. |
@@ -177,6 +185,7 @@ What each field of each package carries. Use these names for package contents an
 | `SUPPORTED_CLAIMS` | `unresolved_references` | yes | list of path_element | If the selected evidence is an away reference whose target is unavailable, include it with cites and citation_unavailable set to true. Otherwise empty. Keep local claims. Never attribute an inaccessible module's unknown contents to a specific solution. |
 | `EVIDENCE_PATH` | `path_elements` | yes | list of path_element | The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link. |
 | `EVIDENCE_PATH` | `evidence_items` | yes | list of path_element | The evidence elements reached from the starting points, once, in the same shape, nearest the start first by the fewest links down, then in argument order. |
+| `EVIDENCE_PATH` | `undeveloped_elements` | no | list of path_element | Each claim or strategy below the starting points that is deliberately marked undeveloped, once, in the same shape and order, whether or not it is on a path to evidence. Follow the same links and citations. Leave out the starting points, because the selected element's own mark is in its undeveloped field. An empty list means none was found in the support the tool could follow. An absent field means the tool does not say. These elements are not evidence, so a populated list here never establishes a path to evidence. |
 | `EVIDENCE_BASIS` | `acceptance_criteria` | no | string | The criteria the evidence has to meet for the claim, such as pass conditions or required results. |
 | `EVIDENCE_BASIS` | `coverage` | no | string | What the evidence covers and what it does not, such as conditions, functions, or hazards. |
 | `EVIDENCE_BASIS` | `thresholds` | no | string | The numeric limits the results are judged against. |
@@ -202,21 +211,27 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `element` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `parent_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `parent_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `parent_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `parent_element` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `parent_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `parent_element` | `relationship_type` | yes | string | The kind of link from this parent to the selected element, such as supported by, in context of, or challenges. |
+| `parent_element` | `challenged_relationships` | no | list of relationship_challenge | For a parent that is an end of a relationship the selected element challenges, each such relationship once, in argument order of from_id and then to_id. The other end is a parent too. Omit the field when no relationship is challenged. |
 | `parent_element` | `module` | no | string | The module the parent is in, where the tool has modules. |
+| `parent_element` | `resolution` | no | string | Only when the selected element challenges this parent itself, where that challenge stands, with the same values and rule as resolution on the challenge item. |
 | `child_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `child_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `child_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `child_element` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `child_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `child_element` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
 | `inherited_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `inherited_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `inherited_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `inherited_element` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `inherited_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `inherited_element` | `distance` | yes | positive integer | The minimum number of upward links to any ancestor carrying this item, 1 for a parent. |
 | `inherited_element` | `through` | yes | list of string | Every immediate parent ID whose upward path reaches any ancestor carrying this item, including longer routes. List each once in PARENT order. At the top of a confidence argument use the standing-in elements in CONFIDENCE_OF order. |
@@ -226,11 +241,13 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `strategy_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `strategy_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `strategy_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `strategy_element` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `strategy_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `strategy_element` | `strategy_context` | yes | list of element | The context, assumptions, and justifications attached to the strategy, in argument order; empty when it has none. |
 | `path_element` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `path_element` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `path_element` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `path_element` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `path_element` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `path_element` | `citation_unavailable` | no | boolean | Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable. |
 | `path_element` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
@@ -239,6 +256,7 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `support_node` | `element_id` | yes | string | The identifier of the element in the tool's model. |
 | `support_node` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
 | `support_node` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `support_node` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
 | `support_node` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
 | `support_node` | `citation_unavailable` | no | boolean | Set to true exactly when traversal stops here because the tool lacks the cited target. Keep cites on that element. In EVIDENCE_PATH omit on away evidence, which counts as evidence reached. In SUPPORTED_CLAIMS also mark the selected away reference if its target is unavailable. |
 | `support_node` | `cites` | no | string | For an away element or a module or contract reference, the element or module it stands for, which is developed elsewhere. |
@@ -247,6 +265,20 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `support_node` | `via` | yes | list of string | IDs one step toward the selected evidence on these routes, once in argument order. Use the selected evidence ID for a direct step. Keep IDs even if a list limit removes the referenced node. |
 | `support_node` | `other_evidence_ids` | no | list of string | On each supported_claims item, list the IDs of its other immediate supporting evidence in argument order, once per ID. Exclude the selected evidence and away evidence on a via route to it. Include other direct away evidence by local ID. Ignore context, challenges and indirect support. Supply [] for a known empty list. Omit the field only when direct links are unknown or on intermediates. Maximum 4 per item. |
 | `support_node` | `other_evidence_omitted` | no | positive integer | Only with a cut other_evidence_ids list, the number of additional IDs left out for this item. Include the list even when the budget leaves room for zero IDs. Sum counts across sent items under SUPPORTED_CLAIMS.omitted.other_evidence_ids and report partial. |
+| `challenged_relationship` | `from_id` | yes | string | The ID of the element the relationship leaves, such as the claim supported or put in context. |
+| `challenged_relationship` | `relationship_type` | yes | string | The kind of link challenged, such as supported by, in context of, or challenges. |
+| `challenged_relationship` | `to_id` | yes | string | The ID of the element the relationship reaches, such as the supporting element or the context. |
+| `relationship_challenge` | `from_id` | yes | string | The ID of the element the relationship leaves, such as the claim supported or put in context. |
+| `relationship_challenge` | `relationship_type` | yes | string | The kind of link challenged, such as supported by, in context of, or challenges. |
+| `relationship_challenge` | `to_id` | yes | string | The ID of the element the relationship reaches, such as the supporting element or the context. |
+| `relationship_challenge` | `resolution` | no | string | Where the challenge to this relationship stands, with the same values and rule as resolution on the challenge item. |
+| `challenge` | `element_id` | yes | string | The identifier of the element in the tool's model. |
+| `challenge` | `element_type` | yes | string | The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping. |
+| `challenge` | `text` | yes | string | The full text of the element as the author wrote it. |
+| `challenge` | `name` | no | string | The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know. |
+| `challenge` | `source_type` | no | string | Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed. |
+| `challenge` | `relationship` | no | challenged_relationship | The relationship challenged. Omit it when the challenge is to the selected element itself. |
+| `challenge` | `resolution` | no | string | Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, and never infer open from a missing record. |
 | `sibling_claim` | `element_id` | yes | string | ID of the other claim. |
 | `sibling_claim` | `strategy_id` | yes | string | ID of the shared parent strategy or argument. |
 | `sibling_claim` | `text` | yes | string | The other claim's full statement. |
@@ -261,6 +293,8 @@ A field's type in field_types, and a field's type in an item type, is string, bo
 | `prior_finding` | `problem` | yes | string | The problem the finding states. |
 | `prior_finding` | `status` | yes | string | Where the finding stands, such as open, resolved, or rejected. |
 | `prior_finding` | `element_id` | no | string | The element the finding was raised against, where the review covers more than one. |
+| `prior_finding` | `element_type` | no | string | The element's type when the finding was filed, as an exact name from element_types. Send it whenever the tool knows it. If its role differs from the element's role now, the finding was judged under another profile. It then settles no guideline of this review, so assess each one afresh. An absent field means the tool does not say. |
+| `prior_finding` | `source_type` | no | string | Required only when element_type is Other and forbidden otherwise. The nonblank original type name. |
 | `proposal` | `status` | yes | string | Whether the change was accepted, rejected, or is still pending. |
 | `proposal` | `summary` | yes | string | What the change proposed. |
 | `baseline` | `baseline_id` | yes | string | The baseline, version, or snapshot of the case. |
@@ -288,6 +322,7 @@ What a tool sends for one element would otherwise grow with the case: a claim ma
 | --- | --- | --- |
 | `SIBLING_CLAIMS` | `siblings` | 6 |
 | `PARENT` | `parent_elements` | 20 |
+| `CHALLENGES` | `challenges` | 20 |
 | `CHILDREN` | `child_elements` | 100 |
 | `CHILDREN` | `relationship_types` | 100 |
 | `DIRECT_CONTEXT` | `context_elements` | 25 |
@@ -302,6 +337,7 @@ What a tool sends for one element would otherwise grow with the case: a claim ma
 | `SUPPORTED_CLAIMS` | `unresolved_references` | 1 |
 | `EVIDENCE_PATH` | `path_elements` | 200 |
 | `EVIDENCE_PATH` | `evidence_items` | 100 |
+| `EVIDENCE_PATH` | `undeveloped_elements` | 50 |
 
 
 When a package is partial: Assess each guideline using the supplied items. The tool records omitted counts in package_availability. They may include unchecked candidates that do not apply. Never infer absence from an incomplete list or assume an omitted item is relevant. For example, an incomplete glossary cannot establish that a term is undefined. If a judgment depends on the missing information, report cannot_judge with the supporting package and the reason. Keep findings established by the supplied data. Pre-checks still run on the whole case.
@@ -424,7 +460,7 @@ Each selectable type has one review profile. A tool delivering authoring guidanc
 | --- | --- | --- | --- |
 | `claim` | GSN Goal, CAE Claim | `claim_review` | CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.2, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5 |
 | `strategy` | GSN Strategy, CAE Argument | `strategy_review` | AR.1, AR.2, EV.9, EV.10, SU.1, SU.2, LF.1 |
-| `evidence` | GSN Solution, CAE Evidence | `evidence_review` | AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1 |
+| `evidence` | GSN Solution, CAE Evidence | `evidence_review` | AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, SU.11, LF.2, LF.5, LF.7, RD.1 |
 | `assumption` | GSN Assumption, CAE Assumption | `assumption_review` | AR.1, AR.7, SU.1, SU.2, SU.4, SU.10, RD.1 |
 | `justification` | GSN Justification, GSN Confidence Argument, CAE Warrant, CAE Side-warrant, CAE Side-claim | `justification_review` | AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5 |
 | `context` | GSN Context, CAE Context | `context_review` | CL.5, AR.1, AR.5, AR.6, AR.7, SU.1, RD.1, RD.3 |
@@ -456,6 +492,25 @@ gh attestation verify sccg.full.json --repo lasrod/safety-case-core-guidelines \
 ```
 
 A tool that pins the repository at a tag instead, as a submodule does, gets the same bytes: the workflow refuses to release a tag whose committed outputs differ from a rebuild.
+
+Changes in contract `6.1.0`, from `6.0.0` ([#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126)), all additive. A tool that sends none of the new fields has only one thing to change: record the availability of the new package.
+
+- **`CHALLENGES`** is a new optional package in every profile. It lists the challenges to the selected element and to the relationships it is an end of, each with an optional `resolution` (`open`, `answered` or `sustained`). Record it in `package_availability` on every performed review, as `not_implemented` when the tool has no source for it. An `empty` package says the case records no challenge.
+- **`name`** is optional on every `SELECTED_*` package and on the `element` item, so every item that extends it can carry it too.
+- **`undeveloped_elements`** is an optional list in `EVIDENCE_PATH`. A tool that sends it can report the package as `available` when `evidence_items` is empty. The state alone then no longer says that evidence was reached. Read `evidence_items`, `citation_unavailable` and any omitted counts for that.
+- **`element_type`**, with `source_type` for `Other`, is optional on `prior_finding`.
+- **`challenged_relationships`** and `resolution` are optional on `parent_element`, so a review of the challenge sees where it stands. Each entry is a `relationship_challenge`. A challenge to a relationship lists both ends in `PARENT`, and inherits context through the end the relationship leaves.
+- **`marker_matching`** is a new top-level key that says how to match marker terms, and **`localized_terms`** is an optional list on a marker, by language and matching rule ([#119](https://github.com/lasrod/safety-case-core-guidelines/issues/119)). A tool that ignores both still runs the English terms, but does not give SCCG's result on Japanese text.
+
+Changes in content `0.18.0`, from `0.17.0`, with contract `6.1.0` ([#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126)). Refresh the catalogue, both validators and cached prompts together. Send the `CHALLENGES` rationale of the profile with the package: a recorded challenge is not reported again under SU.1, and in a claim review its resolution is assessed under SU.11. Send the revised `EVIDENCE_PATH` rationale of `claim_review` and the revised SELECTED_CONTEXT rationale of `context_review`. In `strategy_review`, `evidence_review`, `assumption_review` and `justification_review`, the challenge's own review judges whether it is resolved. In `challenge_review`, the package lists challenges to the selected challenge. Read `name` with `text` on SELECTED_CLAIM, SELECTED_STRATEGY, SELECTED_EVIDENCE, SELECTED_CONTEXT, SELECTED_ASSUMPTION, SELECTED_JUSTIFICATION and SELECTED_CHALLENGE. The new `challenge` item names a challenged link in a `challenged_relationship`. A `prior_finding` filed under another role settles no guideline of the current review. Compare `challenges-by-target`, `undeveloped-below` and `element-names`.
+
+Counter-evidence ([#120](https://github.com/lasrod/safety-case-core-guidelines/issues/120)): `evidence_review` now applies SU.11, so its results need one more assessment. It is `not_applicable` unless the evidence challenges something. The evidence rows of `authoring_guidance.element_rules` list SU.11 too. The `parent_element` item says where the challenge stands and names each challenged relationship as a `relationship_challenge`. Send the revised PARENT rationale of that profile, the new review prompts of EV.6 and SU.11, and the revised descriptions of PARENT, SUPPORTED_CLAIMS and INHERITED_CONTEXT. CL.1 and EV.6 cite GSN v3 §1:6.4.
+
+Japanese markers ([#119](https://github.com/lasrod/safety-case-core-guidelines/issues/119)): match all terms as `marker_matching` says. CL.1, EV.4, EV.7 and EV.8 have Japanese terms, so `check-claim-requirement-phrasing`, `check-challenge-requirement-phrasing`, `check-evidence-citation-precision`, `check-evidence-control-attributes` and `check-evidence-state-fixed` give new results on Japanese text. English terms now also match directly beside Japanese characters. Compare `cl1-requirement-japanese` and `evidence-japanese`. In `cl1-requirement-clear`, the Japanese obligation is replaced by a German one.
+
+Sources ([#46](https://github.com/lasrod/safety-case-core-guidelines/issues/46)): the CAE website was reconsulted on 27 December 2026. The original consultation date remains unknown. No review changes.
+
+See the [migration guide](docs/assurance-forge-migration.md).
 
 Changes in contract `6.0.0`, from `5.1.0` ([#63](https://github.com/lasrod/safety-case-core-guidelines/issues/63)). Replace `selectable_elements` with `element_types`. Filter by presence of `element_role` before selecting a review. Replace the catalogue and validators together. Send canonical names in packets, including GSN Choice, GSN Module Reference and GSN Contract Reference. Replace empty types with `Unknown`. Use `Other` with `source_type` for known unmapped types. See the [migration guide](docs/assurance-forge-migration.md).
 
@@ -633,7 +688,7 @@ Complete review of a selected claim (goal), covering wording, context, decomposi
 - Applies to: GSN Goal, CAE Claim
 - Selected element package: `SELECTED_CLAIM`
 - Required data: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH, CONFIDENCE_OF
-- Optional data: SIBLING_CLAIMS, EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
+- Optional data: CHALLENGES, SIBLING_CLAIMS, EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.2, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/claim_review.svg)
 
@@ -668,12 +723,14 @@ Required data:
 
 - `INHERITED_CONTEXT`: Scope and assumptions carried down from ancestors bound how broad or absolute the claim may be (CL.5, AR.5, RD.3) and show whether a dependency is stated where it constrains this claim or only higher up (SU.2). Where the claim sits in several branches, each inherited element says which branch it comes through.
 
-- `EVIDENCE_PATH`: The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8).
+- `EVIDENCE_PATH`: The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8). Where undeveloped_elements is supplied, support below the claim is unfinished at each element listed. Do not judge the support complete, and do not report a deliberate mark itself as missing evidence under EV.1.
 
 - `CONFIDENCE_OF`: A claim at the top of a confidence argument has no parent, and is about the relationship or artefact its assurance claim point marks. Without it, a review takes the claim for one left unattached and without scope (AR.5, AR.6); with it, the claim is judged as a reason for confidence in what the point marks, and its inherited context comes from there.
 
 
 Optional data:
+- `CHALLENGES`: A challenge listed here has been raised, so do not report the same doubt again under SU.1. Assess under SU.11 whether its resolution, or its state as an open issue, is visible in the case. An open challenge that the case shows as open is not a defect by itself. Judge the claim's wording separately: a claim worded as settled while a challenge to it is open or sustained can still be a defect under CL.5 or RD.2. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+
 - `SIBLING_CLAIMS`: Review only the selected claim. A case covered by a sibling under the same strategy, even in other words, is not a gap in this claim. If coverage is uncertain, including when the list is incomplete, do not report the gap here. The strategy review checks the full division of cases.
 
 - `EVIDENCE_ITEM`: Metadata for terminal evidence helps confirm that the traced support is precise and controlled where the claim's credibility depends on the cited artifact (EV.1, EV.3).
@@ -696,7 +753,7 @@ Complete review of a selected strategy or reasoning step, covering whether the i
 - Applies to: GSN Strategy, CAE Argument
 - Selected element package: `SELECTED_STRATEGY`
 - Required data: SELECTED_STRATEGY, PARENT, CHILDREN, DIRECT_CONTEXT
-- Optional data: INHERITED_CONTEXT, EVIDENCE_PATH, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
+- Optional data: CHALLENGES, INHERITED_CONTEXT, EVIDENCE_PATH, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: AR.1, AR.2, EV.9, EV.10, SU.1, SU.2, LF.1
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/strategy_review.svg)
 
@@ -713,6 +770,8 @@ Required data:
 
 
 Optional data:
+- `CHALLENGES`: A challenge listed here has been raised, so do not report the same doubt again under SU.1. It can be against the strategy or against a relationship it is an end of. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+
 - `INHERITED_CONTEXT`: Inherited scope and assumptions help confirm that the strategy does not silently override ancestor terminology or boundaries (AR.2 consistency).
 
 - `EVIDENCE_PATH`: The descendant evidence path is useful when the reasoning relies on undocumented system knowledge (EV.9) or leaves plausible challenges to the decomposition unaddressed (SU.1).
@@ -733,8 +792,8 @@ Complete review of a selected evidence item (solution), covering reviewability, 
 - Applies to: GSN Solution, CAE Evidence
 - Selected element package: `SELECTED_EVIDENCE`
 - Required data: SELECTED_EVIDENCE, EVIDENCE_ITEM, PARENT, INHERITED_CONTEXT, SUPPORTED_CLAIMS
-- Optional data: EVIDENCE_BASIS, DIRECT_CONTEXT, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
-- Guidelines: AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, LF.2, LF.5, LF.7, RD.1
+- Optional data: CHALLENGES, EVIDENCE_BASIS, DIRECT_CONTEXT, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
+- Guidelines: AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, SU.11, LF.2, LF.5, LF.7, RD.1
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/evidence_review.svg)
 
 #### Data package rationale
@@ -744,7 +803,7 @@ Required data:
 
 - `EVIDENCE_ITEM`: Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8). For EV.7, a clear control pre-check can reflect a single marker. Check owner, date, status, stable location and revision or live reassessment trigger individually, including linked controls.
 
-- `PARENT`: Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy.
+- `PARENT`: Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy. A parent with the relationship challenges, or with challenged_relationships, is what this evidence disputes: here it is counter-evidence. Judge EV.1 and LF.2 against that target instead of a supported claim, EV.6 by whether a reader can see what the evidence shows against it, and SU.11 by whether the challenge is visibly resolved or open. The resolution given with the target, or with each challenged relationship, says what the case records. Return not_applicable for SU.11 when the evidence challenges nothing.
 
 - `INHERITED_CONTEXT`: The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
 
@@ -752,6 +811,8 @@ Required data:
 
 
 Optional data:
+- `CHALLENGES`: A challenge listed here has been raised, so do not report the same doubt again under SU.1. A challenge to the relationship between a claim and this evidence disputes the use of the evidence, not the evidence itself. SU.11 in this review is about a challenge that this evidence makes. Whether a challenge listed here is resolved is judged in its own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+
 - `EVIDENCE_BASIS`: Scope, coverage, thresholds, scenarios, configurations, and limitations let the review judge whether the evidence is actually adequate for the claim, not only whether the argument states a basis (LF.5, SU.7, SU.8), and expose unfavourable results the argument must answer (LF.7). Many tools cannot build it, because the data lives in test reports and evidence registers rather than in the argument. Without it every guideline is still assessed from the argument: a missing sufficiency basis is reported under EV.5, and coverage or representativeness is judged only as far as the argument itself states it.
 
 - `DIRECT_CONTEXT`: Context and assumptions attached to the evidence itself, such as the configuration it was produced on, define what the evidence covers and help detect evidence that is relevant to a neighboring or broader claim but not sufficient here (LF.2, EV.5).
@@ -772,7 +833,7 @@ Complete review of a selected assumption, covering whether it is explicit, bound
 - Applies to: GSN Assumption, CAE Assumption
 - Selected element package: `SELECTED_ASSUMPTION`
 - Required data: SELECTED_ASSUMPTION, DIRECT_CONTEXT, INHERITED_CONTEXT
-- Optional data: PARENT, CHANGE_HISTORY, PROJECT_GLOSSARY
+- Optional data: CHALLENGES, PARENT, CHANGE_HISTORY, PROJECT_GLOSSARY
 - Guidelines: AR.1, AR.7, SU.1, SU.2, SU.4, SU.10, RD.1
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/assumption_review.svg)
 
@@ -787,6 +848,8 @@ Required data:
 
 
 Optional data:
+- `CHALLENGES`: A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+
 - `PARENT`: The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2), and whether it may fail to hold where each claim it qualifies relies on it (SU.1).
 
 - `CHANGE_HISTORY`: Prior findings and baseline state show whether the assumption is monitored, has been challenged, or needs a defined re-assessment trigger (SU.1, SU.2, SU.4).
@@ -803,7 +866,7 @@ Complete review of a selected justification or warrant, covering whether it expl
 - Applies to: GSN Justification, GSN Confidence Argument, CAE Warrant, CAE Side-warrant, CAE Side-claim
 - Selected element package: `SELECTED_JUSTIFICATION`
 - Required data: SELECTED_JUSTIFICATION, PARENT, CONFIDENCE_OF
-- Optional data: INHERITED_CONTEXT, STRATEGY, EVIDENCE_PATH, EVIDENCE_ITEM, EVIDENCE_BASIS, CHANGE_HISTORY
+- Optional data: CHALLENGES, INHERITED_CONTEXT, STRATEGY, EVIDENCE_PATH, EVIDENCE_ITEM, EVIDENCE_BASIS, CHANGE_HISTORY
 - Guidelines: AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/justification_review.svg)
 
@@ -818,6 +881,8 @@ Required data:
 
 
 Optional data:
+- `CHALLENGES`: A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+
 - `INHERITED_CONTEXT`: The scope and assumptions in force where the justification is attached show whether its rationale holds within them, or relies on conditions the argument above does not state or contradicts (SU.1, SU.3). For a confidence argument written as text, the context comes through its assurance claim point, so it is judged within the scope of what it is about.
 
 - `STRATEGY`: When the justification explains a decomposition or inference choice, the strategy shows whether it is local rationale for that step or is trying to carry the argument itself (AR.8, AR.9).
@@ -840,14 +905,14 @@ Complete review of a selected context element, covering whether it gives the cla
 - Applies to: GSN Context, CAE Context
 - Selected element package: `SELECTED_CONTEXT`
 - Required data: SELECTED_CONTEXT, PARENT, INHERITED_CONTEXT
-- Optional data: PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
+- Optional data: CHALLENGES, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: CL.5, AR.1, AR.5, AR.6, AR.7, SU.1, RD.1, RD.3
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/context_review.svg)
 
 #### Data package rationale
 
 Required data:
-- `SELECTED_CONTEXT`: The selected context element is the object of review. AR.1 and RD.1 check that it is used and signposted as context, CL.5 that its evaluative terms are bounded, AR.6 that it supplies the scope and definitions the claim needs, and RD.3 that it carries the claim's known limitations.
+- `SELECTED_CONTEXT`: The selected context element is the object of review. AR.1 and RD.1 check that it is used and signposted as context, CL.5 that its evaluative terms are bounded, AR.6 that it supplies the scope and definitions the claim needs, and RD.3 that it carries the claim's known limitations. Read its name with its text: the name can state the term that the text defines.
 
 - `PARENT`: The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), whether the claim's known limitations are visible where it is read (RD.3), and whether what the context states may be wrong or too narrow for each claim it scopes (SU.1).
 
@@ -855,6 +920,8 @@ Required data:
 
 
 Optional data:
+- `CHALLENGES`: A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
+
 - `PROJECT_GLOSSARY`: Controlled definitions confirm that terms introduced or relied on by the context are bounded and used consistently across the branch (CL.5, AR.5, AR.6).
 
 - `STANDARD_LINKS`: When the context cites external standards or operating constraints, standard links help verify that the reference is relevant and defines what the context says it does (AR.6).
@@ -871,7 +938,7 @@ Complete review of a selected counter claim or defeater, covering whether the ch
 - Applies to: GSN Counter Claim, CAE Defeater
 - Selected element package: `SELECTED_CHALLENGE`
 - Required data: SELECTED_CHALLENGE, PARENT, INHERITED_CONTEXT
-- Optional data: CHILDREN, DIRECT_CONTEXT, CHANGE_HISTORY
+- Optional data: CHALLENGES, CHILDREN, DIRECT_CONTEXT, CHANGE_HISTORY
 - Guidelines: CL.1, CL.4, AR.1, SU.11
 - Diagram: [SVG diagram](assets/generated/review_profile_diagrams/challenge_review.svg)
 
@@ -886,6 +953,8 @@ Required data:
 
 
 Optional data:
+- `CHALLENGES`: A challenge can itself be challenged. The challenges listed here are against the selected challenge, and help judge whether its rejection is visible in the case (SU.11).
+
 - `CHILDREN`: Supporting elements added in response show whether the challenge was resolved by added evidence, a narrowed claim, or new assumptions and monitoring (SU.11).
 
 - `DIRECT_CONTEXT`: Context and assumptions attached directly to the challenge clarify the conditions under which it is raised (SU.11).
@@ -894,6 +963,9 @@ Optional data:
 <!-- END GENERATED: review-profiles -->
 
 <!-- BEGIN GENERATED: prechecks -->
+How to match markers (`marker_matching`): Run every term of a marker, in every language, on all text. Do not detect the language first, so mixed text needs no special case. A marker is present when any of its terms matches. Match each English term in terms without regard to case, as a whole word or phrase: the character on either side is not a letter, digit or underscore. Han characters and kana do not count as letters here, because Japanese is written without spaces, so wiki matches in 最新のwiki. Here a Han character is one in U+3005 to U+3007, U+3400 to U+4DBF, U+4E00 to U+9FFF, U+F900 to U+FAFF or U+20000 to U+3FFFF, and kana is one in U+3040 to U+30FF, U+31F0 to U+31FF, U+FF66 to U+FF9F or U+1AFF0 to U+1B16F. Before matching localized_terms, apply Unicode normalization form NFKC, so ４ is 4. Then follow match. substring: the term occurs anywhere. after_number: the term follows a digit 0 to 9, or 第 and one or more of 一二三四五六七八九十百, with optional spaces between, as in 第4節. before_number: a digit 0 to 9, or one letter A to Z that no other letter A to Z or a to z follows, comes after the term, with optional spaces between, and no Han character stands directly before the term. 表3 matches and 代表3名 does not. English terms are published for every marker, and Japanese terms only for the markers a pre-check uses. In any other language a check sees only the terms that happen to occur, so a clear result there says nothing, and a missing expected term is weak evidence of a gap.
+
+
 ### Claim has sub-claims but no explicit reasoning step
 
 Detects candidate cases where a claim is decomposed without an explicit reasoning step.
@@ -926,7 +998,7 @@ Detects candidate cases where an evidence element cites a broad artifact without
 - Expected data: SELECTED_EVIDENCE, EVIDENCE_ITEM
 - Related guidelines: EV.4
 - Result type: `boolean_candidate`
-- Fires when: Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers), and neither a file path in the text nor the evidence item's location names a file that is itself the supporting portion. A file that is not a document, such as a test, a source file, or a dataset, is that portion. A document is a file whose extension is one of pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, or pptx, and its path cites the whole document unless a fragment after a '#' identifies a part of it. A file path in the text is as check-evidence-restated defines it, so a URL's host is never the file. The location is read as a path whether or not it has a separator, except that a location with no slash or backslash whose first full-stop-separated part is www, or whose last is com, org, net, edu, gov, int, or mil, such as intranet.example.com, is a host name and names no file. Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than "see the hazard analysis" is a candidate.
+- Fires when: Neither the selected evidence element's text nor the evidence item's cited_section identifies a section, clause, table, figure, dataset, or test identifier within the artifact it cites (see the EV.4 markers, matched as marker_matching says), and neither a file path in the text nor the evidence item's location names a file that is itself the supporting portion. A file that is not a document, such as a test, a source file, or a dataset, is that portion. A document is a file whose extension is one of pdf, doc, docx, odt, rtf, md, txt, html, htm, ppt, or pptx, and its path cites the whole document unless a fragment after a '#' identifies a part of it. A file path in the text is as check-evidence-restated defines it, so a URL's host is never the file. The location is read as a path whether or not it has a separator, except that a location with no slash or backslash whose first full-stop-separated part is www, or whose last is com, org, net, edu, gov, int, or mil, such as intranet.example.com, is a host name and names no file. Every evidence element is taken to name an artifact, in its text or in its evidence item, so an element that cites nothing more precise than "see the hazard analysis" is a candidate.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 
 
@@ -938,7 +1010,7 @@ Detects evidence references without useful control attributes such as owner, ver
 - Expected data: SELECTED_EVIDENCE, EVIDENCE_ITEM
 - Related guidelines: EV.7
 - Result type: `missing_fields`
-- Fires when: The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text. An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.
+- Fires when: The evidence item carries none of owner, version, status, date, or location, and no such attribute is stated in the selected evidence element's text (see EV.7's control_attribute_marker, matched as marker_matching says). An evidence element that cites nothing has an evidence item with none of them, so it is a candidate when its text states none. The result names which of those fields are missing. Only these attributes decide the pre-check. EV.7's uncontrolled-source markers, such as draft or wiki, are a signal for the review, so an item carrying a version is not a candidate even when its text says draft.
 - Interpretation: A candidate means no control attributes were detected. A clear result means at least one attribute or control attribute marker was detected. An empty missing_fields list on clear gives no assurance of completeness. Check owner, date, status, stable location and revision or explicit reassessment trigger in the citation and linked controls.
 
 
@@ -950,7 +1022,7 @@ Detects evidence references that appear to point to mutable live documents witho
 - Expected data: SELECTED_EVIDENCE, EVIDENCE_ITEM
 - Related guidelines: EV.8
 - Result type: `boolean_candidate`
-- Fires when: The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.
+- Fires when: The evidence reference, which is the selected evidence element's text and the evidence item's location, carries a mutable-source marker (see the EV.8 markers, matched as marker_matching says), carries no fixing marker such as a revision, version, snapshot, or capture date, and the evidence item carries no version or date. A version or date in the evidence item fixes the reference as a fixing marker in its text does.
 - Interpretation: Candidate finding only; reviewer or AI judgment is still required.
 
 
@@ -974,8 +1046,8 @@ Flags a possible obligation in a claim.
 - Expected data: SELECTED_CLAIM
 - Related guidelines: CL.1
 - Result type: `boolean_candidate`
-- Fires when: The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match the English terms regardless of language, ignoring case and treating runs of whitespace as one space. Match whole words or phrases only (letters, numbers and underscore count as word characters). Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.
-- Interpretation: Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in other languages.
+- Fires when: The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match its English and Japanese terms as marker_matching says, treating runs of whitespace as one space. Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.
+- Interpretation: Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in languages other than English and Japanese.
 
 
 ### Challenge contains requirement phrasing
@@ -986,6 +1058,6 @@ Flags a possible obligation in a counter claim or defeater.
 - Expected data: SELECTED_CHALLENGE
 - Related guidelines: CL.1
 - Result type: `boolean_candidate`
-- Fires when: The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match the English terms regardless of language, ignoring case and treating runs of whitespace as one space. Match whole words or phrases only (letters, numbers and underscore count as word characters). Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.
-- Interpretation: Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in other languages.
+- Fires when: The text of the selected element named by expected_data contains any CL.1 requirement_phrasing marker. Match its English and Japanese terms as marker_matching says, treating runs of whitespace as one space. Ignore text inside paired quotes (straight double quotes U+0022, “…”, or 「…」) only if a letter or number remains outside all pairs. Pair straight double quotes consecutively from left to right. Never join a phrase across a quotation. If recognised quotes are unmatched, mismatched or nested, check the full text. Apostrophes are ordinary punctuation. Report once per element.
+- Interpretation: Candidate only. Check whether the author states an obligation in place of a proposition. A marker can also occur in a factual assertion. A clear check cannot establish CL.1, especially for topic labels or wording in languages other than English and Japanese.
 <!-- END GENERATED: prechecks -->

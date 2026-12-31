@@ -165,6 +165,10 @@ def test_fixture_is_well_formed(name: str) -> None:
             assert nodes[claim].get("module") == module["id"], f"{claim} is not in module {module['id']}"
     for link in fixture["case"]["links"]:
         assert link["from"] in nodes and link["to"] in nodes, f"link {link} names a node that is not there"
+    links = [(link["from"], link["to"], link["type"]) for link in fixture["case"]["links"]]
+    for entry in fixture["case"].get("relationship_challenges", []):
+        assert entry["challenge"] in nodes
+        assert (entry["from_id"], entry["to_id"], entry["relationship_type"]) in links, f"{entry} challenges no link of the case"
 
     expect = fixture["expect"]
     assert set(fixture["covers"]) <= set(PRECHECK_IDS)
@@ -275,7 +279,7 @@ def test_packages_grow_with_the_case() -> None:
     assert len(sent["evidence_items"]) == 100 and omitted == {"evidence_items": 900, "path_elements": 801}
 
 
-STRUCTURAL = ["SIBLING_CLAIMS", "PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "SUPPORTED_CLAIMS", "EVIDENCE_ITEM", "CONFIDENCE_OF"]
+STRUCTURAL = ["SIBLING_CLAIMS", "CHALLENGES", "PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "SUPPORTED_CLAIMS", "EVIDENCE_ITEM", "CONFIDENCE_OF"]
 
 
 @pytest.mark.parametrize("name", sorted(name for name in FIXTURES if name.startswith("scale-")))
@@ -540,7 +544,7 @@ def test_challenge_cycle_and_list_limit_preserve_target_origin():
 def test_warrant_support_without_qualified_elements(kind):
     case = _support_case({"W": kind, "E": "CAE Evidence"}, [("W", "E")])
     assert case.payload("W", "EVIDENCE_PATH") == {
-        "path_elements": [], "evidence_items": [dict(case.element("E"), support_origins=["W"])]
+        "path_elements": [], "undeveloped_elements": [], "evidence_items": [dict(case.element("E"), support_origins=["W"])]
     }
 
 
@@ -777,7 +781,11 @@ def test_requirement_phrasing_uses_the_same_catalogue_markers_for_each_type(kind
     ('「X must stop」 “Y shall stop”', True),
     ('“X must stop” and the device needs to reset.', True),
     ('規則: The pump must stop.', True),
-    ('shall_1 must2 αmust shall運転', False),
+    ('shall_1 must2 αmust', False),
+    ('shall運転', True),
+    ('ブレーキは作動しなければ\nならない。', False),  # whitespace becomes a space, and does not join Japanese
+    ('「ブレーキは作動しなければならない」は満たされている。', False),
+    ('「ブレーキは作動しなければならない」', True),
     ('R1 is required together with R2.', False),
     ('The term “must” is followed by an unmatched 「.', True),
     ('"The brake SHALL stop."', True),
@@ -785,3 +793,107 @@ def test_requirement_phrasing_uses_the_same_catalogue_markers_for_each_type(kind
 def test_requirement_phrasing_boundaries(text, fires):
     case = Case.load({"nodes": [{"id": "G", "type": "GSN Goal", "text": text}], "links": []}, CATALOGUE)
     assert any(p["check"] == "check-claim-requirement-phrasing" for p in case.prechecks()) is fires
+
+
+def test_challenges_are_cut_at_the_limit_in_argument_order():
+    names = [f"H{i:02}" for i in range(23)]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}]
+        + [{"id": name, "type": "GSN Counter Claim", "text": name} for name in names],
+        "links": [{"from": name, "to": "G", "type": "challenges"} for name in reversed(names)],
+    }, CATALOGUE)
+    sent, omitted = case.sent("G", "CHALLENGES")
+    assert sent["challenges"] == names[:20] and omitted == {"challenges": 3}
+    assert case.state("G", "CHALLENGES") == "partial"
+    assert case.package("G", "CHILDREN")["child_elements"] == []  # still not children
+
+
+def test_every_profile_can_carry_challenges_and_says_how_to_use_them():
+    for profile in CATALOGUE["review_profiles"]:
+        assert "CHALLENGES" in profile["optional_data"], profile["id"]
+        rationale = next(r["rationale"] for r in profile["data_rationale"]["optional"] if r["id"] == "CHALLENGES")
+        if "SU.1" in profile["guideline_ids"]:
+            assert "do not report the same doubt again under SU.1" in rationale
+        assert ("SU.11" in rationale) == ("SU.11" in profile["guideline_ids"]), profile["id"]
+
+
+def test_a_justification_says_which_start_reaches_an_undeveloped_claim():
+    case = _support_case({"G": "GSN Goal", "J": "GSN Justification", "U": "GSN Goal"}, [("G", "U")], context=[("G", "J")])
+    case.nodes["U"]["undeveloped"] = True
+    item, = case.payload("J", "EVIDENCE_PATH")["undeveloped_elements"]
+    assert item["support_origins"] == ["G"]
+
+
+def test_a_repeated_challenge_is_one_row_but_two_targets_are_two():
+    ends = {"relationship_type": "supported_by", "from_id": "G", "to_id": "E"}
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "E", "type": "GSN Solution", "text": "E"},
+                  {"id": "H", "type": "GSN Counter Claim", "text": "H"}],
+        "links": [{"from": "G", "to": "E", "type": "supported_by"}] + [{"from": "H", "to": "G", "type": "challenges"}] * 25,
+        "relationship_challenges": [{"challenge": "H", **ends}] * 2,
+    }, CATALOGUE)
+    rows = case.payload("G", "CHALLENGES")["challenges"]
+    assert [row.get("relationship") for row in rows] == [None, ends]
+    assert case.state("G", "CHALLENGES") == "available"
+    parents = case.payload("H", "PARENT")["parent_elements"]
+    assert [(p["element_id"], p["relationship_type"], p["challenged_relationships"]) for p in parents] == [
+        ("G", "challenges", [ends]), ("E", "challenged_relationship_end", [ends])]
+
+
+@pytest.mark.parametrize("recorded, expected", [
+    ([None, "sustained"], "sustained"), (["sustained", None], "sustained"), (["open", "open"], "open"),
+    (["open", "sustained"], None), (["sustained", "open", "sustained"], None), ([None, None], None),
+])
+def test_repeated_records_give_one_resolution_in_any_order_at_both_ends(recorded, expected):
+    ends = {"relationship_type": "supported_by", "from_id": "G", "to_id": "E"}
+    stated = [{"resolution": each} if each else {} for each in recorded]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "E", "type": "GSN Solution", "text": "E"},
+                  {"id": "X", "type": "GSN Solution", "text": "X"}],
+        "links": [{"from": "G", "to": "E", "type": "supported_by"}]
+        + [{"from": "X", "to": "G", "type": "challenges", **each} for each in stated],
+        "relationship_challenges": [{"challenge": "X", **ends, **each} for each in stated],
+    }, CATALOGUE)
+    assert [row.get("resolution") for row in case.payload("G", "CHALLENGES")["challenges"]] == [expected, expected]
+    goal, evidence = case.payload("X", "PARENT")["parent_elements"]
+    assert goal.get("resolution") == expected and "resolution" not in evidence
+    assert all(p["challenged_relationships"][0].get("resolution") == expected for p in (goal, evidence))
+
+
+def test_a_challenge_to_many_relationships_of_one_element_names_them_all():
+    names = [f"E{i:02}" for i in range(25)]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "H", "type": "GSN Counter Claim", "text": "H"}]
+        + [{"id": name, "type": "GSN Solution", "text": name} for name in names],
+        "links": [{"from": "G", "to": name, "type": "supported_by"} for name in names],
+        "relationship_challenges": [
+            {"challenge": "H", "relationship_type": "supported_by", "from_id": "G", "to_id": name} for name in names],
+    }, CATALOGUE)
+    assert [r["to_id"] for r in case.payload("H", "PARENT")["parent_elements"][0]["challenged_relationships"]] == names
+    assert case.sent("H", "PARENT")[1] == {"parent_elements": 6}
+
+
+def test_every_published_han_and_kana_range_is_japanese_text():
+    case = Case.load({"nodes": [], "links": []}, CATALOGUE)
+    for char in "々〇㐀一鿿𠮷":
+        assert case.marked("EV.8", "mutable_source_marker", f"{char}wiki"), char
+        assert not case.marked("EV.4", "citation_precision_marker", f"{char}表3"), char
+    for char in "のノー\u31f0\uff71\U0001b000":
+        assert case.marked("EV.8", "mutable_source_marker", f"{char}wiki"), char
+        assert case.marked("EV.4", "citation_precision_marker", f"{char}表3"), char
+    assert not case.marked("EV.8", "mutable_source_marker", "éwiki")
+    assert case.marked("EV.4", "citation_precision_marker", "の表3")
+
+
+@pytest.mark.parametrize("key", [("CL.1", "requirement_phrasing"), ("EV.4", "citation_precision_marker"),
+                                 ("EV.7", "control_attribute_marker"), ("EV.8", "mutable_source_marker"), ("EV.8", "fixing_marker")])
+def test_every_marker_a_precheck_uses_has_japanese_terms_that_match(key):
+    case = Case.load({"nodes": [], "links": []}, CATALOGUE)
+    frame = {"substring": "これは{}。", "after_number": "第4{}を参照", "before_number": "の{}3を参照"}
+    groups = case.localized[key]
+    assert {group["language"] for group in groups} == {"ja"}
+    for group in groups:
+        for term in group["terms"]:
+            assert case.marked(*key, frame[group["match"]].format(term)), term
+            if group["match"] != "substring":
+                assert not case.marked(*key, f"これは{term}です"), term

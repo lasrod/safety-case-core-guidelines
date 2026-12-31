@@ -1,0 +1,295 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "challenges-by-target",
+  "description": "CG1 and counter-evidence CSn1 challenge G1. CG2 challenges the relationship from G1 to Sn1, so both ends list it. CG3 challenges CG1 and is not listed for G1. No case record says where CSn1 stands, so it has no resolution. G2 has no challenge: an empty list. In CG2's own review both ends are parents, and scope is inherited through G1 only. CSn1 is counter-evidence: it supports nothing, and PARENT names its target.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "Stopping distance meets AC-BRK-04."
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "The brake controller detects a fault within 80 ms."
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Braking test report BTR-06, section 4."
+      },
+      {
+        "id": "CG1",
+        "type": "GSN Counter Claim",
+        "text": "Stopping distance exceeds AC-BRK-04 on ice."
+      },
+      {
+        "id": "CSn1",
+        "type": "GSN Solution",
+        "text": "Braking test report BTR-06, section 5, records three runs that exceed AC-BRK-04."
+      },
+      {
+        "id": "CG2",
+        "type": "GSN Counter Claim",
+        "text": "Section 4 covers a tyre set outside the vehicle specification."
+      },
+      {
+        "id": "CG3",
+        "type": "GSN Counter Claim",
+        "text": "The vehicle never operates on ice."
+      },
+      {
+        "id": "C1",
+        "type": "GSN Context",
+        "text": "Dry and wet surfaces, not ice."
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "Sn1",
+        "type": "supported_by"
+      },
+      {
+        "from": "CSn1",
+        "to": "G1",
+        "type": "challenges"
+      },
+      {
+        "from": "CG1",
+        "to": "G1",
+        "type": "challenges",
+        "resolution": "open"
+      },
+      {
+        "from": "CG3",
+        "to": "CG1",
+        "type": "challenges",
+        "resolution": "answered"
+      },
+      {
+        "from": "G1",
+        "to": "C1",
+        "type": "in_context_of"
+      }
+    ],
+    "relationship_challenges": [
+      {
+        "challenge": "CG2",
+        "relationship_type": "supported_by",
+        "from_id": "G1",
+        "to_id": "Sn1",
+        "resolution": "sustained"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "G1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG1",
+              "element_type": "GSN Counter Claim",
+              "text": "Stopping distance exceeds AC-BRK-04 on ice.",
+              "resolution": "open"
+            },
+            {
+              "element_id": "CSn1",
+              "element_type": "GSN Solution",
+              "text": "Braking test report BTR-06, section 5, records three runs that exceed AC-BRK-04."
+            },
+            {
+              "element_id": "CG2",
+              "element_type": "GSN Counter Claim",
+              "text": "Section 4 covers a tyre set outside the vehicle specification.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "G1",
+                "to_id": "Sn1"
+              },
+              "resolution": "sustained"
+            }
+          ]
+        }
+      },
+      {
+        "element": "Sn1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG2",
+              "element_type": "GSN Counter Claim",
+              "text": "Section 4 covers a tyre set outside the vehicle specification.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "G1",
+                "to_id": "Sn1"
+              },
+              "resolution": "sustained"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG3",
+              "element_type": "GSN Counter Claim",
+              "text": "The vehicle never operates on ice.",
+              "resolution": "answered"
+            }
+          ]
+        }
+      },
+      {
+        "element": "G2",
+        "package": "CHALLENGES",
+        "state": "empty",
+        "omitted": {},
+        "payload": {
+          "challenges": []
+        }
+      },
+      {
+        "element": "CG2",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenged_relationship_end",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "G1",
+                  "to_id": "Sn1",
+                  "resolution": "sustained"
+                }
+              ]
+            },
+            {
+              "element_id": "Sn1",
+              "element_type": "GSN Solution",
+              "text": "Braking test report BTR-06, section 4.",
+              "relationship_type": "challenged_relationship_end",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "G1",
+                  "to_id": "Sn1",
+                  "resolution": "sustained"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG2",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C1",
+              "element_type": "GSN Context",
+              "text": "Dry and wet surfaces, not ice.",
+              "distance": 1,
+              "through": [
+                "G1"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      {
+        "element": "CSn1",
+        "package": "PARENT",
+        "state": "available",
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenges"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CSn1",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "empty",
+        "payload": {
+          "supported_claims": [],
+          "intermediates": [],
+          "unresolved_references": []
+        }
+      },
+      {
+        "element": "CSn1",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C1",
+              "element_type": "GSN Context",
+              "text": "Dry and wet surfaces, not ice.",
+              "distance": 1,
+              "through": [
+                "G1"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      {
+        "element": "CG1",
+        "package": "PARENT",
+        "state": "available",
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenges",
+              "resolution": "open"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
