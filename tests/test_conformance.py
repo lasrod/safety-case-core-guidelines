@@ -873,10 +873,15 @@ def test_a_challenge_to_many_relationships_of_one_element_names_them_all():
     assert case.sent("H", "PARENT")[1] == {"parent_elements": 6}
 
 
-def test_rare_han_characters_are_japanese_text_too():
+def test_every_published_han_and_kana_range_is_japanese_text():
     case = Case.load({"nodes": [], "links": []}, CATALOGUE)
-    assert case.marked("EV.8", "mutable_source_marker", "𠮷wiki")
-    assert not case.marked("EV.4", "citation_precision_marker", "𠮷表3")
+    for char in "々〇㐀一鿿𠮷":
+        assert case.marked("EV.8", "mutable_source_marker", f"{char}wiki"), char
+        assert not case.marked("EV.4", "citation_precision_marker", f"{char}表3"), char
+    for char in "のノー\u31f0\uff71\U0001b000":
+        assert case.marked("EV.8", "mutable_source_marker", f"{char}wiki"), char
+        assert case.marked("EV.4", "citation_precision_marker", f"{char}表3"), char
+    assert not case.marked("EV.8", "mutable_source_marker", "éwiki")
     assert case.marked("EV.4", "citation_precision_marker", "の表3")
 
 

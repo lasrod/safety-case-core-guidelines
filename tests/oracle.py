@@ -92,8 +92,8 @@ def matches_any(terms: list[str], text: str) -> bool:
     return any(re.search(rf"(?<!{_LETTER}){re.escape(term)}(?!{_LETTER})", text, flags=re.IGNORECASE) for term in terms)
 
 
-_HAN = "\u3005\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0003ffff"
-_LETTER = rf"[^\W{_HAN}\u3040-\u30ff\u31f0-\u31ff\uff66-\uff9f]"
+_HAN = "\u3005-\u3007\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0003ffff"
+_LETTER = rf"[^\W{_HAN}\u3040-\u30ff\u31f0-\u31ff\uff66-\uff9f\U0001aff0-\U0001b16f]"
 _LOCALIZED = {
     "substring": "{term}",
     "after_number": r"(?:[0-9]|第[一二三四五六七八九十百]+)\s*{term}",
