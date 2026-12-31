@@ -1,6 +1,24 @@
 # Assurance Forge migration to SCCG contract 6
 
-Use the catalogue and both generated validators from one revision. SCCG 0.16.0 uses contract 6.0.0. Upgrade the element mapping and the claim passes together. Keep historical validators with their results, keyed by revision or digest for development snapshots.
+Use the catalogue and both generated validators from one revision. SCCG 0.18.0 uses contract 6.1.0. Upgrade the element mapping and the claim passes together. Keep historical validators with their results, keyed by revision or digest for development snapshots.
+
+## Upgrade from 0.17.0 to 0.18.0
+
+Contract 6.1.0 adds fields for four facts that Assurance Forge sends today in its own part of the packet ([#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126)). Move them into the packages and stop sending the private copies.
+
+| Fact | Send it in | When the tool does not know |
+| --- | --- | --- |
+| The element's name | `name` on the selected package and on each listed element | Omit the field |
+| Challenges to the element or its relationships | `CHALLENGES` | Record `not_implemented` |
+| Undeveloped claims and strategies below | `EVIDENCE_PATH.undeveloped_elements` | Omit the field |
+| The type a prior finding was filed on | `element_type` on the `prior_finding` | Omit the field |
+
+1. Record `CHALLENGES` in `package_availability` for all seven profiles, even before you build it. The new result validator requires it.
+2. Build it from the full graph. List a challenge to a relationship at both ends, with `relationship`. Send counter-evidence under its own type, such as GSN Solution. Set `sustained` when the target is defeated by this challenge and `answered` when the challenge itself is defeated. Set `open` only when the case shows neither. Otherwise omit `resolution`.
+3. Keep `check-evidence-trace` on the graph. Its result does not depend on the new list or on the package state.
+4. Send the profile's `CHALLENGES` rationale with the package.
+
+Compare [challenges-by-target](../conformance/cases/challenges-by-target.json), [undeveloped-below](../conformance/cases/undeveloped-below.json) and [element-names](../conformance/cases/element-names.json).
 
 ## Upgrade from 0.15.0 to 0.16.0
 

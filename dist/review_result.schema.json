@@ -49,6 +49,7 @@
                     "INHERITED_CONTEXT",
                     "EVIDENCE_PATH",
                     "CONFIDENCE_OF",
+                    "CHALLENGES",
                     "SIBLING_CLAIMS",
                     "EVIDENCE_ITEM",
                     "EVIDENCE_BASIS",
@@ -108,6 +109,7 @@
                 "INHERITED_CONTEXT",
                 "EVIDENCE_PATH",
                 "CONFIDENCE_OF",
+                "CHALLENGES",
                 "SIBLING_CLAIMS",
                 "EVIDENCE_ITEM",
                 "EVIDENCE_BASIS",
@@ -524,6 +526,7 @@
                     "PARENT",
                     "CHILDREN",
                     "DIRECT_CONTEXT",
+                    "CHALLENGES",
                     "INHERITED_CONTEXT",
                     "EVIDENCE_PATH",
                     "PROJECT_GLOSSARY",
@@ -578,6 +581,7 @@
                 "PARENT",
                 "CHILDREN",
                 "DIRECT_CONTEXT",
+                "CHALLENGES",
                 "INHERITED_CONTEXT",
                 "EVIDENCE_PATH",
                 "PROJECT_GLOSSARY",
@@ -644,6 +648,7 @@
                     "PARENT",
                     "INHERITED_CONTEXT",
                     "SUPPORTED_CLAIMS",
+                    "CHALLENGES",
                     "EVIDENCE_BASIS",
                     "DIRECT_CONTEXT",
                     "PROJECT_GLOSSARY",
@@ -699,6 +704,7 @@
                 "PARENT",
                 "INHERITED_CONTEXT",
                 "SUPPORTED_CLAIMS",
+                "CHALLENGES",
                 "EVIDENCE_BASIS",
                 "DIRECT_CONTEXT",
                 "PROJECT_GLOSSARY",
@@ -763,6 +769,7 @@
                     "SELECTED_ASSUMPTION",
                     "DIRECT_CONTEXT",
                     "INHERITED_CONTEXT",
+                    "CHALLENGES",
                     "PARENT",
                     "CHANGE_HISTORY",
                     "PROJECT_GLOSSARY"
@@ -814,6 +821,7 @@
                 "SELECTED_ASSUMPTION",
                 "DIRECT_CONTEXT",
                 "INHERITED_CONTEXT",
+                "CHALLENGES",
                 "PARENT",
                 "CHANGE_HISTORY",
                 "PROJECT_GLOSSARY"
@@ -876,6 +884,7 @@
                     "SELECTED_JUSTIFICATION",
                     "PARENT",
                     "CONFIDENCE_OF",
+                    "CHALLENGES",
                     "INHERITED_CONTEXT",
                     "STRATEGY",
                     "EVIDENCE_PATH",
@@ -933,6 +942,7 @@
                 "SELECTED_JUSTIFICATION",
                 "PARENT",
                 "CONFIDENCE_OF",
+                "CHALLENGES",
                 "INHERITED_CONTEXT",
                 "STRATEGY",
                 "EVIDENCE_PATH",
@@ -998,6 +1008,7 @@
                     "SELECTED_CONTEXT",
                     "PARENT",
                     "INHERITED_CONTEXT",
+                    "CHALLENGES",
                     "PROJECT_GLOSSARY",
                     "STANDARD_LINKS",
                     "CHANGE_HISTORY"
@@ -1049,6 +1060,7 @@
                 "SELECTED_CONTEXT",
                 "PARENT",
                 "INHERITED_CONTEXT",
+                "CHALLENGES",
                 "PROJECT_GLOSSARY",
                 "STANDARD_LINKS",
                 "CHANGE_HISTORY"
@@ -1111,6 +1123,7 @@
                     "SELECTED_CHALLENGE",
                     "PARENT",
                     "INHERITED_CONTEXT",
+                    "CHALLENGES",
                     "CHILDREN",
                     "DIRECT_CONTEXT",
                     "CHANGE_HISTORY"
@@ -1162,6 +1175,7 @@
                 "SELECTED_CHALLENGE",
                 "PARENT",
                 "INHERITED_CONTEXT",
+                "CHALLENGES",
                 "CHILDREN",
                 "DIRECT_CONTEXT",
                 "CHANGE_HISTORY"
@@ -2757,6 +2771,7 @@
                     "enum": [
                       "DIRECT_CONTEXT",
                       "INHERITED_CONTEXT",
+                      "CHALLENGES",
                       "PARENT",
                       "CHANGE_HISTORY",
                       "PROJECT_GLOSSARY"
@@ -3255,6 +3270,7 @@
                     "enum": [
                       "PARENT",
                       "INHERITED_CONTEXT",
+                      "CHALLENGES",
                       "CHILDREN",
                       "DIRECT_CONTEXT",
                       "CHANGE_HISTORY"
@@ -4301,6 +4317,7 @@
                       "INHERITED_CONTEXT",
                       "EVIDENCE_PATH",
                       "CONFIDENCE_OF",
+                      "CHALLENGES",
                       "SIBLING_CLAIMS",
                       "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
@@ -7596,6 +7613,7 @@
                       "INHERITED_CONTEXT",
                       "EVIDENCE_PATH",
                       "CONFIDENCE_OF",
+                      "CHALLENGES",
                       "SIBLING_CLAIMS",
                       "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
@@ -11753,6 +11771,7 @@
                       "INHERITED_CONTEXT",
                       "EVIDENCE_PATH",
                       "CONFIDENCE_OF",
+                      "CHALLENGES",
                       "SIBLING_CLAIMS",
                       "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
@@ -14411,6 +14430,7 @@
                       "INHERITED_CONTEXT",
                       "EVIDENCE_PATH",
                       "CONFIDENCE_OF",
+                      "CHALLENGES",
                       "SIBLING_CLAIMS",
                       "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
@@ -16438,6 +16458,7 @@
                     "enum": [
                       "PARENT",
                       "INHERITED_CONTEXT",
+                      "CHALLENGES",
                       "PROJECT_GLOSSARY",
                       "STANDARD_LINKS",
                       "CHANGE_HISTORY"
@@ -29761,6 +29782,7 @@
                       "PARENT",
                       "INHERITED_CONTEXT",
                       "SUPPORTED_CLAIMS",
+                      "CHALLENGES",
                       "EVIDENCE_BASIS",
                       "DIRECT_CONTEXT",
                       "PROJECT_GLOSSARY",
@@ -34973,6 +34995,7 @@
                     "enum": [
                       "PARENT",
                       "CONFIDENCE_OF",
+                      "CHALLENGES",
                       "INHERITED_CONTEXT",
                       "STRATEGY",
                       "EVIDENCE_PATH",
@@ -36620,6 +36643,7 @@
                       "PARENT",
                       "CHILDREN",
                       "DIRECT_CONTEXT",
+                      "CHALLENGES",
                       "INHERITED_CONTEXT",
                       "EVIDENCE_PATH",
                       "PROJECT_GLOSSARY",
@@ -36754,8 +36778,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.17.0",
-    "schema_version": "6.0.0",
+    "sccg_version": "0.18.0",
+    "schema_version": "6.1.0",
     "title": "Safety Case Core Guidelines"
   },
   "properties": {
@@ -36789,6 +36813,54 @@
       "additionalProperties": false,
       "description": "Package states recorded by the tool from the packets used for this review.",
       "properties": {
+        "CHALLENGES": {
+          "additionalProperties": false,
+          "else": {
+            "not": {
+              "required": [
+                "omitted"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "partial"
+              }
+            }
+          },
+          "properties": {
+            "omitted": {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "challenges": {
+                  "minimum": 1,
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "state": {
+              "enum": [
+                "available",
+                "not_implemented",
+                "empty",
+                "withheld",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "then": {
+            "required": [
+              "omitted"
+            ]
+          },
+          "type": "object"
+        },
         "CHANGE_HISTORY": {
           "additionalProperties": false,
           "else": {
@@ -37061,6 +37133,10 @@
                   "type": "integer"
                 },
                 "path_elements": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "undeveloped_elements": {
                   "minimum": 1,
                   "type": "integer"
                 }
@@ -37608,7 +37684,7 @@
       "type": "string"
     },
     "sccg_version": {
-      "const": "0.17.0",
+      "const": "0.18.0",
       "description": "The catalogue version the review applied."
     },
     "status": {
@@ -37629,8 +37705,8 @@
     "passes",
     "package_availability"
   ],
-  "sccg_version": "0.17.0",
-  "schema_version": "6.0.0",
+  "sccg_version": "0.18.0",
+  "schema_version": "6.1.0",
   "title": "SCCG review result",
   "type": "object"
 }

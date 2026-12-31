@@ -34,10 +34,11 @@ A fixture has a `case` and an `expect`.
 - `cites_module` for a module or contract reference. Compare the resulting `cites` in [packet-element-types](cases/packet-element-types.json).
 - `module`: the module it is in. A node without one is in the case's only module.
 - `undeveloped: true`: deliberately marked undeveloped.
+- `name`: its name, apart from its text and its id.
 - `cites`: it is an away element, standing for the named node in another module. An away element has no role of its own.
 - `evidence_item`: what an evidence element cites, in `EVIDENCE_ITEM`'s optional fields. Its presence means the element names an artifact.
 
-`links` go `from` an element `to` another, as `supported_by`, `in_context_of` (context, assumptions and justifications are attached this way), or `challenges`.
+`links` go `from` an element `to` another, as `supported_by`, `in_context_of` (context, assumptions and justifications are attached this way), or `challenges`. A `challenges` link can have a `resolution`. A challenge to a relationship is listed under `relationship_challenges`, with the relationship's kind and its two ends.
 
 **What to compare.** Expectations are of four kinds:
 
@@ -61,6 +62,9 @@ Where the catalogue's words allow more than one reading, the fixtures take the o
 - In a justification's `EVIDENCE_PATH`, compare `support_origins` with the map from each sent path element and evidence item to all contributing starts in argument order. Include the selected justification for its own support. In `supported-claims-other-elements`, CA1 reaches S1 and Sn2, G1 reaches Sn3, and W1 reaches Ev1.
 - In `EVIDENCE_PATH`, keep paths to unavailable citations too. Where a fixture states `unavailable_citations`, compare it with the complete map from each sent element marked `citation_unavailable: true` to its `cites` value. An empty map expects no markers.
 - **EVIDENCE_PATH**'s `evidence_items` is every evidence element reached by `supported_by` links at any depth, each once, nearest first by the fewest links down.
+
+- **CHALLENGES** lists each challenge once per target: the selected element, or a relationship it is an end of. A challenge to a challenge belongs to the challenge it targets.
+- **Optional fields**: `name`, `resolution` and `undeveloped_elements` can be left out by a tool that does not hold them. Such a tool ignores them when it compares, and `EVIDENCE_PATH` is then `empty` where only `undeveloped_elements` is populated.
 
 ## Ambiguities settled
 

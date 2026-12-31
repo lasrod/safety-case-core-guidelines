@@ -124,6 +124,8 @@ class Case:
     interfaces: dict[str, list[str]] = field(default_factory=dict)  # module: the claims its interface publishes
     acps: list[dict[str, str]] = field(default_factory=list)  # assurance claim points: argument, to, and from for a relationship
 
+    challenged: dict[str, list[dict[str, Any]]] = field(default_factory=dict)  # CHALLENGES rows by target element
+
     @classmethod
     def load(cls, case: dict[str, Any], catalogue: dict[str, Any]) -> "Case":
         roles = {
@@ -159,10 +161,22 @@ class Case:
                 built.parents.setdefault(link["to"], []).append((link["from"], link["type"]))
             if link["type"] == CHALLENGE:  # a challenge's parent is the element it challenges
                 built.parents.setdefault(link["from"], []).append((link["to"], link["type"]))
+                built._add_challenge(link["to"], link["from"], None, link.get("resolution"))
+        for entry in case.get("relationship_challenges", []):
+            ends = {name: entry[name] for name in ("relationship_type", "from_id", "to_id")}
+            for end in dict.fromkeys((entry["from_id"], entry["to_id"])):
+                built._add_challenge(end, entry["challenge"], ends, entry.get("resolution"))
+        for rows in built.challenged.values():
+            rows.sort(key=lambda row: (built.order[row["id"]],) + (
+                (1, built.order[row["relationship"]["from_id"]], built.order[row["relationship"]["to_id"]])
+                if row["relationship"] else (0, 0, 0)))
         for index in (built.children, built.attached):
             for key, values in index.items():
                 index[key] = sorted(dict.fromkeys(values), key=built.order.__getitem__)
         return built
+
+    def _add_challenge(self, target: str, by: str, relationship: dict[str, str] | None, resolution: str | None) -> None:
+        self.challenged.setdefault(target, []).append({"id": by, "relationship": relationship, "resolution": resolution})
 
     def role(self, node_id: str) -> str | None:
         node = self.nodes[node_id]
@@ -412,6 +426,8 @@ class Case:
             return {"element_id": [node_id]}
         if package == "PARENT":
             return {"parent_elements": self.parent_ids(node_id)}
+        if package == "CHALLENGES":
+            return {"challenges": [row["id"] for row in self.challenged.get(node_id, [])]}
         if package == "SIBLING_CLAIMS":
             return {"siblings": [child for _, child in self.siblings(node_id)]}
         if package == "CHILDREN":  # supported-by children only: context and challenges are not children
@@ -486,21 +502,27 @@ class Case:
             roots.update(point.get("from", point["to"]) for point in self.points_naming(node_id))
         reaches_evidence, reaches_unresolved = self._trace_sets()
         depth: dict[str, int] = {}
+        undeveloped: dict[str, int] = {}
         origins: dict[str, list[str]] = {}
         for root in sorted(roots, key=self.order.__getitem__):
             for name, distance in self._depths_below(root).items():
+                marked = (name not in roots and self.nodes[name].get("undeveloped")
+                          and self.base_role(name) in ("claim", "strategy"))
+                if marked:
+                    undeveloped[name] = min(distance, undeveloped.get(name, distance))
                 if name == root and not (justification and (
                     self.base_role(root) == "evidence" or self.onward(root) is None
                 )):
                     continue
                 if name in reaches_evidence or name in reaches_unresolved:
                     depth[name] = min(distance, depth.get(name, distance))
-                    if justification:
-                        origins.setdefault(name, []).append(root)
+                if justification and (marked or name in depth) and root not in origins.setdefault(name, []):
+                    origins[name].append(root)
         nearest = sorted(depth, key=lambda n: (depth[n], self.order[n]))
         return {
             "path_elements": [n for n in nearest if self.base_role(n) != "evidence"],
             "evidence_items": [n for n in nearest if self.base_role(n) == "evidence"],
+            "undeveloped_elements": sorted(undeveloped, key=lambda n: (undeveloped[n], self.order[n])),
         }, origins
 
     def _depths_below(self, node_id: str) -> dict[str, int]:
@@ -556,6 +578,8 @@ class Case:
         item = {"element_id": node_id, "element_type": node["type"], "text": node.get("text", "")}
         if "source_type" in node:
             item["source_type"] = node["source_type"]
+        if "name" in node:
+            item["name"] = node["name"]
         return item
 
     def _with_location(self, node_id: str) -> dict[str, Any]:
@@ -599,6 +623,12 @@ class Case:
         if package == "SIBLING_CLAIMS":
             rows = self.siblings(node_id)[:self.limits[package]["siblings"]]
             return {"siblings": [{"strategy_id": p, "element_id": c, "text": self.text(c)} for p, c in rows]}
+        if package == "CHALLENGES":
+            rows = self.challenged.get(node_id, [])[:self.limits[package]["challenges"]]
+            return {"challenges": [
+                {**self.element(row["id"]), **{name: row[name] for name in ("relationship", "resolution") if row[name]}}
+                for row in rows
+            ]}
         sent, _ = self.sent(node_id, package)
         node = self.nodes[node_id]
         if package.startswith("SELECTED_"):
@@ -655,7 +685,8 @@ class Case:
             if not sent["element_id"]:
                 return {}
             fields = {key: str(value) for key, value in node.get("evidence_item", {}).items()}
-            return {**self.element(node_id), **fields}
+            element = {key: value for key, value in self.element(node_id).items() if key != "name"}  # SELECTED_EVIDENCE has it
+            return {**element, **fields}
         raise KeyError(f"{package} is not a structural package the oracle builds")
 
     def state(self, node_id: str, package: str) -> str:

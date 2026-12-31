@@ -70,6 +70,7 @@
               "type": { "description": "An exact name from element_types.", "type": "string", "minLength": 1 },
               "source_type": { "type": "string", "pattern": "\\S" },
               "text": { "type": "string" },
+              "name": { "description": "The element's name, apart from its text and its id.", "type": "string", "minLength": 1 },
               "module": { "type": "string", "minLength": 1 },
               "direct_evidence_unknown": { "type": "boolean", "description": "The tool cannot enumerate this target's direct evidence links." },
               "undeveloped": { "type": "boolean" },
@@ -101,7 +102,26 @@
             "properties": {
               "from": { "type": "string" },
               "to": { "type": "string" },
-              "type": { "enum": ["supported_by", "in_context_of", "challenges"] }
+              "type": { "enum": ["supported_by", "in_context_of", "challenges"] },
+              "resolution": { "description": "For a challenges link only: where the challenge stands. Absent when the case does not say.", "enum": ["open", "answered", "sustained"] }
+            },
+            "if": { "required": ["resolution"] },
+            "then": { "properties": { "type": { "const": "challenges" } } }
+          }
+        },
+        "relationship_challenges": {
+          "description": "Challenges to a relationship: the challenging element, and the relationship by its kind and its two ends.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["challenge", "relationship_type", "from_id", "to_id"],
+            "properties": {
+              "challenge": { "type": "string", "minLength": 1 },
+              "relationship_type": { "enum": ["supported_by", "in_context_of", "challenges"] },
+              "from_id": { "type": "string", "minLength": 1 },
+              "to_id": { "type": "string", "minLength": 1 },
+              "resolution": { "enum": ["open", "answered", "sustained"] }
             }
           }
         }

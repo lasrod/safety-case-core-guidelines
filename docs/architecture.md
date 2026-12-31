@@ -124,6 +124,16 @@ Compare [direct support](../conformance/cases/supported-claims-confidence-gsn.js
 
 In the [challenge case](../conformance/cases/challenge-target-scope.json), H carries assumption A1 directly and inherits it through G2 and G3. Preserve both relationships, contributing parents and minimum distance. Merging by text could erase distinct assumptions. Counting repeated IDs as corroboration would inflate support. See [#83](https://github.com/lasrod/safety-case-core-guidelines/issues/83) and [PR #101](https://github.com/lasrod/safety-case-core-guidelines/pull/101).
 
+## What must a packet say about the case around it?
+
+**Has anyone already raised this doubt?** In the [challenge example](../conformance/cases/challenges-by-target.json), CG1 names G1 as its parent. Before contract 6.1, nothing in G1's packet named CG1. A reviewer of G1 could report as missing a doubt that the case already records.
+
+`CHALLENGES` is a package of its own, not a field of the selected element. Its availability state then separates "the case records none" (`empty`) from "the tool cannot say" (`not_implemented`), and a cut list can count what it left out.
+
+**Is the support below complete?** `EVIDENCE_PATH` follows routes to evidence, so a claim left undeveloped disappeared from it. The [undeveloped example](../conformance/cases/undeveloped-below.json) lists such claims beside the evidence. They say where support is unfinished and are not defects by themselves.
+
+See [#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126).
+
 ## What was available?
 
 [![Vehicle goal G1 relies on brake controller goal AG1, supported by test log Sn1.](../assets/illustrations/availability.svg)](../assets/illustrations/availability.svg)

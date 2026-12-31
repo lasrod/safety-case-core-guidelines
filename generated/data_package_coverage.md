@@ -15,6 +15,7 @@ Required data:
 - CONFIDENCE_OF
 
 Optional data:
+- CHALLENGES
 - SIBLING_CLAIMS
 - EVIDENCE_ITEM
 - EVIDENCE_BASIS
@@ -31,6 +32,7 @@ Required data:
 - DIRECT_CONTEXT
 
 Optional data:
+- CHALLENGES
 - INHERITED_CONTEXT
 - EVIDENCE_PATH
 - PROJECT_GLOSSARY
@@ -47,6 +49,7 @@ Required data:
 - SUPPORTED_CLAIMS
 
 Optional data:
+- CHALLENGES
 - EVIDENCE_BASIS
 - DIRECT_CONTEXT
 - PROJECT_GLOSSARY
@@ -61,6 +64,7 @@ Required data:
 - INHERITED_CONTEXT
 
 Optional data:
+- CHALLENGES
 - PARENT
 - CHANGE_HISTORY
 - PROJECT_GLOSSARY
@@ -73,6 +77,7 @@ Required data:
 - CONFIDENCE_OF
 
 Optional data:
+- CHALLENGES
 - INHERITED_CONTEXT
 - STRATEGY
 - EVIDENCE_PATH
@@ -88,6 +93,7 @@ Required data:
 - INHERITED_CONTEXT
 
 Optional data:
+- CHALLENGES
 - PROJECT_GLOSSARY
 - STANDARD_LINKS
 - CHANGE_HISTORY
@@ -100,6 +106,7 @@ Required data:
 - INHERITED_CONTEXT
 
 Optional data:
+- CHALLENGES
 - CHILDREN
 - DIRECT_CONTEXT
 - CHANGE_HISTORY
@@ -139,6 +146,16 @@ Optional data:
 - claim_review
 
 ### PARENT
+
+- claim_review
+- strategy_review
+- evidence_review
+- assumption_review
+- justification_review
+- context_review
+- challenge_review
+
+### CHALLENGES
 
 - claim_review
 - strategy_review

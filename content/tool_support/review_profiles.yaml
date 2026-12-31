@@ -1,4 +1,4 @@
-schema_version: 6.0.0
+schema_version: 6.1.0
 element_types:
 - element: GSN Goal
   notation: GSN
@@ -223,6 +223,7 @@ review_profiles:
   - EVIDENCE_PATH
   - CONFIDENCE_OF
   optional_data:
+  - CHALLENGES
   - SIBLING_CLAIMS
   - EVIDENCE_ITEM
   - EVIDENCE_BASIS
@@ -251,11 +252,14 @@ review_profiles:
         Scope and assumptions carried down from ancestors bound how broad or absolute the claim may be (CL.5, AR.5, RD.3) and show whether a dependency is stated where it constrains this claim or only higher up (SU.2). Where the claim sits in several branches, each inherited element says which branch it comes through.
     - id: EVIDENCE_PATH
       rationale: >-
-        The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8).
+        The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8). Where undeveloped_elements is supplied, support below the claim is unfinished at each element listed. Do not judge the support complete, and do not report a deliberate mark itself as missing evidence under EV.1.
     - id: CONFIDENCE_OF
       rationale: >-
         A claim at the top of a confidence argument has no parent, and is about the relationship or artefact its assurance claim point marks. Without it, a review takes the claim for one left unattached and without scope (AR.5, AR.6); with it, the claim is judged as a reason for confidence in what the point marks, and its inherited context comes from there.
     optional:
+    - id: CHALLENGES
+      rationale: >-
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Assess under SU.11 whether its resolution, or its state as an open issue, is visible in the case. An open challenge that the case shows as open is not a defect by itself. Judge the claim's wording separately: a claim worded as settled while a challenge to it is open or sustained can still be a defect under CL.5 or RD.2. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: SIBLING_CLAIMS
       rationale: >-
         Review only the selected claim. A case covered by a sibling under the same strategy, even in other words, is not a gap in this claim. If coverage is uncertain, including when the list is incomplete, do not report the gap here. The strategy review checks the full division of cases.
@@ -294,6 +298,7 @@ review_profiles:
   - CHILDREN
   - DIRECT_CONTEXT
   optional_data:
+  - CHALLENGES
   - INHERITED_CONTEXT
   - EVIDENCE_PATH
   - PROJECT_GLOSSARY
@@ -314,6 +319,9 @@ review_profiles:
       rationale: >-
         Strategies rely on local scope, decomposition criteria, and dependencies that must be visible to decide whether the reasoning is valid for the branch (AR.1, AR.2), and whether the conditions the reasoning step depends on are stated where it uses them (SU.2).
     optional:
+    - id: CHALLENGES
+      rationale: >-
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. It can be against the strategy or against a relationship it is an end of. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: INHERITED_CONTEXT
       rationale: >-
         Inherited scope and assumptions help confirm that the strategy does not silently override ancestor terminology or boundaries (AR.2 consistency).
@@ -361,6 +369,7 @@ review_profiles:
   - INHERITED_CONTEXT
   - SUPPORTED_CLAIMS
   optional_data:
+  - CHALLENGES
   - EVIDENCE_BASIS
   - DIRECT_CONTEXT
   - PROJECT_GLOSSARY
@@ -384,6 +393,9 @@ review_profiles:
       rationale: >-
         Judge the evidence against the first claim on each support path, or the counter claim, defeater, confidence argument, warrant or side-claim it supports instead (EV.1, LF.2, LF.5). A report may establish indoor performance but leave an outdoor claim unsupported. Identify the affected claim in concerns. State what this item supports and where it falls short. Use other_evidence_ids to identify additional direct support. IDs alone cannot establish what those items prove.
     optional:
+    - id: CHALLENGES
+      rationale: >-
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. A challenge to the relationship between a claim and this evidence disputes the use of the evidence, not the evidence itself. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: EVIDENCE_BASIS
       rationale: >-
         Scope, coverage, thresholds, scenarios, configurations, and limitations let the review judge whether the evidence is actually adequate for the claim, not only whether the argument states a basis (LF.5, SU.7, SU.8), and expose unfavourable results the argument must answer (LF.7). Many tools cannot build it, because the data lives in test reports and evidence registers rather than in the argument. Without it every guideline is still assessed from the argument: a missing sufficiency basis is reported under EV.5, and coverage or representativeness is judged only as far as the argument itself states it.
@@ -418,6 +430,7 @@ review_profiles:
   - DIRECT_CONTEXT
   - INHERITED_CONTEXT
   optional_data:
+  - CHALLENGES
   - PARENT
   - CHANGE_HISTORY
   - PROJECT_GLOSSARY
@@ -433,6 +446,9 @@ review_profiles:
       rationale: >-
         Assumptions often propagate from ancestors, so inherited context is required to detect conflicting or over-broad inherited dependencies, and assumptions stated higher up that belong at this point (SU.2, SU.10).
     optional:
+    - id: CHALLENGES
+      rationale: >-
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: PARENT
       rationale: >-
         The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2), and whether it may fail to hold where each claim it qualifies relies on it (SU.1).
@@ -469,6 +485,7 @@ review_profiles:
   - PARENT
   - CONFIDENCE_OF
   optional_data:
+  - CHALLENGES
   - INHERITED_CONTEXT
   - STRATEGY
   - EVIDENCE_PATH
@@ -487,6 +504,9 @@ review_profiles:
       rationale: >-
         A confidence argument written as text gives the reasons for confidence in the relationship or artefact its assurance claim point marks. That is what it is judged against: whether its reasons replace evidence the argument needs (AR.8), are about that relationship or artefact and not another (AR.9), rest on opinion or prior use (SU.3, SU.5), and could be false or beside the point (SU.1). Empty for any other justification.
     optional:
+    - id: CHALLENGES
+      rationale: >-
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: INHERITED_CONTEXT
       rationale: >-
         The scope and assumptions in force where the justification is attached show whether its rationale holds within them, or relies on conditions the argument above does not state or contradicts (SU.1, SU.3). For a confidence argument written as text, the context comes through its assurance claim point, so it is judged within the scope of what it is about.
@@ -525,6 +545,7 @@ review_profiles:
   - PARENT
   - INHERITED_CONTEXT
   optional_data:
+  - CHALLENGES
   - PROJECT_GLOSSARY
   - STANDARD_LINKS
   - CHANGE_HISTORY
@@ -532,7 +553,7 @@ review_profiles:
     required:
     - id: SELECTED_CONTEXT
       rationale: >-
-        The selected context element is the object of review. AR.1 and RD.1 check that it is used and signposted as context, CL.5 that its evaluative terms are bounded, AR.6 that it supplies the scope and definitions the claim needs, and RD.3 that it carries the claim's known limitations.
+        The selected context element is the object of review. AR.1 and RD.1 check that it is used and signposted as context, CL.5 that its evaluative terms are bounded, AR.6 that it supplies the scope and definitions the claim needs, and RD.3 that it carries the claim's known limitations. Read its name with its text: the name can state the term that the text defines.
     - id: PARENT
       rationale: >-
         The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), whether the claim's known limitations are visible where it is read (RD.3), and whether what the context states may be wrong or too narrow for each claim it scopes (SU.1).
@@ -540,6 +561,9 @@ review_profiles:
       rationale: >-
         Ancestor context is required to check whether this context restates, silently narrows, redefines, or contradicts what the branch already inherits (AR.5).
     optional:
+    - id: CHALLENGES
+      rationale: >-
+        A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: PROJECT_GLOSSARY
       rationale: >-
         Controlled definitions confirm that terms introduced or relied on by the context are bounded and used consistently across the branch (CL.5, AR.5, AR.6).
@@ -565,6 +589,7 @@ review_profiles:
   - PARENT
   - INHERITED_CONTEXT
   optional_data:
+  - CHALLENGES
   - CHILDREN
   - DIRECT_CONTEXT
   - CHANGE_HISTORY
@@ -580,6 +605,9 @@ review_profiles:
       rationale: >-
         Assess each challenged target separately using through to identify its context and assumptions (SU.11). A challenge can dispute a restriction, its enforcement or an assumption itself. Check whether the premise is justified and the resolution visible. A conflict with that premise alone cannot justify dismissal.
     optional:
+    - id: CHALLENGES
+      rationale: >-
+        A challenge can itself be challenged. The challenges listed here are against the selected challenge, and help judge whether its rejection is visible in the case (SU.11).
     - id: CHILDREN
       rationale: >-
         Supporting elements added in response show whether the challenge was resolved by added evidence, a narrowed claim, or new assumptions and monitoring (SU.11).

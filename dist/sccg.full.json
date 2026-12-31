@@ -364,6 +364,7 @@
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
         "element_type": "The exact name from element_types with the review role of this selected package.",
+        "name": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -373,6 +374,7 @@
       "field_types": {
         "element_id": "string",
         "element_type": "string",
+        "name": "string",
         "notes": "string",
         "status": "string",
         "tags": "list of string",
@@ -381,6 +383,7 @@
       },
       "id": "SELECTED_CLAIM",
       "optional_fields": [
+        "name",
         "status",
         "undeveloped",
         "tags",
@@ -400,6 +403,7 @@
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
         "element_type": "The exact name from element_types with the review role of this selected package.",
+        "name": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -409,6 +413,7 @@
       "field_types": {
         "element_id": "string",
         "element_type": "string",
+        "name": "string",
         "notes": "string",
         "status": "string",
         "tags": "list of string",
@@ -417,6 +422,7 @@
       },
       "id": "SELECTED_STRATEGY",
       "optional_fields": [
+        "name",
         "status",
         "undeveloped",
         "tags",
@@ -436,6 +442,7 @@
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
         "element_type": "The exact name from element_types with the review role of this selected package.",
+        "name": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -445,6 +452,7 @@
       "field_types": {
         "element_id": "string",
         "element_type": "string",
+        "name": "string",
         "notes": "string",
         "status": "string",
         "tags": "list of string",
@@ -453,6 +461,7 @@
       },
       "id": "SELECTED_EVIDENCE",
       "optional_fields": [
+        "name",
         "status",
         "undeveloped",
         "tags",
@@ -472,6 +481,7 @@
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
         "element_type": "The exact name from element_types with the review role of this selected package.",
+        "name": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -480,6 +490,7 @@
       "field_types": {
         "element_id": "string",
         "element_type": "string",
+        "name": "string",
         "notes": "string",
         "status": "string",
         "tags": "list of string",
@@ -487,6 +498,7 @@
       },
       "id": "SELECTED_CONTEXT",
       "optional_fields": [
+        "name",
         "status",
         "tags",
         "notes"
@@ -505,6 +517,7 @@
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
         "element_type": "The exact name from element_types with the review role of this selected package.",
+        "name": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -513,6 +526,7 @@
       "field_types": {
         "element_id": "string",
         "element_type": "string",
+        "name": "string",
         "notes": "string",
         "status": "string",
         "tags": "list of string",
@@ -520,6 +534,7 @@
       },
       "id": "SELECTED_ASSUMPTION",
       "optional_fields": [
+        "name",
         "status",
         "tags",
         "notes"
@@ -538,6 +553,7 @@
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
         "element_type": "The exact name from element_types with the review role of this selected package.",
+        "name": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -546,6 +562,7 @@
       "field_types": {
         "element_id": "string",
         "element_type": "string",
+        "name": "string",
         "notes": "string",
         "status": "string",
         "tags": "list of string",
@@ -553,6 +570,7 @@
       },
       "id": "SELECTED_JUSTIFICATION",
       "optional_fields": [
+        "name",
         "status",
         "tags",
         "notes"
@@ -571,6 +589,7 @@
       "field_meanings": {
         "element_id": "The identifier of the selected element in the tool's model.",
         "element_type": "The exact name from element_types with the review role of this selected package.",
+        "name": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
         "notes": "Free-text notes attached to the element that are not part of its text.",
         "status": "The element's lifecycle status in the tool, such as draft, in review, or approved.",
         "tags": "Labels the tool or the author attached to the element.",
@@ -580,6 +599,7 @@
       "field_types": {
         "element_id": "string",
         "element_type": "string",
+        "name": "string",
         "notes": "string",
         "status": "string",
         "tags": "list of string",
@@ -588,6 +608,7 @@
       },
       "id": "SELECTED_CHALLENGE",
       "optional_fields": [
+        "name",
         "status",
         "undeveloped",
         "tags",
@@ -635,6 +656,25 @@
       "optional_fields": [],
       "required_fields": [
         "parent_elements"
+      ],
+      "role": "supporting"
+    },
+    {
+      "description": "Every challenge recorded in the argument against the selected element, or against a relationship it is an end of, followed one challenges link up from the target. This is the other direction of PARENT for a challenge. Include counter claims, defeaters and evidence that challenges directly. When a challenge is selected, include the challenges to it. Leave out challenges to other elements. An empty list means the tool looked and the case records none. A tool that cannot look reports the package as not implemented, which says nothing about the case.",
+      "display_name": "Challenges",
+      "field_meanings": {
+        "challenges": "One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id."
+      },
+      "field_types": {
+        "challenges": "list of challenge"
+      },
+      "id": "CHALLENGES",
+      "max_items": {
+        "challenges": 20
+      },
+      "optional_fields": [],
+      "required_fields": [
+        "challenges"
       ],
       "role": "supporting"
     },
@@ -826,18 +866,23 @@
       "display_name": "Evidence path",
       "field_meanings": {
         "evidence_items": "The evidence elements reached from the starting points, once, in the same shape, nearest the start first by the fewest links down, then in argument order.",
-        "path_elements": "The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link."
+        "path_elements": "The non-evidence elements from the starting points on paths to evidence or unavailable citations, including the citing elements marked citation_unavailable, once, as element_id, element_type, text, module (where the tool has modules), and cites (for an away element or a module or contract reference, what it stands for), nearest the start first by the fewest links down, then in argument order. Following a citation counts as one link.",
+        "undeveloped_elements": "Each claim or strategy below the starting points that is deliberately marked undeveloped, once, in the same shape and order, whether or not it is on a path to evidence. Follow the same links and citations. Leave out the starting points, because the selected element's own mark is in its undeveloped field. An empty list means none was found in the support the tool could follow. An absent field means the tool does not say. These elements are not evidence, so a populated list here never establishes a path to evidence."
       },
       "field_types": {
         "evidence_items": "list of path_element",
-        "path_elements": "list of path_element"
+        "path_elements": "list of path_element",
+        "undeveloped_elements": "list of path_element"
       },
       "id": "EVIDENCE_PATH",
       "max_items": {
         "evidence_items": 100,
-        "path_elements": 200
+        "path_elements": 200,
+        "undeveloped_elements": 50
       },
-      "optional_fields": [],
+      "optional_fields": [
+        "undeveloped_elements"
+      ],
       "required_fields": [
         "path_elements",
         "evidence_items"
@@ -957,8 +1002,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.17.0",
-    "schema_version": "6.0.0",
+    "sccg_version": "0.18.0",
+    "schema_version": "6.1.0",
     "title": "Safety Case Core Guidelines"
   },
   "element_types": [
@@ -4984,6 +5029,11 @@
           "required": true,
           "type": "string"
         },
+        "name": {
+          "meaning": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
+          "required": false,
+          "type": "string"
+        },
         "source_type": {
           "meaning": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
           "required": false,
@@ -5127,6 +5177,44 @@
       "id": "support_node"
     },
     {
+      "description": "A relationship of the argument that a challenge disputes, named by its two ends.",
+      "fields": {
+        "from_id": {
+          "meaning": "The ID of the element the relationship leaves, such as the claim supported or put in context.",
+          "required": true,
+          "type": "string"
+        },
+        "relationship_type": {
+          "meaning": "The kind of link challenged, such as supported by, in context of, or challenges.",
+          "required": true,
+          "type": "string"
+        },
+        "to_id": {
+          "meaning": "The ID of the element the relationship reaches, such as the supporting element or the context.",
+          "required": true,
+          "type": "string"
+        }
+      },
+      "id": "challenged_relationship"
+    },
+    {
+      "description": "One challenge to the selected element, or to one relationship it is an end of. The element fields describe the challenging element, such as a counter claim, a defeater, or evidence used directly as counter-evidence.",
+      "extends": "element",
+      "fields": {
+        "relationship": {
+          "meaning": "The relationship challenged. Omit it when the challenge is to the selected element itself.",
+          "required": false,
+          "type": "challenged_relationship"
+        },
+        "resolution": {
+          "meaning": "Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, and never infer open from a missing record.",
+          "required": false,
+          "type": "string"
+        }
+      },
+      "id": "challenge"
+    },
+    {
       "description": "One direct sibling under one shared strategy.",
       "fields": {
         "element_id": {
@@ -5208,6 +5296,11 @@
           "required": false,
           "type": "string"
         },
+        "element_type": {
+          "meaning": "The element's type when the finding was filed, as an exact name from element_types. Send it whenever the tool knows it. If its role differs from the element's role now, the finding was judged under another profile. It then settles no guideline of this review, so assess each one afresh. An absent field means the tool does not say.",
+          "required": false,
+          "type": "string"
+        },
         "guideline_ids": {
           "meaning": "The ids of the guidelines the finding cites.",
           "required": true,
@@ -5216,6 +5309,11 @@
         "problem": {
           "meaning": "The problem the finding states.",
           "required": true,
+          "type": "string"
+        },
+        "source_type": {
+          "meaning": "Required only when element_type is Other and forbidden otherwise. The nonblank original type name.",
+          "required": false,
           "type": "string"
         },
         "status": {
@@ -5606,6 +5704,10 @@
       "data_rationale": {
         "optional": [
           {
+            "id": "CHALLENGES",
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Assess under SU.11 whether its resolution, or its state as an open issue, is visible in the case. An open challenge that the case shows as open is not a defect by itself. Judge the claim's wording separately: a claim worded as settled while a challenge to it is open or sustained can still be a defect under CL.5 or RD.2. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+          },
+          {
             "id": "SIBLING_CLAIMS",
             "rationale": "Review only the selected claim. A case covered by a sibling under the same strategy, even in other words, is not a gap in this claim. If coverage is uncertain, including when the list is incomplete, do not report the gap here. The strategy review checks the full division of cases."
           },
@@ -5657,7 +5759,7 @@
           },
           {
             "id": "EVIDENCE_PATH",
-            "rationale": "The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8)."
+            "rationale": "The path from the claim to its evidence is required to judge traceable support (EV.1), correct claim subject (EV.3), premise relevance (LF.2), representativeness and coverage of the claimed conditions (LF.5), unanswered unfavourable results (LF.7), and dismissed or human-derived support (SU.6, SU.8). Where undeveloped_elements is supplied, support below the claim is unfinished at each element listed. Do not judge the support complete, and do not report a deliberate mark itself as missing evidence under EV.1."
           },
           {
             "id": "CONFIDENCE_OF",
@@ -5707,6 +5809,7 @@
       ],
       "id": "claim_review",
       "optional_data": [
+        "CHALLENGES",
         "SIBLING_CLAIMS",
         "EVIDENCE_ITEM",
         "EVIDENCE_BASIS",
@@ -5799,6 +5902,10 @@
       "data_rationale": {
         "optional": [
           {
+            "id": "CHALLENGES",
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. It can be against the strategy or against a relationship it is an end of. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+          },
+          {
             "id": "INHERITED_CONTEXT",
             "rationale": "Inherited scope and assumptions help confirm that the strategy does not silently override ancestor terminology or boundaries (AR.2 consistency)."
           },
@@ -5851,6 +5958,7 @@
       ],
       "id": "strategy_review",
       "optional_data": [
+        "CHALLENGES",
         "INHERITED_CONTEXT",
         "EVIDENCE_PATH",
         "PROJECT_GLOSSARY",
@@ -5871,6 +5979,10 @@
       ],
       "data_rationale": {
         "optional": [
+          {
+            "id": "CHALLENGES",
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. A challenge to the relationship between a claim and this evidence disputes the use of the evidence, not the evidence itself. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+          },
           {
             "id": "EVIDENCE_BASIS",
             "rationale": "Scope, coverage, thresholds, scenarios, configurations, and limitations let the review judge whether the evidence is actually adequate for the claim, not only whether the argument states a basis (LF.5, SU.7, SU.8), and expose unfavourable results the argument must answer (LF.7). Many tools cannot build it, because the data lives in test reports and evidence registers rather than in the argument. Without it every guideline is still assessed from the argument: a missing sufficiency basis is reported under EV.5, and coverage or representativeness is judged only as far as the argument itself states it."
@@ -5939,6 +6051,7 @@
       ],
       "id": "evidence_review",
       "optional_data": [
+        "CHALLENGES",
         "EVIDENCE_BASIS",
         "DIRECT_CONTEXT",
         "PROJECT_GLOSSARY",
@@ -5960,6 +6073,10 @@
       ],
       "data_rationale": {
         "optional": [
+          {
+            "id": "CHALLENGES",
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+          },
           {
             "id": "PARENT",
             "rationale": "The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2), and whether it may fail to hold where each claim it qualifies relies on it (SU.1)."
@@ -6001,6 +6118,7 @@
       ],
       "id": "assumption_review",
       "optional_data": [
+        "CHALLENGES",
         "PARENT",
         "CHANGE_HISTORY",
         "PROJECT_GLOSSARY"
@@ -6021,6 +6139,10 @@
       ],
       "data_rationale": {
         "optional": [
+          {
+            "id": "CHALLENGES",
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+          },
           {
             "id": "INHERITED_CONTEXT",
             "rationale": "The scope and assumptions in force where the justification is attached show whether its rationale holds within them, or relies on conditions the argument above does not state or contradicts (SU.1, SU.3). For a confidence argument written as text, the context comes through its assurance claim point, so it is judged within the scope of what it is about."
@@ -6079,6 +6201,7 @@
       ],
       "id": "justification_review",
       "optional_data": [
+        "CHALLENGES",
         "INHERITED_CONTEXT",
         "STRATEGY",
         "EVIDENCE_PATH",
@@ -6100,6 +6223,10 @@
       "data_rationale": {
         "optional": [
           {
+            "id": "CHALLENGES",
+            "rationale": "A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in the challenge's own review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise."
+          },
+          {
             "id": "PROJECT_GLOSSARY",
             "rationale": "Controlled definitions confirm that terms introduced or relied on by the context are bounded and used consistently across the branch (CL.5, AR.5, AR.6)."
           },
@@ -6115,7 +6242,7 @@
         "required": [
           {
             "id": "SELECTED_CONTEXT",
-            "rationale": "The selected context element is the object of review. AR.1 and RD.1 check that it is used and signposted as context, CL.5 that its evaluative terms are bounded, AR.6 that it supplies the scope and definitions the claim needs, and RD.3 that it carries the claim's known limitations."
+            "rationale": "The selected context element is the object of review. AR.1 and RD.1 check that it is used and signposted as context, CL.5 that its evaluative terms are bounded, AR.6 that it supplies the scope and definitions the claim needs, and RD.3 that it carries the claim's known limitations. Read its name with its text: the name can state the term that the text defines."
           },
           {
             "id": "PARENT",
@@ -6141,6 +6268,7 @@
       ],
       "id": "context_review",
       "optional_data": [
+        "CHALLENGES",
         "PROJECT_GLOSSARY",
         "STANDARD_LINKS",
         "CHANGE_HISTORY"
@@ -6158,6 +6286,10 @@
       ],
       "data_rationale": {
         "optional": [
+          {
+            "id": "CHALLENGES",
+            "rationale": "A challenge can itself be challenged. The challenges listed here are against the selected challenge, and help judge whether its rejection is visible in the case (SU.11)."
+          },
           {
             "id": "CHILDREN",
             "rationale": "Supporting elements added in response show whether the challenge was resolved by added evidence, a narrowed claim, or new assumptions and monitoring (SU.11)."
@@ -6196,6 +6328,7 @@
       ],
       "id": "challenge_review",
       "optional_data": [
+        "CHALLENGES",
         "CHILDREN",
         "DIRECT_CONTEXT",
         "CHANGE_HISTORY"
@@ -6252,8 +6385,8 @@
       }
     ]
   },
-  "sccg_version": "0.17.0",
-  "schema_version": "6.0.0",
+  "sccg_version": "0.18.0",
+  "schema_version": "6.1.0",
   "source_policy": {
     "summary": "These guidelines draw on several source classes. The wording in this\ndocument is intended to paraphrase source material and established\npractice rather than reproduce source text."
   },

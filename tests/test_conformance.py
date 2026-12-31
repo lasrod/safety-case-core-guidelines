@@ -275,7 +275,7 @@ def test_packages_grow_with_the_case() -> None:
     assert len(sent["evidence_items"]) == 100 and omitted == {"evidence_items": 900, "path_elements": 801}
 
 
-STRUCTURAL = ["SIBLING_CLAIMS", "PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "SUPPORTED_CLAIMS", "EVIDENCE_ITEM", "CONFIDENCE_OF"]
+STRUCTURAL = ["SIBLING_CLAIMS", "CHALLENGES", "PARENT", "CHILDREN", "DIRECT_CONTEXT", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "SUPPORTED_CLAIMS", "EVIDENCE_ITEM", "CONFIDENCE_OF"]
 
 
 @pytest.mark.parametrize("name", sorted(name for name in FIXTURES if name.startswith("scale-")))
@@ -540,7 +540,7 @@ def test_challenge_cycle_and_list_limit_preserve_target_origin():
 def test_warrant_support_without_qualified_elements(kind):
     case = _support_case({"W": kind, "E": "CAE Evidence"}, [("W", "E")])
     assert case.payload("W", "EVIDENCE_PATH") == {
-        "path_elements": [], "evidence_items": [dict(case.element("E"), support_origins=["W"])]
+        "path_elements": [], "undeveloped_elements": [], "evidence_items": [dict(case.element("E"), support_origins=["W"])]
     }
 
 
@@ -785,3 +785,32 @@ def test_requirement_phrasing_uses_the_same_catalogue_markers_for_each_type(kind
 def test_requirement_phrasing_boundaries(text, fires):
     case = Case.load({"nodes": [{"id": "G", "type": "GSN Goal", "text": text}], "links": []}, CATALOGUE)
     assert any(p["check"] == "check-claim-requirement-phrasing" for p in case.prechecks()) is fires
+
+
+def test_challenges_are_cut_at_the_limit_in_argument_order():
+    names = [f"H{i:02}" for i in range(23)]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}]
+        + [{"id": name, "type": "GSN Counter Claim", "text": name} for name in names],
+        "links": [{"from": name, "to": "G", "type": "challenges"} for name in reversed(names)],
+    }, CATALOGUE)
+    sent, omitted = case.sent("G", "CHALLENGES")
+    assert sent["challenges"] == names[:20] and omitted == {"challenges": 3}
+    assert case.state("G", "CHALLENGES") == "partial"
+    assert case.package("G", "CHILDREN")["child_elements"] == []  # still not children
+
+
+def test_every_profile_can_carry_challenges_and_says_how_to_use_them():
+    for profile in CATALOGUE["review_profiles"]:
+        assert "CHALLENGES" in profile["optional_data"], profile["id"]
+        rationale = next(r["rationale"] for r in profile["data_rationale"]["optional"] if r["id"] == "CHALLENGES")
+        if "SU.1" in profile["guideline_ids"]:
+            assert "do not report the same doubt again under SU.1" in rationale
+        assert ("SU.11" in rationale) == ("SU.11" in profile["guideline_ids"]), profile["id"]
+
+
+def test_a_justification_says_which_start_reaches_an_undeveloped_claim():
+    case = _support_case({"G": "GSN Goal", "J": "GSN Justification", "U": "GSN Goal"}, [("G", "U")], context=[("G", "J")])
+    case.nodes["U"]["undeveloped"] = True
+    item, = case.payload("J", "EVIDENCE_PATH")["undeveloped_elements"]
+    assert item["support_origins"] == ["G"]

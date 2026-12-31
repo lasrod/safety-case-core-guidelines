@@ -1,6 +1,23 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "definitions": {
+    "CHALLENGES": {
+      "description": "Every challenge recorded in the argument against the selected element, or against a relationship it is an end of, followed one challenges link up from the target. This is the other direction of PARENT for a challenge. Include counter claims, defeaters and evidence that challenges directly. When a challenge is selected, include the challenges to it. Leave out challenges to other elements. An empty list means the tool looked and the case records none. A tool that cannot look reports the package as not implemented, which says nothing about the case.",
+      "properties": {
+        "challenges": {
+          "description": "One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id.",
+          "items": {
+            "$ref": "#/definitions/challenge"
+          },
+          "maxItems": 20,
+          "type": "array"
+        }
+      },
+      "required": [
+        "challenges"
+      ],
+      "type": "object"
+    },
     "CHANGE_HISTORY": {
       "description": "Relevant review comments, prior findings, proposal history, and baseline or version state.",
       "properties": {
@@ -233,6 +250,30 @@
           },
           "maxItems": 200,
           "type": "array"
+        },
+        "undeveloped_elements": {
+          "description": "Each claim or strategy below the starting points that is deliberately marked undeveloped, once, in the same shape and order, whether or not it is on a path to evidence. Follow the same links and citations. Leave out the starting points, because the selected element's own mark is in its undeveloped field. An empty list means none was found in the support the tool could follow. An absent field means the tool does not say. These elements are not evidence, so a populated list here never establishes a path to evidence.",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/definitions/path_element"
+              },
+              {
+                "properties": {
+                  "element_type": {
+                    "enum": [
+                      "GSN Goal",
+                      "GSN Strategy",
+                      "CAE Claim",
+                      "CAE Argument"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "maxItems": 50,
+          "type": "array"
         }
       },
       "required": [
@@ -320,6 +361,10 @@
           ],
           "type": "string"
         },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
+          "type": "string"
+        },
         "notes": {
           "description": "Free-text notes attached to the element that are not part of its text.",
           "type": "string"
@@ -365,6 +410,10 @@
             "GSN Counter Claim",
             "CAE Defeater"
           ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
           "type": "string"
         },
         "notes": {
@@ -418,6 +467,10 @@
           ],
           "type": "string"
         },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
+          "type": "string"
+        },
         "notes": {
           "description": "Free-text notes attached to the element that are not part of its text.",
           "type": "string"
@@ -469,6 +522,10 @@
           ],
           "type": "string"
         },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
+          "type": "string"
+        },
         "notes": {
           "description": "Free-text notes attached to the element that are not part of its text.",
           "type": "string"
@@ -514,6 +571,10 @@
             "GSN Solution",
             "CAE Evidence"
           ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
           "type": "string"
         },
         "notes": {
@@ -570,6 +631,10 @@
           ],
           "type": "string"
         },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
+          "type": "string"
+        },
         "notes": {
           "description": "Free-text notes attached to the element that are not part of its text.",
           "type": "string"
@@ -615,6 +680,10 @@
             "GSN Strategy",
             "CAE Argument"
           ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
           "type": "string"
         },
         "notes": {
@@ -842,6 +911,120 @@
       ],
       "type": "object"
     },
+    "challenge": {
+      "description": "One challenge to the selected element, or to one relationship it is an end of. The element fields describe the challenging element, such as a counter claim, a defeater, or evidence used directly as counter-evidence.",
+      "else": {
+        "not": {
+          "required": [
+            "source_type"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "element_type": {
+            "const": "Other"
+          }
+        },
+        "required": [
+          "element_type"
+        ]
+      },
+      "properties": {
+        "element_id": {
+          "description": "The identifier of the element in the tool's model.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The exact name from element_types. Use Unknown if the source gives no type, or Other with source_type if a known type has no mapping.",
+          "enum": [
+            "GSN Goal",
+            "GSN Strategy",
+            "GSN Solution",
+            "GSN Context",
+            "GSN Assumption",
+            "GSN Justification",
+            "GSN Confidence Argument",
+            "GSN Counter Claim",
+            "CAE Claim",
+            "CAE Argument",
+            "CAE Evidence",
+            "CAE Context",
+            "CAE Assumption",
+            "CAE Warrant",
+            "CAE Side-warrant",
+            "CAE Side-claim",
+            "CAE Defeater",
+            "GSN Choice",
+            "GSN Module Reference",
+            "GSN Contract Reference",
+            "Unknown",
+            "Other"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
+          "type": "string"
+        },
+        "relationship": {
+          "$ref": "#/definitions/challenged_relationship",
+          "description": "The relationship challenged. Omit it when the challenge is to the selected element itself."
+        },
+        "resolution": {
+          "description": "Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, and never infer open from a missing record.",
+          "enum": [
+            "open",
+            "answered",
+            "sustained"
+          ],
+          "type": "string"
+        },
+        "source_type": {
+          "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "text": {
+          "description": "The full text of the element as the author wrote it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "element_id",
+        "element_type",
+        "text"
+      ],
+      "then": {
+        "required": [
+          "source_type"
+        ]
+      },
+      "type": "object"
+    },
+    "challenged_relationship": {
+      "description": "A relationship of the argument that a challenge disputes, named by its two ends.",
+      "properties": {
+        "from_id": {
+          "description": "The ID of the element the relationship leaves, such as the claim supported or put in context.",
+          "type": "string"
+        },
+        "relationship_type": {
+          "description": "The kind of link challenged, such as supported by, in context of, or challenges.",
+          "type": "string"
+        },
+        "to_id": {
+          "description": "The ID of the element the relationship reaches, such as the supporting element or the context.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_id",
+        "relationship_type",
+        "to_id"
+      ],
+      "type": "object"
+    },
     "child_element": {
       "description": "An element directly below the selected element in the argument.",
       "else": {
@@ -856,7 +1039,10 @@
           "element_type": {
             "const": "Other"
           }
-        }
+        },
+        "required": [
+          "element_type"
+        ]
       },
       "properties": {
         "cites": {
@@ -895,6 +1081,10 @@
           ],
           "type": "string"
         },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
+          "type": "string"
+        },
         "source_type": {
           "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
           "pattern": "\\S",
@@ -931,7 +1121,10 @@
           "element_type": {
             "const": "Other"
           }
-        }
+        },
+        "required": [
+          "element_type"
+        ]
       },
       "properties": {
         "element_id": {
@@ -964,6 +1157,10 @@
             "Unknown",
             "Other"
           ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
           "type": "string"
         },
         "source_type": {
@@ -1002,7 +1199,10 @@
           "element_type": {
             "const": "Other"
           }
-        }
+        },
+        "required": [
+          "element_type"
+        ]
       },
       "properties": {
         "distance": {
@@ -1040,6 +1240,10 @@
             "Unknown",
             "Other"
           ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
           "type": "string"
         },
         "source_type": {
@@ -1104,7 +1308,10 @@
           "element_type": {
             "const": "Other"
           }
-        }
+        },
+        "required": [
+          "element_type"
+        ]
       },
       "properties": {
         "element_id": {
@@ -1141,6 +1348,10 @@
         },
         "module": {
           "description": "The module the parent is in, where the tool has modules.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
           "type": "string"
         },
         "relationship_type": {
@@ -1184,7 +1395,10 @@
           "element_type": {
             "const": "Other"
           }
-        }
+        },
+        "required": [
+          "element_type"
+        ]
       },
       "properties": {
         "citation_unavailable": {
@@ -1231,6 +1445,10 @@
           "description": "The module the element is in, where the tool has modules.",
           "type": "string"
         },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
+          "type": "string"
+        },
         "source_type": {
           "description": "Required only for Other and forbidden otherwise. Preserve the nonblank original type name, qualified by notation where needed.",
           "pattern": "\\S",
@@ -1262,9 +1480,54 @@
     },
     "prior_finding": {
       "description": "A finding an earlier review, by a person or a tool, raised against a reviewed element.",
+      "else": {
+        "not": {
+          "required": [
+            "source_type"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "element_type": {
+            "const": "Other"
+          }
+        },
+        "required": [
+          "element_type"
+        ]
+      },
       "properties": {
         "element_id": {
           "description": "The element the finding was raised against, where the review covers more than one.",
+          "type": "string"
+        },
+        "element_type": {
+          "description": "The element's type when the finding was filed, as an exact name from element_types. Send it whenever the tool knows it. If its role differs from the element's role now, the finding was judged under another profile. It then settles no guideline of this review, so assess each one afresh. An absent field means the tool does not say.",
+          "enum": [
+            "GSN Goal",
+            "GSN Strategy",
+            "GSN Solution",
+            "GSN Context",
+            "GSN Assumption",
+            "GSN Justification",
+            "GSN Confidence Argument",
+            "GSN Counter Claim",
+            "CAE Claim",
+            "CAE Argument",
+            "CAE Evidence",
+            "CAE Context",
+            "CAE Assumption",
+            "CAE Warrant",
+            "CAE Side-warrant",
+            "CAE Side-claim",
+            "CAE Defeater",
+            "GSN Choice",
+            "GSN Module Reference",
+            "GSN Contract Reference",
+            "Unknown",
+            "Other"
+          ],
           "type": "string"
         },
         "guideline_ids": {
@@ -1278,6 +1541,11 @@
           "description": "The problem the finding states.",
           "type": "string"
         },
+        "source_type": {
+          "description": "Required only when element_type is Other and forbidden otherwise. The nonblank original type name.",
+          "pattern": "\\S",
+          "type": "string"
+        },
         "status": {
           "description": "Where the finding stands, such as open, resolved, or rejected.",
           "type": "string"
@@ -1288,6 +1556,11 @@
         "problem",
         "status"
       ],
+      "then": {
+        "required": [
+          "source_type"
+        ]
+      },
       "type": "object"
     },
     "proposal": {
@@ -1366,7 +1639,10 @@
           "element_type": {
             "const": "Other"
           }
-        }
+        },
+        "required": [
+          "element_type"
+        ]
       },
       "properties": {
         "element_id": {
@@ -1379,6 +1655,10 @@
             "GSN Strategy",
             "CAE Argument"
           ],
+          "type": "string"
+        },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
           "type": "string"
         },
         "source_type": {
@@ -1430,7 +1710,10 @@
           "element_type": {
             "const": "Other"
           }
-        }
+        },
+        "required": [
+          "element_type"
+        ]
       },
       "properties": {
         "citation_unavailable": {
@@ -1475,6 +1758,10 @@
         },
         "module": {
           "description": "The module the element is in, where the tool has modules.",
+          "type": "string"
+        },
+        "name": {
+          "description": "The element's name, where the source gives it one apart from its text and its identifier. Read it together with text. A context element can give in its name the term its text defines. Pre-checks read text only. Omit the field when there is no such name or the tool does not know.",
           "type": "string"
         },
         "other_evidence_ids": {
@@ -1556,11 +1843,11 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.17.0",
-    "schema_version": "6.0.0",
+    "sccg_version": "0.18.0",
+    "schema_version": "6.1.0",
     "title": "Safety Case Core Guidelines"
   },
-  "sccg_version": "0.17.0",
-  "schema_version": "6.0.0",
+  "sccg_version": "0.18.0",
+  "schema_version": "6.1.0",
   "title": "SCCG data package payloads"
 }

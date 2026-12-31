@@ -32,6 +32,7 @@ KIND_BY_PACKAGE = {
     "SELECTED_CHALLENGE": "core",
     "PARENT": "structure",
     "SIBLING_CLAIMS": "structure",
+    "CHALLENGES": "structure",
     "CHILDREN": "structure",
     "STRATEGY": "structure",
     "DIRECT_CONTEXT": "context",
