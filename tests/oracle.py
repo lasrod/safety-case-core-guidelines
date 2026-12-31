@@ -92,7 +92,7 @@ def matches_any(terms: list[str], text: str) -> bool:
     return any(re.search(rf"(?<!{_LETTER}){re.escape(term)}(?!{_LETTER})", text, flags=re.IGNORECASE) for term in terms)
 
 
-_HAN = "\u3005\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
+_HAN = "\u3005\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U0003ffff"
 _LETTER = rf"[^\W{_HAN}\u3040-\u30ff\u31f0-\u31ff\uff66-\uff9f]"
 _LOCALIZED = {
     "substring": "{term}",
@@ -208,12 +208,24 @@ class Case:
     def _add_challenge(self, target: str, by: str, relationship: dict[str, str] | None, resolution: str | None) -> None:
         """One row per challenging element and target, however often the source records it."""
         rows = self.challenged.setdefault(target, [])
-        if not any(row["id"] == by and row["relationship"] == relationship for row in rows):
-            rows.append({"id": by, "relationship": relationship, "resolution": resolution})
+        row = next((row for row in rows if row["id"] == by and row["relationship"] == relationship), None)
+        if row is None:
+            row = {"id": by, "relationship": relationship, "recorded": set()}
+            rows.append(row)
+        if resolution:
+            row["recorded"].add(resolution)
+        # A record without a resolution adds nothing. Records that disagree leave it unknown.
+        row["resolution"] = next(iter(row["recorded"])) if len(row["recorded"]) == 1 else None
 
     def disputed(self, node_id: str, end: str) -> list[dict[str, str]]:
         """The relationships with this end that the node challenges."""
-        return [row["relationship"] for row in self.challenged.get(end, []) if row["id"] == node_id and row["relationship"]]
+        return [{**row["relationship"], **({"resolution": row["resolution"]} if row["resolution"] else {})}
+                for row in self.challenged.get(end, []) if row["id"] == node_id and row["relationship"]]
+
+    def standing(self, node_id: str, target: str) -> str | None:
+        """Where the node's challenge to the target itself stands."""
+        return next((row["resolution"] for row in self.challenged.get(target, [])
+                     if row["id"] == node_id and not row["relationship"]), None)
 
     def role(self, node_id: str) -> str | None:
         node = self.nodes[node_id]
@@ -684,7 +696,9 @@ class Case:
                 item = self.element(parent)
                 kind = kinds[parent]
                 item["relationship_type"] = "challenged_relationship_end" if kind in (REL_FROM, REL_TO) else kind
-                disputed = self.disputed(node_id, parent)[: self.limits["parent_element"]["challenged_relationships"]]
+                disputed = self.disputed(node_id, parent)
+                if self.standing(node_id, parent):
+                    item["resolution"] = self.standing(node_id, parent)
                 if disputed:
                     item["challenged_relationships"] = disputed
                 if self.nodes[parent].get("module"):

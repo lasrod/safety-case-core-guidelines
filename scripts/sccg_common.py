@@ -307,7 +307,8 @@ def payload_schema(model: dict[str, Any]) -> dict[str, Any]:
                 "then": {"required": ["source_type"]},
                 "else": {"not": {"required": ["source_type"]}},
             })
-    definitions["challenge"]["properties"]["resolution"]["enum"] = ["open", "answered", "sustained"]
+    for item_id in ("challenge", "parent_element", "relationship_challenge"):
+        definitions[item_id]["properties"]["resolution"]["enum"] = ["open", "answered", "sustained"]
     # The inventory is optional when unknown. A cut always carries the retained prefix.
     support = definitions["support_node"]
     support["dependencies"] = {"other_evidence_omitted": ["other_evidence_ids"]}

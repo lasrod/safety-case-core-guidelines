@@ -54,10 +54,13 @@ item_types:
       type: string
       required: false
       meaning: The module the parent is in, where the tool has modules.
-    challenged_relationships:
-      type: list of challenged_relationship
+    resolution:
+      type: string
       required: false
-      max_items: 20
+      meaning: Only when the selected element challenges this parent itself, where that challenge stands, with the same values and rule as resolution on the challenge item.
+    challenged_relationships:
+      type: list of relationship_challenge
+      required: false
       meaning: For a parent that is an end of a relationship the selected element challenges, each such relationship once, in argument order of from_id and then to_id. The other end is a parent too. Omit the field when no relationship is challenged.
 - id: child_element
   description: An element directly below the selected element in the argument.
@@ -154,6 +157,14 @@ item_types:
       type: string
       required: true
       meaning: The ID of the element the relationship reaches, such as the supporting element or the context.
+- id: relationship_challenge
+  description: A relationship the selected element challenges, and where that challenge stands.
+  extends: challenged_relationship
+  fields:
+    resolution:
+      type: string
+      required: false
+      meaning: Where the challenge to this relationship stands, with the same values and rule as resolution on the challenge item.
 - id: challenge
   description: One challenge to the selected element, or to one relationship it is an end of. The element fields describe the challenging element, such as a counter claim, a defeater, or evidence used directly as counter-evidence.
   extends: element
@@ -165,7 +176,7 @@ item_types:
     resolution:
       type: string
       required: false
-      meaning: Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, and never infer open from a missing record.
+      meaning: Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, and never infer open from a missing record.
 - id: sibling_claim
   description: One direct sibling under one shared strategy.
   fields:
@@ -513,7 +524,7 @@ data_packages:
   field_types:
     parent_elements: list of parent_element
   field_meanings:
-    parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.
+    parent_elements: Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), resolution (where the selected element challenges the parent itself), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.
   max_items:
     parent_elements: 20
 - id: CHALLENGES

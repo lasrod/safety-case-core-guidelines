@@ -189,7 +189,8 @@
                 {
                   "relationship_type": "supported_by",
                   "from_id": "G1",
-                  "to_id": "Sn1"
+                  "to_id": "Sn1",
+                  "resolution": "sustained"
                 }
               ]
             },
@@ -202,7 +203,8 @@
                 {
                   "relationship_type": "supported_by",
                   "from_id": "G1",
-                  "to_id": "Sn1"
+                  "to_id": "Sn1",
+                  "resolution": "sustained"
                 }
               ]
             }
@@ -270,6 +272,22 @@
             }
           ],
           "ancestor_assumptions": []
+        }
+      },
+      {
+        "element": "CG1",
+        "package": "PARENT",
+        "state": "available",
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenges",
+              "resolution": "open"
+            }
+          ]
         }
       }
     ]

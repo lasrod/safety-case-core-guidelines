@@ -645,7 +645,7 @@
       "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges, or both ends of a relationship it challenges. Evidence can challenge directly as counter-evidence, and its target is then listed in the same way. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.",
       "display_name": "Parent elements",
       "field_meanings": {
-        "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead."
+        "parent_elements": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), resolution (where the selected element challenges the parent itself), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead."
       },
       "field_types": {
         "parent_elements": "list of parent_element"
@@ -5187,10 +5187,9 @@
       "extends": "element",
       "fields": {
         "challenged_relationships": {
-          "max_items": 20,
           "meaning": "For a parent that is an end of a relationship the selected element challenges, each such relationship once, in argument order of from_id and then to_id. The other end is a parent too. Omit the field when no relationship is challenged.",
           "required": false,
-          "type": "list of challenged_relationship"
+          "type": "list of relationship_challenge"
         },
         "module": {
           "meaning": "The module the parent is in, where the tool has modules.",
@@ -5200,6 +5199,11 @@
         "relationship_type": {
           "meaning": "The kind of link from this parent to the selected element, such as supported by, in context of, or challenges.",
           "required": true,
+          "type": "string"
+        },
+        "resolution": {
+          "meaning": "Only when the selected element challenges this parent itself, where that challenge stands, with the same values and rule as resolution on the challenge item.",
+          "required": false,
           "type": "string"
         }
       },
@@ -5339,6 +5343,18 @@
       "id": "challenged_relationship"
     },
     {
+      "description": "A relationship the selected element challenges, and where that challenge stands.",
+      "extends": "challenged_relationship",
+      "fields": {
+        "resolution": {
+          "meaning": "Where the challenge to this relationship stands, with the same values and rule as resolution on the challenge item.",
+          "required": false,
+          "type": "string"
+        }
+      },
+      "id": "relationship_challenge"
+    },
+    {
       "description": "One challenge to the selected element, or to one relationship it is an end of. The element fields describe the challenging element, such as a counter claim, a defeater, or evidence used directly as counter-evidence.",
       "extends": "element",
       "fields": {
@@ -5348,7 +5364,7 @@
           "type": "challenged_relationship"
         },
         "resolution": {
-          "meaning": "Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, and never infer open from a missing record.",
+          "meaning": "Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, and never infer open from a missing record.",
           "required": false,
           "type": "string"
         }
@@ -5498,7 +5514,7 @@
       "id": "baseline"
     }
   ],
-  "marker_matching": "Run every term of a marker, in every language, on all text. Do not detect the language first, so mixed text needs no special case. A marker is present when any of its terms matches. Match each English term in terms without regard to case, as a whole word or phrase: the character on either side is not a letter, digit or underscore. Han characters, Hiragana and Katakana do not count as letters here, because Japanese is written without spaces, so wiki matches in 最新のwiki. Before matching localized_terms, apply Unicode normalization form NFKC, so ４ is 4. Then follow match. substring: the term occurs anywhere. after_number: the term follows a digit 0 to 9, or 第 and one or more of 一二三四五六七八九十百, with optional spaces between, as in 第4節. before_number: a digit 0 to 9, or one letter A to Z that no other letter A to Z or a to z follows, comes after the term, with optional spaces between, and no Han character stands directly before the term. 表3 matches and 代表3名 does not. English terms are published for every marker, and Japanese terms only for the markers a pre-check uses. In any other language a check sees only the terms that happen to occur, so a clear result there says nothing, and a missing expected term is weak evidence of a gap.",
+  "marker_matching": "Run every term of a marker, in every language, on all text. Do not detect the language first, so mixed text needs no special case. A marker is present when any of its terms matches. Match each English term in terms without regard to case, as a whole word or phrase: the character on either side is not a letter, digit or underscore. Characters of the Unicode scripts Han, Hiragana and Katakana do not count as letters here, because Japanese is written without spaces, so wiki matches in 最新のwiki. Before matching localized_terms, apply Unicode normalization form NFKC, so ４ is 4. Then follow match. substring: the term occurs anywhere. after_number: the term follows a digit 0 to 9, or 第 and one or more of 一二三四五六七八九十百, with optional spaces between, as in 第4節. before_number: a digit 0 to 9, or one letter A to Z that no other letter A to Z or a to z follows, comes after the term, with optional spaces between, and no Han character stands directly before the term. 表3 matches and 代表3名 does not. English terms are published for every marker, and Japanese terms only for the markers a pre-check uses. In any other language a check sees only the terms that happen to occur, so a clear result there says nothing, and a missing expected term is weak evidence of a gap.",
   "method_application_guidance": {
     "recommendations": [
       {
@@ -6157,7 +6173,7 @@
           },
           {
             "id": "PARENT",
-            "rationale": "Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy. A parent with the relationship challenges, or with challenged_relationships, is what this evidence disputes: here it is counter-evidence. Judge EV.1 and LF.2 against that target instead of a supported claim, EV.6 by whether a reader can see what the evidence shows against it, and SU.11 by whether the challenge is visibly resolved or open. Return not_applicable for SU.11 when the evidence challenges nothing."
+            "rationale": "Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy. A parent with the relationship challenges, or with challenged_relationships, is what this evidence disputes: here it is counter-evidence. Judge EV.1 and LF.2 against that target instead of a supported claim, EV.6 by whether a reader can see what the evidence shows against it, and SU.11 by whether the challenge is visibly resolved or open. The resolution given with the target, or with each challenged relationship, says what the case records. Return not_applicable for SU.11 when the evidence challenges nothing."
           },
           {
             "id": "INHERITED_CONTEXT",

@@ -2,7 +2,7 @@ schema_version: 6.1.0
 marker_matching: >-
   Run every term of a marker, in every language, on all text. Do not detect the language first, so mixed text needs no special case.
   A marker is present when any of its terms matches.
-  Match each English term in terms without regard to case, as a whole word or phrase: the character on either side is not a letter, digit or underscore. Han characters, Hiragana and Katakana do not count as letters here, because Japanese is written without spaces, so wiki matches in 最新のwiki.
+  Match each English term in terms without regard to case, as a whole word or phrase: the character on either side is not a letter, digit or underscore. Characters of the Unicode scripts Han, Hiragana and Katakana do not count as letters here, because Japanese is written without spaces, so wiki matches in 最新のwiki.
   Before matching localized_terms, apply Unicode normalization form NFKC, so ４ is 4. Then follow match.
   substring: the term occurs anywhere.
   after_number: the term follows a digit 0 to 9, or 第 and one or more of 一二三四五六七八九十百, with optional spaces between, as in 第4節.

@@ -18,7 +18,7 @@ Contract 6.1.0 adds fields for four facts that Assurance Forge sends today in it
 3. Keep `check-evidence-trace` on the graph. Its result does not depend on the new list or on the package state.
 4. Send the profile's `CHALLENGES` rationale with the package.
 
-5. For a challenge to a relationship, send both ends in `PARENT` with `challenged_relationships`. Build `INHERITED_CONTEXT` from the end the relationship leaves.
+5. For a challenge to a relationship, send both ends in `PARENT` with `challenged_relationships`. Send `resolution` there too: on the parent for a challenge to the element, and on each entry for a challenge to a relationship. If the case records one challenge twice and the records disagree, omit it. Build `INHERITED_CONTEXT` from the end the relationship leaves.
 6. Request SU.11 in `evidence_review` ([#120](https://github.com/lasrod/safety-case-core-guidelines/issues/120)). Expect `not_applicable` when the evidence challenges nothing. Do not treat an empty `SUPPORTED_CLAIMS` as unattached evidence when `PARENT` has a challenged target.
 
 Compare [challenges-by-target](../conformance/cases/challenges-by-target.json), [undeveloped-below](../conformance/cases/undeveloped-below.json) and [element-names](../conformance/cases/element-names.json).

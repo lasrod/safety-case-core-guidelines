@@ -840,6 +840,46 @@ def test_a_repeated_challenge_is_one_row_but_two_targets_are_two():
         ("G", "challenges", [ends]), ("E", "challenged_relationship_end", [ends])]
 
 
+@pytest.mark.parametrize("recorded, expected", [
+    ([None, "sustained"], "sustained"), (["sustained", None], "sustained"), (["open", "open"], "open"),
+    (["open", "sustained"], None), (["sustained", "open", "sustained"], None), ([None, None], None),
+])
+def test_repeated_records_give_one_resolution_in_any_order_at_both_ends(recorded, expected):
+    ends = {"relationship_type": "supported_by", "from_id": "G", "to_id": "E"}
+    stated = [{"resolution": each} if each else {} for each in recorded]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "E", "type": "GSN Solution", "text": "E"},
+                  {"id": "X", "type": "GSN Solution", "text": "X"}],
+        "links": [{"from": "G", "to": "E", "type": "supported_by"}]
+        + [{"from": "X", "to": "G", "type": "challenges", **each} for each in stated],
+        "relationship_challenges": [{"challenge": "X", **ends, **each} for each in stated],
+    }, CATALOGUE)
+    assert [row.get("resolution") for row in case.payload("G", "CHALLENGES")["challenges"]] == [expected, expected]
+    goal, evidence = case.payload("X", "PARENT")["parent_elements"]
+    assert goal.get("resolution") == expected and "resolution" not in evidence
+    assert all(p["challenged_relationships"][0].get("resolution") == expected for p in (goal, evidence))
+
+
+def test_a_challenge_to_many_relationships_of_one_element_names_them_all():
+    names = [f"E{i:02}" for i in range(25)]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "H", "type": "GSN Counter Claim", "text": "H"}]
+        + [{"id": name, "type": "GSN Solution", "text": name} for name in names],
+        "links": [{"from": "G", "to": name, "type": "supported_by"} for name in names],
+        "relationship_challenges": [
+            {"challenge": "H", "relationship_type": "supported_by", "from_id": "G", "to_id": name} for name in names],
+    }, CATALOGUE)
+    assert [r["to_id"] for r in case.payload("H", "PARENT")["parent_elements"][0]["challenged_relationships"]] == names
+    assert case.sent("H", "PARENT")[1] == {"parent_elements": 6}
+
+
+def test_rare_han_characters_are_japanese_text_too():
+    case = Case.load({"nodes": [], "links": []}, CATALOGUE)
+    assert case.marked("EV.8", "mutable_source_marker", "𠮷wiki")
+    assert not case.marked("EV.4", "citation_precision_marker", "𠮷表3")
+    assert case.marked("EV.4", "citation_precision_marker", "の表3")
+
+
 @pytest.mark.parametrize("key", [("CL.1", "requirement_phrasing"), ("EV.4", "citation_precision_marker"),
                                  ("EV.7", "control_attribute_marker"), ("EV.8", "mutable_source_marker"), ("EV.8", "fixing_marker")])
 def test_every_marker_a_precheck_uses_has_japanese_terms_that_match(key):

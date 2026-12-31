@@ -39139,10 +39139,6 @@
               "additionalProperties": false,
               "minProperties": 1,
               "properties": {
-                "challenged_relationships": {
-                  "minimum": 1,
-                  "type": "integer"
-                },
                 "parent_elements": {
                   "minimum": 1,
                   "type": "integer"

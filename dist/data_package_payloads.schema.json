@@ -312,7 +312,7 @@
       "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges, or both ends of a relationship it challenges. Evidence can challenge directly as counter-evidence, and its target is then listed in the same way. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.",
       "properties": {
         "parent_elements": {
-          "description": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.",
+          "description": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), resolution (where the selected element challenges the parent itself), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.",
           "items": {
             "$ref": "#/definitions/parent_element"
           },
@@ -972,7 +972,7 @@
           "description": "The relationship challenged. Omit it when the challenge is to the selected element itself."
         },
         "resolution": {
-          "description": "Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, and never infer open from a missing record.",
+          "description": "Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, and never infer open from a missing record.",
           "enum": [
             "open",
             "answered",
@@ -1317,9 +1317,8 @@
         "challenged_relationships": {
           "description": "For a parent that is an end of a relationship the selected element challenges, each such relationship once, in argument order of from_id and then to_id. The other end is a parent too. Omit the field when no relationship is challenged.",
           "items": {
-            "$ref": "#/definitions/challenged_relationship"
+            "$ref": "#/definitions/relationship_challenge"
           },
-          "maxItems": 20,
           "type": "array"
         },
         "element_id": {
@@ -1364,6 +1363,15 @@
         },
         "relationship_type": {
           "description": "The kind of link from this parent to the selected element, such as supported by, in context of, or challenges.",
+          "type": "string"
+        },
+        "resolution": {
+          "description": "Only when the selected element challenges this parent itself, where that challenge stands, with the same values and rule as resolution on the challenge item.",
+          "enum": [
+            "open",
+            "answered",
+            "sustained"
+          ],
           "type": "string"
         },
         "source_type": {
@@ -1586,6 +1594,38 @@
       "required": [
         "status",
         "summary"
+      ],
+      "type": "object"
+    },
+    "relationship_challenge": {
+      "description": "A relationship the selected element challenges, and where that challenge stands.",
+      "properties": {
+        "from_id": {
+          "description": "The ID of the element the relationship leaves, such as the claim supported or put in context.",
+          "type": "string"
+        },
+        "relationship_type": {
+          "description": "The kind of link challenged, such as supported by, in context of, or challenges.",
+          "type": "string"
+        },
+        "resolution": {
+          "description": "Where the challenge to this relationship stands, with the same values and rule as resolution on the challenge item.",
+          "enum": [
+            "open",
+            "answered",
+            "sustained"
+          ],
+          "type": "string"
+        },
+        "to_id": {
+          "description": "The ID of the element the relationship reaches, such as the supporting element or the context.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_id",
+        "relationship_type",
+        "to_id"
       ],
       "type": "object"
     },
