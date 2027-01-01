@@ -132,9 +132,9 @@ EV.5:
 EV.6:
   profile: evidence_review
   type: GSN Solution
-  context: The target claim is that the supply is isolated within 40 ms of the stop command at room temperature. The trace records supply current at 20 degrees C. No other support explanation is available.
+  context: The target claim is that the supply current stops within 40 ms of the stop command at room temperature. The trace records supply current at 20 degrees C. No other support explanation is available.
   defect: Trace ISO-3 revision A, figure 8.
-  control: Trace ISO-3 revision A, figure 8 shows the supply current falling to zero 31 ms after the stop command. Zero current shows that the supply is isolated, within the 40 ms limit.
+  control: Trace ISO-3 revision A, figure 8 shows the supply current falling to zero 31 ms after the stop command. The current therefore stops within the 40 ms limit.
 EV.7:
   profile: evidence_review
   type: GSN Solution

@@ -75,8 +75,8 @@ def read_results(path, schema, inputs, key, needed=None):
 
     With needed, the passes to score for each case, an incomplete review counts too if those passes completed.
 
-    Returns the target's code for each case, and the accepted alternatives that got a finding
-    (None when the review is not complete, so nothing is known about them).
+    Returns the target's code for each case, and the codes of its accepted alternatives
+    (no entry when the review does not count, so nothing is known about them).
     """
     validator = Draft7Validator(schema)
     outcomes, alternatives = {}, {}
@@ -103,8 +103,8 @@ def read_results(path, schema, inputs, key, needed=None):
                 if len(codes) != 1:
                     raise ValueError(f"{where}: expected one target assessment")
                 code = codes[0]
-                alternatives[uid] = [g for g in target["also"] if any(
-                    a["guideline_id"] == g and a["code"] == "finding" for p in result["passes"] for a in p["assessments"])]
+                alternatives[uid] = {g: {a["code"] for p in result["passes"] for a in p["assessments"]
+                                         if a["guideline_id"] == g} for g in target["also"]}
             outcomes[uid] = code
     if not outcomes:
         raise ValueError("empty result file")
@@ -122,7 +122,7 @@ def outcome(variant, code):
 
 
 def report(catalogue, inputs, key, outcomes, run, alternatives=None):
-    """Score each case. An alternative counts on a defect only if the control's review did not report it too."""
+    """Score each case. An alternative counts on a defect only if the control's review found nothing under it."""
     alternatives = alternatives or {}
     controls = {entry["guideline"]: uid for uid, entry in key.items() if entry["variant"] == "control"}
     counts = Counter()
@@ -132,11 +132,14 @@ def report(catalogue, inputs, key, outcomes, run, alternatives=None):
         verdict = outcome(target["variant"], code)
         accepted = []
         if target["variant"] == "defect" and verdict != "hit":
-            silent = alternatives.get(controls[target["guideline"]])
-            accepted = [g for g in alternatives.get(uid, []) if silent is not None and g not in silent]
+            clean = alternatives.get(controls[target["guideline"]], {})
+            accepted = [g for g, codes in alternatives.get(uid, {}).items()
+                        if "finding" in codes and clean.get(g) == {"no_finding"}]
             verdict = "hit" if accepted else verdict
         counts[verdict] += 1
         rows[uid] = dict(target, profile_id=inputs[uid]["profile_id"], code=code, outcome=verdict)
+        if target["variant"] == "defect" and target["also"]:
+            rows[uid]["control"] = controls[target["guideline"]]  # the score depends on this input too
         if accepted:
             rows[uid]["accepted"] = accepted
     return {"format": FORMAT, "run": run, "catalogue_digest": digest(catalogue),
@@ -146,7 +149,8 @@ def report(catalogue, inputs, key, outcomes, run, alternatives=None):
 
 def same_case(old, new):
     """Scored in the same way. Reports made before alternatives existed have none."""
-    return all(old[k] == new[k] for k in ("variant", "guideline", "profile_id", "pass_id")) and old.get("also", []) == new.get("also", [])
+    return (all(old[k] == new[k] for k in ("variant", "guideline", "profile_id", "pass_id"))
+            and old.get("also", []) == new.get("also", []) and old.get("control") == new.get("control"))
 
 
 def compare(current, previous):
@@ -187,7 +191,8 @@ def compare_runs(before, after):
         if len({r["run"] for r in reports}) != len(reports):
             raise ValueError(f"{name}: a run is given twice")
     cases, counts = {}, Counter()
-    for uid, row in after[0]["cases"].items():
+    current = {uid: row for r in after for uid, row in r["cases"].items()}
+    for uid, row in current.items():
         olds, news = [[r["cases"][uid] for r in reports if uid in r["cases"]] for reports in (before, after)]
         if not olds or not all(same_case(row, other) for other in olds + news):
             change, tally = "unmatched", {}
@@ -207,7 +212,9 @@ def compare_runs(before, after):
         if change != "unchanged":
             cases[uid] = {"guideline": row["guideline"], "variant": row["variant"], "change": change, **tally}
     return {side: {"runs": [r["run"] for r in reports], "sccg_version": reports[0]["sccg_version"]}
-            for side, reports in (("before", before), ("after", after))} | {"counts": dict(counts), "cases": cases}
+            for side, reports in (("before", before), ("after", after))} | {
+                "counts": dict(counts), "cases": cases,
+                "before_only": sorted({uid for r in before for uid in r["cases"]} - current.keys())}
 
 
 def historical_citations(path, key):

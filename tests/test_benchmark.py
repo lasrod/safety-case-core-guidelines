@@ -113,7 +113,7 @@ def test_comparison_excludes_missing_inconclusive_and_changed_inputs():
     inputs, key = bench.prepare(CAT, pairs)
     changed = bench.report(CAT, inputs, key, {}, "c")
     diff = bench.compare(changed, previous)
-    assert diff["counts"]["unmatched"] == 1
+    assert diff["counts"]["unmatched"] == 2  # the control, and the defect whose alternative is checked against it
     assert diff["baseline_only"] == [b]
 
 
@@ -264,3 +264,29 @@ def test_a_review_of_the_scored_passes_alone_counts_only_when_asked(tmp_path):
 
     assert scored("sufficiency", "reasoning") == ["incomplete", "finding"]
     assert scored("structure", "sufficiency") == ["incomplete", "incomplete"]  # an alternative's pass is missing
+
+
+@pytest.mark.parametrize("code, expected", [
+    ("no_finding", "hit"), ("finding", "miss"), ("cannot_judge", "miss"), ("not_applicable", "miss")])
+def test_an_alternative_counts_only_if_the_clean_case_was_judged_to_have_no_finding(code, expected):
+    defect, control = case_id("AR.1"), case_id("AR.1", "control")
+    row = bench.report(CAT, INPUTS, KEY, {defect: "no_finding", control: "no_finding"}, "r",
+                       {defect: {"AR.2": {"finding"}}, control: {"AR.2": {code}}})["cases"][defect]
+    assert row["outcome"] == expected
+
+
+def test_a_defect_with_alternatives_is_not_compared_when_its_control_changed():
+    now, before = runs("finding", target="AR.1"), runs("finding", target="AR.1", name="b")
+    uid = case_id("AR.1")
+    assert before[0]["cases"][uid]["control"] == case_id("AR.1", "control")
+    assert "control" not in before[0]["cases"][case_id("CL.2")]  # no alternatives, so scored on its own
+    before[0]["cases"][uid]["control"] = "another"
+    assert bench.compare_runs(before, now)["cases"][uid]["change"] == "unmatched"
+    assert bench.compare(now[0], before[0])["cases"][uid] == "unmatched"
+
+
+def test_repeated_runs_list_the_cases_that_only_the_earlier_runs_had():
+    now, before = runs("finding"), runs("finding", name="b")
+    before[0]["cases"]["gone"] = copy.deepcopy(before[0]["cases"][case_id()])
+    result = bench.compare_runs(before, now)
+    assert result["before_only"] == ["gone"] and "gone" not in result["cases"]

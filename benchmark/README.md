@@ -66,7 +66,7 @@ visible as unscored. An empty results file is an error.
 
 ### When another guideline is also right
 
-Guidelines overlap, and one defect can fit several. That is fine for a review, so a case can name the others under `also`, each with the reason. A finding under one of them on the defect is a hit, and the report's `accepted` shows which was cited. The same guideline must get no finding on the control in the same run. Otherwise it says nothing about the defect, and it does not count.
+Guidelines overlap, and one defect can fit several. That is fine for a review, so a case can name the others under `also`, each with the reason. A finding under one of them on the defect is a hit, and the report's `accepted` shows which was cited. The same guideline must be judged `no_finding` on the control in the same run. Any other answer there, such as `cannot_judge`, leaves open whether the finding is about the defect, and it does not count.
 
 | Case | Also accepted | Why both fit |
 |---|---|---|
@@ -116,9 +116,11 @@ python scripts/benchmark.py compare --before "$work"/old-*.json --after "$work"/
 | `unscored`, `unmatched` | Nothing to compare, or the case is not the same on both sides |
 
 Paired comparison requires a matching input ID, target, variant, profile,
-pass and list of alternatives. A hit becoming a miss or a correct rejection becoming a false alarm
+pass and list of alternatives. A defect with alternatives also needs the same
+control, because its score depends on both. A hit becoming a miss or a correct rejection becoming a false alarm
 is a regression. The reverse is an improvement. Changed cases and baseline-only
-cases are listed separately. A scorable result on only one side cannot establish
+cases are listed separately, the latter as `baseline_only`, or `before_only` for
+repeated runs. A scorable result on only one side cannot establish
 a regression. Compare like-for-like reviewer configurations when assessing
 a catalogue change. A successful scoring command means the report was produced,
 even if it contains regressions.
