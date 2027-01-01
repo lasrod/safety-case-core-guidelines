@@ -143,6 +143,8 @@ class Case:
     children: dict[str, list[str]] = field(default_factory=dict)
     parents: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     away_evidence: dict[str, list[str]] = field(default_factory=dict)
+    copies: dict[str, list[str]] = field(default_factory=dict)
+    copied: dict[str, list[tuple[str, str]]] = field(default_factory=dict)
     attached: dict[str, list[str]] = field(default_factory=dict)
     order: dict[str, int] = field(default_factory=dict)  # argument order: as the case lists its nodes
     limits: dict[str, dict[str, int]] = field(default_factory=dict)  # max_items by package or item type and field
@@ -211,11 +213,16 @@ class Case:
         for index in (built.children, built.attached):
             for key, values in index.items():
                 index[key] = sorted(dict.fromkeys(values), key=built.order.__getitem__)
-        # An away element has no review of its own, so what it challenges is a parent of the element it repeats.
-        made = {name: [pair for pair in pairs if pair[1] in (CHALLENGE, REL_FROM, REL_TO)] for name, pairs in built.parents.items()}
-        for away, pairs in made.items():
-            if pairs and built.nodes[away].get("cites") in built.nodes:
-                built.parents.setdefault(built.nodes[away]["cites"], []).extend(pairs)
+        # An away element has no review of its own, so what it challenges is a parent of the element it repeats,
+        # and for evidence what it supports is too. Kept apart from `parents`, which is what each node itself is under.
+        for away in built.nodes:
+            original, seen = built.nodes[away].get("cites"), {away}
+            while original in built.nodes and original not in seen:
+                seen.add(original)
+                built.copies.setdefault(original, []).append(away)
+                carried = (CHALLENGE, REL_FROM, REL_TO) + ((SUPPORT,) if built.base_role(original) == "evidence" else ())
+                built.copied.setdefault(original, []).extend(p for p in built.parents.get(away, []) if p[1] in carried)
+                original = built.nodes[original].get("cites")
         return built
 
     def _add_challenge(self, target: str, by: str, relationship: dict[str, str] | None, resolution: str | None) -> None:
@@ -233,7 +240,7 @@ class Case:
     def challenges_to(self, node_id: str) -> list[dict[str, Any]]:
         """CHALLENGES rows: to the element, then those recorded on away elements that repeat it."""
         rows = list(self.challenged.get(node_id, []))
-        for away in sorted((n for n in self.nodes if self.nodes[n].get("cites") == node_id), key=self.order.__getitem__):
+        for away in self.copies.get(node_id, []):
             rows += [{**row, "recorded_on": away} for row in self.challenged.get(away, [])]
         return sorted(rows, key=lambda row: self.order[row["id"]])  # stable: keeps the order above for each challenger
 
@@ -252,7 +259,8 @@ class Case:
 
     def made_by(self, node_id: str, target: str) -> list[dict[str, Any]]:
         """The challenges to the target that the node makes, itself or through an away element repeating it."""
-        return [row for row in self.challenged.get(target, []) if node_id in (row["id"], self.nodes[row["id"]].get("cites"))]
+        makers = {node_id, *self.copies.get(node_id, [])}
+        return [row for row in self.challenged.get(target, []) if row["id"] in makers]
 
     @staticmethod
     def agreed(rows: Iterable[dict[str, Any]]) -> str | None:
@@ -434,9 +442,13 @@ class Case:
 
     # Structural packages ------------------------------------------------
 
+    def attachments(self, node_id: str) -> list[tuple[str, str]]:
+        """What the node is attached to, itself or through the away elements PARENT counts for it."""
+        return self.parents.get(node_id, []) + self.copied.get(node_id, [])
+
     def parent_ids(self, node_id: str) -> list[str]:
         """PARENT's parent_elements: each element the node is attached to, once, in argument order."""
-        return sorted(dict.fromkeys(parent for parent, _ in self.parents.get(node_id, [])), key=self.order.__getitem__)
+        return sorted(dict.fromkeys(parent for parent, _ in self.attachments(node_id)), key=self.order.__getitem__)
 
     def points_naming(self, node_id: str) -> list[dict[str, str]]:
         """CONFIDENCE_OF: the assurance claim points naming the node as their confidence argument, in argument order."""
@@ -444,11 +456,12 @@ class Case:
         return sorted(named, key=lambda acp: (self.order[acp.get("from", acp["to"])], self.order[acp["to"]]))
 
     def upward(self, node_id: str) -> list[str]:
-        """Parents, or at the top of a confidence argument the elements standing in for them."""
-        parents = {parent for parent, link in self.parents.get(node_id, []) if link != REL_TO}
-        if parents:
-            return sorted(parents, key=self.order.__getitem__)
-        return list(dict.fromkeys(acp.get("from", acp["to"]) for acp in self.points_naming(node_id)))
+        """Parents, and at the top of a confidence argument the elements standing in for them, after any it challenges."""
+        attached = self.attachments(node_id)
+        parents = sorted({parent for parent, link in attached if link != REL_TO}, key=self.order.__getitem__)
+        if any(link in (SUPPORT, CONTEXT) for _, link in attached):
+            return parents
+        return list(dict.fromkeys(parents + [acp.get("from", acp["to"]) for acp in self.points_naming(node_id)]))
 
     def inherited(self, node_id: str) -> dict[str, list[dict[str, Any]]]:
         """INHERITED_CONTEXT with each item's distance and the parents it comes through."""
@@ -528,7 +541,7 @@ class Case:
                 candidates = [child for child in self.children.get(node_id, []) if self.role(child) == "strategy"]
             else:
                 candidates = [parent for parent, link in self.parents.get(node_id, [])
-                              if link not in (REL_FROM, REL_TO) and self.role(parent) == "strategy"]
+                              if link in (SUPPORT, CONTEXT) and self.role(parent) == "strategy"]
             return {"strategy_elements": sorted(dict.fromkeys(candidates), key=self.order.__getitem__)}
         if package == "SUPPORTED_CLAIMS":
             return self.supported_claims(node_id)[0]
@@ -724,7 +737,7 @@ class Case:
             return selected
         if package == "PARENT":
             strongest = (CHALLENGE, SUPPORT, CONTEXT, REL_FROM, REL_TO)
-            kinds = dict(sorted(self.parents.get(node_id, []), key=lambda pair: strongest.index(pair[1]), reverse=True))
+            kinds = dict(sorted(self.attachments(node_id), key=lambda pair: strongest.index(pair[1]), reverse=True))
             parents = []
             for parent in sent["parent_elements"]:
                 item = self.element(parent)

@@ -1,0 +1,224 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "confidence-argument-challenges",
+  "description": "CA1 is the confidence argument for the support from G1 to Sn1, and its away copy ACA1 challenges G2. The challenged target does not replace what the confidence argument is about, so INHERITED_CONTEXT starts at both. C0 comes through G2, which is in PARENT, and then through G1, which stands in for a parent. Sn2 below CA1 inherits the same scopes.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G0",
+        "type": "GSN Goal",
+        "text": "The vehicle stops before an obstacle.",
+        "module": "vehicle"
+      },
+      {
+        "id": "C0",
+        "type": "GSN Context",
+        "text": "Paved roads.",
+        "module": "vehicle"
+      },
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "Stopping distance meets AC-BRK-04.",
+        "module": "vehicle"
+      },
+      {
+        "id": "C1",
+        "type": "GSN Context",
+        "text": "Loads up to 1,900 kg.",
+        "module": "vehicle"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Every brake pad fault is detected.",
+        "module": "vehicle"
+      },
+      {
+        "id": "C2",
+        "type": "GSN Context",
+        "text": "Pads in service for up to two years.",
+        "module": "vehicle"
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Braking test report BTR-06.",
+        "module": "vehicle"
+      },
+      {
+        "id": "ACA1",
+        "type": "GSN Goal",
+        "text": "The test rig stays calibrated only while its pad sensors are replaced monthly.",
+        "module": "vehicle",
+        "cites": "CA1"
+      },
+      {
+        "id": "CA1",
+        "type": "GSN Goal",
+        "text": "The test rig stays calibrated only while its pad sensors are replaced monthly.",
+        "module": "rig"
+      },
+      {
+        "id": "Sn2",
+        "type": "GSN Solution",
+        "text": "Rig calibration record RC-02.",
+        "module": "rig"
+      }
+    ],
+    "links": [
+      {
+        "from": "G0",
+        "to": "C0",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G0",
+        "to": "G1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G0",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G1",
+        "to": "C1",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "C2",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G1",
+        "to": "Sn1",
+        "type": "supported_by"
+      },
+      {
+        "from": "ACA1",
+        "to": "G2",
+        "type": "challenges",
+        "resolution": "open"
+      },
+      {
+        "from": "CA1",
+        "to": "Sn2",
+        "type": "supported_by"
+      }
+    ],
+    "acps": [
+      {
+        "argument": "CA1",
+        "relationship_type": "supported_by",
+        "from": "G1",
+        "to": "Sn1"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "CA1",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G2",
+              "element_type": "GSN Goal",
+              "text": "Every brake pad fault is detected.",
+              "relationship_type": "challenges",
+              "resolution": "open",
+              "module": "vehicle"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CA1",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C1",
+              "element_type": "GSN Context",
+              "text": "Loads up to 1,900 kg.",
+              "distance": 1,
+              "through": [
+                "G1"
+              ]
+            },
+            {
+              "element_id": "C2",
+              "element_type": "GSN Context",
+              "text": "Pads in service for up to two years.",
+              "distance": 1,
+              "through": [
+                "G2"
+              ]
+            },
+            {
+              "element_id": "C0",
+              "element_type": "GSN Context",
+              "text": "Paved roads.",
+              "distance": 2,
+              "through": [
+                "G2",
+                "G1"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      {
+        "element": "Sn2",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C1",
+              "element_type": "GSN Context",
+              "text": "Loads up to 1,900 kg.",
+              "distance": 2,
+              "through": [
+                "CA1"
+              ]
+            },
+            {
+              "element_id": "C2",
+              "element_type": "GSN Context",
+              "text": "Pads in service for up to two years.",
+              "distance": 2,
+              "through": [
+                "CA1"
+              ]
+            },
+            {
+              "element_id": "C0",
+              "element_type": "GSN Context",
+              "text": "Paved roads.",
+              "distance": 3,
+              "through": [
+                "CA1"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      }
+    ]
+  }
+}

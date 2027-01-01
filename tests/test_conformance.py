@@ -960,3 +960,26 @@ def test_an_original_and_its_copy_give_one_standing_only_when_they_agree(own, co
     assert goal.get("resolution") == expected
     for parent in (goal, evidence):
         assert [entry.get("resolution") for entry in parent["challenged_relationships"]] == [expected]
+
+
+@pytest.mark.parametrize("by", ["J", "AJ"])
+def test_a_strategy_that_is_only_challenged_is_not_a_connecting_strategy(by):
+    case = Case.load({
+        "nodes": [{"id": "S", "type": "GSN Strategy", "text": "S"}, {"id": "J", "type": "GSN Justification", "text": "J"},
+                  {"id": "AJ", "type": "GSN Justification", "text": "J", "cites": "J"}],
+        "links": [{"from": by, "to": "S", "type": "challenges"}],
+    }, CATALOGUE)
+    assert case.parent_ids("J") == ["S"]
+    assert case.payload("J", "STRATEGY") == {"strategy_elements": []}
+
+
+def test_evidence_supporting_a_claim_directly_and_through_a_copy_has_one_parent():
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "C", "type": "GSN Context", "text": "C"},
+                  {"id": "AE", "type": "GSN Solution", "text": "E", "cites": "E"}, {"id": "E", "type": "GSN Solution", "text": "E"}],
+        "links": [{"from": "G", "to": "C", "type": "in_context_of"}]
+        + [{"from": "G", "to": each, "type": "supported_by"} for each in ("AE", "E")],
+    }, CATALOGUE)
+    assert case.parent_ids("E") == ["G"]
+    assert case.inherited("E")["ancestor_context"] == [{"id": "C", "distance": 1, "through": ["G"]}]
+    assert case.supported_claims("E")[1]["G"] == ["AE", "E"]

@@ -1,7 +1,7 @@
 {
   "$schema": "../fixture.schema.json",
   "id": "challenge-from-away-copy",
-  "description": "Sn1, Sn2 and CG1 are developed in the brake module, and their away copies challenge claims in the vehicle module. Each original lists what its copies challenge in PARENT, and inherits the context of those targets. AS1 and AS2 repeat Sn1 and both challenge G1, one answered and one sustained, so PARENT of Sn1 gives no resolution for G1. CHALLENGES of G1 names each copy with its own standing. AS1 also challenges the relationship from G0 to G1. AS3 supports G2, which PARENT leaves out and SUPPORTED_CLAIMS shows. Sn2 is used only to challenge, so its SUPPORTED_CLAIMS is empty.",
+  "description": "Sn1, Sn2 and CG1 are developed in the brake module, and their away copies challenge claims in the vehicle module. Each original lists what its copies challenge in PARENT, and inherits the context of those targets. AS1 and AS2 repeat Sn1 and both challenge G1, one answered and one sustained, so PARENT of Sn1 gives no resolution for G1. CHALLENGES of G1 names each copy with its own standing. AS1 also challenges the relationship from G0 to G1. AS3 supports G2, so G2 is a parent of Sn1 as well, and SUPPORTED_CLAIMS shows the route. Sn2 is used only to challenge, so its SUPPORTED_CLAIMS is empty.",
   "covers": [],
   "tags": [
     "structure"
@@ -191,6 +191,13 @@
                 }
               ],
               "module": "vehicle"
+            },
+            {
+              "element_id": "G2",
+              "element_type": "GSN Goal",
+              "text": "Every brake pad fault is detected.",
+              "relationship_type": "supported_by",
+              "module": "vehicle"
             }
           ]
         }
@@ -209,7 +216,8 @@
               "distance": 1,
               "through": [
                 "G0",
-                "G1"
+                "G1",
+                "G2"
               ]
             },
             {

@@ -6,7 +6,7 @@ Use the catalogue and both generated validators from one revision. SCCG 0.20.0 u
 
 ## Upgrade from 0.19.0 to 0.20.0
 
-The contract stays at 6.2.0. Four cases are settled ([#133](https://github.com/lasrod/safety-case-core-guidelines/issues/133)). A tool that has none of them only refreshes the catalogue and cached prompts.
+The contract stays at 6.2.0. Six cases are settled ([#133](https://github.com/lasrod/safety-case-core-guidelines/issues/133), [#135](https://github.com/lasrod/safety-case-core-guidelines/issues/135)). Refresh the catalogue, both generated validators and the cached prompts together. The result validator accepts only its own content version. A tool that has none of the six has nothing else to change.
 
 | Situation | Send |
 | --- | --- |
@@ -14,10 +14,12 @@ The contract stays at 6.2.0. Four cases are settled ([#133](https://github.com/l
 | Several elements make one challenge together | One row each in `CHALLENGES`, and `resolution` in the `PARENT` of each, all with the standing of the whole challenge |
 | Several relationships have the same kind and ends | One row per challenging element. Omit `resolution` if the records disagree |
 | An away copy of the selected element challenges something | The target in `PARENT` of the original, for every element type and for challenged relationships. Follow it in `INHERITED_CONTEXT` too |
+| An away copy of the selected evidence supports something | The claim or strategy it directly supports, in `PARENT` of the original and followed in `INHERITED_CONTEXT`. The copy is not a step and is not named |
+| A confidence argument also challenges something | `INHERITED_CONTEXT` from the challenged target and from what the assurance claim point marks |
 
-If the original and its copies challenge the same target, give `resolution` only when all of those challenges have the same one. Do not add what a copy supports to `PARENT`.
+If the original and its copies challenge the same target, give `resolution` only when all of those challenges have the same one. Do not add what an away goal supports to `PARENT` of the claim it repeats. Leave out context attached to a copy itself. List a strategy in `STRATEGY` only if the element supports or qualifies it.
 
-Compare [challenge-and-support](../conformance/cases/challenge-and-support.json), [challenge-joint](../conformance/cases/challenge-joint.json), [challenge-parallel-relationships](../conformance/cases/challenge-parallel-relationships.json) and [challenge-from-away-copy](../conformance/cases/challenge-from-away-copy.json).
+Compare [challenge-and-support](../conformance/cases/challenge-and-support.json), [challenge-joint](../conformance/cases/challenge-joint.json), [challenge-parallel-relationships](../conformance/cases/challenge-parallel-relationships.json), [challenge-from-away-copy](../conformance/cases/challenge-from-away-copy.json), [evidence-scope-through-copies](../conformance/cases/evidence-scope-through-copies.json) and [confidence-argument-challenges](../conformance/cases/confidence-argument-challenges.json).
 
 ## Upgrade from 0.18.0 to 0.19.0
 
