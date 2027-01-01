@@ -35,7 +35,7 @@ BELOW = ("CHILDREN", "STRATEGY", "EVIDENCE_PATH")
 CARDS = {
     ("PARENT", "claim"): ("What the claim supports", "a goal, or a strategy under a goal"),
     ("PARENT", "strategy"): ("The claim it argues for", "usually the goal above"),
-    ("PARENT", "evidence"): ("Directly above it", "often a strategy"),
+    ("PARENT", "evidence"): ("Directly above it", "or what it challenges"),
     ("PARENT", "challenge"): ("What it challenges", "an element, or a link between two"),
     ("PARENT", None): ("What it is attached to", "usually a goal or a strategy"),
     ("SUPPORTED_CLAIMS", None): ("Claims it supports", "past any strategy"),
@@ -116,7 +116,7 @@ class _Drawing:
         box = {"left": x + 6, "right": x + width - 6, "middle": True}
         self.text(x + width / 2, y + 29, heading, 17, bold=True, fill="#fff" if selected else INK, **box)
         self.text(x + width / 2, y + 52, detail, 14, fill="#fff" if selected else MUTE, **box)
-        self.text(x + width / 2, y + 77, package, 13, bold=True, fill="#d5f2ee" if selected else BLUE, **box)
+        self.text(x + width / 2, y + 77, package, 13, bold=True, fill="#fff" if selected else BLUE, **box)
 
 
 def _places(packages: list[str]) -> list[tuple[str, float, float]]:
@@ -133,7 +133,10 @@ def _places(packages: list[str]) -> list[tuple[str, float, float]]:
 
 def render_profile_svg(profile: dict, package_by_id: dict[str, dict]) -> str:
     required, optional = profile["required_data"], profile["optional_data"]
-    selected = next(p for p in required if package_by_id[p]["role"] == "selected_element")
+    # An unknown package is reported below, where what is drawn is compared with the profile.
+    selected = next((p for p in required if package_by_id.get(p, {}).get("role") == "selected_element"), None)
+    if selected is None:
+        raise DiagramError(f"{profile['id']} requires no selected-element package")
     role = package_by_id[selected]["element_role"]
     notes = NOTES.get(role, [])
     noted = {package for package, _ in notes if package}

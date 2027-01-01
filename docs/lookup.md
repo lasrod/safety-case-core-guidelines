@@ -24,6 +24,10 @@ Look up one thing at a time here. [Tool integration](../tool-integration.md) exp
 
 [![Claim review: required packages around the selected element, and optional packages beside them](../assets/profiles/claim_review.svg)](../assets/profiles/claim_review.svg)
 
+Required: `SELECTED_CLAIM`, `PARENT`, `CHILDREN`, `STRATEGY`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `EVIDENCE_PATH`, `CONFIDENCE_OF`
+
+Optional: `CHALLENGES`, `SIBLING_CLAIMS`, `EVIDENCE_ITEM`, `EVIDENCE_BASIS`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY`
+
 | Pass | Question | Guidelines |
 | --- | --- | --- |
 | `wording` | Is the claim stated well, as one falsifiable and unambiguous proposition, bounded, plainly worded, and no more confident than its support? | [CL.1](../index.md#cl1), [CL.2](../index.md#cl2), [CL.3](../index.md#cl3), [CL.4](../index.md#cl4), [CL.5](../index.md#cl5), [CL.6](../index.md#cl6), [RD.2](../index.md#rd2), [RD.4](../index.md#rd4), [RD.5](../index.md#rd5) |
@@ -37,6 +41,10 @@ Look up one thing at a time here. [Tool integration](../tool-integration.md) exp
 
 [![Strategy review: required packages around the selected element, and optional packages beside them](../assets/profiles/strategy_review.svg)](../assets/profiles/strategy_review.svg)
 
+Required: `SELECTED_STRATEGY`, `PARENT`, `CHILDREN`, `DIRECT_CONTEXT`
+
+Optional: `CHALLENGES`, `INHERITED_CONTEXT`, `EVIDENCE_PATH`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY`
+
 Guidelines: [AR.1](../index.md#ar1), [AR.2](../index.md#ar2), [EV.9](../index.md#ev9), [EV.10](../index.md#ev10), [SU.1](../index.md#su1), [SU.2](../index.md#su2), [LF.1](../index.md#lf1)
 
 ### Evidence review
@@ -44,6 +52,10 @@ Guidelines: [AR.1](../index.md#ar1), [AR.2](../index.md#ar2), [EV.9](../index.md
 `evidence_review`, for GSN Solution, CAE Evidence.
 
 [![Evidence review: required packages around the selected element, and optional packages beside them](../assets/profiles/evidence_review.svg)](../assets/profiles/evidence_review.svg)
+
+Required: `SELECTED_EVIDENCE`, `EVIDENCE_ITEM`, `PARENT`, `INHERITED_CONTEXT`, `SUPPORTED_CLAIMS`
+
+Optional: `CHALLENGES`, `EVIDENCE_BASIS`, `DIRECT_CONTEXT`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY`
 
 Guidelines: [AR.1](../index.md#ar1), [EV.1](../index.md#ev1), [EV.2](../index.md#ev2), [EV.4](../index.md#ev4), [EV.5](../index.md#ev5), [EV.6](../index.md#ev6), [EV.7](../index.md#ev7), [EV.8](../index.md#ev8), [EV.10](../index.md#ev10), [SU.1](../index.md#su1), [SU.3](../index.md#su3), [SU.6](../index.md#su6), [SU.7](../index.md#su7), [SU.8](../index.md#su8), [SU.11](../index.md#su11), [LF.2](../index.md#lf2), [LF.5](../index.md#lf5), [LF.7](../index.md#lf7), [RD.1](../index.md#rd1)
 
@@ -53,6 +65,10 @@ Guidelines: [AR.1](../index.md#ar1), [EV.1](../index.md#ev1), [EV.2](../index.md
 
 [![Assumption review: required packages around the selected element, and optional packages beside them](../assets/profiles/assumption_review.svg)](../assets/profiles/assumption_review.svg)
 
+Required: `SELECTED_ASSUMPTION`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`
+
+Optional: `CHALLENGES`, `PARENT`, `CHANGE_HISTORY`, `PROJECT_GLOSSARY`
+
 Guidelines: [AR.1](../index.md#ar1), [AR.7](../index.md#ar7), [SU.1](../index.md#su1), [SU.2](../index.md#su2), [SU.4](../index.md#su4), [SU.10](../index.md#su10), [RD.1](../index.md#rd1)
 
 ### Justification review
@@ -60,6 +76,10 @@ Guidelines: [AR.1](../index.md#ar1), [AR.7](../index.md#ar7), [SU.1](../index.md
 `justification_review`, for GSN Justification, GSN Confidence Argument, CAE Warrant, CAE Side-warrant, CAE Side-claim.
 
 [![Justification review: required packages around the selected element, and optional packages beside them](../assets/profiles/justification_review.svg)](../assets/profiles/justification_review.svg)
+
+Required: `SELECTED_JUSTIFICATION`, `PARENT`, `CONFIDENCE_OF`
+
+Optional: `CHALLENGES`, `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_PATH`, `EVIDENCE_ITEM`, `EVIDENCE_BASIS`, `CHANGE_HISTORY`
 
 Guidelines: [AR.1](../index.md#ar1), [AR.8](../index.md#ar8), [AR.9](../index.md#ar9), [EV.5](../index.md#ev5), [SU.1](../index.md#su1), [SU.3](../index.md#su3), [SU.5](../index.md#su5), [SU.7](../index.md#su7), [LF.3](../index.md#lf3), [LF.4](../index.md#lf4), [RD.1](../index.md#rd1), [RD.5](../index.md#rd5)
 
@@ -69,6 +89,10 @@ Guidelines: [AR.1](../index.md#ar1), [AR.8](../index.md#ar8), [AR.9](../index.md
 
 [![Context review: required packages around the selected element, and optional packages beside them](../assets/profiles/context_review.svg)](../assets/profiles/context_review.svg)
 
+Required: `SELECTED_CONTEXT`, `PARENT`, `INHERITED_CONTEXT`
+
+Optional: `CHALLENGES`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY`
+
 Guidelines: [CL.5](../index.md#cl5), [AR.1](../index.md#ar1), [AR.5](../index.md#ar5), [AR.6](../index.md#ar6), [AR.7](../index.md#ar7), [SU.1](../index.md#su1), [RD.1](../index.md#rd1), [RD.3](../index.md#rd3)
 
 ### Challenge review
@@ -76,6 +100,10 @@ Guidelines: [CL.5](../index.md#cl5), [AR.1](../index.md#ar1), [AR.5](../index.md
 `challenge_review`, for GSN Counter Claim, CAE Defeater.
 
 [![Challenge review: required packages around the selected element, and optional packages beside them](../assets/profiles/challenge_review.svg)](../assets/profiles/challenge_review.svg)
+
+Required: `SELECTED_CHALLENGE`, `PARENT`, `INHERITED_CONTEXT`
+
+Optional: `CHALLENGES`, `CHILDREN`, `DIRECT_CONTEXT`, `CHANGE_HISTORY`
 
 Guidelines: [CL.1](../index.md#cl1), [CL.4](../index.md#cl4), [AR.1](../index.md#ar1), [SU.11](../index.md#su11)
 

@@ -20,7 +20,7 @@
 <rect x="420" y="234" width="280" height="92" rx="10" fill="#0b7a70" stroke="#0b7a70" stroke-width="2"/>
 <text x="560" y="263" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">The challenge under review</text>
 <text x="560" y="286" font-size="14" fill="#fff" text-anchor="middle">what the reviewer judges</text>
-<text x="560" y="311" font-size="13" fill="#d5f2ee" font-weight="700" text-anchor="middle">SELECTED_CHALLENGE</text>
+<text x="560" y="311" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">SELECTED_CHALLENGE</text>
 <rect x="750" y="80" width="280" height="260" rx="12" fill="#fff" stroke="#8796a3" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="770" y="110" font-size="16" fill="#17324a" font-weight="700">Optional: send if you have it</text>
 <text x="770" y="144" font-size="15" fill="#17324a">Doubts raised against it</text>

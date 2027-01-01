@@ -18,6 +18,10 @@ Look up one thing at a time here. [Tool integration](../tool-integration.md) exp
 `{{ profile.id }}`, for {{ profile.applies_to | join(', ') }}.
 
 [![{{ profile.display_name }}: required packages around the selected element, and optional packages beside them](../assets/profiles/{{ profile.id }}.svg)](../assets/profiles/{{ profile.id }}.svg)
+
+Required: {% for id in profile.required_data %}`{{ id }}`{{ '' if loop.last else ', ' }}{% endfor %}
+
+Optional: {% for id in profile.optional_data %}`{{ id }}`{{ '' if loop.last else ', ' }}{% endfor %}
 {% if profile.review_passes %}
 | Pass | Question | Guidelines |
 | --- | --- | --- |

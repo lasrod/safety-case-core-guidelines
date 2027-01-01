@@ -18,7 +18,7 @@
 <text x="420" y="171" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">SUPPORTED_CLAIMS</text>
 <rect x="520" y="94" width="180" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
 <text x="610" y="123" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Directly above it</text>
-<text x="610" y="146" font-size="14" fill="#52677a" text-anchor="middle">often a strategy</text>
+<text x="610" y="146" font-size="14" fill="#52677a" text-anchor="middle">or what it challenges</text>
 <text x="610" y="171" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">PARENT</text>
 <path d="M360,280 L420,280" stroke="#17324a" stroke-width="2"/>
 <rect x="140" y="234" width="220" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
@@ -28,7 +28,7 @@
 <rect x="420" y="234" width="280" height="92" rx="10" fill="#0b7a70" stroke="#0b7a70" stroke-width="2"/>
 <text x="560" y="263" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">The evidence under review</text>
 <text x="560" y="286" font-size="14" fill="#fff" text-anchor="middle">what the reviewer judges</text>
-<text x="560" y="311" font-size="13" fill="#d5f2ee" font-weight="700" text-anchor="middle">SELECTED_EVIDENCE</text>
+<text x="560" y="311" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">SELECTED_EVIDENCE</text>
 <text x="30" y="380" font-size="14" fill="#52677a">Packages can overlap: a claim directly above the evidence is in both PARENT and SUPPORTED_CLAIMS.</text>
 <rect x="750" y="80" width="280" height="342" rx="12" fill="#fff" stroke="#8796a3" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="770" y="110" font-size="16" fill="#17324a" font-weight="700">Optional: send if you have it</text>
