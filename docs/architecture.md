@@ -4,6 +4,8 @@ title: Architecture & rationale
 description: How SCCG separates facts about a case from judgments about its argument.
 ---
 
+Each section answers one question about why SCCG works as it does. For how to build a tool, see [Tool integration](../tool-integration.md).
+
 ## Who decides what?
 
 Which report does the author cite? A tool can follow the link. Does that report justify the claim? That takes judgment.
@@ -15,29 +17,15 @@ Which report does the author cite? A tool can follow the link. Does that report 
 | Tool | Follow links, collect facts, run pre-checks and record coverage. |
 | Reviewer | Judge each use, explain defects and identify unresolved questions. |
 
-The **catalogue** defines a review profile for each selectable element type. A GSN Solution and CAE Evidence share the same role and profile. This keeps the questions consistent across notations.
+A tool collects the facts in a **packet** of data packages. A valid packet can still miss a link in the case, and a valid result can still hold a wrong judgment. So the [conformance cases](../conformance/README.md) test what tools send, and the [benchmark](../benchmark/README.md) tests what reviewers conclude.
 
-```text
-Case snapshot + selection + catalogue
-                 ↓
-     Tool builds a review packet
-                 ↓
-     Reviewer returns assessments
-                 ↓
-     Tool validates and records coverage
-```
-
-A **packet** contains groups of facts called data packages. Each answers a specific question. A valid packet can still omit a link in the source case. A valid result can still contain a mistaken judgment. [Conformance tests](../conformance/README.md) check what tools supply. [Evaluation](../benchmark/README.md) examines what reviewers conclude.
-
-[Follow a review](review-approach.md) or [open the editable cases](examples/index.md).
+GSN and CAE elements with the same role share one review profile, so the questions are the same in both notations.
 
 ## Can a packet mention something you cannot select?
 
-G1 cites the brake module through M1. A reviewer needs to see M1 and the module it references. Calling M1 a goal would make it look like a direct sub-claim and could trigger a missing-strategy check. Dropping M1 would hide support.
+Yes. G1 cites the brake module through M1. Calling M1 a goal would make it look like a sub-claim and could trigger a missing-strategy check. Dropping it would hide support.
 
-SCCG uses [one vocabulary](lookup.md#element-types) for both tasks. The type identifies M1 as a GSN Module Reference. Its `cites` field identifies the target. Only types with an `element_role` can start a review. A tool can therefore preserve the reference without inventing a review for it.
-
-The same distinction applies to imports. If the source gives no type, use `Unknown`. If it names a type that has no mapping, use `Other` and retain the name in `source_type`. In either case, leave the review role unset. Compare the [packet](../conformance/cases/packet-element-types.json) with [traversal across a module interface](../conformance/cases/ev1-module-reference-interface.json). See [#63](https://github.com/lasrod/safety-case-core-guidelines/issues/63) and [PR #118](https://github.com/lasrod/safety-case-core-guidelines/pull/118).
+So [one list of types](lookup.md#element-types) covers both, and only types with an `element_role` can be reviewed. M1 is sent as a GSN Module Reference, and `cites` names its target. Compare the [packet](../conformance/cases/packet-element-types.json) and [#63](https://github.com/lasrod/safety-case-core-guidelines/issues/63).
 
 ## Two views of the shared report
 
@@ -47,54 +35,44 @@ The same distinction applies to imports. If the source gives no type, use `Unkno
 
 [Open the editable case](examples/shared-evidence/shared-evidence.sacm.xmi)
 
-Assurance Forge repeats E and J on each branch. Each ID denotes one item. In the [matching fixture](../conformance/cases/supported-claims-shared-report-gsn.json), selecting E reveals two immediate users, GI and GO. The search stops there, before the higher goals TI and TO.
+The drawing repeats E and J on each branch, but each ID is one item. In the [matching fixture](../conformance/cases/supported-claims-shared-report-gsn.json), selecting E shows its two users, GI and GO. The search stops there, before the higher goals TI and TO.
 
-Select GO instead to assess the combined support from E and E2. A claim can also reach evidence through intermediate steps, so an empty list of other **direct** evidence cannot rule out further support. [Compare the two graphs](examples/shared-evidence/README.md).
+Select GO instead to judge E and E2 together. [Compare the two graphs](examples/shared-evidence/README.md).
 
 ## Why three views of support?
 
-[LF.2](../index.md#lf2) asks whether a premise bears on the immediate assertion. Following E all the way to a system safety claim would ask the report to establish too much.
+[LF.2](../index.md#lf2) asks whether a premise bears on what it directly supports. Following E up to a system safety claim would ask the report to prove too much.
 
-| Choice | Consequence |
+| Package | Why the others cannot replace it |
 | --- | --- |
-| Broaden `PARENT` | Mixing immediate and remote users hides which elements actually cite E. |
-| Reverse `EVIDENCE_PATH` | A downward search for evidence has no rule for deciding which assertion to stop at on the way up. |
-| Add `SUPPORTED_CLAIMS` | Keep parents immediate. Stop at the nearest claim, challenge or justification **on each path**. |
+| `PARENT` | Shows which elements actually cite E. Adding remote users would hide that. |
+| `EVIDENCE_PATH` | Goes down to the evidence. Reversed, it has no rule for where to stop. |
+| `SUPPORTED_CLAIMS` | Goes up and stops at the nearest claim, challenge or justification **on each path**. |
 
-Suppose GI cites E directly and GO reaches it through SO. Stopping the entire search when GI appears loses GO. Keep each route through `via`, reuse visited nodes and guard against cycles. This preserves shared paths without copying every branch. See [#78](https://github.com/lasrod/safety-case-core-guidelines/issues/78) and [PR #96](https://github.com/lasrod/safety-case-core-guidelines/pull/96).
+Suppose GI cites E directly and GO reaches it through SO. Stopping the whole search at GI would lose GO. `via` keeps each route without copying shared steps. See [#78](https://github.com/lasrod/safety-case-core-guidelines/issues/78).
 
-**Why include other evidence IDs?** In the [two-claim case](../conformance/cases/other-evidence-shared.json), only G1 has another direct report. IDs reveal that difference without copying reports. A missing inventory means unknown, an empty complete list means none, and a cut list reports omissions. See [#107](https://github.com/lasrod/safety-case-core-guidelines/issues/107) and [PR #111](https://github.com/lasrod/safety-case-core-guidelines/pull/111).
+**Why list the IDs of other evidence?** They show whether E is the only direct report, without copying the others. A missing list means unknown, an empty complete list means none, and a cut list says how many were left out. A claim can also reach evidence through other steps, so an empty list does not rule out further support. See the [two-claim case](../conformance/cases/other-evidence-shared.json) and [#107](https://github.com/lasrod/safety-case-core-guidelines/issues/107).
 
-### Why keep justification separate?
-
-J says the sensor configuration was identical in both runs. It explains the comparison. Counting J as test evidence would let the explanation support itself.
-
-Select J to inspect the records behind that statement. In the fixture, E appears once with origins GI and GO. E2 has origin GO. The reviewer must still check whether the records identify the configuration.
-
-## From fixture to assessment
-
-1. **Select E.** Its role selects [evidence review](lookup.md#evidence-review). The tool supplies the citation in `EVIDENCE_ITEM`, GI and GO in `PARENT`, and the same claims in `SUPPORTED_CLAIMS` with E2 listed only for GO.
-2. **Check the reference.** Section 6.3 passes the precision check. Missing control metadata triggers a candidate. A date alone can silence that check. Verify the owner separately under [EV.7](../index.md#ev7).
-3. **Judge the use.** If the author extrapolates indoor results without justification, record the [LF.5 finding](review-approach.md#write-a-finding) against E with GO in `concerns`. A report measuring only power consumption would raise LF.2 instead.
-4. **Account for coverage.** The tool records one assessment per guideline in a completed pass. Several findings can share that assessment. A timed-out pass contributes no coverage even if some answers survive. See [result tests](../tests/test_review_result.py), [#82](https://github.com/lasrod/safety-case-core-guidelines/issues/82) and [PR #102](https://github.com/lasrod/safety-case-core-guidelines/pull/102).
-
-A well-controlled live report can still overwrite yesterday's results. [EV.8](../index.md#ev8) asks whether the reviewed version remains retrievable. See the [paired cases](../benchmark/README.md#supplemental-review-cases-for-ev7-and-ev8) and [PR #104](https://github.com/lasrod/safety-case-core-guidelines/pull/104).
+**Why keep justification separate?** J says the sensor was configured the same way in both runs. Counting J as test evidence would let the explanation support itself. Select J to see the records behind it.
 
 ## Why flag “shall” if a claim can quote a requirement?
 
-“The brake shall engage within 0.5 s” states an obligation. If the brake takes 0.8 s, the obligation still stands. The same measurement refutes “The brake engages within 0.5 s”.
+“The brake shall engage within 0.5 s” is an obligation. If the brake takes 0.8 s, the obligation still stands. The same measurement refutes “The brake engages within 0.5 s”.
 
-SCCG uses one set of [CL.1](../index.md#cl1) markers and two [pre-checks](lookup.md#pre-checks). Each check identifies one selected package, so a tool can attach the candidate to the claim or the challenge that contains the wording. Combining both packages in one check would leave the selection ambiguous.
+A claim can quote a requirement and say that it was met. So the [pre-checks](lookup.md#pre-checks) ignore an [embedded quotation](../conformance/cases/cl1-requirement-quotes.json), but check a requirement quoted on its own. A reviewer decides what the sentence says. A clear result proves little: “Brake monitor safety” is [clear too](../conformance/cases/cl1-requirement-clear.json), and it is only a topic.
 
-A claim can quote a requirement and assert that it was met. Ignore the [embedded quotation](../conformance/cases/cl1-requirement-quotes.json), but keep checking a requirement quoted on its own. A reviewer still decides what the sentence asserts. Even “Brake monitor safety” gives a [clear result](../conformance/cases/cl1-requirement-clear.json) despite being a topic label. The markers include Japanese terms. See [#65](https://github.com/lasrod/safety-case-core-guidelines/issues/65) and [PR #121](https://github.com/lasrod/safety-case-core-guidelines/pull/121).
+There is one check for claims and one for challenges, so that each candidate belongs to one selected element. See [#65](https://github.com/lasrod/safety-case-core-guidelines/issues/65).
 
 ## Who reviews a missing reasoning step?
 
-A brake controller is claimed to be safe. Its only sub-claim says hazard H1 is mitigated. Why would that establish safety? The [pre-check](../conformance/cases/ar2-claim-to-sub-claim.json) detects the direct link. A reviewer decides whether the case explains the inference.
+The reviewer of the claim above it, because a missing strategy cannot be selected. A brake controller is claimed to be safe, and its only sub-claim says hazard H1 is mitigated. The [pre-check](../conformance/cases/ar2-claim-to-sub-claim.json) finds the direct link, and the reviewer decides whether the case explains the step. An existing strategy is judged in its own review.
 
-A missing strategy cannot be selected for review. If only a strategy review could report [AR.2](../index.md#ar2), the claim reviewer would have no way to record that finding. So the [Structure pass](lookup.md#claim-review) owns missing explanations for direct sub-claims. If a GSN strategy or CAE argument exists, assess its explanation when reviewing that element. This keeps one assessment per requested guideline without an exception to the result validator.
+- **Judge [branch by branch](../conformance/cases/ar2-mixed-branches.json).** A strategy on one branch can stand beside a direct sub-claim on another.
+- **[Direct evidence](../conformance/cases/ar2-direct-evidence-only.json) needs no strategy.**
+- **A missing strategy alone is not a finding.** A claim about two named hoists, with one sub-claim for each, already shows how it is divided.
+- **[AR.1](../index.md#ar1) or [AR.2](../index.md#ar2)?** AR.1 is for reasoning in the wrong element. AR.2 is for a missing or unclear step.
 
-Apply this rule [branch by branch](../conformance/cases/ar2-mixed-branches.json). A strategy on one branch can coexist with a direct sub-claim on another. [Direct evidence alone](../conformance/cases/ar2-direct-evidence-only.json) needs no decomposition rule. Use [AR.1](../index.md#ar1) for reasoning placed in the wrong element and AR.2 for a missing or unclear inference. A missing strategy alone is not a finding: a claim about two named hoists, supported by one sub-claim for each, already shows its rule ([#123](https://github.com/lasrod/safety-case-core-guidelines/issues/123)). See [#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66) and [PR #117](https://github.com/lasrod/safety-case-core-guidelines/pull/117).
+See [#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66) and [#123](https://github.com/lasrod/safety-case-core-guidelines/issues/123).
 
 ## Who covers restart?
 
@@ -102,11 +80,9 @@ Apply this rule [branch by branch](../conformance/cases/ar2-mixed-branches.json)
 
 [Open the editable case](examples/siblings/siblings.sacm.xmi)
 
-Review **G2**. The strategy names restart. G4 covers the same event in other words (“the controller boots again”). Leave restart out of G2's findings. If the division is unclear, check it when reviewing S1.
+Review **G2**. The strategy names restart, and G4 covers it in other words (“the controller boots again”). So G2 has no gap there. If the division is unclear, that is a question for the review of S1.
 
-Parent links alone cannot tell you what G4 says. `SIBLING_CLAIMS` supplies statements grouped by strategy so separate decompositions stay separate. Compare the [drawing’s packet](../conformance/cases/siblings-by-strategy-gsn.json) with [multiple parents](../conformance/cases/siblings-by-strategy.json).
-
-[#108](https://github.com/lasrod/safety-case-core-guidelines/issues/108) and [PR #111](https://github.com/lasrod/safety-case-core-guidelines/pull/111) explain why the packet carries these facts.
+Parent links alone cannot show what G4 says, so `SIBLING_CLAIMS` sends the statements, grouped by strategy. Compare the [packet](../conformance/cases/siblings-by-strategy-gsn.json), the one with [several parents](../conformance/cases/siblings-by-strategy.json), and [#108](https://github.com/lasrod/safety-case-core-guidelines/issues/108).
 
 ## Confidence in evidence has its own support
 
@@ -114,39 +90,33 @@ Parent links alone cannot tell you what G4 says. `SIBLING_CLAIMS` supplies state
 
 [Open the editable case](examples/confidence/confidence.sacm.xmi)
 
-**Does a calibrated rig prove the gate stayed closed?** Sn2 helps establish trust in the test. Sn3 reports what happened to the gate. Using Sn3 to establish its own credibility risks circular reasoning.
+**Does a calibrated rig prove the gate stayed closed?** No. Sn2 gives trust in the test, and Sn3 says what the gate did. Using Sn3 to show that Sn3 can be trusted would be circular.
 
-Trace Sn2 up to CA1. When reviewing CA1, follow support from both CA1 and G1. Record each origin on the evidence it reaches. A single shared list avoids counting or truncating the same record twice.
+When CA1 is reviewed, the tool follows support from both CA1 and G1, and marks each item with where it came from. One shared list avoids counting a record twice. Compare [direct support](../conformance/cases/supported-claims-confidence-gsn.json), [support through a strategy](../conformance/cases/supported-claims-other-elements.json) and [#97](https://github.com/lasrod/safety-case-core-guidelines/issues/97).
 
-Compare [direct support](../conformance/cases/supported-claims-confidence-gsn.json) with [support through a strategy](../conformance/cases/supported-claims-other-elements.json). See [#97](https://github.com/lasrod/safety-case-core-guidelines/issues/97) and [PR #99](https://github.com/lasrod/safety-case-core-guidelines/pull/99).
-
-### One identity can have several uses
-
-In the [challenge case](../conformance/cases/challenge-target-scope.json), H carries assumption A1 directly and inherits it through G2 and G3. Preserve both relationships, contributing parents and minimum distance. Merging by text could erase distinct assumptions. Counting repeated IDs as corroboration would inflate support. See [#83](https://github.com/lasrod/safety-case-core-guidelines/issues/83) and [PR #101](https://github.com/lasrod/safety-case-core-guidelines/pull/101).
+**What if one item has several uses?** In the [challenge case](../conformance/cases/challenge-target-scope.json), H carries assumption A1 directly and also inherits it. Both are kept. Merging by text could remove distinct assumptions, and counting a repeated ID as extra support would inflate it. See [#83](https://github.com/lasrod/safety-case-core-guidelines/issues/83).
 
 ## What must a packet say about the case around it?
 
-**Has anyone already raised this doubt?** In the [challenge example](../conformance/cases/challenges-by-target.json), CG1 names G1 as its parent. `CHALLENGES` names CG1 in G1's packet. Without it, a reviewer of G1 could report as missing a doubt that the case already records.
+**Has anyone already raised this doubt?** In the [challenge example](../conformance/cases/challenges-by-target.json), CG1 challenges G1. Without `CHALLENGES` in G1's packet, its reviewer could report a doubt as missing that the case already records. It is a package of its own so that its state can separate "the case records none" from "the tool cannot say".
 
-`CHALLENGES` is a package of its own, not a field of the selected element. Its availability state then separates "the case records none" (`empty`) from "the tool cannot say" (`not_implemented`), and a cut list can count what it left out.
-
-**Is the support below complete?** `EVIDENCE_PATH` follows routes to evidence, so a claim left undeveloped is not on any of them. The [undeveloped example](../conformance/cases/undeveloped-below.json) lists such claims beside the evidence. They say where support is unfinished and are not defects by themselves.
+**Is the support below complete?** `EVIDENCE_PATH` follows routes to evidence, so a claim left undeveloped is not on any of them. The [undeveloped example](../conformance/cases/undeveloped-below.json) lists such claims beside the evidence. They show unfinished support, and are not defects by themselves.
 
 See [#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126).
 
 ## Where does a challenge stand?
 
-**Does a reply answer a challenge?** Only when someone accepts it. In the [standing example](../conformance/cases/challenge-standing.json), CG1 says that braking fails on ice and CG2 replies that the vehicle never drives there. Calling CG1 `answered` would let any reply settle a challenge. It stays `open`, and its own review shows CG2.
+**Does a reply answer a challenge?** Only when someone accepts it. In the [standing example](../conformance/cases/challenge-standing.json), CG1 says that braking fails on ice and CG2 replies that the vehicle never drives there. CG1 stays `open`. Otherwise any reply would settle a challenge.
 
-**Is a challenge to a challenge's link the same as a challenge to that challenge?** Strictly, no. In the [relationship example](../conformance/cases/challenge-relationships.json), CG3 accepts that the test cart was unloaded and disputes that this matters. SCCG still lists it as a challenge to CG2. Naming the link would need a target that is not an element, for a rare case. The text of CG3 carries the difference.
+**Is a challenge to a challenge's link a challenge to that challenge?** Strictly, no. SCCG lists it as one, because naming the link would need a new kind of target for a rare case. Its text carries the difference. See the [relationship example](../conformance/cases/challenge-relationships.json).
 
-**Does a challenge to a reused claim concern the original?** It may not. In the [away example](../conformance/cases/challenge-away-copy.json), CG2 objects to using the brake claim for towing. The original lists it, because its reviewer may be the only one who can act. `recorded_on` shows that the objection is to one use.
+**Does a challenge to a reused claim concern the original?** It may not. In the [away example](../conformance/cases/challenge-away-copy.json), CG2 objects to using the brake claim for towing. The original lists it, because its reviewer may be the only one who can act, and `recorded_on` shows that it is about one use.
 
-**Who reviews a challenge made through a copy?** The review of the original, because a copy has none. In the [copied challenge example](../conformance/cases/challenge-from-away-copy.json), a pad inspection record is used only to challenge a claim in another module. Without that target in `PARENT`, the record looks unattached and SU.11 looks not applicable.
+**Who reviews a challenge made through a copy?** The reviewer of the original, because a copy has no review. In the [copied challenge example](../conformance/cases/challenge-from-away-copy.json), an inspection record is only used to challenge a claim in another module. Without that target in `PARENT`, the record looks unattached.
 
-**Does evidence take the scope of a claim it supports through a copy?** Yes. In the [copied evidence example](../conformance/cases/evidence-scope-through-copies.json), a report on dry-track runs is cited in another module for wet roads. Only the review of the original can catch that, so the wet-road claim is in its `PARENT` and its scope in `INHERITED_CONTEXT`. A claim reused through an away goal is different. It is developed for its own module, and the review of the claim that reuses it judges whether it fits there. See [#135](https://github.com/lasrod/safety-case-core-guidelines/issues/135).
+**Does evidence take the scope of a claim it supports through a copy?** Yes. In the [copied evidence example](../conformance/cases/evidence-scope-through-copies.json), a dry-track report is cited for wet roads in another module, and only the review of the original can catch that. A claim reused through an away goal is different: the claim that reuses it is where the fit is judged. See [#135](https://github.com/lasrod/safety-case-core-guidelines/issues/135).
 
-Some distinctions are left out, because each would need a new field for a rare case:
+Some rare distinctions are left out, because each would need a new field:
 
 | Not shown | Where to look |
 | --- | --- |
@@ -160,7 +130,7 @@ See [#129](https://github.com/lasrod/safety-case-core-guidelines/issues/129) and
 
 ## Who reviews counter-evidence?
 
-GSN v3 §1:6.4 asks that a counter goal claim a challenge, that a solution used against the argument reference evidence that challenges it, and that the crux of the challenge be clear. Three things need different reviews. The table is the audit for [#120](https://github.com/lasrod/safety-case-core-guidelines/issues/120), using a braking case.
+It depends on what is wrong:
 
 | In the case | Defect | Guideline | Reviewed in |
 | --- | --- | --- | --- |
@@ -171,15 +141,13 @@ GSN v3 §1:6.4 asks that a counter goal claim a challenge, that a solution used 
 | The same evidence, never answered | Unresolved challenge | SU.11 | `evidence_review` |
 | Failed runs in a cited report, with no challenge raised | Adverse result left unanswered | LF.7 | `claim_review` and `evidence_review` |
 
-The evidence review asks whether the challenge was answered, because no other review of that evidence would. Its target is in `PARENT`, and `SUPPORTED_CLAIMS` is empty if the evidence supports nothing. The alternative was to give such evidence the challenge role. That would drop the checks on its citation and control, which counter-evidence needs as much as any other evidence. See [the packet case](../conformance/cases/challenges-by-target.json).
+Evidence that challenges keeps the evidence role. Giving it the challenge role would drop the checks on its citation and control. Its target is in `PARENT`, and `SUPPORTED_CLAIMS` is empty if it supports nothing. See the [packet](../conformance/cases/challenges-by-target.json) and [#120](https://github.com/lasrod/safety-case-core-guidelines/issues/120).
 
-## Why publish Japanese terms with their own matching rule?
+## Why do Japanese terms have their own matching rule?
 
-English terms are matched as whole words. Japanese has no spaces, so an added term such as なければならない would never match inside a sentence. Missing terms also failed in two directions: an obligation passed unseen, while a precise citation such as 第4節 was reported as vague.
+English terms match as whole words. Japanese has no spaces, so なければならない would never match inside a sentence. Matching short terms anywhere fails too: 表 (table) also occurs in 代表 (representative). So terms such as 表 and 節 count only beside a number.
 
-The alternative was to match short terms anywhere. 表 (table) also occurs in 代表 (representative), and would hide vague citations. Terms such as 表 and 節 therefore count only beside a number. Running every language on all text avoids guessing the language of mixed text.
-
-The audit for [#119](https://github.com/lasrod/safety-case-core-guidelines/issues/119) covers every marker. Only the markers of CL.1, EV.4, EV.7 and EV.8 decide a pre-check, and they have Japanese terms. The others support suggested checks and remain English only.
+Every term runs on all text, which avoids guessing the language of mixed text. Only the markers that decide a pre-check have Japanese terms. See [#119](https://github.com/lasrod/safety-case-core-guidelines/issues/119).
 
 ## What was available?
 
@@ -187,42 +155,32 @@ The audit for [#119](https://github.com/lasrod/safety-case-core-guidelines/issue
 
 [Open the editable case](examples/availability/availability.sacm.xmi)
 
-**Can the reviewer conclude that the log is missing?** It depends on what the tool searched. Compare these variations on the drawing.
+**Can the reviewer conclude that the log is missing?** It depends on what the tool could search.
 
-| Observation | Conclusion |
+| What happened | What follows |
 | --- | --- |
-| Remove Sn1 and confirm [no evidence path](../conformance/cases/ev1-no-evidence-path.json) for a developed claim. | The empty search raises an EV.1 candidate. |
-| Follow AG1 into an [inaccessible module](../conformance/cases/ev1-citation-not-available.json). | Preserve the citation. Support beyond it remains unknown. |
-| Supply the reference but withhold the log's contents. | The path can be available while the measurements remain unverifiable. |
-| [Cut a list](../conformance/generated/scale-wide-300.json) or leave candidates unchecked. | Mark the package partial and count omissions, even if the returned list is empty. |
+| Sn1 is removed, and the tool finds [no evidence path](../conformance/cases/ev1-no-evidence-path.json) for a developed claim | An EV.1 candidate |
+| AG1 leads to a [module the tool cannot open](../conformance/cases/ev1-citation-not-available.json) | The citation is kept. Support beyond it is unknown |
+| The reference is sent without the log's contents | The path is available, but the measurements cannot be verified |
+| [A list was cut](../conformance/generated/scale-wide-300.json), or some items were not checked | The package is partial, even if its list is empty |
 
-The tool keeps one availability record per review. Otherwise two passes could disagree about what the same packet contained. A source the tool lacks (`not_implemented`) and information deliberately held back (`withheld`) both leave the case open to question. Neither establishes a defect.
-
-A reviewer who needs more information records `cannot_judge` with a reason. If the selection itself is unavailable, the tool records `not_performed`.
-
-Package limits bound item counts. Measure the serialized request too. Preserve omission counts when reducing it. See [availability and limits](../tool-integration.md#say-what-is-missing).
-
-- Inaccessible citations — [#77](https://github.com/lasrod/safety-case-core-guidelines/issues/77) and [PR #91](https://github.com/lasrod/safety-case-core-guidelines/pull/91)
-- One availability record — [#80](https://github.com/lasrod/safety-case-core-guidelines/issues/80), [#81](https://github.com/lasrod/safety-case-core-guidelines/issues/81), [#87](https://github.com/lasrod/safety-case-core-guidelines/issues/87) and [PR #92](https://github.com/lasrod/safety-case-core-guidelines/pull/92)
-- Partial lists — [#93](https://github.com/lasrod/safety-case-core-guidelines/issues/93) and [PR #94](https://github.com/lasrod/safety-case-core-guidelines/pull/94)
+The tool records each state once per review. Otherwise two passes could disagree about the same packet. See [Say what is missing](../tool-integration.md#say-what-is-missing), [#77](https://github.com/lasrod/safety-case-core-guidelines/issues/77), [#80](https://github.com/lasrod/safety-case-core-guidelines/issues/80) and [#93](https://github.com/lasrod/safety-case-core-guidelines/issues/93).
 
 ## Why split claim reviews?
 
-The four [claim review passes](lookup.md#claim-review) divide 36 guidelines by question. Each guideline appears once. Grouping related coverage defects in the sufficiency pass lets one reviewer choose the right finding.
+The four [claim review passes](lookup.md#claim-review) divide 36 guidelines by question. The sufficiency pass holds LF.5, LF.7, RD.3 and SU.1 together, so one reviewer chooses between them.
 
 [![G1 claims 0 to 40 °C. Sn1 reports successful tests from 15 to 25 °C.](../assets/illustrations/findings.svg)](../assets/illustrations/findings.svg)
 
 [Open the editable case](examples/findings/findings.sacm.xmi)
 
-**What changes the finding?** Assume Sn1 is the only support. Compare the drawing with three variations.
+**What changes the finding?** Assume that Sn1 is the only support.
 
-| What the reviewer sees | Which question to ask |
+| What the reviewer sees | Finding |
 | --- | --- |
-| Only the range shown above | **LF.5** — What justifies extending the results to 0–40 °C? |
-| The report explicitly excludes cold operation and the claim hides it | **RD.3** — Where can the reader see that exclusion at the claim? |
-| The report records a failed cold test that the argument ignores | **LF.7** — How does the argument answer the adverse result? |
-| A separate credible concern about sensor reliability | **SU.1** — Has the author addressed that challenge? |
+| Only the range shown above | **LF.5:** What justifies extending the results to 0–40 °C? |
+| The report excludes cold operation and the claim hides it | **RD.3:** Where can the reader see that exclusion at the claim? |
+| The report records a failed cold test that the argument ignores | **LF.7:** How does the argument answer the adverse result? |
+| A separate credible concern about sensor reliability | **SU.1:** Has the author addressed that challenge? |
 
-A stated exclusion is different from a failed test. A narrow range alone gives no second SU.1 finding. Assess each guideline independently and assign each distinct defect once.
-
-See [#106](https://github.com/lasrod/safety-case-core-guidelines/issues/106), [#110](https://github.com/lasrod/safety-case-core-guidelines/issues/110), [PR #111](https://github.com/lasrod/safety-case-core-guidelines/pull/111) and the [wording regression fixture](../tests/fixtures/claim-review-wording.json). The fixture checks the text supplied to reviewers. Review quality requires separate evaluation.
+Report each defect once. A narrow range alone is not also an SU.1 finding. See [#106](https://github.com/lasrod/safety-case-core-guidelines/issues/106) and [#110](https://github.com/lasrod/safety-case-core-guidelines/issues/110).
