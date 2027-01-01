@@ -166,9 +166,13 @@ def test_fixture_is_well_formed(name: str) -> None:
     for link in fixture["case"]["links"]:
         assert link["from"] in nodes and link["to"] in nodes, f"link {link} names a node that is not there"
     links = [(link["from"], link["to"], link["type"]) for link in fixture["case"]["links"]]
-    for entry in fixture["case"].get("relationship_challenges", []):
+    disputes = fixture["case"].get("relationship_challenges", [])
+    for entry in disputes:
         assert entry["challenge"] in nodes
-        assert (entry["from_id"], entry["to_id"], entry["relationship_type"]) in links, f"{entry} challenges no link of the case"
+        if "to_id" in entry:
+            assert (entry["from_id"], entry["to_id"], entry["relationship_type"]) in links, f"{entry} challenges no link of the case"
+        else:
+            assert any(other["challenge"] == entry["from_id"] for other in disputes), f"{entry['from_id']} challenges no relationship"
 
     expect = fixture["expect"]
     assert set(fixture["covers"]) <= set(PRECHECK_IDS)
@@ -897,3 +901,33 @@ def test_every_marker_a_precheck_uses_has_japanese_terms_that_match(key):
             assert case.marked(*key, frame[group["match"]].format(term)), term
             if group["match"] != "substring":
                 assert not case.marked(*key, f"これは{term}です"), term
+
+
+def test_an_unmarked_challenge_is_open_only_where_defeat_marks_are_read():
+    def rows(*recorded, **extra):
+        case = Case.load({
+            "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "H", "type": "GSN Counter Claim", "text": "H"}],
+            "links": [{"from": "H", "to": "G", "type": "challenges", **each} for each in recorded], **extra,
+        }, CATALOGUE)
+        return [row.get("resolution") for row in case.payload("G", "CHALLENGES")["challenges"]]
+    conflict = ({"resolution": "answered"}, {"resolution": "sustained"})
+    assert rows({}) == [None] and rows({}, reads_defeat_marks=True) == ["open"]
+    assert rows({}, {"resolution": "answered"}, reads_defeat_marks=True) == ["answered"]
+    assert rows(*conflict, reads_defeat_marks=True) == [None]  # records that disagree are not "unmarked"
+
+
+def test_challenge_rows_keep_the_published_order_across_relationships_and_copies():
+    nodes = [{"id": "H", "type": "GSN Counter Claim", "text": "H"}, {"id": "G", "type": "GSN Goal", "text": "G", "module": "a"},
+             {"id": "B2", "type": "GSN Goal", "text": "G", "module": "c", "cites": "G"},
+             {"id": "B1", "type": "GSN Goal", "text": "G", "module": "b", "cites": "G"},
+             {"id": "E", "type": "GSN Solution", "text": "E", "module": "a"}, {"id": "K", "type": "GSN Counter Claim", "text": "K"}]
+    ends = {"relationship_type": "supported_by", "from_id": "G", "to_id": "E"}
+    case = Case.load({
+        "nodes": nodes,
+        "links": [{"from": "G", "to": "E", "type": "supported_by"}] + [
+            {"from": by, "to": to, "type": "challenges"} for by, to in (("K", "G"), ("H", "B1"), ("H", "B2"), ("H", "G"))],
+        "relationship_challenges": [{"challenge": "H", **ends}],
+    }, CATALOGUE)
+    rows = case.payload("G", "CHALLENGES")["challenges"]
+    assert [(r["element_id"], r.get("relationship"), r.get("recorded_on")) for r in rows] == [
+        ("H", None, None), ("H", ends, None), ("H", None, "B2"), ("H", None, "B1"), ("K", None, None)]

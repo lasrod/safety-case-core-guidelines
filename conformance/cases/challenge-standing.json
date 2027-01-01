@@ -1,0 +1,180 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "challenge-standing",
+  "description": "The notation marks what is defeated and the tool reads the marks. CG2 replies to CG1 and nothing is decided, so both are open: an undecided reply does not answer CG1. CG4's reply to CG3 is accepted, so CG4 is sustained and CG3 is answered. CG5 carries no mark and is open for the same reason.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "reads_defeat_marks": true,
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "Stopping distance meets AC-BRK-04."
+      },
+      {
+        "id": "CG1",
+        "type": "GSN Counter Claim",
+        "text": "Stopping distance exceeds AC-BRK-04 on ice."
+      },
+      {
+        "id": "CG2",
+        "type": "GSN Counter Claim",
+        "text": "The vehicle never operates on ice."
+      },
+      {
+        "id": "CG3",
+        "type": "GSN Counter Claim",
+        "text": "The brake test used worn tyres."
+      },
+      {
+        "id": "CG4",
+        "type": "GSN Counter Claim",
+        "text": "The tyres were replaced before the brake test, as record TR-12 shows."
+      },
+      {
+        "id": "CG5",
+        "type": "GSN Counter Claim",
+        "text": "The brake test omits full load."
+      }
+    ],
+    "links": [
+      {
+        "from": "CG1",
+        "to": "G1",
+        "type": "challenges"
+      },
+      {
+        "from": "CG2",
+        "to": "CG1",
+        "type": "challenges"
+      },
+      {
+        "from": "CG3",
+        "to": "G1",
+        "type": "challenges",
+        "resolution": "answered"
+      },
+      {
+        "from": "CG4",
+        "to": "CG3",
+        "type": "challenges",
+        "resolution": "sustained"
+      },
+      {
+        "from": "CG5",
+        "to": "G1",
+        "type": "challenges"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "G1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG1",
+              "element_type": "GSN Counter Claim",
+              "text": "Stopping distance exceeds AC-BRK-04 on ice.",
+              "resolution": "open"
+            },
+            {
+              "element_id": "CG3",
+              "element_type": "GSN Counter Claim",
+              "text": "The brake test used worn tyres.",
+              "resolution": "answered"
+            },
+            {
+              "element_id": "CG5",
+              "element_type": "GSN Counter Claim",
+              "text": "The brake test omits full load.",
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG2",
+              "element_type": "GSN Counter Claim",
+              "text": "The vehicle never operates on ice.",
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG3",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG4",
+              "element_type": "GSN Counter Claim",
+              "text": "The tyres were replaced before the brake test, as record TR-12 shows.",
+              "resolution": "sustained"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG2",
+        "package": "CHALLENGES",
+        "state": "empty",
+        "omitted": {},
+        "payload": {
+          "challenges": []
+        }
+      },
+      {
+        "element": "CG1",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenges",
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG4",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "CG3",
+              "element_type": "GSN Counter Claim",
+              "text": "The brake test used worn tyres.",
+              "relationship_type": "challenges",
+              "resolution": "sustained"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

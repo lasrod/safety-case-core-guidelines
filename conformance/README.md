@@ -38,7 +38,7 @@ A fixture has a `case` and an `expect`.
 - `cites`: it is an away element, standing for the named node in another module. An away element has no role of its own.
 - `evidence_item`: what an evidence element cites, in `EVIDENCE_ITEM`'s optional fields. Its presence means the element names an artifact.
 
-`links` go `from` an element `to` another, as `supported_by`, `in_context_of` (context, assumptions and justifications are attached this way), or `challenges`. A `challenges` link can have a `resolution`. A challenge to a relationship is listed under `relationship_challenges`, with the relationship's kind and its two ends.
+`links` go `from` an element `to` another, as `supported_by`, `in_context_of` (context, assumptions and justifications are attached this way), or `challenges`. A `challenges` link can have a `resolution`. A challenge to a relationship is listed under `relationship_challenges`, with the relationship's kind and its two ends. A step that joins several elements has one entry per link. An entry without `to_id` challenges the link that `from_id`, itself a challenge, makes to another relationship. `reads_defeat_marks: true` on the case means that the tool can read which elements are defeated, so a challenge with no `resolution` is open. Without it, such a challenge has an unknown standing, and the packet omits `resolution`.
 
 **What to compare.** Expectations are of four kinds:
 
@@ -63,8 +63,8 @@ Where the catalogue's words allow more than one reading, the fixtures take the o
 - In `EVIDENCE_PATH`, keep paths to unavailable citations too. Where a fixture states `unavailable_citations`, compare it with the complete map from each sent element marked `citation_unavailable: true` to its `cites` value. An empty map expects no markers.
 - **EVIDENCE_PATH**'s `evidence_items` is every evidence element reached by `supported_by` links at any depth, each once, nearest first by the fewest links down.
 
-- **CHALLENGES** lists each challenge once per target: the selected element, or a relationship it is an end of. A challenge to a challenge belongs to the challenge it targets.
-- **Optional fields**: `name`, `resolution` and `undeveloped_elements` can be left out by a tool that does not hold them. Such a tool ignores them when it compares, and `EVIDENCE_PATH` is then `empty` where only `undeveloped_elements` is populated.
+- **CHALLENGES** lists each challenge once per target: the selected element, or a relationship it is an end of. A challenge to a challenge belongs to the challenge it targets. A challenge recorded on an away element is also listed for the element it repeats, with `recorded_on`.
+- **Optional fields**: `name`, `resolution`, `recorded_on` and `undeveloped_elements` can be left out by a tool that does not hold them. Such a tool ignores them when it compares, and `EVIDENCE_PATH` is then `empty` where only `undeveloped_elements` is populated.
 
 ## Ambiguities settled
 

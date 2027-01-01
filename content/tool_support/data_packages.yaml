@@ -1,4 +1,4 @@
-schema_version: 6.1.0
+schema_version: 6.2.0
 availability_states:
 - id: available
   display_name: Available
@@ -143,7 +143,7 @@ item_types:
       required: false
       meaning: Only with a cut other_evidence_ids list, the number of additional IDs left out for this item. Include the list even when the budget leaves room for zero IDs. Sum counts across sent items under SUPPORTED_CLAIMS.omitted.other_evidence_ids and report partial.
 - id: challenged_relationship
-  description: A relationship of the argument that a challenge disputes, named by its two ends.
+  description: A relationship of the argument that a challenge disputes, named by its two ends. List a reasoning step that joins several elements link by link. A challenge to the link between another challenge and the relationship it disputes has no element at one end, so list it as a challenge to that other challenge.
   fields:
     relationship_type:
       type: string
@@ -173,10 +173,14 @@ item_types:
       type: challenged_relationship
       required: false
       meaning: The relationship challenged. Omit it when the challenge is to the selected element itself.
+    recorded_on:
+      type: string
+      required: false
+      meaning: Only when the challenge is recorded on an away element that repeats the selected element, or on a relationship at that away element, the ID of the away element. The challenge concerns the use of the selected element in that place, and may not hold where the element is developed.
     resolution:
       type: string
       required: false
-      meaning: Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, and never infer open from a missing record.
+      meaning: Where the challenge stands. open means it is neither answered nor accepted, and an undecided reply leaves it open. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. If the tool reads the notation's defeat marks, no mark on the challenge or its target means open. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, rather than assume open.
 - id: sibling_claim
   description: One direct sibling under one shared strategy.
   fields:
@@ -531,14 +535,14 @@ data_packages:
   role: supporting
   display_name: Challenges
   description: >-
-    Every challenge recorded in the argument against the selected element, or against a relationship it is an end of, followed one challenges link up from the target. This is the other direction of PARENT for a challenge. Include counter claims, defeaters and evidence that challenges directly. When a challenge is selected, include the challenges to it. Leave out challenges to other elements. An empty list means the tool looked and the case records none. A tool that cannot look reports the package as not implemented, which says nothing about the case.
+    Every challenge recorded in the argument against the selected element, or against a relationship it is an end of, followed one challenges link up from the target. This is the other direction of PARENT for a challenge. Include counter claims, defeaters and evidence that challenges directly. When a challenge is selected, include the challenges to it. Also include the challenges recorded on an away element that repeats the selected element, or on a relationship at it, in the modules the tool has. Leave out challenges to other elements. An empty list means the tool looked and the case records none. A tool that cannot look reports the package as not implemented, which says nothing about the case.
   required_fields:
   - challenges
   optional_fields: []
   field_types:
     challenges: list of challenge
   field_meanings:
-    challenges: One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id.
+    challenges: One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id. The rows recorded on each away element follow in the same way, in argument order of the away elements. Rows with the same challenging element are one challenge, so judge it once.
   max_items:
     challenges: 20
 - id: CHILDREN

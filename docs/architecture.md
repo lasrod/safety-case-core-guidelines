@@ -134,6 +134,16 @@ In the [challenge case](../conformance/cases/challenge-target-scope.json), H car
 
 See [#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126).
 
+## Where does a challenge stand?
+
+**Does a reply answer a challenge?** Only when someone accepts it. In the [standing example](../conformance/cases/challenge-standing.json), CG1 says that braking fails on ice and CG2 replies that the vehicle never drives there. Calling CG1 `answered` would let any reply settle a challenge. It stays `open`, and its own review shows CG2.
+
+**Is a challenge to a challenge's link the same as a challenge to that challenge?** Strictly, no. In the [relationship example](../conformance/cases/challenge-relationships.json), CG3 accepts that the test cart was unloaded and disputes that this matters. SCCG still lists it as a challenge to CG2. Naming the link would need a target that is not an element, for a rare case. The text of CG3 carries the difference.
+
+**Does a challenge to a reused claim concern the original?** It may not. In the [away example](../conformance/cases/challenge-away-copy.json), CG2 objects to using the brake claim for towing. The original lists it, because its reviewer may be the only one who can act. `recorded_on` shows that the objection is to one use.
+
+See [#129](https://github.com/lasrod/safety-case-core-guidelines/issues/129).
+
 ## Who reviews counter-evidence?
 
 GSN v3 §1:6.4 asks that a counter goal claim a challenge, that a solution used against the argument reference evidence that challenges it, and that the crux of the challenge be clear. Three things need different reviews. The table is the audit for [#120](https://github.com/lasrod/safety-case-core-guidelines/issues/120), using a braking case.
