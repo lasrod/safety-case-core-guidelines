@@ -1,10 +1,13 @@
 # The selected element is varied unless 'vary: context' is specified.
+# 'also' names other guidelines that fit the same planted defect, each with the reason. See README.md.
 CL.1:
   profile: claim_review
   type: GSN Goal
   context: Fleet C carts have a spring brake. The test records brake engagement on loss of supply.
   defect: Emergency brake operation on power loss.
   control: The emergency brake engages when supply power is lost.
+  also:
+    AR.4: A topic label is also too vague to assess at a leaf.
 CL.2:
   profile: claim_review
   type: GSN Goal
@@ -17,6 +20,10 @@ CL.3:
   context: The attached scope lists dry indoor lanes A to D and the 300 kg load limit. Separate branches cover cornering and braking.
   defect: For indoor lanes A, B, C and D, excluding the outdoor ramp and loads above 300 kg, the cart stays within its lane because the steering limits lateral displacement in turns and the brake prevents overshoot on approach to each corner.
   control: The cart stays within its lane.
+  also:
+    AR.1: The because clause is reasoning carried in the claim.
+    AR.7: The lanes and load limit are scope carried in the claim.
+    RD.1: The text mixes claim, scope and reasoning.
 CL.4:
   profile: claim_review
   type: GSN Goal
@@ -42,6 +49,8 @@ AR.1:
   context: The parent concerns stopping in all permitted modes. Its children concern automatic and manual travel, the only permitted modes.
   defect: The cart stops in every permitted operating mode.
   control: Establish stopping separately for manual and automatic travel, which exhaust the permitted modes.
+  also:
+    AR.2: A strategy that only asserts the conclusion also leaves the inference unstated.
 AR.2:
   profile: strategy_review
   type: GSN Strategy
@@ -57,13 +66,15 @@ AR.4:
 AR.5:
   profile: claim_review
   type: GSN Goal
-  context: The sole child must establish the parent claim for loaded carts on the west ramp. The east ramp is a separate installation.
-  defect: Loaded carts hold position on the east ramp.
-  control: Loaded carts hold position on the west ramp.
+  context: 'This claim is the only child of the claim "Loaded carts stay parked on the west ramp for an eight hour shift". The east ramp is a separate installation.'
+  defect: The parking brake holds a fully loaded cart on the east ramp for eight hours.
+  control: The parking brake holds a fully loaded cart on the west ramp for eight hours.
+  also:
+    LF.2: A result for the other ramp is also irrelevant to the parent.
 AR.6:
   profile: context_review
   type: GSN Context
-  context: The claim says the stop distance is below 1 m in the designated zone. Two buildings use different zone maps. This is the only scope note.
+  context: The claim says the stop distance of the cart is below 1 m in the designated zone. Two buildings use different zone maps. Other context elements define the speed, the load and how the distance is measured. This is the only note on the zone.
   defect: The designated zone is the marked area.
   control: The designated zone comprises cells B2 through B6 on warehouse North map N-7 revision 2.
 AR.7:
@@ -104,6 +115,8 @@ EV.3:
   context: The parent needs a bound on mast drift. Test M-6 measured 2 mm drift in ten minutes.
   defect: The mast drift test report has been issued.
   control: The mast drifts at most 2 mm in ten minutes under the test load.
+  also:
+    LF.2: That a report was issued is also irrelevant to the bound the parent needs.
 EV.4:
   profile: evidence_review
   type: GSN Solution
@@ -119,9 +132,9 @@ EV.5:
 EV.6:
   profile: evidence_review
   type: GSN Solution
-  context: The target claim is isolation within 40 ms at room temperature. The trace measures contact opening at 20 degrees C. No other support explanation is available.
+  context: The target claim is that the supply current stops within 40 ms of the stop command at room temperature. The trace records supply current at 20 degrees C. No other support explanation is available.
   defect: Trace ISO-3 revision A, figure 8.
-  control: Trace ISO-3 revision A, figure 8 shows contact opening after 31 ms, within the 40 ms limit at room temperature. It provides no cold-start evidence.
+  control: Trace ISO-3 revision A, figure 8 shows the supply current falling to zero 31 ms after the stop command. The current therefore stops within the 40 ms limit.
 EV.7:
   profile: evidence_review
   type: GSN Solution
@@ -148,11 +161,11 @@ EV.10:
   control: Gate report GT-18 revision B, table 9 records compliance with the 80 ms limit across all tested lots.
 
 SU.1:
-  profile: evidence_review
-  type: GSN Solution
-  context: The scanner must detect pedestrians on a glare-prone loading apron. Trial P4 used diffuse light. Supplement G8 tested direct sunlight. No challenge has been recorded elsewhere.
-  defect: Pedestrian detection is supported by indoor trial P4, table 2.
-  control: Glare could invalidate the indoor result in P4 table 2. Supplement G8 table 3 confirms detection with the sun directly facing the scanner.
+  profile: assumption_review
+  type: GSN Assumption
+  context: The interlock argument relies on the number of gates in hall 2. The site map dates from May. One gate was added in August. No challenge has been recorded elsewhere.
+  defect: Hall 2 has four gates, as the site map shows.
+  control: Hall 2 has five gates. The site map from May shows four and is out of date, because one gate was added in August. A count on site in September confirmed five. Any new gate needs a change approval that reopens this argument.
 SU.2:
   profile: assumption_review
   type: GSN Assumption
@@ -175,16 +188,16 @@ SU.4:
 SU.5:
   profile: justification_review
   type: GSN Justification
-  context: The argument transfers load restraint credit from cart A to cart B. B has a different deck and rated load.
-  defect: The restraint evidence transfers because both carts belong to the same product family.
-  control: Interface drawing D7 shows identical anchors on both decks. B's rated load and peak deceleration are below the limits tested on A in R5 table 3.
+  context: The argument transfers credit for the gate interlock logic from cart A to cart B. The two carts are separate products.
+  defect: The interlock evidence transfers because both carts belong to the same product family.
+  control: Carts A and B run the same interlock program, with the same checksum and settings, on the same controller board with the same sensors, wiring and supply. They work in the same hall at the same speed and load. Comparison record R5 lists every difference between the carts, and the only one is the colour of the body panels.
 SU.6:
   profile: claim_review
   type: GSN Goal
   vary: context
   element: Release R8 prevents unexpected reverse travel at start-up.
   defect: Incident I7 recorded reverse travel on R7. The team dismissed it because nobody was hurt and the fault did not recur in the lab.
-  control: Investigation I7 traced reverse travel on R7 to a stale command. R8 clears the queue at start-up and replay test T6 confirms the fix under the incident timing.
+  control: Incident I7 recorded reverse travel on R7. Nobody was hurt and the fault did not recur in the lab. The team still investigated and traced it to a stale command. R8 clears the queue at start-up, and replay test T6 confirms the fix under the incident timing.
 SU.7:
   profile: claim_review
   type: GSN Goal
@@ -218,6 +231,8 @@ LF.1:
   context: The parent says the cart cannot move during charging. Child facts establish open traction contacts and discharged capacitors.
   defect: Infer that motion is impossible during charging because the charging state is a state in which motion cannot occur.
   control: Open contacts disconnect the supply and discharged capacitors remove stored energy, leaving no source of traction power.
+  also:
+    AR.2: A strategy that restates the conclusion also leaves the inference from the children unstated.
 LF.2:
   profile: evidence_review
   type: GSN Solution
@@ -248,6 +263,8 @@ LF.6:
   context: The range instrument rounds to the nearest 0.1 m and reads 3.2 m. No higher resolution observations are available.
   defect: The measured detection range is 3.20000 m.
   control: The measured detection range is 3.2 m to the nearest 0.1 m.
+  also:
+    RD.2: Digits the instrument cannot resolve also claim more certainty than the support gives.
 LF.7:
   profile: claim_review
   type: GSN Goal
@@ -259,9 +276,11 @@ LF.7:
 RD.1:
   profile: context_review
   type: GSN Context
-  context: This note defines the ambient temperature range for the battery isolation argument.
-  defect: Battery isolation, temperature, 5 to 30 degrees C.
-  control: The battery isolation argument applies at ambient temperatures from 5 to 30 degrees C.
+  context: This element is attached as context to the claim that the battery isolates on demand.
+  defect: The battery isolates safely from 5 to 30 degrees C, as chamber test T4 showed.
+  control: The claim that the battery isolates on demand applies at ambient temperatures from 5 to 30 degrees C.
+  also:
+    AR.1: A claim and its evidence in a context element are also content in the wrong element.
 RD.2:
   profile: claim_review
   type: GSN Goal
@@ -280,6 +299,8 @@ RD.4:
   context: The reviewed requirement is to isolate traction within 70 ms.
   defect: Our unrivalled, industry-leading shutdown unit isolates traction within 70 ms.
   control: The shutdown unit isolates traction within 70 ms.
+  also:
+    LF.4: The superlatives are also a comparison without comparators.
 RD.5:
   profile: justification_review
   type: GSN Justification
