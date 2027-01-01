@@ -88,6 +88,28 @@ def json_text(data: Any) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
+def compact_json_text(data: Any, width: int = 200) -> str:
+    """json_text, but a value that fits within `width` stays on one line.
+
+    For large generated files: a fraction of the size, and a diff still shows what changed.
+    """
+
+    def render(value: Any, indent: int, lead: int) -> str:
+        line = json.dumps(value, ensure_ascii=False, sort_keys=True)
+        if not isinstance(value, (dict, list)) or not value or indent + lead + len(line) <= width:
+            return line
+        pad = " " * (indent + 2)
+        if isinstance(value, dict):
+            keys = [(json.dumps(key, ensure_ascii=False) + ": ", value[key]) for key in sorted(value)]
+            rows = [pad + key + render(item, indent + 2, len(key)) for key, item in keys]
+        else:
+            rows = [pad + render(item, indent + 2, 0) for item in value]
+        opening, closing = "{}" if isinstance(value, dict) else "[]"
+        return opening + "\n" + ",\n".join(rows) + "\n" + " " * indent + closing
+
+    return render(data, 0, 0) + "\n"
+
+
 def jsonl_text(rows: list[dict[str, Any]]) -> str:
     return "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows)
 

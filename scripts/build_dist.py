@@ -6,6 +6,7 @@ from typing import Any
 
 from sccg_common import (
     DIST,
+    compact_json_text,
     json_text,
     load_content_model,
     review_roles,
@@ -117,7 +118,7 @@ def build_outputs(model: dict[str, Any] | None = None) -> dict[Path, str]:
         DIST / "data_package_payloads.schema.json": json_text(
             {**payload_schema(model), "document": _document_block(model)}
         ),
-        DIST / "review_result.schema.json": json_text(
+        DIST / "review_result.schema.json": compact_json_text(
             {**review_result_schema(model), "document": _document_block(model)}
         ),
     }
