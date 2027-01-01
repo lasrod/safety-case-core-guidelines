@@ -64,8 +64,16 @@ def prepare(catalogue, pairs):
     return inputs, key
 
 
-def read_results(path, schema, inputs, key):
+def scored_passes(catalogue, entry, profile_id):
+    """The passes that hold the target or an accepted alternative. The others cannot change the score."""
+    profile = next(p for p in catalogue["review_profiles"] if p["id"] == profile_id)
+    return [name for name, ids in review_passes_of(profile) if {entry["guideline"], *entry["also"]} & set(ids)]
+
+
+def read_results(path, schema, inputs, key, needed=None):
     """One file per repetition. Only a complete review supplies a scorable assessment.
+
+    With needed, the passes to score for each case, an incomplete review counts too if those passes completed.
 
     Returns the target's code for each case, and the accepted alternatives that got a finding
     (None when the review is not complete, so nothing is known about them).
@@ -87,7 +95,8 @@ def read_results(path, schema, inputs, key):
             if any(result[k] != inputs[uid][k] for k in ("profile_id", "element_type", "sccg_version")):
                 raise ValueError(f"{where}: result does not match probe {uid}")
             code = result["status"]
-            if code == "complete":
+            done = {p["pass_id"] for p in result["passes"] if p["status"] == "completed"}
+            if code == "complete" or (code == "incomplete" and needed and done >= set(needed[uid])):
                 target = key[uid]
                 codes = [a["code"] for p in result["passes"] if p["pass_id"] == target["pass_id"]
                          for a in p["assessments"] if a["guideline_id"] == target["guideline"]]
@@ -224,9 +233,12 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check")
     commands.add_parser("export")
+    commands.add_parser("passes", help="the passes that are scored for each case, for the harness and not the reviewer")
     score = commands.add_parser("score")
     score.add_argument("results", type=Path, help="one JSON review result per line")
     score.add_argument("--run", required=True, help="reviewer, configuration and repetition identifier")
+    score.add_argument("--scored-passes-only", action="store_true",
+                       help="accept a review whose unscored passes were not run")
     score.add_argument("--baseline", type=Path, help="previous SCCG benchmark report")
     score.add_argument("--history", type=Path, help="local 0.10.0 rule_verdicts.csv for context only")
     repeated = commands.add_parser("compare", help="compare repeated runs of two catalogues")
@@ -241,6 +253,8 @@ def main():
         inputs, key = prepare(catalogue, load_yaml(PROBES))
         if args.command == "export":
             print(jsonl_text([inputs[k] for k in sorted(inputs)]), end="")
+        elif args.command == "passes":
+            print(json_text({u: scored_passes(catalogue, key[u], inputs[u]["profile_id"]) for u in sorted(key)}), end="")
         elif args.command == "check":
             print(f"SCCG {catalogue['sccg_version']}: {len(key)//2} pairs, {len(inputs)} inputs, "
                   f"{len(catalogue['review_profiles'])} profiles")
@@ -248,7 +262,9 @@ def main():
             schema = load_json(args.dist / "review_result.schema.json")
             if any(schema[k] != catalogue[k] for k in ("sccg_version", "schema_version")):
                 raise ValueError("catalogue and result schema versions differ")
-            outcomes, alternatives = read_results(args.results, schema, inputs, key)
+            outcomes, alternatives = read_results(
+                args.results, schema, inputs, key, {u: scored_passes(catalogue, key[u], inputs[u]["profile_id"]) for u in key}
+                if args.scored_passes_only else None)
             result = report(catalogue, inputs, key, outcomes, args.run, alternatives)
             if args.baseline:
                 result["comparison"] = compare(result, load_json(args.baseline))

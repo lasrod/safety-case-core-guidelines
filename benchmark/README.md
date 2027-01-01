@@ -82,9 +82,21 @@ Where `distinguish_from` already decides which guideline to cite, prefer a clear
 
 An accepted hit does not show that reviewers cite the target itself. RD.1 is the case to watch: when its pair was last revised, both models tried cited AR.1 every time and never RD.1.
 
+### What to run, and what it costs
+
+A claim review has four passes, and usually one of them is scored. `benchmark.py passes` lists the scored
+passes of each case. It is for the harness. Do not show it to the reviewer. Run only those, record each other
+pass as `failed` with the reason `Not run: not scored`, and score with `--scored-passes-only`. That is 106
+requests a round instead of 200, and each request is the same as in a full run. Use full runs to see findings
+outside the target.
+
+Keep one case per request. Giving the guidelines once for up to six cases was tried in January 2027 with
+Claude Sonnet 5.6, over two rounds. On 72 cases it found the same planted defects but about half as many findings in all
+(111 and 119, against 201 and 219), for a saving of about a quarter. The score would not have shown the loss.
+
 ### When is a change real?
 
-An incomplete or unperformed review is unscored even if one pass succeeded.
+Without `--scored-passes-only`, an incomplete or unperformed review is unscored even if one pass succeeded.
 Check the unscored count before interpreting any change. An increase can
 hide lost coverage. A hit measures attribution to the target ID. A person
 must still check whether the finding actually identifies the intended defect.

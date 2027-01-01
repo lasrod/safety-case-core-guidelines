@@ -244,3 +244,23 @@ def test_a_case_scored_with_other_alternatives_is_not_compared():
     before[0]["cases"][case_id()]["also"] = []
     assert bench.compare_runs(before, now)["cases"][case_id()]["change"] == "unmatched"
     assert bench.compare(now[0], before[0])["cases"][case_id()] == "unmatched"
+
+
+def test_a_review_of_the_scored_passes_alone_counts_only_when_asked(tmp_path):
+    uid = case_id("CL.1")
+    needed = {u: bench.scored_passes(CAT, KEY[u], INPUTS[u]["profile_id"]) for u in KEY}
+    assert needed[uid] == ["wording", "structure"]  # CL.1, and AR.4, which the case also accepts
+    assert needed[case_id("EV.10")] == [None]
+
+    def scored(*not_run):
+        result = review(uid)
+        for each in result["passes"]:
+            if each["pass_id"] in not_run:
+                each.update(status="failed", reason="Not run: not scored", assessments=[])
+        result["status"] = "incomplete"
+        path = tmp_path / "run.jsonl"
+        path.write_text(bench.jsonl_text([result]), encoding="utf-8")
+        return [bench.read_results(path, SCHEMA, INPUTS, KEY, given)[0][uid] for given in (None, needed)]
+
+    assert scored("sufficiency", "reasoning") == ["incomplete", "finding"]
+    assert scored("structure", "sufficiency") == ["incomplete", "incomplete"]  # an alternative's pass is missing
