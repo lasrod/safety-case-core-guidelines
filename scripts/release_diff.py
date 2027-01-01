@@ -9,7 +9,7 @@ consumer can see what to do about it:
 - for each changed field, who it affects: a tool that implements it in code
   (`tool`), a reviewer who is given its text (`review`), or neither, because it
   is documentation, metadata or site layout (`reference`);
-- whether every change is explained in the tool-integration.md changelog entry
+- whether every change is explained in the CHANGELOG.md entry
   of the current version.
 
 Run it to print the report for the last release (or any ref):
@@ -236,7 +236,7 @@ CHANGELOG_HEAD = re.compile(r"^Changes in ", re.MULTILINE)
 
 
 def changelog_entry(text: str, kind: str, version: str) -> str | None:
-    """The tool-integration.md changelog paragraph for one version, or None.
+    """The CHANGELOG.md paragraph for one version, or None.
 
     `kind` is "content" (for sccg_version) or "contract" (for schema_version).
     An entry runs from its "Changes in ..." line to the next one or the next
@@ -352,9 +352,9 @@ def render_markdown(
 
     if missing:
         where = (
-            f"the changelog entry for content `{new_sccg}` in tool-integration.md"
+            f"the changelog entry for content `{new_sccg}` in CHANGELOG.md"
             if entry_found
-            else f"tool-integration.md, which has no changelog entry for content `{new_sccg}` yet"
+            else f"CHANGELOG.md, which has no changelog entry for content `{new_sccg}` yet"
         )
         lines.append(f"**Not explained** in {where}: " + ", ".join(f"`{label}`" for label in missing))
     else:
@@ -397,7 +397,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     new = json.loads(build_outputs(load_content_model())[DIST / "sccg.full.json"])
     changes = diff_catalogues(old, new)
-    entry = changelog_entry((ROOT / "tool-integration.md").read_text(encoding="utf-8"), "content", new["sccg_version"])
+    entry = changelog_entry((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), "content", new["sccg_version"])
     missing = unexplained(changes, entry) if changes else []
     versions = (old["sccg_version"], new["sccg_version"], old["schema_version"], new["schema_version"])
     sys.stdout.reconfigure(encoding="utf-8")

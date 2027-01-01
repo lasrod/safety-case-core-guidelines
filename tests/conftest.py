@@ -25,6 +25,7 @@ REPO_ENTRIES = [
     "_config.yml",
     "_data",
     "_includes",
+    "CHANGELOG.md",
     "_layouts",
     "assets",
     "content",
@@ -102,8 +103,8 @@ class Repo:
         self.replace("content/sccg.yaml", f"\nsccg_version: {old}\n", f"\nsccg_version: {new}\n")
 
     def add_changelog_entry(self, kind: str, version: str, text: str) -> None:
-        """Add a tool-integration.md changelog entry above the newest one."""
-        relative = "tool-integration.md"
+        """Add a CHANGELOG.md entry above the newest one."""
+        relative = "CHANGELOG.md"
         document = self.read(relative)
         at = document.index("\nChanges in ") + 1
         previous = self.sccg_version() if kind == "content" else self.schema_version()

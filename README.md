@@ -42,7 +42,7 @@ Three files are generated into [dist/](dist/):
 - `data_package_payloads.schema.json` is the JSON Schema for what a tool sends in each data package.
 - `review_result.schema.json` validates [review results](tool-integration.md#review-results), including pass coverage, assessments and omitted item counts.
 
-Contract 4.0.0 retired the other files `dist/` used to carry. [tool-integration.md](tool-integration.md#versioning-and-compatibility) says where each one's content now sits.
+Contract 4.0.0 retired the other files `dist/` used to carry. [CHANGELOG.md](CHANGELOG.md) says where each one's content now sits.
 
 Coverage reports are generated into [generated/](generated/):
 
@@ -103,9 +103,11 @@ GitHub Pages is deployed by a dedicated workflow that runs the same generation a
 
 ## Tooling consumers
 
+**New to SCCG? [Start here](docs/start-here.md).** One page shows the smallest useful integration and a complete example. The pages below are reference.
+
 Tools should consume [dist/](dist/) rather than the authored YAML unless they specifically need source-level authoring data. See [tool-integration.md](tool-integration.md), [docs/tool-support.md](docs/tool-support.md), [docs/ai-integration.md](docs/ai-integration.md), [docs/review-profiles.md](docs/review-profiles.md), and [docs/prechecks.md](docs/prechecks.md).
 
-Two versions are published: `schema_version` is the tool-facing contract, and `sccg_version` is the guideline content. The current contract is `6.2.0`; what changed and what a consumer has to do about it is recorded in the versioning section of [tool-integration.md](tool-integration.md).
+Two versions are published: `schema_version` is the tool-facing contract, and `sccg_version` is the guideline content. The current contract is `6.2.0`; what changed and what a consumer has to do about it is recorded in the [changelog](CHANGELOG.md).
 
 Schema details are summarized in [docs/schema-reference.md](docs/schema-reference.md).
 

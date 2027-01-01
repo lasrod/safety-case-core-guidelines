@@ -51,7 +51,7 @@ weekly proposal.
 Only the **latest release** receives fixes. A release is never changed after it
 is tagged: a faulty one is followed by a corrected release, and the affected
 versions and ids are listed in the
-[tool integration changelog](tool-integration.md#versioning-and-compatibility)
+[changelog](CHANGELOG.md)
 so that reviews made with them can be reassessed.
 
 ## Scope

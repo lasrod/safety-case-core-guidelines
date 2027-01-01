@@ -11,7 +11,7 @@ release of the current commit would contain.
 change, plus what only a release needs:
 
 - the tag (when given) is the catalogue's `sccg_version`, as x.y.z;
-- tool-integration.md has a changelog entry for that content version, and
+- CHANGELOG.md has an entry for that content version, and
   for the contract version when it differs from the previous release's;
 - the notes are those entries, so a release says what it changed.
 
@@ -44,7 +44,7 @@ CATALOGUE = Path("dist/sccg.full.json")
 PAYLOAD_SCHEMA = Path("dist/data_package_payloads.schema.json")
 RESULT_SCHEMA = Path("dist/review_result.schema.json")
 CATALOGUE_SCHEMA = Path("schemas/sccg.full.schema.json")
-CHANGELOG = Path("tool-integration.md")
+CHANGELOG = Path("CHANGELOG.md")
 REPOSITORY = "lasrod/safety-case-core-guidelines"
 
 

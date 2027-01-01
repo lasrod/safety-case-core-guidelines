@@ -163,5 +163,5 @@ def test_replay_of_0_10_0_to_0_11_0() -> None:
         ("prechecks", "check-explicit-strategy", "changed")
     ]
     assert [(f.path, f.impact) for f in changes[0].fields] == [("display_name", REVIEW), ("fires_when", TOOL)]
-    entry = changelog_entry((ROOT / "tool-integration.md").read_text(encoding="utf-8"), "content", "0.11.0")
+    entry = changelog_entry((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), "content", "0.11.0")
     assert unexplained(changes, entry) == []

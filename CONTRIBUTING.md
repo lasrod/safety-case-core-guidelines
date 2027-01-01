@@ -150,12 +150,26 @@ Keep evaluation claims within the tested conditions. Track proposed catalogue or
 
 `sccg_version` in [content/sccg.yaml](content/sccg.yaml) is the version of the guideline content, and moves whenever the guidelines, examples, profiles, or checks change. Text a tool uses as given, such as the availability state meanings, `when_unavailable`, and the review pass sentences, is content too: a change to what it means is a minor content version, recorded in the changelog with what a tool that re-implements it has to do. A wording change that keeps the meaning is a patch.
 
-Record any contract change in the versioning section of [tool-integration.md](tool-integration.md), including what a consumer has to do about it.
+Record any contract change in [CHANGELOG.md](CHANGELOG.md), including what a consumer has to do about it.
+
+### Before adding a field or a package
+
+Every addition is something each integrator has to read, and text a reviewer may be given. Add a field only if the issue or pull request shows all of these:
+
+1. **It changes a judgment.** Give a case where a reviewer without it would reach a wrong conclusion, or two tools would send different packets for the same argument.
+2. **Nothing existing carries it.** An existing field, the element's own text or a clearer sentence would not do.
+3. **A tool has the data.** Name one. A need of one tool only stays that tool's own field, which the contract allows, unless a reviewer must be told how to read it.
+4. **It is safe in a minor version.** It is optional, and no existing field changes its meaning or the values it can hold.
+5. **It has a conformance case,** with the expected packet written by hand.
+
+Prefer the simpler rule, even if it loses a rare distinction, and record what is lost. Group small rulings into one release. Each release costs every integrator an upgrade.
+
+### What validation enforces
 
 Validation enforces these rules against the last release tag (the nearest `x.y.z` tag reachable from `HEAD`), because a finding identifies the guidance it used by its version and two different catalogues must never carry the same one:
 
-- If anything in the built `dist/sccg.full.json` other than the version fields differs from the release, `sccg_version` must be higher, and [tool-integration.md](tool-integration.md) must have a changelog entry starting ``Changes in content `<new version>`, from `<released version>` `` that names every changed id (or, for a section without ids, its key, such as `review_pass_instruction`). The entry says what changed and what a consumer has to do; the check only makes sure nothing is left out.
-- If `schema_version` moved, tool-integration.md must also have an entry starting ``Changes in contract `<new version>` ``.
+- If anything in the built `dist/sccg.full.json` other than the version fields differs from the release, `sccg_version` must be higher, and [CHANGELOG.md](CHANGELOG.md) must have an entry starting ``Changes in content `<new version>`, from `<released version>` `` that names every changed id (or, for a section without ids, its key, such as `review_pass_instruction`). The entry says what changed and what a consumer has to do; the check only makes sure nothing is left out.
+- If `schema_version` moved, CHANGELOG.md must also have an entry starting ``Changes in contract `<new version>` ``.
 - If any schema published in that release changed or was removed, `schema_version` must be higher. A new schema file on its own does not count.
 - Neither version may go backwards.
 - A guideline id from the release is still active or is retired, and a retired id stays retired, in every version. Review profile, data package, pre-check and check ids from the release stay within the same `schema_version` major.
@@ -216,7 +230,7 @@ Before opening a pull request, confirm:
 - [ ] `python scripts/check_coverage.py` was run.
 - [ ] `python scripts/validate.py` passes, including the comparison with the last release.
 - [ ] `python -m pytest` passes.
-- [ ] If the catalogue changed, `sccg_version` was raised and the change is recorded in the [tool-integration.md](tool-integration.md) changelog with what a consumer has to do.
+- [ ] If the catalogue changed, `sccg_version` was raised and the change is recorded in [CHANGELOG.md](CHANGELOG.md) with what a consumer has to do.
 - [ ] `git diff --exit-code` passes after generated files are committed.
 - [ ] No guideline ID was renumbered or reused, and any retired ID is recorded in `retired_guidelines`.
 - [ ] Any new references, review profile links, data package links, or pre-check links validate.
