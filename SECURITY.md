@@ -41,8 +41,8 @@ be. If a report is declined, you will be told why.
 The Python dependencies are used only to build and check the catalogue and the
 site; none of them ships in `dist/`. They are pinned with hashes. A known
 vulnerability in one is handled within 14 days of its advisory: the dependency
-is updated, or, when SCCG is not affected, the advisory is ignored in
-`osv-scanner.toml` with the reason and a date when it is looked at again. Other
+is updated, or, when SCCG is not affected, the advisory is ignored in an
+`osv-scanner.toml` added for it, with the reason and an expiry date. Other
 updates are merged, or declined with the reason, within 30 days of Dependabot's
 weekly proposal.
 

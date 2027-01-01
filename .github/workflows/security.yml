@@ -50,9 +50,9 @@ jobs:
       - name: Scan the lock files
         run: |
           code=0
-          osv-scanner scan source --config osv-scanner.toml \
+          osv-scanner scan source \
             -L requirements.txt -L requirements-dev.txt || code=$?
-          osv-scanner scan source --config osv-scanner.toml \
+          osv-scanner scan source \
             -L requirements.txt -L requirements-dev.txt \
             --format sarif --output-file osv.sarif > /dev/null || true
           exit "$code"

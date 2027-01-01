@@ -155,13 +155,10 @@ def _render_tool_sections(model: dict) -> tuple[str, str, str, str]:
             current = "overview"
         elif line == "## Authoring-time guidance":
             current = "authoring"
-            continue
         elif line == "## Review profiles":
             current = "profiles"
-            continue
         elif line == "## Deterministic pre-checks":
             current = "prechecks"
-            continue
         if current is not None:
             sections[current].append(line)
     return (

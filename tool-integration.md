@@ -394,7 +394,7 @@ Every asset is a section of `dist/sccg.full.json`.
 
 | Channel | Section | Notes |
 | --- | --- | --- |
-| Session or system instructions, including an MCP server's `initialize` instructions | `authoring_guidance.core_rules` | One line per guideline, already condensed. Short enough to carry unprompted, and every guideline family is represented. |
+| Session or system instructions, including an MCP server's `initialize` instructions | `authoring_guidance.core_rules` | One line for each selected guideline, already condensed. Short enough to carry unprompted, and every guideline family is represented. |
 | A resource the client reads on demand, such as an MCP resource | `guidelines`, one entry per guideline | The full catalog. Address a single guideline by its id so a client can re-read one rule cheaply. |
 | Guidance for a specific authoring job | `authoring_guidance.element_rules` | Names the review profile the written element will be judged under, and its guideline ids. Deriving the guidance from the profile is what stops writing criteria and review criteria drifting apart. |
 | The result of a write, staging, or save call | `tool.markers`, `tool.thresholds`, `tool.suggested_checks`, `tool.repair` | Mechanical signals a tool can decide, and the repair SCCG prescribes for each. |
@@ -403,7 +403,7 @@ Every asset is a section of `dist/sccg.full.json`.
 ### What an AI or agent integration should do
 
 1. **Quote rather than paraphrase.** Use `short_rule` or `statement` verbatim and cite the guideline id. A paraphrase becomes the tool's rule, and drifts from SCCG at the next revision.
-2. **Carry the version.** Every tool-facing JSON file carries a `document` block alongside top-level `schema_version` and `sccg_version`, and every JSONL row carries both versions. A finding that cites a guideline id without a version cannot be reproduced later.
+2. **Carry the version.** Every tool-facing JSON file carries a `document` block alongside top-level `schema_version` and `sccg_version`. A finding that cites a guideline id without a version cannot be reproduced later.
 3. **Say what was checked.** An empty finding list means the checks that ran found nothing, not that the argument conforms. Report which check ids ran and which guidelines were not examined. The review result format, under Review results above, gives every guideline of a pass an assessment code, so a guideline not looked at, or one that could not be judged on the data supplied, is never read as clean.
 4. **Treat pre-checks and markers as candidate signals.** Carry each pre-check's `interpretation` text through to whoever reads the result. A marker hit is a prompt to look, not a finding.
 5. **Never present mechanical results as SCCG conformance.** Most of SCCG can only be judged by a reader. A green result from the decidable subset says nothing about the rest.
@@ -426,6 +426,8 @@ The same roles are used by `tool.repair` and by the selected-element data packag
 Every guideline carries an `examples.bad` and an `examples.good`, and a tool implementing a mechanical check can hold the check against them: it should fire on the bad example and stay silent on the good one. That makes the examples part of the published contract, not illustration. They are treated as stable and are not reworded without a version change.
 
 <!-- BEGIN GENERATED: authoring-guidance -->
+## Authoring-time guidance
+
 The SCCG subset a tool should deliver while an author or an AI agent is writing, rather than when a review is run. Every guideline still applies; this set names the rules that are most often broken at the moment of writing and short enough to carry in a system prompt, an editor hint, or an agent's session instructions.
 
 Render each rule from the guideline's short_rule field and cite its id. Do not paraphrase, and do not present this set as SCCG conformance; it is a delivery subset, not a reduced standard.
@@ -497,6 +499,8 @@ A tool that pins the repository at a tag instead, as a submodule does, gets the 
 What changed in each version, and what a tool has to do about it, is in the [changelog](CHANGELOG.md). The [upgrade guide](docs/upgrade-guide.md) gives the steps for recent versions.
 
 <!-- BEGIN GENERATED: review-profiles -->
+## Review profiles
+
 For `justification_review`, include the profile’s `EVIDENCE_PATH` rationale so the reviewer can distinguish evidence for the rationale from evidence for the underlying argument.
 
 For `challenge_review`, include the profile's `INHERITED_CONTEXT` rationale in the reviewer request so the reviewer considers challenges to the target's own assumptions.
@@ -785,6 +789,8 @@ Optional data:
 <!-- END GENERATED: review-profiles -->
 
 <!-- BEGIN GENERATED: prechecks -->
+## Deterministic pre-checks
+
 How to match markers (`marker_matching`): Run every term of a marker, in every language, on all text. Do not detect the language first, so mixed text needs no special case. A marker is present when any of its terms matches. Match each English term in terms without regard to case, as a whole word or phrase: the character on either side is not a letter, digit or underscore. Han characters and kana do not count as letters here, because Japanese is written without spaces, so wiki matches in 最新のwiki. Here a Han character is one in U+3005 to U+3007, U+3400 to U+4DBF, U+4E00 to U+9FFF, U+F900 to U+FAFF or U+20000 to U+3FFFF, and kana is one in U+3040 to U+30FF, U+31F0 to U+31FF, U+FF66 to U+FF9F or U+1AFF0 to U+1B16F. Before matching localized_terms, apply Unicode normalization form NFKC, so ４ is 4. Then follow match. substring: the term occurs anywhere. after_number: the term follows a digit 0 to 9, or 第 and one or more of 一二三四五六七八九十百, with optional spaces between, as in 第4節. before_number: a digit 0 to 9, or one letter A to Z that no other letter A to Z or a to z follows, comes after the term, with optional spaces between, and no Han character stands directly before the term. 表3 matches and 代表3名 does not. English terms are published for every marker, and Japanese terms only for the markers a pre-check uses. In any other language a check sees only the terms that happen to occur, so a clear result there says nothing, and a missing expected term is weak evidence of a gap.
 
 

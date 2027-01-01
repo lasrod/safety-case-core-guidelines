@@ -10,7 +10,7 @@ Use authoring guidance while drafting. When assessing an existing element, resol
 
 Everything below is a section of [dist/sccg.full.json](../dist/sccg.full.json), the one published catalogue.
 
-- `authoring_guidance` is the authoring-time set. `core_rules` is the condensation to carry in session or system instructions — one imperative line per guideline, each with its id, every guideline family represented. `element_rules` says which review profile an element of each role will be judged under, so the guidance a tool gives while writing is drawn from the criteria the review will apply.
+- `authoring_guidance` is the authoring-time set. `core_rules` is the condensation to carry in session or system instructions — one imperative line for each selected guideline, with its id, every guideline family represented. `element_rules` says which review profile an element of each role will be judged under, so the guidance a tool gives while writing is drawn from the criteria the review will apply.
 - `guidelines` has one entry per guideline, addressed by its `id`, for a client that re-reads a single rule.
 - `review_profiles`, `data_packages` and `prechecks` are the review workflow model.
 
