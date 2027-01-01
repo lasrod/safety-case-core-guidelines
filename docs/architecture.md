@@ -29,13 +29,13 @@ Case snapshot + selection + catalogue
 
 A **packet** contains groups of facts called data packages. Each answers a specific question. A valid packet can still omit a link in the source case. A valid result can still contain a mistaken judgment. [Conformance tests](../conformance/README.md) check what tools supply. [Evaluation](../benchmark/README.md) examines what reviewers conclude.
 
-[Follow a review](review-approach.md) or [open the editable cases](examples/index.md). These decisions apply to SCCG 0.16.0, contract 6.0.0.
+[Follow a review](review-approach.md) or [open the editable cases](examples/index.md).
 
 ## Can a packet mention something you cannot select?
 
 G1 cites the brake module through M1. A reviewer needs to see M1 and the module it references. Calling M1 a goal would make it look like a direct sub-claim and could trigger a missing-strategy check. Dropping M1 would hide support.
 
-Contract 6.0.0 uses [one vocabulary](lookup.md#element-types) for both tasks. The type identifies M1 as a GSN Module Reference. Its `cites` field identifies the target. Only types with an `element_role` can start a review. A tool can therefore preserve the reference without inventing a review for it.
+SCCG uses [one vocabulary](lookup.md#element-types) for both tasks. The type identifies M1 as a GSN Module Reference. Its `cites` field identifies the target. Only types with an `element_role` can start a review. A tool can therefore preserve the reference without inventing a review for it.
 
 The same distinction applies to imports. If the source gives no type, use `Unknown`. If it names a type that has no mapping, use `Other` and retain the name in `source_type`. In either case, leave the review role unset. Compare the [packet](../conformance/cases/packet-element-types.json) with [traversal across a module interface](../conformance/cases/ev1-module-reference-interface.json). See [#63](https://github.com/lasrod/safety-case-core-guidelines/issues/63) and [PR #118](https://github.com/lasrod/safety-case-core-guidelines/pull/118).
 
@@ -84,17 +84,17 @@ A well-controlled live report can still overwrite yesterday's results. [EV.8](..
 
 “The brake shall engage within 0.5 s” states an obligation. If the brake takes 0.8 s, the obligation still stands. The same measurement refutes “The brake engages within 0.5 s”.
 
-SCCG 0.16.0 uses one set of [CL.1](../index.md#cl1) markers and two [pre-checks](lookup.md#pre-checks). Each check identifies one selected package, so a tool can attach the candidate to the claim or the challenge that contains the wording. Combining both packages in one check would leave the selection ambiguous.
+SCCG uses one set of [CL.1](../index.md#cl1) markers and two [pre-checks](lookup.md#pre-checks). Each check identifies one selected package, so a tool can attach the candidate to the claim or the challenge that contains the wording. Combining both packages in one check would leave the selection ambiguous.
 
-A claim can quote a requirement and assert that it was met. Ignore the [embedded quotation](../conformance/cases/cl1-requirement-quotes.json), but keep checking a requirement quoted on its own. A reviewer still decides what the sentence asserts. Even “Brake monitor safety” gives a [clear result](../conformance/cases/cl1-requirement-clear.json) despite being a topic label. Since 0.18.0 the markers include Japanese terms. See [#65](https://github.com/lasrod/safety-case-core-guidelines/issues/65) and [PR #121](https://github.com/lasrod/safety-case-core-guidelines/pull/121).
+A claim can quote a requirement and assert that it was met. Ignore the [embedded quotation](../conformance/cases/cl1-requirement-quotes.json), but keep checking a requirement quoted on its own. A reviewer still decides what the sentence asserts. Even “Brake monitor safety” gives a [clear result](../conformance/cases/cl1-requirement-clear.json) despite being a topic label. The markers include Japanese terms. See [#65](https://github.com/lasrod/safety-case-core-guidelines/issues/65) and [PR #121](https://github.com/lasrod/safety-case-core-guidelines/pull/121).
 
 ## Who reviews a missing reasoning step?
 
 A brake controller is claimed to be safe. Its only sub-claim says hazard H1 is mitigated. Why would that establish safety? The [pre-check](../conformance/cases/ar2-claim-to-sub-claim.json) detects the direct link. A reviewer decides whether the case explains the inference.
 
-A missing strategy cannot be selected for review. In 0.15.0, only a strategy review could report [AR.2](../index.md#ar2), so the claim reviewer had no way to record that finding. Since 0.16.0 the [Structure pass](lookup.md#claim-review) owns missing explanations for direct sub-claims. If a GSN strategy or CAE argument exists, assess its explanation when reviewing that element. This keeps one assessment per requested guideline without an exception to the result validator.
+A missing strategy cannot be selected for review. If only a strategy review could report [AR.2](../index.md#ar2), the claim reviewer would have no way to record that finding. So the [Structure pass](lookup.md#claim-review) owns missing explanations for direct sub-claims. If a GSN strategy or CAE argument exists, assess its explanation when reviewing that element. This keeps one assessment per requested guideline without an exception to the result validator.
 
-Apply this rule [branch by branch](../conformance/cases/ar2-mixed-branches.json). A strategy on one branch can coexist with a direct sub-claim on another. [Direct evidence alone](../conformance/cases/ar2-direct-evidence-only.json) needs no decomposition rule. Use [AR.1](../index.md#ar1) for reasoning placed in the wrong element and AR.2 for a missing or unclear inference. Since 0.17.0 a missing strategy alone is not a finding: a claim about two named hoists, supported by one sub-claim for each, already shows its rule ([#123](https://github.com/lasrod/safety-case-core-guidelines/issues/123)). See [#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66) and [PR #117](https://github.com/lasrod/safety-case-core-guidelines/pull/117).
+Apply this rule [branch by branch](../conformance/cases/ar2-mixed-branches.json). A strategy on one branch can coexist with a direct sub-claim on another. [Direct evidence alone](../conformance/cases/ar2-direct-evidence-only.json) needs no decomposition rule. Use [AR.1](../index.md#ar1) for reasoning placed in the wrong element and AR.2 for a missing or unclear inference. A missing strategy alone is not a finding: a claim about two named hoists, supported by one sub-claim for each, already shows its rule ([#123](https://github.com/lasrod/safety-case-core-guidelines/issues/123)). See [#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66) and [PR #117](https://github.com/lasrod/safety-case-core-guidelines/pull/117).
 
 ## Who covers restart?
 
@@ -106,7 +106,7 @@ Review **G2**. The strategy names restart. G4 covers the same event in other wor
 
 Parent links alone cannot tell you what G4 says. `SIBLING_CLAIMS` supplies statements grouped by strategy so separate decompositions stay separate. Compare the [drawing’s packet](../conformance/cases/siblings-by-strategy-gsn.json) with [multiple parents](../conformance/cases/siblings-by-strategy.json).
 
-[Earlier instructions](https://github.com/lasrod/safety-case-core-guidelines/pull/109) left the underlying facts unknown. [#108](https://github.com/lasrod/safety-case-core-guidelines/issues/108) and [PR #111](https://github.com/lasrod/safety-case-core-guidelines/pull/111) explain why the packet changed.
+[#108](https://github.com/lasrod/safety-case-core-guidelines/issues/108) and [PR #111](https://github.com/lasrod/safety-case-core-guidelines/pull/111) explain why the packet carries these facts.
 
 ## Confidence in evidence has its own support
 
@@ -126,11 +126,11 @@ In the [challenge case](../conformance/cases/challenge-target-scope.json), H car
 
 ## What must a packet say about the case around it?
 
-**Has anyone already raised this doubt?** In the [challenge example](../conformance/cases/challenges-by-target.json), CG1 names G1 as its parent. Before contract 6.1, nothing in G1's packet named CG1. A reviewer of G1 could report as missing a doubt that the case already records.
+**Has anyone already raised this doubt?** In the [challenge example](../conformance/cases/challenges-by-target.json), CG1 names G1 as its parent. `CHALLENGES` names CG1 in G1's packet. Without it, a reviewer of G1 could report as missing a doubt that the case already records.
 
 `CHALLENGES` is a package of its own, not a field of the selected element. Its availability state then separates "the case records none" (`empty`) from "the tool cannot say" (`not_implemented`), and a cut list can count what it left out.
 
-**Is the support below complete?** `EVIDENCE_PATH` follows routes to evidence, so a claim left undeveloped disappeared from it. The [undeveloped example](../conformance/cases/undeveloped-below.json) lists such claims beside the evidence. They say where support is unfinished and are not defects by themselves.
+**Is the support below complete?** `EVIDENCE_PATH` follows routes to evidence, so a claim left undeveloped is not on any of them. The [undeveloped example](../conformance/cases/undeveloped-below.json) lists such claims beside the evidence. They say where support is unfinished and are not defects by themselves.
 
 See [#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126).
 
@@ -168,10 +168,10 @@ GSN v3 §1:6.4 asks that a counter goal claim a challenge, that a solution used 
 | Counter claim "Stopping distance exceeds AC-BRK-04 on ice", never answered | Unresolved challenge | SU.11 | `challenge_review`, and `claim_review` of its target |
 | Evidence under that counter claim | Does not bear on it | LF.2 | `evidence_review`, with the counter claim in `SUPPORTED_CLAIMS` |
 | "Braking test report BTR-06" challenging the claim directly | Unclear what it shows against the claim | EV.6 | `evidence_review` |
-| The same evidence, never answered | Unresolved challenge | SU.11 | `evidence_review` since 0.18.0 |
+| The same evidence, never answered | Unresolved challenge | SU.11 | `evidence_review` |
 | Failed runs in a cited report, with no challenge raised | Adverse result left unanswered | LF.7 | `claim_review` and `evidence_review` |
 
-Before 0.18.0, no review of the evidence asked whether its own challenge was answered. Its target was also easy to miss, because `SUPPORTED_CLAIMS` is empty for it. The alternative was to give such evidence the challenge role. That would drop the checks on its citation and control, which counter-evidence needs as much as any other evidence. See [the packet case](../conformance/cases/challenges-by-target.json).
+The evidence review asks whether the challenge was answered, because no other review of that evidence would. Its target is in `PARENT`, and `SUPPORTED_CLAIMS` is empty if the evidence supports nothing. The alternative was to give such evidence the challenge role. That would drop the checks on its citation and control, which counter-evidence needs as much as any other evidence. See [the packet case](../conformance/cases/challenges-by-target.json).
 
 ## Why publish Japanese terms with their own matching rule?
 
@@ -196,7 +196,7 @@ The audit for [#119](https://github.com/lasrod/safety-case-core-guidelines/issue
 | Supply the reference but withhold the log's contents. | The path can be available while the measurements remain unverifiable. |
 | [Cut a list](../conformance/generated/scale-wide-300.json) or leave candidates unchecked. | Mark the package partial and count omissions, even if the returned list is empty. |
 
-[Contract 5.0](https://github.com/lasrod/safety-case-core-guidelines/releases/tag/0.14.0) gives the tool one availability record per review. Otherwise two passes could disagree about what the same packet contained. A source the tool lacks (`not_implemented`) and information deliberately held back (`withheld`) both leave the case open to question. Neither establishes a defect.
+The tool keeps one availability record per review. Otherwise two passes could disagree about what the same packet contained. A source the tool lacks (`not_implemented`) and information deliberately held back (`withheld`) both leave the case open to question. Neither establishes a defect.
 
 A reviewer who needs more information records `cannot_judge` with a reason. If the selection itself is unavailable, the tool records `not_performed`.
 

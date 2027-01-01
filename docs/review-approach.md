@@ -45,7 +45,7 @@ The finding identifies the affected use, explains the consequence and gives the 
 
 An **assessment** records the answer for one guideline. A **finding** describes a defect. An assessment can also explain why the reviewer could not decide. A **pass** groups assessments under a review question.
 
-In SCCG 0.15.0 the evidence review has one pass with 18 guidelines. Suppose 17 assessments reach a judgment and the last explains why the report's revision could not be verified. All 18 answers arrived. The pass is complete and one judgment remains open. If the pass instead timed out after 17 answers, it contributes no completed coverage. The tool can retain those answers for investigation.
+The evidence review has one pass with 19 guidelines. Suppose 18 assessments reach a judgment and the last explains why the report's revision could not be verified. All 19 answers arrived. The pass is complete and one judgment remains open. If the pass instead timed out after 18 answers, it contributes no completed coverage. The tool can retain those answers for investigation.
 
 Ask which passes completed and which judgments remain open before interpreting an empty findings list.
 

@@ -153,6 +153,13 @@ def _released(tag: str) -> dict | None:
     return json.loads(result.stdout) if result.returncode == 0 else None
 
 
+# The entry as released. CHANGELOG.md no longer goes back this far.
+ENTRY_0_11_0 = """Changes in content `0.11.0`, from `0.10.0`, which change behaviour without changing the contract's shape (issue #26):
+
+- **`check-explicit-strategy` fires on sub-claims only.** Its `fires_when` said "at least one supporting child element", and `CHILDREN` includes solutions and evidence links, so read literally every claim supported directly by evidence fired. AR.2's check description, detection hint, and bad example all concern a claim decomposed into sub-claims, and that is the question the pre-check answers: it now fires when the selected claim has at least one supporting child claim and no strategy or reasoning element between them. A claim whose only supporting children are evidence elements does not fire, and evidence children alongside a sub-claim do not change the result. This corrects an unclear definition rather than asking a new question, but a tool that implemented the literal reading must narrow it to keep reporting the pre-check's id; a tool that already ran it on sub-claims only needs no change. The pre-check id and `expected_data` are unchanged, and its `display_name` now says "sub-claims".
+"""
+
+
 def test_replay_of_0_10_0_to_0_11_0() -> None:
     """The plan's acceptance case: 0.11.0 changed one pre-check's name and trigger, and nothing else."""
     old, new = _released("0.10.0"), _released("0.11.0")
@@ -163,5 +170,5 @@ def test_replay_of_0_10_0_to_0_11_0() -> None:
         ("prechecks", "check-explicit-strategy", "changed")
     ]
     assert [(f.path, f.impact) for f in changes[0].fields] == [("display_name", REVIEW), ("fires_when", TOOL)]
-    entry = changelog_entry((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), "content", "0.11.0")
+    entry = changelog_entry(ENTRY_0_11_0, "content", "0.11.0")
     assert unexplained(changes, entry) == []
