@@ -17,7 +17,7 @@ from referencing.jsonschema import DRAFT7
 
 from build_dist import build_outputs as build_dist_outputs
 from build_site import MarkerError, render_index, render_toc
-from build_tool_docs import MarkerError as ToolDocMarkerError, build_outputs as build_tool_doc_outputs
+from build_tool_docs import build_outputs as build_tool_doc_outputs
 from check_coverage import build_outputs as build_coverage_outputs
 from profile_diagrams import DiagramError
 from release_guard import ReleaseRefError, compare_with_release, find_release_ref
@@ -725,8 +725,6 @@ def _validate_generated(model: dict[str, Any]) -> list[str]:
         errors.extend(_check_nav_anchors(expected_index, model))
     try:
         tool_doc_outputs = build_tool_doc_outputs(model)
-    except ToolDocMarkerError as error:
-        errors.append(f"[generated] tool-integration.md: {error}")
     except DiagramError as error:
         errors.append(f"[generated] profile diagrams: {error}")
     else:

@@ -5,7 +5,16 @@ description: The smallest useful SCCG integration, and how to grow it.
 
 # Start here
 
-This page is for a developer adding SCCG to a tool. You need one file, [dist/sccg.full.json](../dist/sccg.full.json). Everything else is reference.
+This page is for a developer adding SCCG to a tool. Everything you need is in one file, `sccg.full.json`. Two more files check what you send and store.
+
+Download all three from a [release](https://github.com/lasrod/safety-case-core-guidelines/releases), and keep to that version until you choose to move:
+
+```bash
+base=https://github.com/lasrod/safety-case-core-guidelines/releases/download/0.20.0
+curl -fLO $base/sccg.full.json
+curl -fLO $base/data_package_payloads.schema.json
+curl -fLO $base/review_result.schema.json
+```
 
 ## Choose what you need
 
@@ -19,7 +28,7 @@ The three uses are independent. Any one of them is a complete integration.
 
 ## Review one element
 
-Put the element in the middle and collect what is around it. This is a claim review; each [profile](../tool-integration.md#review-profiles) has its own picture.
+Put the element in the middle and collect what is around it. This is a claim review; each [profile](lookup.md#profiles) has its own picture.
 
 [![What to send for a claim review: what the claim supports is above it, its support is below, and its context is beside it. Optional packages are listed separately.](../assets/profiles/claim_review.svg)](../assets/profiles/claim_review.svg)
 
@@ -31,7 +40,7 @@ Put the element in the middle and collect what is around it. This is a claim rev
    - `when_unavailable`, and which packages you did not supply.
 3. Store one assessment per guideline, and record which packages you supplied.
 
-A claim has 36 guidelines, so its profile splits them into four passes. Send one request per pass, each with `review_pass_instruction`. Every other profile is a single request.
+A claim has 36 guidelines, so its profile splits them into four passes. Sending one request per pass works best. Add `review_pass_instruction` to each. Every other profile is a single request.
 
 ### A complete example
 
@@ -108,14 +117,40 @@ Each level turns more `cannot_judge` answers into real ones. Stop where the bene
 | 3. The argument around it | `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_PATH`, `SUPPORTED_CLAIMS` | To follow links up and down the argument |
 | Extras, only if you have the data | `CHALLENGES`, `SIBLING_CLAIMS`, `CONFIDENCE_OF`, `EVIDENCE_BASIS`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY` | The matching feature or records |
 
-A profile lists only some of these. Look up a package in [tool integration](../tool-integration.md#data-package-fields) when you build it, and skip the rest.
+A profile lists only some of these. Look up a package in the [lookup](lookup.md#packages) when you build it, and skip the rest.
 
 ## Check your work
 
-- Validate what you send with [data_package_payloads.schema.json](../dist/data_package_payloads.schema.json), and what you store with [review_result.schema.json](../dist/review_result.schema.json).
+Check what you send and what you store against the two schemas. In Python, with `jsonschema`:
+
+```python
+import json
+from jsonschema import Draft7Validator
+
+def load(name):
+    with open(name, encoding="utf-8") as file:
+        return json.load(file)
+
+packages = load("data_package_payloads.schema.json")
+results = load("review_result.schema.json")
+
+def package_errors(package_id, content):
+    schema = {"$ref": f"#/definitions/{package_id}", "definitions": packages["definitions"]}
+    return [error.message for error in Draft7Validator(schema).iter_errors(content)]
+
+def result_errors(result):
+    return [error.message for error in Draft7Validator(results).iter_errors(result)]
+
+print(package_errors("SELECTED_ASSUMPTION", {"element_id": "A1"}))  # two fields are missing
+```
+
+Check each package against its own definition, as above. **The package schema as a whole accepts anything.**
+
 - From level 2, compare your packets with the [conformance cases](../conformance/README.md).
 - Say what was checked. A level 1 review covers how an element is written. It does not cover the argument around it.
 
 ## Keep up to date
 
-Pin a release. Check the major number of `schema_version`. A minor version adds optional things and does not change what you already read. The [changelog](../CHANGELOG.md) says what each version asks of a tool.
+Check the major number of `schema_version`. A minor version adds optional things and does not change what you already read. The [changelog](../CHANGELOG.md) says what each version asks of a tool.
+
+To build more than this, go on to [Tool integration](../tool-integration.md).

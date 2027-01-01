@@ -11,7 +11,8 @@ Read them at https://lasrod.github.io/safety-case-core-guidelines/.
 | Look up a guideline | [Guidelines](index.md) |
 | Review a safety case | [Review approach](docs/review-approach.md) |
 | **Add SCCG to a tool** | **[Start here](docs/start-here.md)** |
-| Look up a profile, package or field | [Tool integration](tool-integration.md) |
+| Build a full integration | [Tool integration](tool-integration.md) |
+| Look up a profile, package or field | [Lookup](docs/lookup.md) |
 | Test your integration | [Conformance cases](conformance/README.md) |
 | Understand why reviews work as they do | [Architecture & rationale](docs/architecture.md) |
 | Change the guidelines | [Contributing](CONTRIBUTING.md) |
