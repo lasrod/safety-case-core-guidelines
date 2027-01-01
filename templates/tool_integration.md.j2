@@ -1,6 +1,6 @@
 ## Tool-facing assets
 
-A tool loads one file, `dist/sccg.full.json`, rather than the authored YAML in `content/`. Contract 4.0.0 retired the other files `dist/` used to carry; the changelog under Versioning and compatibility says where each one's content now sits.
+A tool loads one file, `dist/sccg.full.json`, rather than the authored YAML in `content/`. Contract 4.0.0 retired the other files `dist/` used to carry; the [changelog](CHANGELOG.md) says where each one's content now sits.
 
 ### Core files
 
@@ -12,7 +12,7 @@ A tool loads one file, `dist/sccg.full.json`, rather than the authored YAML in `
 
 1. Select an element whose entry in `element_types` has an `element_role`.
 2. Use the profile that names its type in `applies_to`.
-3. Collect the required data packages and any useful optional data.
+3. Collect the required data packages and any useful optional data. Only the selected element is mandatory. Report any other package you cannot supply as `not_implemented`, even where the profile calls it required.
 4. Run deterministic pre-checks where they exist.
 5. Apply guideline judgment and cite SCCG guideline IDs in the result.
 
@@ -101,7 +101,7 @@ For a partial package copy the packet's `omitted` counts under its entry. For ea
 }
 ```
 
-A completed review can include blocked judgments. A `cannot_judge` assessment references a supporting package of this profile and explains why it was insufficient. Read its state from the root. Validate stored results against the schema for their own `sccg_version`. See the [Assurance Forge migration guide](docs/assurance-forge-migration.md) for complete examples.
+A completed review can include blocked judgments. A `cannot_judge` assessment references a supporting package of this profile and explains why it was insufficient. Read its state from the root. Validate stored results against the schema for their own `sccg_version`. See [Start here](docs/start-here.md) and the [upgrade guide](docs/upgrade-guide.md#examples) for complete examples.
 
 With every review request, split into passes or not, send this instruction verbatim, followed by the assessment codes below with their meanings: "{{ review_result.instruction }}"
 

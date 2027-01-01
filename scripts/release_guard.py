@@ -6,7 +6,7 @@ catalogues published under the same version pair would make that citation
 ambiguous. These checks hold the built catalogue to the last release tag:
 
 - If anything in the catalogue changed, `sccg_version` must have moved on,
-  and the changelog entry for that version in tool-integration.md must name
+  and the changelog entry for that version in CHANGELOG.md must name
   every changed id (release_diff.py prints what changed and who it affects).
 - If any published schema changed, `schema_version` must have moved on.
 - Neither version may go backwards.
@@ -118,21 +118,21 @@ def compare_with_release(
         errors.append(
             f"{label} the catalogue changed but sccg_version is still {new_sccg}, so two different "
             f"catalogues would carry one version. Changed: {changed}. Raise sccg_version in "
-            "content/sccg.yaml and record the change in the tool-integration.md changelog"
+            "content/sccg.yaml and record the change in CHANGELOG.md"
         )
     elif changes:
         entry = changelog_entry(changelog_text, "content", new_sccg)
         missing = unexplained(changes, entry)
         if entry is None:
             errors.append(
-                f"{label} the catalogue changed, and tool-integration.md has no changelog entry starting "
+                f"{label} the catalogue changed, and CHANGELOG.md has no changelog entry starting "
                 f"\"Changes in content `{new_sccg}`, from `{old_sccg}`\". Add one that names each change "
                 f"and what a consumer has to do: {', '.join(missing)}. python scripts/release_diff.py "
                 "prints what changed and who it affects"
             )
         elif missing:
             errors.append(
-                f"{label} the changelog entry for content {new_sccg} in tool-integration.md does not name "
+                f"{label} the changelog entry for content {new_sccg} in CHANGELOG.md does not name "
                 f"{', '.join(missing)}. Say what changed for each and what a consumer has to do; "
                 "python scripts/release_diff.py prints the changes"
             )
@@ -161,7 +161,7 @@ def compare_with_release(
 
     if new_schema != old_schema and changelog_entry(changelog_text, "contract", new_schema) is None:
         errors.append(
-            f"{label} schema_version moved to {new_schema}, and tool-integration.md has no changelog entry "
+            f"{label} schema_version moved to {new_schema}, and CHANGELOG.md has no changelog entry "
             f"starting \"Changes in contract `{new_schema}`, from `{old_schema}`\" saying what a consumer "
             "has to change"
         )

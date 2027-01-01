@@ -1,4 +1,6 @@
-# Assurance Forge migration to SCCG contract 6
+# Upgrade guide
+
+Steps for a tool that already sends SCCG packets, newest version first. A new integration should begin with [Start here](start-here.md). The general rules for assembling and storing results follow the version sections.
 
 Use the catalogue and both generated validators from one revision. SCCG 0.19.0 uses contract 6.2.0. Upgrade the element mapping and the claim passes together. Keep historical validators with their results, keyed by revision or digest for development snapshots.
 
@@ -12,7 +14,7 @@ Contract 6.2.0 settles the five situations reported in [#129](https://github.com
 | No mark on the challenge or its target, in a notation that marks defeat | `open`, if the tool reads those marks. Otherwise omit `resolution` |
 | One reasoning step joins several elements | One row per link the selected element is an end of |
 | B challenges A's link to a relationship | A row for A without `relationship`, as if B challenged A. A is the only parent of B |
-| A challenge recorded on an away copy | A row for the original, with the copy's ID in `recorded_on`. This replaces the private field |
+| A challenge recorded on an away copy | A row for the original, with the copy's ID in `recorded_on`. This replaces any private field |
 
 If the target is marked defeated and the case does not show by which challenge, omit `resolution` on those challenges.
 
@@ -20,7 +22,7 @@ Compare [challenge-standing](../conformance/cases/challenge-standing.json), [cha
 
 ## Upgrade from 0.17.0 to 0.18.0
 
-Contract 6.1.0 adds fields for four facts that Assurance Forge sends today in its own part of the packet ([#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126)). Move them into the packages and stop sending the private copies.
+Contract 6.1.0 adds fields for four facts ([#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126)). If the tool sends them in fields of its own, move them into the packages and stop sending the private copies.
 
 | Fact | Send it in | When the tool does not know |
 | --- | --- | --- |
@@ -63,7 +65,7 @@ Compare [packet-element-types](../conformance/cases/packet-element-types.json) a
 
 ### Check requirement phrasing (#65)
 
-Register two `boolean_candidate` checks for [Assurance Forge #1179](https://github.com/lasrod/assurance-forge/issues/1179). Read only the selected element’s `text`.
+Register two `boolean_candidate` checks. Read only the selected element’s `text`.
 
 | Package | Types | Pre-check |
 | --- | --- | --- |
@@ -136,7 +138,7 @@ Refresh `dist/review_result.schema.json`. Check guideline IDs within each pass b
 2. Otherwise freeze one set of packets across all passes. Record every package in the profile, including optional packages and those that block no judgment. Use the registry's availability states. Distinguish an empty source from a source the tool lacks (`not_implemented`) and data deliberately withheld. If the packets change between passes, start a new review.
 3. For any supporting list with omissions, copy positive per-field counts to `package_availability[package].omitted` and use state `partial`. Count applicable items left out and candidates whose relevance could not be checked, each once. This includes truncation at `max_items`. Omit counts for every other state. Remove the old root `partial_packages` map.
 4. Send package states, the updated availability instructions and the profile's review instructions with each request. Request assessments from the reviewer. Change the structured response for `cannot_judge` from `{package, state}` to `{package, reason}`. Require a specific explanation. Resolve the package against the profile's supporting packages. Never copy a state from reviewer output.
-5. Assemble the root in Assurance Forge. Reject duplicate JSON keys before parsing discards them. Validate packets against `dist/data_package_payloads.schema.json` and the assembled result against `dist/review_result.schema.json`. Compare states and counts with the actual packet snapshot. JSON Schema alone cannot verify what was sent.
+5. Assemble the root in the tool. Reject duplicate JSON keys before parsing discards them. Validate packets against `dist/data_package_payloads.schema.json` and the assembled result against `dist/review_result.schema.json`. Compare states and counts with the actual packet snapshot. JSON Schema alone cannot verify what was sent.
 6. Display availability from the root, including packages no assessment mentions. Track completed passes separately from judgments. A complete review can include `cannot_judge`. Exclude `not_performed` from completed reviews.
 
 For upgrades from 0.12.2, also retain paths ending at inaccessible citations. Preserve `cites` and mark only the citing path element with `citation_unavailable: true`. A populated EVIDENCE_PATH can be available while EV.1 still needs the unavailable target. Check element/profile compatibility, unique pass IDs and full pass coverage for completed reviews.
@@ -194,9 +196,9 @@ In `challenge-target-scope`, H carries C1 and A1 directly and inherits both thro
 
 Use unambiguous element IDs across modules. Equal text under different IDs does not establish identity. If the same ID has inconsistent text or type within a snapshot, report an integration error before review. A consolidated display can show one item with both relationships. Preserve the separate package states and counts and refresh `review_result.instruction` so reviewers avoid treating repeated attachments as independent corroboration or defects.
 
-## Glossary search in Assurance Forge
+## Limits on a glossary search
 
-Keep the 1,000-character search limit in `Builder::package` if needed. If two glossary terms exceeded it, send the matching terms you found and record `"PROJECT_GLOSSARY": {"state": "partial", "omitted": {"terms": 2}}` in the result. The count describes skipped candidates. It does not establish that the reviewed element uses either term. Exclude checked nonmatches from the count.
+A tool may limit how it searches a glossary, for example by term length. If two glossary terms exceeded the limit, send the matching terms you found and record `"PROJECT_GLOSSARY": {"state": "partial", "omitted": {"terms": 2}}` in the result. The count describes skipped candidates. It does not establish that the reviewed element uses either term. Exclude checked nonmatches from the count.
 
 If no matches were found, still send `{"terms": []}` with the same partial state and counts. Use `empty` only after a complete search with no matches. A reviewer who needs those definitions for CL.5 should report `cannot_judge` and explain the search limitation. Keep independently established findings. Apply the same rule to incomplete lists in `STANDARD_LINKS` and `CHANGE_HISTORY`. Selected elements still require state `available` for a performed review.
 
