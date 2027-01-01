@@ -12,7 +12,7 @@ separately test pre-checks and packet construction.
 
 ## Prepare a run
 
-Install the [development dependencies](../README.md) and run from the repository root.
+Install the [development dependencies](../CONTRIBUTING.md#local-validation) and run from the repository root.
 Keep reviewer inputs and results outside the checkout.
 
 ```bash
