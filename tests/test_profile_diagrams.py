@@ -21,10 +21,11 @@ def test_every_package_is_drawn_once(profile):
         assert texts.count(package) == (2 if (profile["id"], package) == ("justification_review", "CONFIDENCE_OF") else 1)
 
 
+@pytest.mark.parametrize("first", [True, False])
 @pytest.mark.parametrize("field", ["required_data", "optional_data"])
-def test_a_package_the_diagram_does_not_know_is_an_error(field):
+def test_a_package_the_diagram_does_not_know_is_an_error(field, first):
     profile = copy.deepcopy(PROFILES["claim_review"])
-    profile[field].append("NEW_PACKAGE")
+    profile[field].insert(0 if first else len(profile[field]), "NEW_PACKAGE")
     with pytest.raises(DiagramError, match="NEW_PACKAGE"):
         render_profile_svg(profile, PACKAGES)
 

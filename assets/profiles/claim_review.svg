@@ -40,7 +40,7 @@
 <rect x="420" y="234" width="280" height="92" rx="10" fill="#0b7a70" stroke="#0b7a70" stroke-width="2"/>
 <text x="560" y="263" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">The claim under review</text>
 <text x="560" y="286" font-size="14" fill="#fff" text-anchor="middle">what the reviewer judges</text>
-<text x="560" y="311" font-size="13" fill="#d5f2ee" font-weight="700" text-anchor="middle">SELECTED_CLAIM</text>
+<text x="560" y="311" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">SELECTED_CLAIM</text>
 <text x="30" y="520" font-size="13" fill="#1f6fa8" font-weight="700">CONFIDENCE_OF</text>
 <text x="160.351" y="520" font-size="14" fill="#52677a">is also required, but is empty for an ordinary claim.</text>
 <text x="30" y="546" font-size="14" fill="#52677a">Packages can overlap: a strategy right below the claim is also part of its direct support.</text>
