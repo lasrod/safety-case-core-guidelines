@@ -145,7 +145,7 @@ Keep evaluation claims within the tested conditions. Track proposed catalogue or
 
 `sccg_version` in [content/sccg.yaml](content/sccg.yaml) is the version of the guideline content, and moves whenever the guidelines, examples, profiles, or checks change. Text a tool uses as given, such as the availability state meanings, `when_unavailable`, and the review pass sentences, is content too: a change to what it means is a minor content version, recorded in the changelog with what a tool that re-implements it has to do. A wording change that keeps the meaning is a patch.
 
-Record any contract change in [CHANGELOG.md](CHANGELOG.md), including what a consumer has to do about it.
+Record any contract change in [CHANGELOG.md](CHANGELOG.md), including what a consumer has to do about it. The entry is the only upgrade instruction a tool gets. Remove entries when they no longer help anyone upgrade: each release tag keeps the changelog as it was.
 
 ### Before adding a field or a package
 

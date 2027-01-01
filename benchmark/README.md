@@ -33,7 +33,7 @@ A reviewer or external adapter supplies one
 [review result](../tool-integration.md#review-results) per line with the exact
 element ID, type, profile and SCCG version. If the result includes a
 `schema_version`, it must match the selected contract. Use one file per repetition.
-For contracts 5 and 6, have the adapter record [package availability](../docs/upgrade-guide.md)
+Have the adapter record [package availability](../tool-integration.md#say-what-is-missing)
 for the data actually supplied. Use `not_implemented` for sources the adapter
 lacks. An unmodelled relationship in a text probe does not establish an empty list.
 The inputs are text scenarios. A harness that expects a project or a packet

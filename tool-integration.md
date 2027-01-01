@@ -43,6 +43,8 @@ Each package's `description` is the exact rule for building it. These are easy t
 
 Collect everything from one snapshot of the case. If the case changes during a review, start a new one.
 
+Use ids that are unique across modules. If one id has two different texts or types, report an error before the review. Two elements with the same text are still two elements.
+
 ## Say what is missing
 
 When you perform a review, give every package in the profile a state. Otherwise a reviewer may take "the tool cannot look" for "the case has nothing".
@@ -67,6 +69,10 @@ Long lists have a limit, `max_items`. Send the first items in the published orde
 
 If the limit or a failed check leaves a list with no items, send `[]` with its count. Leave out an optional field your tool does not support: an empty list would say that you looked. Run pre-checks on the whole case, before you cut anything.
 
+The limits are maximums. Measure the whole request, with its instructions, against what your model accepts. If it is too long, send shorter lists and count what you left out. If it still does not fit, mark the pass `failed`, which makes the review `incomplete`. Never cut the text in the middle.
+
+A search can be limited too, for example in a glossary. Use `partial` and count the items you did not check. Use `empty` only after a complete search.
+
 ## Send the request
 
 Send the reviewer:
@@ -81,7 +87,7 @@ Send every guideline in the profile. Picking them by search or similarity drops 
 
 ### Passes
 
-A profile with `review_passes` splits its guidelines by question. Only the claim profile has them, because it has the most guidelines. You can send the whole profile in one request, or one request per pass. With passes, similar guidelines stay together, so reviewers confuse them less. Add `review_pass_instruction` to each, with its `{question}` filled in.
+A profile with `review_passes` splits its guidelines by question. Only the claim profile has them, because it has the most guidelines. You can send the whole profile in one request, or one request per pass. Every pass gets the same packages, cut in the same way. With passes, similar guidelines stay together, so reviewers confuse them less. Add `review_pass_instruction` to each, with its `{question}` filled in.
 
 When you merge the passes, follow `review_pass_merge`: drop any finding under a guideline that is not in the pass. If a pass fails, the review is incomplete.
 
@@ -101,12 +107,13 @@ Each guideline gets one assessment:
 | `cannot_judge` | The data was not enough. Names the package and the reason. |
 
 - **Record package states once,** in `package_availability`, from what you sent. Never copy them from the reviewer's answer.
+- **Reject repeated keys in the JSON** when you parse it. Most parsers silently keep only the last one.
 - **Reject a guideline assessed twice in a pass,** even if the answers agree. Put several defects under one guideline in that assessment's `findings`.
-- **Mark a pass `failed`** if any of its guidelines has no assessment. Keep what it returned, but do not count it as reviewed.
+- **Mark a pass `failed`** if any of its guidelines has no assessment. Give the reason and keep what it returned, but do not count it as reviewed.
 - **Mark the review** `complete` when every pass completed, and `incomplete` when one failed. A complete review can contain `cannot_judge`.
-- **Use `not_performed`** when the selected element itself is not available. Give the reason and no passes. Only the selected package needs a state.
+- **Use `not_performed`** when the selected element itself is not available. Do not call the reviewer. Give the reason and no passes. Only the selected package needs a state.
 
-Check the result with the schema of the same `sccg_version`. Keep that schema for as long as you keep the result. The schema cannot tell whether the states match what you sent, so check that in your tool.
+Check the result with the schema of the same `sccg_version`. Keep that schema for as long as you keep the result, and do not relabel an old result with a new version. The schema cannot tell whether the states and counts match what you sent, so check that in your tool. Show users the packages that were missing or partial, even if no assessment mentions them.
 
 [Start here](docs/start-here.md#a-complete-example) has a complete result, and the code to check it.
 
@@ -115,7 +122,7 @@ Check the result with the schema of the same `sccg_version`. Keep that schema fo
 Pre-checks find likely problems without an AI. Each of the `prechecks` is in the [lookup](docs/lookup.md#pre-checks).
 
 - **`fires_when` is the definition.** If your check answers a different question, do not use the SCCG id for it. People would believe SCCG's check had run.
-- **A hit is a candidate, not a finding.** Show its `interpretation` text with it.
+- **A hit is a candidate, not a finding.** Show its `interpretation` text with it. If you tell the reviewer that a check was clear, send the text then too: clear does not mean that the guideline is met.
 - **Match words as `marker_matching` says.** It covers English and Japanese.
 - **Use the published `markers` and `thresholds`.** If a guideline has none, do not make up your own. Propose one here, so that two tools do not apply different rules under one id.
 
@@ -154,7 +161,7 @@ The core rules are a selection. Do not present them as the whole of SCCG.
 
 Check only the major of `schema_version`. Within a major, these stay stable: file names, top-level keys, the ids of guidelines, profiles, packages and checks, what each pre-check means, and the examples. A retired guideline keeps its id, and `retired_guidelines` says what replaced it.
 
-If you send the catalogue's texts as they are, you get content changes without changing code. If you rebuilt one in code, such as a pre-check, read the [changelog](CHANGELOG.md) for each `sccg_version`. The [upgrade guide](docs/upgrade-guide.md) has steps for recent versions.
+If you send the catalogue's texts as they are, you get content changes without changing code. If you rebuilt one in code, such as a pre-check, read the [changelog](CHANGELOG.md) for each `sccg_version`. Update the catalogue, both schemas and any cached prompts together.
 
 Pin a release, either by downloading its files or with a submodule at its tag. Both give the same bytes. To check that a downloaded file came from this repository:
 
