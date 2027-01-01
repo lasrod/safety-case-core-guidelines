@@ -931,3 +931,60 @@ def test_challenge_rows_keep_the_published_order_across_relationships_and_copies
     rows = case.payload("G", "CHALLENGES")["challenges"]
     assert [(r["element_id"], r.get("relationship"), r.get("recorded_on")) for r in rows] == [
         ("H", None, None), ("H", ends, None), ("H", None, "B2"), ("H", None, "B1"), ("K", None, None)]
+
+
+@pytest.mark.parametrize("challenge_first", [True, False])
+def test_a_parent_attached_in_two_ways_is_a_challenge_in_any_link_order(challenge_first):
+    links = [{"from": "E", "to": "G", "type": "challenges"}, {"from": "G", "to": "E", "type": "supported_by"}]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "E", "type": "GSN Solution", "text": "E"}],
+        "links": links if challenge_first else links[::-1],
+    }, CATALOGUE)
+    assert [p["relationship_type"] for p in case.payload("E", "PARENT")["parent_elements"]] == ["challenges"]
+
+
+@pytest.mark.parametrize("own, copy, expected", [
+    ("open", "open", "open"), ("answered", "sustained", None), (None, "sustained", None), (None, None, None)])
+def test_an_original_and_its_copy_give_one_standing_only_when_they_agree(own, copy, expected):
+    ends = {"relationship_type": "supported_by", "from_id": "G", "to_id": "E"}
+    made = [(by, {"resolution": each} if each else {}) for by, each in (("H", own), ("AH", copy))]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "E", "type": "GSN Solution", "text": "E"},
+                  {"id": "H", "type": "GSN Counter Claim", "text": "H"},
+                  {"id": "AH", "type": "GSN Counter Claim", "text": "H", "cites": "H"}],
+        "links": [{"from": "G", "to": "E", "type": "supported_by"}]
+        + [{"from": by, "to": "G", "type": "challenges", **each} for by, each in made],
+        "relationship_challenges": [{"challenge": by, **ends, **each} for by, each in made],
+    }, CATALOGUE)
+    goal, evidence = case.payload("H", "PARENT")["parent_elements"]
+    assert goal.get("resolution") == expected
+    for parent in (goal, evidence):
+        assert [entry.get("resolution") for entry in parent["challenged_relationships"]] == [expected]
+
+
+@pytest.mark.parametrize("by", ["J", "AJ"])
+def test_a_strategy_that_is_only_challenged_is_not_a_connecting_strategy(by):
+    case = Case.load({
+        "nodes": [{"id": "S", "type": "GSN Strategy", "text": "S"}, {"id": "J", "type": "GSN Justification", "text": "J"},
+                  {"id": "AJ", "type": "GSN Justification", "text": "J", "cites": "J"}],
+        "links": [{"from": by, "to": "S", "type": "challenges"}],
+    }, CATALOGUE)
+    assert case.parent_ids("J") == ["S"]
+    assert case.payload("J", "STRATEGY") == {"strategy_elements": []}
+
+
+def test_evidence_supporting_a_claim_directly_and_through_a_copy_has_one_parent():
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "C", "type": "GSN Context", "text": "C"},
+                  {"id": "AE", "type": "GSN Solution", "text": "E", "cites": "E"}, {"id": "E", "type": "GSN Solution", "text": "E"}],
+        "links": [{"from": "G", "to": "C", "type": "in_context_of"}]
+        + [{"from": "G", "to": each, "type": "supported_by"} for each in ("AE", "E")],
+    }, CATALOGUE)
+    assert case.parent_ids("E") == ["G"]
+    assert case.inherited("E")["ancestor_context"] == [{"id": "C", "distance": 1, "through": ["G"]}]
+    assert case.supported_claims("E")[1]["G"] == ["AE", "E"]
+
+
+def test_a_strategy_that_evidence_supports_through_a_copy_is_a_connecting_strategy():
+    case = Case.load(FIXTURES["evidence-scope-through-copies.json"]["case"], CATALOGUE)
+    assert [item["element_id"] for item in case.payload("Sn1", "STRATEGY")["strategy_elements"]] == ["S1"]

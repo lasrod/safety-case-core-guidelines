@@ -237,7 +237,7 @@ review_profiles:
         The selected claim is the subject of the whole review. Its wording drives CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, RD.2, RD.4, and LF.6, and its scope drives every structural, evidential, and sufficiency check applied to the claim.
     - id: PARENT
       rationale: >-
-        The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment.
+        The parent claims or reasoning steps are needed to check that the claim preserves inherited scope and terminology (AR.5), still supports the branch above it, and does not merely restate it (LF.1). A claim shared by several branches has to do so for each of them. Judge this claim against its own assignment. A parent it only challenges, listed with the relationship challenges or end of challenged relationship, is disputed, so do not apply these checks to it.
     - id: CHILDREN
       rationale: >-
         Child elements are the decomposition and first support step below the claim. They are required for CL.2, CL.6, AR.2, AR.4, LF.1, and LF.2, and to check whether evidence is attached at the correct level.
@@ -311,7 +311,7 @@ review_profiles:
         Judge the role of this reasoning step (AR.1), whether it explains how its children support the parent (AR.2) and whether it adds independent support rather than restating the parent (LF.1).
     - id: PARENT
       rationale: >-
-        A strategy can only be judged against the claim it supports. AR.2 asks whether it explains how the parent is decomposed or argued, and LF.1 whether the reasoning merely restates the parent.
+        A strategy can only be judged against the claim it supports. AR.2 asks whether it explains how the parent is decomposed or argued, and LF.1 whether the reasoning merely restates the parent. A parent it only challenges, listed with the relationship challenges or end of challenged relationship, is disputed, so do not apply these checks to it.
     - id: CHILDREN
       rationale: >-
         The supporting elements are needed to judge whether the reasoning rule actually produces this child set and whether the decomposition is complete, relevant, and non-circular (AR.2, LF.1).
@@ -386,7 +386,7 @@ review_profiles:
         Artifact metadata such as type, owner, version, date, status, location, and cited section is required to judge whether the evidence type is reviewable and the citation precise, controlled, and stable (EV.2, EV.4, EV.7, EV.8). For EV.7, a clear control pre-check can reflect a single marker. Check owner, date, status, stable location and revision or live reassessment trigger individually, including linked controls.
     - id: PARENT
       rationale: >-
-        Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy. A parent with the relationship challenges, or with challenged_relationships, is what this evidence disputes: here it is counter-evidence. Judge EV.1 and LF.2 against that target instead of a supported claim, EV.6 by whether a reader can see what the evidence shows against it, and SU.11 by whether the challenge is visibly resolved or open. The resolution given with the target, or with each challenged relationship, says what the case records. Return not_applicable for SU.11 when the evidence challenges nothing.
+        Immediate attachments show how the evidence enters each reasoning step (EV.6). An immediate parent may be a strategy, and may be in another module, where an away element repeats this evidence. A parent with the relationship challenges, or with challenged_relationships, is what this evidence disputes: here it is counter-evidence. The challenge may be made through an away element that repeats this evidence. Judge EV.1 and LF.2 against that target. If SUPPORTED_CLAIMS also lists claims, even the same one, judge them against those claims too, each use on its own. Judge EV.6 by whether a reader can see what the evidence shows against it, and SU.11 by whether the challenge is visibly resolved or open. The resolution given with the target, or with each challenged relationship, says what the case records. Without one, the standing is unknown or differs between uses. Return not_applicable for SU.11 when the evidence challenges nothing.
     - id: INHERITED_CONTEXT
       rationale: >-
         The scope of each claim the evidence supports is usually set by context attached to that claim or above it, which reaches the evidence only as inherited context. Each item says which parent it comes through, so evidence shared by claims with different scopes is judged against each scope on its own (LF.2, EV.5, SU.8), for example a braking report that covers dry roads but is also cited for wet roads.
@@ -452,7 +452,7 @@ review_profiles:
         A challenge listed here has been raised, so do not report the same doubt again under SU.1. Whether it is resolved is judged in its own review, which for counter-evidence is the evidence review. An empty list shows only that no challenge is recorded, not that there is no doubt to raise.
     - id: PARENT
       rationale: >-
-        The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2), and whether it may fail to hold where each claim it qualifies relies on it (SU.1).
+        The scope and argument location the assumption qualifies help decide whether it is local, should be inherited more broadly, or should be converted into a claim that requires support (SU.2), and whether it may fail to hold where each claim it qualifies relies on it (SU.1). A parent it only challenges, listed with the relationship challenges or end of challenged relationship, is disputed, so do not apply these checks to it.
     - id: CHANGE_HISTORY
       rationale: >-
         Prior findings and baseline state show whether the assumption is monitored, has been challenged, or needs a defined re-assessment trigger (SU.1, SU.2, SU.4).
@@ -500,7 +500,7 @@ review_profiles:
         The selected justification or warrant is the object of review. AR.8, AR.9, EV.5, SU.3, SU.5, LF.3, LF.4, RD.1, and RD.5 all require inspecting what the rationale actually says and whether it names the responsible actor.
     - id: PARENT
       rationale: >-
-        A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies. A confidence argument written as text has no parent; CONFIDENCE_OF names what it justifies instead.
+        A justification can only be judged against the element or inference it is attached to. AR.8 asks whether it replaces evidence or argument, AR.9 whether it explains this exact parent rather than a different issue elsewhere in the branch, and SU.1 whether its rationale may be false or, though true, may not be a reason for what it justifies. A confidence argument written as text has no parent; CONFIDENCE_OF names what it justifies instead. A parent it only challenges, listed with the relationship challenges or end of challenged relationship, is disputed, so do not apply these checks to it.
     - id: CONFIDENCE_OF
       rationale: >-
         A confidence argument written as text gives the reasons for confidence in the relationship or artefact its assurance claim point marks. That is what it is judged against: whether its reasons replace evidence the argument needs (AR.8), are about that relationship or artefact and not another (AR.9), rest on opinion or prior use (SU.3, SU.5), and could be false or beside the point (SU.1). Empty for any other justification.
@@ -557,7 +557,7 @@ review_profiles:
         The selected context element is the object of review. AR.1 and RD.1 check that it is used and signposted as context, CL.5 that its evaluative terms are bounded, AR.6 that it supplies the scope and definitions the claim needs, and RD.3 that it carries the claim's known limitations. Read its name with its text: the name can state the term that the text defines.
     - id: PARENT
       rationale: >-
-        The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), whether the claim's known limitations are visible where it is read (RD.3), and whether what the context states may be wrong or too narrow for each claim it scopes (SU.1).
+        The claim or element the context qualifies is required to judge whether the context is sufficient and relevant for interpreting that claim (AR.6), whether scope and qualifiers have been moved out of the claim text into it (AR.7), whether the claim's known limitations are visible where it is read (RD.3), and whether what the context states may be wrong or too narrow for each claim it scopes (SU.1). A parent it only challenges, listed with the relationship challenges or end of challenged relationship, is disputed, so do not apply these checks to it.
     - id: INHERITED_CONTEXT
       rationale: >-
         Ancestor context is required to check whether this context restates, silently narrows, redefines, or contradicts what the branch already inherits (AR.5).

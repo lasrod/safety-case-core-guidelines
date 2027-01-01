@@ -47,7 +47,7 @@ The stored result can look like this. Use the version of the catalogue you loade
 
 ```json
 {
-  "sccg_version": "0.19.0",
+  "sccg_version": "0.20.0",
   "profile_id": "assumption_review",
   "element_id": "A1",
   "element_type": "GSN Assumption",

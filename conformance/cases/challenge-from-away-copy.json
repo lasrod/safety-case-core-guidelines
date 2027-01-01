@@ -1,0 +1,362 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "challenge-from-away-copy",
+  "description": "Sn1, Sn2 and CG1 are developed in the brake module, and their away copies challenge claims in the vehicle module. Each original lists what its copies challenge in PARENT, and inherits the context of those targets. AS1 and AS2 repeat Sn1 and both challenge G1, one answered and one sustained, so PARENT of Sn1 gives no resolution for G1. CHALLENGES of G1 names each copy with its own standing. AS1 also challenges the relationship from G0 to G1. AS3 supports G2, so G2 is a parent of Sn1 as well, and SUPPORTED_CLAIMS shows the route. Sn2 is used only to challenge, so its SUPPORTED_CLAIMS is empty.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G0",
+        "type": "GSN Goal",
+        "text": "The vehicle stops before an obstacle.",
+        "module": "vehicle"
+      },
+      {
+        "id": "C0",
+        "type": "GSN Context",
+        "text": "Paved roads.",
+        "module": "vehicle"
+      },
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "Stopping distance meets AC-BRK-04.",
+        "module": "vehicle"
+      },
+      {
+        "id": "C1",
+        "type": "GSN Context",
+        "text": "Loads up to 1,900 kg.",
+        "module": "vehicle"
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "Every brake pad fault is detected.",
+        "module": "vehicle"
+      },
+      {
+        "id": "AS1",
+        "type": "GSN Solution",
+        "text": "Braking test report BTR-06: two loaded runs exceed AC-BRK-04.",
+        "module": "vehicle",
+        "cites": "Sn1"
+      },
+      {
+        "id": "AS2",
+        "type": "GSN Solution",
+        "text": "Braking test report BTR-06: two loaded runs exceed AC-BRK-04.",
+        "module": "vehicle",
+        "cites": "Sn1"
+      },
+      {
+        "id": "AS3",
+        "type": "GSN Solution",
+        "text": "Braking test report BTR-06: two loaded runs exceed AC-BRK-04.",
+        "module": "vehicle",
+        "cites": "Sn1"
+      },
+      {
+        "id": "AS4",
+        "type": "GSN Solution",
+        "text": "Pad inspection record PIR-04: one worn pad was not reported.",
+        "module": "vehicle",
+        "cites": "Sn2"
+      },
+      {
+        "id": "ACG1",
+        "type": "GSN Counter Claim",
+        "text": "Pad sensors drift when hot.",
+        "module": "vehicle",
+        "cites": "CG1"
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Braking test report BTR-06: two loaded runs exceed AC-BRK-04.",
+        "module": "brake"
+      },
+      {
+        "id": "Sn2",
+        "type": "GSN Solution",
+        "text": "Pad inspection record PIR-04: one worn pad was not reported.",
+        "module": "brake"
+      },
+      {
+        "id": "CG1",
+        "type": "GSN Counter Claim",
+        "text": "Pad sensors drift when hot.",
+        "module": "brake"
+      }
+    ],
+    "links": [
+      {
+        "from": "G0",
+        "to": "G1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G0",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "G0",
+        "to": "C0",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G1",
+        "to": "C1",
+        "type": "in_context_of"
+      },
+      {
+        "from": "G2",
+        "to": "AS3",
+        "type": "supported_by"
+      },
+      {
+        "from": "AS1",
+        "to": "G1",
+        "type": "challenges",
+        "resolution": "answered"
+      },
+      {
+        "from": "AS2",
+        "to": "G1",
+        "type": "challenges",
+        "resolution": "sustained"
+      },
+      {
+        "from": "AS4",
+        "to": "G2",
+        "type": "challenges",
+        "resolution": "answered"
+      },
+      {
+        "from": "ACG1",
+        "to": "G2",
+        "type": "challenges",
+        "resolution": "open"
+      }
+    ],
+    "relationship_challenges": [
+      {
+        "challenge": "AS1",
+        "relationship_type": "supported_by",
+        "from_id": "G0",
+        "to_id": "G1",
+        "resolution": "open"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "Sn1",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G0",
+              "element_type": "GSN Goal",
+              "text": "The vehicle stops before an obstacle.",
+              "relationship_type": "challenged_relationship_end",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "G0",
+                  "to_id": "G1",
+                  "resolution": "open"
+                }
+              ],
+              "module": "vehicle"
+            },
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenges",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "G0",
+                  "to_id": "G1",
+                  "resolution": "open"
+                }
+              ],
+              "module": "vehicle"
+            },
+            {
+              "element_id": "G2",
+              "element_type": "GSN Goal",
+              "text": "Every brake pad fault is detected.",
+              "relationship_type": "supported_by",
+              "module": "vehicle"
+            }
+          ]
+        }
+      },
+      {
+        "element": "Sn1",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C0",
+              "element_type": "GSN Context",
+              "text": "Paved roads.",
+              "distance": 1,
+              "through": [
+                "G0",
+                "G1",
+                "G2"
+              ]
+            },
+            {
+              "element_id": "C1",
+              "element_type": "GSN Context",
+              "text": "Loads up to 1,900 kg.",
+              "distance": 1,
+              "through": [
+                "G1"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      {
+        "element": "Sn1",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "available",
+        "omitted": {},
+        "order": "exact",
+        "ids": {
+          "supported_claims": [
+            "G2"
+          ],
+          "intermediates": [
+            "AS3"
+          ],
+          "unresolved_references": []
+        },
+        "via": {
+          "G2": [
+            "AS3"
+          ],
+          "AS3": [
+            "Sn1"
+          ]
+        }
+      },
+      {
+        "element": "Sn2",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G2",
+              "element_type": "GSN Goal",
+              "text": "Every brake pad fault is detected.",
+              "relationship_type": "challenges",
+              "resolution": "answered",
+              "module": "vehicle"
+            }
+          ]
+        }
+      },
+      {
+        "element": "Sn2",
+        "package": "SUPPORTED_CLAIMS",
+        "state": "empty",
+        "omitted": {},
+        "ids": {
+          "supported_claims": [],
+          "intermediates": [],
+          "unresolved_references": []
+        }
+      },
+      {
+        "element": "CG1",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G2",
+              "element_type": "GSN Goal",
+              "text": "Every brake pad fault is detected.",
+              "relationship_type": "challenges",
+              "resolution": "open",
+              "module": "vehicle"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG1",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C0",
+              "element_type": "GSN Context",
+              "text": "Paved roads.",
+              "distance": 2,
+              "through": [
+                "G2"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      },
+      {
+        "element": "G1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "AS1",
+              "element_type": "GSN Solution",
+              "text": "Braking test report BTR-06: two loaded runs exceed AC-BRK-04.",
+              "resolution": "answered"
+            },
+            {
+              "element_id": "AS1",
+              "element_type": "GSN Solution",
+              "text": "Braking test report BTR-06: two loaded runs exceed AC-BRK-04.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "G0",
+                "to_id": "G1"
+              },
+              "resolution": "open"
+            },
+            {
+              "element_id": "AS2",
+              "element_type": "GSN Solution",
+              "text": "Braking test report BTR-06: two loaded runs exceed AC-BRK-04.",
+              "resolution": "sustained"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

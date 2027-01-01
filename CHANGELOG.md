@@ -7,6 +7,18 @@ description: What changed in each version of the SCCG contract and content, and 
 
 What changed in each version, newest first, and what a tool has to do about it. `contract` is `schema_version`, and `content` is `sccg_version`. See [what the two versions promise](tool-integration.md#versioning-and-compatibility). The [upgrade guide](docs/upgrade-guide.md) gives the steps for recent versions.
 
+Changes in content `0.20.0`, from `0.19.0`, with contract `6.2.0` ([#133](https://github.com/lasrod/safety-case-core-guidelines/issues/133), [#135](https://github.com/lasrod/safety-case-core-guidelines/issues/135)). No guideline, pre-check, field or schema shape changes. Refresh the catalogue, both validators and cached prompts together. Send the revised PARENT rationale of `claim_review`, `strategy_review`, `evidence_review`, `assumption_review`, `justification_review` and `context_review`, and check these in the packet builder:
+
+- **What an away copy challenges**: list it in `PARENT` of the element the copy repeats, whatever its type, and follow it in `INHERITED_CONTEXT`. Without it, evidence used only to challenge in another module looked unattached, and SU.11 not applicable. When several challenges reach one `parent_element` or `relationship_challenge`, give `resolution` only if all have the same one.
+- **What away evidence supports**: list the claim or strategy it directly supports in `PARENT` of the evidence it repeats, and follow it in `INHERITED_CONTEXT`. Each `inherited_element` names it in `through`. Without it, a report cited in another module was reviewed without the scope of that use. A claim reused through an away goal keeps its own scope.
+- **A confidence argument that also challenges something**: `INHERITED_CONTEXT` starts at the target and at what CONFIDENCE_OF names. The target alone used to replace it.
+- **`STRATEGY`**: leave out a strategy that the element only challenges.
+- **A parent attached in several ways**: `relationship_type` is `challenges` first, then supported by, in context of, and end of challenged relationship. An element that supports and challenges the same one stays in its `CHILDREN`.
+- **A challenge made by several elements together**: each `challenge` row in `CHALLENGES` has the standing of the whole challenge.
+- **`challenged_relationship`**: relationships with the same kind and ends are one, so send one row per challenging element.
+
+Compare `challenge-from-away-copy`, `evidence-scope-through-copies`, `confidence-argument-challenges`, `challenge-and-support`, `challenge-joint` and `challenge-parallel-relationships`. Repeat a stored review only if these rules change its packet, or if its evidence both supports and challenges. Build the packet again to tell: a change can also come from an ancestor, through `INHERITED_CONTEXT`.
+
 Changes in contract `6.2.0`, from `6.1.0` ([#129](https://github.com/lasrod/safety-case-core-guidelines/issues/129)), additive. **`recorded_on`** is optional on `challenge`. It names the away element on which the challenge is recorded.
 
 Changes in content `0.19.0`, from `0.18.0`, with contract `6.2.0` ([#129](https://github.com/lasrod/safety-case-core-guidelines/issues/129)). No guideline, review profile or pre-check changes. A tool that does not send `CHALLENGES` has nothing to change. Otherwise, refresh the catalogue and both validators together, and check these in the packet builder:
