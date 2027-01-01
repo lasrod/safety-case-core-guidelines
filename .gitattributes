@@ -3,6 +3,7 @@
 # Generated files are compared byte for byte with what the build writes.
 dist/** text eol=lf
 generated/** text eol=lf
+assets/profiles/** text eol=lf
 
 *.png binary
 *.ico binary

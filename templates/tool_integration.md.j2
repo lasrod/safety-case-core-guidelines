@@ -156,13 +156,14 @@ For `challenge_review`, include the profile's `INHERITED_CONTEXT` rationale in t
 
 {{ profile.description }}
 
+[![What to send: required packages around the selected element, and optional packages beside them](assets/profiles/{{ profile.id }}.svg)](assets/profiles/{{ profile.id }}.svg)
+
 - Profile ID: `{{ profile.id }}`
 - Applies to: {{ profile.applies_to | join(', ') }}
 - Selected element package: `{{ profile.selected_package }}`
 - Required data: {{ profile.required_data | join(', ') if profile.required_data else 'None' }}
 - Optional data: {{ profile.optional_data | join(', ') if profile.optional_data else 'None' }}
 - Guidelines: {{ profile.guideline_ids | join(', ') }}
-- Diagram: [SVG diagram](assets/generated/review_profile_diagrams/{{ profile.id }}.svg)
 {%- if profile.review_passes %}
 
 #### Review passes

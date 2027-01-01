@@ -7,7 +7,6 @@ The schemas in [schemas/](../schemas/) validate authored content and the generat
 - [schemas/guideline_category.schema.json](../schemas/guideline_category.schema.json) validates each file in [content/guidelines/](../content/guidelines/).
 - [schemas/review_profiles.schema.json](../schemas/review_profiles.schema.json) validates [content/tool_support/review_profiles.yaml](../content/tool_support/review_profiles.yaml).
 - [schemas/data_packages.schema.json](../schemas/data_packages.schema.json) validates [content/tool_support/data_packages.yaml](../content/tool_support/data_packages.yaml).
-- [schemas/data_package_diagram_layout.schema.json](../schemas/data_package_diagram_layout.schema.json) validates [content/tool_support/data_package_diagram_layout.yaml](../content/tool_support/data_package_diagram_layout.yaml).
 - [schemas/prechecks.schema.json](../schemas/prechecks.schema.json) validates [content/tool_support/prechecks.yaml](../content/tool_support/prechecks.yaml).
 - [schemas/authoring_guidance.schema.json](../schemas/authoring_guidance.schema.json) validates [content/tool_support/authoring_guidance.yaml](../content/tool_support/authoring_guidance.yaml).
 - [schemas/sccg.full.schema.json](../schemas/sccg.full.schema.json) validates the whole catalogue, [dist/sccg.full.json](../dist/sccg.full.json). It reuses the schemas above section by section through relative `$ref`s, so a tool validating the catalogue has to load the schemas in this folder by file name.

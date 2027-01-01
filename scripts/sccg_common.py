@@ -150,7 +150,6 @@ def load_content_model() -> dict[str, Any]:
     references = load_yaml(CONTENT / "references.yaml")
     review_profiles = load_yaml(TOOL_SUPPORT_DIR / "review_profiles.yaml")
     data_packages = load_yaml(TOOL_SUPPORT_DIR / "data_packages.yaml")
-    data_package_diagram_layout = load_yaml(TOOL_SUPPORT_DIR / "data_package_diagram_layout.yaml")
     prechecks = load_yaml(TOOL_SUPPORT_DIR / "prechecks.yaml")
     authoring_guidance = load_yaml(TOOL_SUPPORT_DIR / "authoring_guidance.yaml")
     category_order = category_order_from_id_scheme(sccg.get("id_scheme"))
@@ -192,7 +191,6 @@ def load_content_model() -> dict[str, Any]:
         "when_partial": data_packages["when_partial"],
         "value_types": data_packages["value_types"],
         "item_types": data_packages["item_types"],
-        "review_profile_diagram_layout": data_package_diagram_layout["review_profile_diagram_layout"],
         "marker_matching": prechecks["marker_matching"],
         "prechecks": prechecks["prechecks"],
         "authoring_guidance": authoring_guidance["authoring_guidance"],

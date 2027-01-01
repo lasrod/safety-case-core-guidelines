@@ -15,8 +15,6 @@ from sccg_common import (
     write_if_changed,
 )
 
-# Read by this repository's own site build only.
-SITE_ONLY_KEYS = ("review_profile_diagram_layout",)
 # What earlier contracts published besides sccg.full.json, removed in 4.0.0.
 RETIRED_OUTPUTS = (
     "sccg.full.yaml",
@@ -100,10 +98,8 @@ def build_full(model: dict[str, Any]) -> dict[str, Any]:
     """dist/sccg.full.json: the one published catalogue.
 
     Authoring guidance goes in resolved, so a tool needs no second lookup.
-    The diagram layout is an input to this repository's site, not to tools,
-    so it is not published.
     """
-    full = {key: value for key, value in public_model(model).items() if key not in SITE_ONLY_KEYS}
+    full = dict(public_model(model))
     full["document"] = {**model["document"], **_document_block(model)}
     full["authoring_guidance"] = {
         key: value

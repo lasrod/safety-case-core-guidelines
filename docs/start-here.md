@@ -19,6 +19,10 @@ The three uses are independent. Any one of them is a complete integration.
 
 ## Review one element
 
+Put the element in the middle and collect what is around it. This is a claim review; each [profile](../tool-integration.md#review-profiles) has its own picture.
+
+[![What to send for a claim review: what the claim supports is above it, its support is below, and its context is beside it. Optional packages are listed separately.](../assets/profiles/claim_review.svg)](../assets/profiles/claim_review.svg)
+
 1. Find the profile whose `applies_to` names the element's type, such as `assumption_review` for a GSN Assumption.
 2. Send the reviewer:
    - the element, as the profile's `SELECTED_...` package

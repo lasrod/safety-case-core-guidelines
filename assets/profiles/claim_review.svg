@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 570" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">What to send when a claim is reviewed</title>
+<desc id="d">Required: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH, CONFIDENCE_OF. Optional: CHALLENGES, SIBLING_CLAIMS, EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY.</desc>
+<rect width="1060" height="570" fill="#fff"/>
+<text x="30" y="42" font-size="24" fill="#17324a" font-weight="700">What to send when a claim is reviewed</text>
+<rect x="30" y="80" width="690" height="120" rx="12" fill="#f5f7f9"/>
+<text x="44" y="145" font-size="15" fill="#52677a" font-weight="700">Above</text>
+<rect x="30" y="220" width="690" height="120" rx="12" fill="#f5f7f9"/>
+<text x="44" y="285" font-size="15" fill="#52677a" font-weight="700">Selected</text>
+<rect x="30" y="360" width="690" height="120" rx="12" fill="#f5f7f9"/>
+<text x="44" y="425" font-size="15" fill="#52677a" font-weight="700">Below</text>
+<path d="M560,186 L560,234" stroke="#17324a" stroke-width="2"/>
+<path d="M360,140 L420,140" stroke="#17324a" stroke-width="2"/>
+<rect x="140" y="94" width="220" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="250" y="123" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Context from above</text>
+<text x="250" y="146" font-size="14" fill="#52677a" text-anchor="middle">still applies to it</text>
+<text x="250" y="171" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">INHERITED_CONTEXT</text>
+<rect x="420" y="94" width="280" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="560" y="123" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">What the claim supports</text>
+<text x="560" y="146" font-size="14" fill="#52677a" text-anchor="middle">a goal, or a strategy under a goal</text>
+<text x="560" y="171" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">PARENT</text>
+<path d="M560,326 L560,360" stroke="#17324a" stroke-width="2"/>
+<rect x="140" y="374" width="180" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="230" y="403" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Its direct support</text>
+<text x="230" y="426" font-size="14" fill="#52677a" text-anchor="middle">goals, evidence</text>
+<text x="230" y="451" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">CHILDREN</text>
+<rect x="330" y="374" width="180" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="420" y="403" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Its strategies</text>
+<text x="420" y="426" font-size="14" fill="#52677a" text-anchor="middle">if it has any</text>
+<text x="420" y="451" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">STRATEGY</text>
+<rect x="520" y="374" width="180" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="610" y="403" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">All the evidence</text>
+<text x="610" y="426" font-size="14" fill="#52677a" text-anchor="middle">and the steps to it</text>
+<text x="610" y="451" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">EVIDENCE_PATH</text>
+<path d="M360,280 L420,280" stroke="#17324a" stroke-width="2"/>
+<rect x="140" y="234" width="220" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="250" y="263" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Its own context</text>
+<text x="250" y="286" font-size="14" fill="#52677a" text-anchor="middle">attached to it</text>
+<text x="250" y="311" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">DIRECT_CONTEXT</text>
+<rect x="420" y="234" width="280" height="92" rx="10" fill="#0b7a70" stroke="#0b7a70" stroke-width="2"/>
+<text x="560" y="263" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">The claim under review</text>
+<text x="560" y="286" font-size="14" fill="#fff" text-anchor="middle">what the reviewer judges</text>
+<text x="560" y="311" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">SELECTED_CLAIM</text>
+<text x="30" y="520" font-size="13" fill="#1f6fa8" font-weight="700">CONFIDENCE_OF</text>
+<text x="160.351" y="520" font-size="14" fill="#52677a">is also required, but is empty for an ordinary claim.</text>
+<text x="30" y="546" font-size="14" fill="#52677a">Packages can overlap: a strategy right below the claim is also part of its direct support.</text>
+<rect x="750" y="80" width="280" height="400" rx="12" fill="#fff" stroke="#8796a3" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="770" y="110" font-size="16" fill="#17324a" font-weight="700">Optional: send if you have it</text>
+<text x="770" y="144" font-size="15" fill="#17324a">Doubts raised against it</text>
+<text x="770" y="162" font-size="12" fill="#52677a" font-weight="700">CHALLENGES</text>
+<text x="770" y="192" font-size="15" fill="#17324a">Claims beside it</text>
+<text x="770" y="210" font-size="12" fill="#52677a" font-weight="700">SIBLING_CLAIMS</text>
+<text x="770" y="240" font-size="15" fill="#17324a">Evidence version and section</text>
+<text x="770" y="258" font-size="12" fill="#52677a" font-weight="700">EVIDENCE_ITEM</text>
+<text x="770" y="288" font-size="15" fill="#17324a">Evidence coverage and limits</text>
+<text x="770" y="306" font-size="12" fill="#52677a" font-weight="700">EVIDENCE_BASIS</text>
+<text x="770" y="336" font-size="15" fill="#17324a">Project terms</text>
+<text x="770" y="354" font-size="12" fill="#52677a" font-weight="700">PROJECT_GLOSSARY</text>
+<text x="770" y="384" font-size="15" fill="#17324a">Linked standards</text>
+<text x="770" y="402" font-size="12" fill="#52677a" font-weight="700">STANDARD_LINKS</text>
+<text x="770" y="432" font-size="15" fill="#17324a">Earlier findings and changes</text>
+<text x="770" y="450" font-size="12" fill="#52677a" font-weight="700">CHANGE_HISTORY</text>
+</svg>

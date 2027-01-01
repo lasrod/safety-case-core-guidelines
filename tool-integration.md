@@ -44,8 +44,6 @@ A tool loads one file, `dist/sccg.full.json`, rather than the authored YAML in `
 
 - [schemas/data_packages.schema.json](schemas/data_packages.schema.json): JSON Schema contract for data package metadata.
 
-- [schemas/data_package_diagram_layout.schema.json](schemas/data_package_diagram_layout.schema.json): JSON Schema contract for review-profile diagram layout metadata.
-
 - [schemas/prechecks.schema.json](schemas/prechecks.schema.json): JSON Schema contract for deterministic pre-check metadata.
 
 - [schemas/authoring_guidance.schema.json](schemas/authoring_guidance.schema.json): JSON Schema contract for the authoring-time guidance set.
@@ -510,13 +508,14 @@ For `challenge_review`, include the profile's `INHERITED_CONTEXT` rationale in t
 
 Complete review of a selected claim (goal), covering wording, context, decomposition, evidence support, reasoning soundness, and sufficiency, in four passes.
 
+[![What to send: required packages around the selected element, and optional packages beside them](assets/profiles/claim_review.svg)](assets/profiles/claim_review.svg)
+
 - Profile ID: `claim_review`
 - Applies to: GSN Goal, CAE Claim
 - Selected element package: `SELECTED_CLAIM`
 - Required data: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH, CONFIDENCE_OF
 - Optional data: CHALLENGES, SIBLING_CLAIMS, EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: CL.1, CL.2, CL.3, CL.4, CL.5, CL.6, AR.1, AR.2, AR.4, AR.5, AR.6, AR.7, EV.1, EV.3, EV.9, EV.10, SU.1, SU.2, SU.4, SU.5, SU.6, SU.7, SU.8, SU.11, LF.1, LF.2, LF.3, LF.4, LF.5, LF.6, LF.7, RD.1, RD.2, RD.3, RD.4, RD.5
-- Diagram: [SVG diagram](assets/generated/review_profile_diagrams/claim_review.svg)
 
 #### Review passes
 
@@ -575,13 +574,14 @@ Optional data:
 
 Complete review of a selected strategy or reasoning step, covering whether the inference between the parent claim and its supporting claims is explicit and sound.
 
+[![What to send: required packages around the selected element, and optional packages beside them](assets/profiles/strategy_review.svg)](assets/profiles/strategy_review.svg)
+
 - Profile ID: `strategy_review`
 - Applies to: GSN Strategy, CAE Argument
 - Selected element package: `SELECTED_STRATEGY`
 - Required data: SELECTED_STRATEGY, PARENT, CHILDREN, DIRECT_CONTEXT
 - Optional data: CHALLENGES, INHERITED_CONTEXT, EVIDENCE_PATH, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: AR.1, AR.2, EV.9, EV.10, SU.1, SU.2, LF.1
-- Diagram: [SVG diagram](assets/generated/review_profile_diagrams/strategy_review.svg)
 
 #### Data package rationale
 
@@ -614,13 +614,14 @@ Optional data:
 
 Complete review of a selected evidence item (solution), covering reviewability, control, citation precision, sufficiency, and inferential fit to the supported claim.
 
+[![What to send: required packages around the selected element, and optional packages beside them](assets/profiles/evidence_review.svg)](assets/profiles/evidence_review.svg)
+
 - Profile ID: `evidence_review`
 - Applies to: GSN Solution, CAE Evidence
 - Selected element package: `SELECTED_EVIDENCE`
 - Required data: SELECTED_EVIDENCE, EVIDENCE_ITEM, PARENT, INHERITED_CONTEXT, SUPPORTED_CLAIMS
 - Optional data: CHALLENGES, EVIDENCE_BASIS, DIRECT_CONTEXT, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: AR.1, EV.1, EV.2, EV.4, EV.5, EV.6, EV.7, EV.8, EV.10, SU.1, SU.3, SU.6, SU.7, SU.8, SU.11, LF.2, LF.5, LF.7, RD.1
-- Diagram: [SVG diagram](assets/generated/review_profile_diagrams/evidence_review.svg)
 
 #### Data package rationale
 
@@ -655,13 +656,14 @@ Optional data:
 
 Complete review of a selected assumption, covering whether it is explicit, bounded, correctly placed, monitorable, not hiding an unsupported claim, and whether a plausible doubt that it holds is raised and addressed.
 
+[![What to send: required packages around the selected element, and optional packages beside them](assets/profiles/assumption_review.svg)](assets/profiles/assumption_review.svg)
+
 - Profile ID: `assumption_review`
 - Applies to: GSN Assumption, CAE Assumption
 - Selected element package: `SELECTED_ASSUMPTION`
 - Required data: SELECTED_ASSUMPTION, DIRECT_CONTEXT, INHERITED_CONTEXT
 - Optional data: CHALLENGES, PARENT, CHANGE_HISTORY, PROJECT_GLOSSARY
 - Guidelines: AR.1, AR.7, SU.1, SU.2, SU.4, SU.10, RD.1
-- Diagram: [SVG diagram](assets/generated/review_profile_diagrams/assumption_review.svg)
 
 #### Data package rationale
 
@@ -688,13 +690,14 @@ Optional data:
 
 Complete review of a selected justification or warrant, covering whether it explains local rationale without replacing needed argument or evidence, and whether a plausible doubt about that rationale is raised and addressed.
 
+[![What to send: required packages around the selected element, and optional packages beside them](assets/profiles/justification_review.svg)](assets/profiles/justification_review.svg)
+
 - Profile ID: `justification_review`
 - Applies to: GSN Justification, GSN Confidence Argument, CAE Warrant, CAE Side-warrant, CAE Side-claim
 - Selected element package: `SELECTED_JUSTIFICATION`
 - Required data: SELECTED_JUSTIFICATION, PARENT, CONFIDENCE_OF
 - Optional data: CHALLENGES, INHERITED_CONTEXT, STRATEGY, EVIDENCE_PATH, EVIDENCE_ITEM, EVIDENCE_BASIS, CHANGE_HISTORY
 - Guidelines: AR.1, AR.8, AR.9, EV.5, SU.1, SU.3, SU.5, SU.7, LF.3, LF.4, RD.1, RD.5
-- Diagram: [SVG diagram](assets/generated/review_profile_diagrams/justification_review.svg)
 
 #### Data package rationale
 
@@ -727,13 +730,14 @@ Optional data:
 
 Complete review of a selected context element, covering whether it gives the claim it qualifies bounded, consistent scope and definitions, whether it carries the claim's known limitations, and whether a plausible doubt about what it states is raised and addressed.
 
+[![What to send: required packages around the selected element, and optional packages beside them](assets/profiles/context_review.svg)](assets/profiles/context_review.svg)
+
 - Profile ID: `context_review`
 - Applies to: GSN Context, CAE Context
 - Selected element package: `SELECTED_CONTEXT`
 - Required data: SELECTED_CONTEXT, PARENT, INHERITED_CONTEXT
 - Optional data: CHALLENGES, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY
 - Guidelines: CL.5, AR.1, AR.5, AR.6, AR.7, SU.1, RD.1, RD.3
-- Diagram: [SVG diagram](assets/generated/review_profile_diagrams/context_review.svg)
 
 #### Data package rationale
 
@@ -760,13 +764,14 @@ Optional data:
 
 Complete review of a selected counter claim or defeater, covering whether the challenge is a clear, specific proposition used as a challenge, and whether it is carried to a visible resolution.
 
+[![What to send: required packages around the selected element, and optional packages beside them](assets/profiles/challenge_review.svg)](assets/profiles/challenge_review.svg)
+
 - Profile ID: `challenge_review`
 - Applies to: GSN Counter Claim, CAE Defeater
 - Selected element package: `SELECTED_CHALLENGE`
 - Required data: SELECTED_CHALLENGE, PARENT, INHERITED_CONTEXT
 - Optional data: CHALLENGES, CHILDREN, DIRECT_CONTEXT, CHANGE_HISTORY
 - Guidelines: CL.1, CL.4, AR.1, SU.11
-- Diagram: [SVG diagram](assets/generated/review_profile_diagrams/challenge_review.svg)
 
 #### Data package rationale
 
