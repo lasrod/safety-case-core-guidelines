@@ -69,7 +69,7 @@ Long lists have a limit, `max_items`. Send the first items in the published orde
 
 If the limit or a failed check leaves a list with no items, send `[]` with its count. Leave out an optional field your tool does not support: an empty list would say that you looked. Run pre-checks on the whole case, before you cut anything.
 
-The limits are maximums. Measure the whole request, with its instructions, against what your model accepts. If it is too long, send shorter lists and count what you left out. If it still does not fit, report that the review failed. Never cut the text in the middle.
+The limits are maximums. Measure the whole request, with its instructions, against what your model accepts. If it is too long, send shorter lists and count what you left out. If it still does not fit, mark the pass `failed`, which makes the review `incomplete`. Never cut the text in the middle.
 
 A search can be limited too, for example in a glossary. Use `partial` and count the items you did not check. Use `empty` only after a complete search.
 
