@@ -44,7 +44,7 @@ def review(uid):
 def read(tmp_path, *records):
     path = tmp_path / "run.jsonl"
     path.write_text(bench.jsonl_text(records), encoding="utf-8")
-    return bench.read_results(path, SCHEMA, INPUTS, KEY)
+    return bench.read_results(path, SCHEMA, INPUTS, KEY)[0]
 
 
 def test_current_catalogue_is_covered_and_inputs_have_no_answer_key():
@@ -66,6 +66,10 @@ def test_current_catalogue_is_covered_and_inputs_have_no_answer_key():
     lambda p: p["CL.1"].update(control=p["CL.1"]["defect"]),
     lambda p: p["CL.1"].update(context=" "),
     lambda p: p.update({"CL.1": p["CL.2"]}),
+    lambda p: p["CL.1"].update(also={"CL.1": "Itself."}),
+    lambda p: p["CL.1"].update(also={"EV.2": "Not in this profile."}),
+    lambda p: p["CL.1"].update(also={"AR.4": " "}),
+    lambda p: p["CL.1"].update(also=["AR.4"]),
 ])
 def test_bad_probes_fail(edit):
     pairs = copy.deepcopy(PAIRS)
@@ -170,3 +174,73 @@ def test_cli_historical_citations_are_separate_and_missing_is_not_zero(tmp_path)
 def test_coverage_probes_score_the_sufficiency_pass(guideline):
     for variant in ("defect", "control"):
         assert KEY[case_id(guideline, variant)]["pass_id"] == "sufficiency"
+
+
+def alternative_report(tmp_path, *, target="no_finding", defect=(), control=(), with_control=True):
+    """AR.1's pair, which accepts AR.2, with the given alternatives reported on each variant."""
+    records = []
+    for variant, cited in (("defect", defect), ("control", control))[:2 if with_control else 1]:
+        result = review(case_id("AR.1", variant))
+        for assessment in result["passes"][0]["assessments"]:
+            code = target if variant == "defect" and assessment["guideline_id"] == "AR.1" else (
+                "finding" if assessment["guideline_id"] in cited else "no_finding")
+            assessment.pop("findings", None)
+            assessment["code"] = code
+            if code == "finding":
+                assessment["findings"] = [{"problem": "Synthetic", "why_it_matters": "Test"}]
+        records.append(result)
+    path = tmp_path / "pair.jsonl"
+    path.write_text(bench.jsonl_text(records), encoding="utf-8")
+    outcomes, alternatives = bench.read_results(path, SCHEMA, INPUTS, KEY)
+    return bench.report(CAT, INPUTS, KEY, outcomes, "a", alternatives)["cases"]
+
+
+def test_an_accepted_alternative_is_a_hit_and_says_what_was_cited(tmp_path):
+    row = alternative_report(tmp_path, defect=["AR.2"])[case_id("AR.1")]
+    assert (row["outcome"], row["code"], row["accepted"]) == ("hit", "no_finding", ["AR.2"])
+    row = alternative_report(tmp_path, target="finding", defect=["AR.2"])[case_id("AR.1")]
+    assert row["outcome"] == "hit" and "accepted" not in row
+
+
+@pytest.mark.parametrize("given", [
+    {"defect": ["LF.1"]},  # a guideline the case does not accept
+    {"defect": ["AR.2"], "control": ["AR.2"]},  # reported on the clean case too, so it says nothing about the defect
+    {"defect": ["AR.2"], "with_control": False},  # not known to be silent on the clean case
+])
+def test_an_alternative_earns_no_free_hit(tmp_path, given):
+    assert alternative_report(tmp_path, **given)[case_id("AR.1")]["outcome"] == "miss"
+
+
+def runs(*codes, target="CL.1", variant="defect", name="r"):
+    uid = case_id(target, variant)
+    return [bench.report(CAT, INPUTS, KEY, {uid: code}, f"{name}{i}") for i, code in enumerate(codes)]
+
+
+@pytest.mark.parametrize("before, after, change", [
+    (["finding"] * 3, ["no_finding"] * 3, "regression"),
+    (["no_finding"] * 3, ["finding"] * 3, "improvement"),
+    (["finding"] * 2, ["no_finding"] * 2, "varies"),  # too few runs
+    (["finding"] * 3, ["finding", "no_finding", "no_finding"], "varies"),
+    (["finding"] * 3, ["no_finding", "no_finding", "cannot_judge"], "varies"),  # an unscored run does not count
+    (["finding"] * 3, ["cannot_judge"] * 3, "unscored"),
+    (["finding", "no_finding"] * 2, ["finding", "no_finding"], None),
+])
+def test_only_a_consistent_change_over_repeated_runs_is_a_regression(before, after, change):
+    result = bench.compare_runs(runs(*before), runs(*after))["cases"].get(case_id())
+    assert (result and result["change"]) == change
+
+
+def test_repeated_runs_must_be_distinct_runs_of_one_catalogue():
+    one = runs("finding")
+    with pytest.raises(ValueError, match="given twice"):
+        bench.compare_runs(one * 2, one)
+    with pytest.raises(ValueError, match="different catalogues"):
+        bench.compare_runs(one + [dict(one[0], run="x", catalogue_digest="0")], one)
+
+
+def test_a_case_scored_with_other_alternatives_is_not_compared():
+    now = runs("finding")
+    before = copy.deepcopy(now)
+    before[0]["cases"][case_id()]["also"] = []
+    assert bench.compare_runs(before, now)["cases"][case_id()]["change"] == "unmatched"
+    assert bench.compare(now[0], before[0])["cases"][case_id()] == "unmatched"

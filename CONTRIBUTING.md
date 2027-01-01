@@ -183,7 +183,7 @@ To compare with a different release, pass `--release-ref <tag>`. In a checkout w
 A release is made by pushing its tag; the [Release workflow](.github/workflows/release.yml) does the rest.
 
 1. Merge the version bump and its changelog entries to `main`, with every check passing.
-2. Compare review results on the baseline cases with the last release, for every change `release_diff.py` tags `review`.
+2. Compare review results on the baseline cases with the last release, for every change `release_diff.py` tags `review`. Use repeated runs, as [benchmark/README.md](benchmark/README.md#when-is-a-change-real) describes.
 3. Check what the release would contain: `python scripts/release.py check` prints the version and the previous release, and fails if a changelog entry is missing. `python scripts/release.py assemble --out <empty directory> --commit <sha>` writes the files it would publish.
 4. Tag the merge commit on `main` with the bare version, for example `git tag -a 0.12.0 -m "0.12.0"` (`-s` instead of `-a` to sign it), and push the tag.
 5. The workflow checks that the tag is on `main` and is the catalogue's `sccg_version`, rebuilds every output from the tag and requires it to match what is committed, validates against the previous release, runs the tests, and assembles the files. It attests each file with GitHub's build provenance and makes a draft release with the changelog entries as notes.

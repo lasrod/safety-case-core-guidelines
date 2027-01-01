@@ -64,13 +64,47 @@ visible as unscored. An empty results file is an error.
 | `no_finding` | miss | correct_rejection |
 | `cannot_judge` or `not_applicable` | unscored | unscored |
 
+### When another guideline is also right
+
+Guidelines overlap, and one defect can fit several. That is fine for a review, so a case can name the others under `also`, each with the reason. A finding under one of them on the defect is a hit, and the report's `accepted` shows which was cited. The same guideline must get no finding on the control in the same run. Otherwise it says nothing about the defect, and it does not count.
+
+| Case | Also accepted | Why both fit |
+|---|---|---|
+| CL.1 | AR.4 | A topic label is also too vague at a leaf |
+| CL.3 | AR.1, AR.7, RD.1 | A packed claim carries reasoning and scope, and mixes roles |
+| AR.1, LF.1 | AR.2 | A strategy that only asserts or restates the conclusion does not state the inference |
+| AR.5, EV.3 | LF.2 | A claim about the wrong thing is also irrelevant to its parent |
+| LF.6 | RD.2 | False precision is also false certainty |
+| RD.1 | AR.1 | A claim written as context is also content in the wrong element |
+| RD.4 | LF.4 | A superlative is also a comparison without comparators |
+
+Where `distinguish_from` already decides which guideline to cite, prefer a clearer case to an alternative. Two findings for two different defects in one text are not an overlap.
+
+An accepted hit does not show that reviewers cite the target itself. RD.1 is the case to watch: when its pair was last revised, both models tried cited AR.1 every time and never RD.1.
+
+### When is a change real?
+
 An incomplete or unperformed review is unscored even if one pass succeeded.
 Check the unscored count before interpreting any change. An increase can
 hide lost coverage. A hit measures attribution to the target ID. A person
 must still check whether the finding actually identifies the intended defect.
 
-Paired comparison requires a matching input ID, target, variant, profile and
-pass. A hit becoming a miss or a correct rejection becoming a false alarm
+`--baseline` compares one run with one run. Reviewers vary, so a single changed case is a
+reason to repeat it, not a result. Score at least three runs of each catalogue, then compare them:
+
+```bash
+python scripts/benchmark.py compare --before "$work"/old-*.json --after "$work"/new-*.json
+```
+
+| Result | Meaning |
+|---|---|
+| `regression` or `improvement` | Always right on one side and always wrong on the other, with three or more scorable runs on each |
+| `varies` | The rate differs, but not consistently. The report gives both rates. Run more if the case matters |
+| `unchanged` | The same rate. Only counted, not listed |
+| `unscored`, `unmatched` | Nothing to compare, or the case is not the same on both sides |
+
+Paired comparison requires a matching input ID, target, variant, profile,
+pass and list of alternatives. A hit becoming a miss or a correct rejection becoming a false alarm
 is a regression. The reverse is an improvement. Changed cases and baseline-only
 cases are listed separately. A scorable result on only one side cannot establish
 a regression. Compare like-for-like reviewer configurations when assessing
@@ -93,7 +127,11 @@ Use a new scenario rather than copying the catalogue examples visible to
 reviewers. Keep the context fixed and vary the selected text. For a structural
 defect, use `vary: context` with a fixed `element` instead. For example, EV.1
 changes the support path, while EV.10 varies redundant detail at the same
-precise citation. When adding a guideline, add its pair, check the profile
+precise citation. A control must be clean under its target. Guidelines that
+ask an open question, such as SU.1 and SU.5, find a doubt in any rich scenario, so keep
+their controls small and factual. Read the findings on a control before blaming the reviewer.
+Run a new or changed pair several times, preferably with two reviewer models.
+When adding a guideline, add its pair, check the profile
 and pass, and update the coverage test and counts. Run
 `python -m pytest -q tests/test_benchmark.py`. Synthetic test responses
 exercise scoring only. No live review scores are shipped with the suite.
