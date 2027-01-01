@@ -227,6 +227,7 @@ def test_challenge_rows_are_typed() -> None:
     ends = {"relationship_type": "supported_by", "from_id": "G", "to_id": "Sn"}
     assert not errors_for("CHALLENGES", {"challenges": []})
     assert not errors_for("CHALLENGES", {"challenges": [{**row, "resolution": "open", "relationship": ends}]})
+    assert not errors_for("CHALLENGES", {"challenges": [{**row, "recorded_on": "AG", "relationship": ends}]})
     assert errors_for("CHALLENGES", {"challenges": [{**row, "resolution": "defeated"}]})
     assert errors_for("CHALLENGES", {"challenges": [{**row, "relationship": {"from_id": "G"}}]})
     assert errors_for("CHALLENGES", {"challenges": [row] * 21})

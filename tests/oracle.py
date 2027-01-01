@@ -192,6 +192,10 @@ class Case:
                 built.parents.setdefault(link["from"], []).append((link["to"], link["type"]))
                 built._add_challenge(link["to"], link["from"], None, link.get("resolution"))
         for entry in case.get("relationship_challenges", []):
+            if "to_id" not in entry:  # a challenge to another challenge's link to a relationship: listed as one to that challenge
+                built.parents.setdefault(entry["challenge"], []).append((entry["from_id"], CHALLENGE))
+                built._add_challenge(entry["from_id"], entry["challenge"], None, entry.get("resolution"))
+                continue
             ends = {name: entry[name] for name in ("relationship_type", "from_id", "to_id")}
             built.parents.setdefault(entry["challenge"], []).extend([(entry["from_id"], REL_FROM), (entry["to_id"], REL_TO)])
             for end in dict.fromkeys((entry["from_id"], entry["to_id"])):
@@ -200,6 +204,9 @@ class Case:
             rows.sort(key=lambda row: (built.order[row["id"]],) + (
                 (1, built.order[row["relationship"]["from_id"]], built.order[row["relationship"]["to_id"]])
                 if row["relationship"] else (0, 0, 0)))
+            for row in rows:
+                if not row["recorded"] and case.get("reads_defeat_marks"):
+                    row["resolution"] = "open"  # the tool reads the marks, and nothing is marked
         for index in (built.children, built.attached):
             for key, values in index.items():
                 index[key] = sorted(dict.fromkeys(values), key=built.order.__getitem__)
@@ -216,6 +223,13 @@ class Case:
             row["recorded"].add(resolution)
         # A record without a resolution adds nothing. Records that disagree leave it unknown.
         row["resolution"] = next(iter(row["recorded"])) if len(row["recorded"]) == 1 else None
+
+    def challenges_to(self, node_id: str) -> list[dict[str, Any]]:
+        """CHALLENGES rows: to the element, then those recorded on away elements that repeat it."""
+        rows = list(self.challenged.get(node_id, []))
+        for away in sorted((n for n in self.nodes if self.nodes[n].get("cites") == node_id), key=self.order.__getitem__):
+            rows += [{**row, "recorded_on": away} for row in self.challenged.get(away, [])]
+        return sorted(rows, key=lambda row: self.order[row["id"]])  # stable: keeps the order above for each challenger
 
     def disputed(self, node_id: str, end: str) -> list[dict[str, str]]:
         """The relationships with this end that the node challenges."""
@@ -479,7 +493,7 @@ class Case:
         if package == "PARENT":
             return {"parent_elements": self.parent_ids(node_id)}
         if package == "CHALLENGES":
-            return {"challenges": [row["id"] for row in self.challenged.get(node_id, [])]}
+            return {"challenges": [row["id"] for row in self.challenges_to(node_id)]}
         if package == "SIBLING_CLAIMS":
             return {"siblings": [child for _, child in self.siblings(node_id)]}
         if package == "CHILDREN":  # supported-by children only: context and challenges are not children
@@ -677,9 +691,9 @@ class Case:
             rows = self.siblings(node_id)[:self.limits[package]["siblings"]]
             return {"siblings": [{"strategy_id": p, "element_id": c, "text": self.text(c)} for p, c in rows]}
         if package == "CHALLENGES":
-            rows = self.challenged.get(node_id, [])[:self.limits[package]["challenges"]]
+            rows = self.challenges_to(node_id)[:self.limits[package]["challenges"]]
             return {"challenges": [
-                {**self.element(row["id"]), **{name: row[name] for name in ("relationship", "resolution") if row[name]}}
+                {**self.element(row["id"]), **{name: row[name] for name in ("relationship", "recorded_on", "resolution") if row.get(name)}}
                 for row in rows
             ]}
         sent, _ = self.sent(node_id, package)

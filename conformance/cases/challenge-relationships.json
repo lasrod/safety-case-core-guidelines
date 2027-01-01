@@ -1,0 +1,387 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "challenge-relationships",
+  "description": "CG1 challenges one reasoning step that joins G2 and G3 to G1 through S1. It is listed link by link, and its rows are one challenge. CG2 challenges the relationship from G4 to Sn1. CG3 challenges that challenge's link, not CG2 itself. The link has no element at its other end, so CG3 is listed as a challenge to CG2. G4 and Sn1 do not list CG3.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "The cart stops before the crossing."
+      },
+      {
+        "id": "S1",
+        "type": "GSN Strategy",
+        "text": "Argue over detection and braking."
+      },
+      {
+        "id": "G2",
+        "type": "GSN Goal",
+        "text": "The cart detects the crossing within 80 ms."
+      },
+      {
+        "id": "G3",
+        "type": "GSN Goal",
+        "text": "The brake stops the cart within 1 m."
+      },
+      {
+        "id": "G4",
+        "type": "GSN Goal",
+        "text": "The brake holds the cart on the ramp."
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Hold test report HT-02, table 1."
+      },
+      {
+        "id": "CG1",
+        "type": "GSN Counter Claim",
+        "text": "Detection and braking times are not independent."
+      },
+      {
+        "id": "CG2",
+        "type": "GSN Counter Claim",
+        "text": "HT-02 tested an unloaded cart."
+      },
+      {
+        "id": "CG3",
+        "type": "GSN Counter Claim",
+        "text": "Load does not affect what table 1 measures."
+      },
+      {
+        "id": "C1",
+        "type": "GSN Context",
+        "text": "Ramp gradient up to 6 degrees."
+      }
+    ],
+    "links": [
+      {
+        "from": "G1",
+        "to": "S1",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G2",
+        "type": "supported_by"
+      },
+      {
+        "from": "S1",
+        "to": "G3",
+        "type": "supported_by"
+      },
+      {
+        "from": "G4",
+        "to": "Sn1",
+        "type": "supported_by"
+      },
+      {
+        "from": "G4",
+        "to": "C1",
+        "type": "in_context_of"
+      }
+    ],
+    "relationship_challenges": [
+      {
+        "challenge": "CG1",
+        "relationship_type": "supported_by",
+        "from_id": "G1",
+        "to_id": "S1",
+        "resolution": "open"
+      },
+      {
+        "challenge": "CG1",
+        "relationship_type": "supported_by",
+        "from_id": "S1",
+        "to_id": "G2",
+        "resolution": "open"
+      },
+      {
+        "challenge": "CG1",
+        "relationship_type": "supported_by",
+        "from_id": "S1",
+        "to_id": "G3",
+        "resolution": "open"
+      },
+      {
+        "challenge": "CG2",
+        "relationship_type": "supported_by",
+        "from_id": "G4",
+        "to_id": "Sn1",
+        "resolution": "open"
+      },
+      {
+        "challenge": "CG3",
+        "relationship_type": "challenges",
+        "from_id": "CG2",
+        "resolution": "open"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "G1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG1",
+              "element_type": "GSN Counter Claim",
+              "text": "Detection and braking times are not independent.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "G1",
+                "to_id": "S1"
+              },
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "S1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG1",
+              "element_type": "GSN Counter Claim",
+              "text": "Detection and braking times are not independent.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "G1",
+                "to_id": "S1"
+              },
+              "resolution": "open"
+            },
+            {
+              "element_id": "CG1",
+              "element_type": "GSN Counter Claim",
+              "text": "Detection and braking times are not independent.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "S1",
+                "to_id": "G2"
+              },
+              "resolution": "open"
+            },
+            {
+              "element_id": "CG1",
+              "element_type": "GSN Counter Claim",
+              "text": "Detection and braking times are not independent.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "S1",
+                "to_id": "G3"
+              },
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "G3",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG1",
+              "element_type": "GSN Counter Claim",
+              "text": "Detection and braking times are not independent.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "S1",
+                "to_id": "G3"
+              },
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG1",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "The cart stops before the crossing.",
+              "relationship_type": "challenged_relationship_end",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "G1",
+                  "to_id": "S1",
+                  "resolution": "open"
+                }
+              ]
+            },
+            {
+              "element_id": "S1",
+              "element_type": "GSN Strategy",
+              "text": "Argue over detection and braking.",
+              "relationship_type": "challenged_relationship_end",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "G1",
+                  "to_id": "S1",
+                  "resolution": "open"
+                },
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "S1",
+                  "to_id": "G2",
+                  "resolution": "open"
+                },
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "S1",
+                  "to_id": "G3",
+                  "resolution": "open"
+                }
+              ]
+            },
+            {
+              "element_id": "G2",
+              "element_type": "GSN Goal",
+              "text": "The cart detects the crossing within 80 ms.",
+              "relationship_type": "challenged_relationship_end",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "S1",
+                  "to_id": "G2",
+                  "resolution": "open"
+                }
+              ]
+            },
+            {
+              "element_id": "G3",
+              "element_type": "GSN Goal",
+              "text": "The brake stops the cart within 1 m.",
+              "relationship_type": "challenged_relationship_end",
+              "challenged_relationships": [
+                {
+                  "relationship_type": "supported_by",
+                  "from_id": "S1",
+                  "to_id": "G3",
+                  "resolution": "open"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "element": "G4",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG2",
+              "element_type": "GSN Counter Claim",
+              "text": "HT-02 tested an unloaded cart.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "G4",
+                "to_id": "Sn1"
+              },
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "Sn1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG2",
+              "element_type": "GSN Counter Claim",
+              "text": "HT-02 tested an unloaded cart.",
+              "relationship": {
+                "relationship_type": "supported_by",
+                "from_id": "G4",
+                "to_id": "Sn1"
+              },
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG2",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "CG3",
+              "element_type": "GSN Counter Claim",
+              "text": "Load does not affect what table 1 measures.",
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG3",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "CG2",
+              "element_type": "GSN Counter Claim",
+              "text": "HT-02 tested an unloaded cart.",
+              "relationship_type": "challenges",
+              "resolution": "open"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG3",
+        "package": "INHERITED_CONTEXT",
+        "state": "available",
+        "payload": {
+          "ancestor_context": [
+            {
+              "element_id": "C1",
+              "element_type": "GSN Context",
+              "text": "Ramp gradient up to 6 degrees.",
+              "distance": 2,
+              "through": [
+                "CG2"
+              ]
+            }
+          ],
+          "ancestor_assumptions": []
+        }
+      }
+    ]
+  }
+}

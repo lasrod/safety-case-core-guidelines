@@ -103,19 +103,25 @@
               "from": { "type": "string" },
               "to": { "type": "string" },
               "type": { "enum": ["supported_by", "in_context_of", "challenges"] },
-              "resolution": { "description": "For a challenges link only: where the challenge stands. Absent when the case does not say.", "enum": ["open", "answered", "sustained"] }
+              "resolution": { "description": "For a challenges link only: where the challenge stands. Absent when the case does not say, see reads_defeat_marks.", "enum": ["open", "answered", "sustained"] }
             },
             "if": { "required": ["resolution"] },
             "then": { "properties": { "type": { "const": "challenges" } } }
           }
         },
+        "reads_defeat_marks": {
+          "description": "The notation marks what is defeated, and the tool reads those marks. A challenge without a resolution is then open. Without this, it is unknown.",
+          "const": true
+        },
         "relationship_challenges": {
-          "description": "Challenges to a relationship: the challenging element, and the relationship by its kind and its two ends.",
+          "description": "Challenges to a relationship: the challenging element, and the relationship by its kind and its two ends. A step that joins several elements has one entry per link. Without to_id, the relationship is the challenge from_id makes to another relationship.",
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["challenge", "relationship_type", "from_id", "to_id"],
+            "required": ["challenge", "relationship_type", "from_id"],
+            "if": { "not": { "required": ["to_id"] } },
+            "then": { "properties": { "relationship_type": { "const": "challenges" } } },
             "properties": {
               "challenge": { "type": "string", "minLength": 1 },
               "relationship_type": { "enum": ["supported_by", "in_context_of", "challenges"] },

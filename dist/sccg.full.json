@@ -661,10 +661,10 @@
       "role": "supporting"
     },
     {
-      "description": "Every challenge recorded in the argument against the selected element, or against a relationship it is an end of, followed one challenges link up from the target. This is the other direction of PARENT for a challenge. Include counter claims, defeaters and evidence that challenges directly. When a challenge is selected, include the challenges to it. Leave out challenges to other elements. An empty list means the tool looked and the case records none. A tool that cannot look reports the package as not implemented, which says nothing about the case.",
+      "description": "Every challenge recorded in the argument against the selected element, or against a relationship it is an end of, followed one challenges link up from the target. This is the other direction of PARENT for a challenge. Include counter claims, defeaters and evidence that challenges directly. When a challenge is selected, include the challenges to it. Also include the challenges recorded on an away element that repeats the selected element, or on a relationship at it, in the modules the tool has. Leave out challenges to other elements. An empty list means the tool looked and the case records none. A tool that cannot look reports the package as not implemented, which says nothing about the case.",
       "display_name": "Challenges",
       "field_meanings": {
-        "challenges": "One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id."
+        "challenges": "One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id. The rows recorded on each away element follow in the same way, in argument order of the away elements. Rows with the same challenging element are one challenge, so judge it once."
       },
       "field_types": {
         "challenges": "list of challenge"
@@ -1003,8 +1003,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.18.0",
-    "schema_version": "6.1.0",
+    "sccg_version": "0.19.0",
+    "schema_version": "6.2.0",
     "title": "Safety Case Core Guidelines"
   },
   "element_types": [
@@ -5322,7 +5322,7 @@
       "id": "support_node"
     },
     {
-      "description": "A relationship of the argument that a challenge disputes, named by its two ends.",
+      "description": "A relationship of the argument that a challenge disputes, named by its two ends. List a reasoning step that joins several elements link by link. A challenge to the link between another challenge and the relationship it disputes has no element at one end, so list it as a challenge to that other challenge.",
       "fields": {
         "from_id": {
           "meaning": "The ID of the element the relationship leaves, such as the claim supported or put in context.",
@@ -5358,13 +5358,18 @@
       "description": "One challenge to the selected element, or to one relationship it is an end of. The element fields describe the challenging element, such as a counter claim, a defeater, or evidence used directly as counter-evidence.",
       "extends": "element",
       "fields": {
+        "recorded_on": {
+          "meaning": "Only when the challenge is recorded on an away element that repeats the selected element, or on a relationship at that away element, the ID of the away element. The challenge concerns the use of the selected element in that place, and may not hold where the element is developed.",
+          "required": false,
+          "type": "string"
+        },
         "relationship": {
           "meaning": "The relationship challenged. Omit it when the challenge is to the selected element itself.",
           "required": false,
           "type": "challenged_relationship"
         },
         "resolution": {
-          "meaning": "Where the challenge stands. open means it is neither answered nor accepted. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, and never infer open from a missing record.",
+          "meaning": "Where the challenge stands. open means it is neither answered nor accepted, and an undecided reply leaves it open. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. If the tool reads the notation's defeat marks, no mark on the challenge or its target means open. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, rather than assume open.",
           "required": false,
           "type": "string"
         }
@@ -6544,8 +6549,8 @@
       }
     ]
   },
-  "sccg_version": "0.18.0",
-  "schema_version": "6.1.0",
+  "sccg_version": "0.19.0",
+  "schema_version": "6.2.0",
   "source_policy": {
     "summary": "These guidelines draw on several source classes. The wording in this\ndocument is intended to paraphrase source material and established\npractice rather than reproduce source text."
   },
