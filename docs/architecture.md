@@ -35,7 +35,7 @@ A **packet** contains groups of facts called data packages. Each answers a speci
 
 G1 cites the brake module through M1. A reviewer needs to see M1 and the module it references. Calling M1 a goal would make it look like a direct sub-claim and could trigger a missing-strategy check. Dropping M1 would hide support.
 
-Contract 6.0.0 uses [one vocabulary](../tool-integration.md#element-vocabulary) for both tasks. The type identifies M1 as a GSN Module Reference. Its `cites` field identifies the target. Only types with an `element_role` can start a review. A tool can therefore preserve the reference without inventing a review for it.
+Contract 6.0.0 uses [one vocabulary](lookup.md#element-types) for both tasks. The type identifies M1 as a GSN Module Reference. Its `cites` field identifies the target. Only types with an `element_role` can start a review. A tool can therefore preserve the reference without inventing a review for it.
 
 The same distinction applies to imports. If the source gives no type, use `Unknown`. If it names a type that has no mapping, use `Other` and retain the name in `source_type`. In either case, leave the review role unset. Compare the [packet](../conformance/cases/packet-element-types.json) with [traversal across a module interface](../conformance/cases/ev1-module-reference-interface.json). See [#63](https://github.com/lasrod/safety-case-core-guidelines/issues/63) and [PR #118](https://github.com/lasrod/safety-case-core-guidelines/pull/118).
 
@@ -73,7 +73,7 @@ Select J to inspect the records behind that statement. In the fixture, E appears
 
 ## From fixture to assessment
 
-1. **Select E.** Its role selects [evidence review](../tool-integration.md#evidence-review). The tool supplies the citation in `EVIDENCE_ITEM`, GI and GO in `PARENT`, and the same claims in `SUPPORTED_CLAIMS` with E2 listed only for GO.
+1. **Select E.** Its role selects [evidence review](lookup.md#evidence-review). The tool supplies the citation in `EVIDENCE_ITEM`, GI and GO in `PARENT`, and the same claims in `SUPPORTED_CLAIMS` with E2 listed only for GO.
 2. **Check the reference.** Section 6.3 passes the precision check. Missing control metadata triggers a candidate. A date alone can silence that check. Verify the owner separately under [EV.7](../index.md#ev7).
 3. **Judge the use.** If the author extrapolates indoor results without justification, record the [LF.5 finding](review-approach.md#write-a-finding) against E with GO in `concerns`. A report measuring only power consumption would raise LF.2 instead.
 4. **Account for coverage.** The tool records one assessment per guideline in a completed pass. Several findings can share that assessment. A timed-out pass contributes no coverage even if some answers survive. See [result tests](../tests/test_review_result.py), [#82](https://github.com/lasrod/safety-case-core-guidelines/issues/82) and [PR #102](https://github.com/lasrod/safety-case-core-guidelines/pull/102).
@@ -84,7 +84,7 @@ A well-controlled live report can still overwrite yesterday's results. [EV.8](..
 
 “The brake shall engage within 0.5 s” states an obligation. If the brake takes 0.8 s, the obligation still stands. The same measurement refutes “The brake engages within 0.5 s”.
 
-SCCG 0.16.0 uses one set of [CL.1](../index.md#cl1) markers and two [pre-checks](prechecks.md). Each check identifies one selected package, so a tool can attach the candidate to the claim or the challenge that contains the wording. Combining both packages in one check would leave the selection ambiguous.
+SCCG 0.16.0 uses one set of [CL.1](../index.md#cl1) markers and two [pre-checks](lookup.md#pre-checks). Each check identifies one selected package, so a tool can attach the candidate to the claim or the challenge that contains the wording. Combining both packages in one check would leave the selection ambiguous.
 
 A claim can quote a requirement and assert that it was met. Ignore the [embedded quotation](../conformance/cases/cl1-requirement-quotes.json), but keep checking a requirement quoted on its own. A reviewer still decides what the sentence asserts. Even “Brake monitor safety” gives a [clear result](../conformance/cases/cl1-requirement-clear.json) despite being a topic label. Since 0.18.0 the markers include Japanese terms. See [#65](https://github.com/lasrod/safety-case-core-guidelines/issues/65) and [PR #121](https://github.com/lasrod/safety-case-core-guidelines/pull/121).
 
@@ -92,7 +92,7 @@ A claim can quote a requirement and assert that it was met. Ignore the [embedded
 
 A brake controller is claimed to be safe. Its only sub-claim says hazard H1 is mitigated. Why would that establish safety? The [pre-check](../conformance/cases/ar2-claim-to-sub-claim.json) detects the direct link. A reviewer decides whether the case explains the inference.
 
-A missing strategy cannot be selected for review. In 0.15.0, only a strategy review could report [AR.2](../index.md#ar2), so the claim reviewer had no way to record that finding. Since 0.16.0 the [Structure pass](../tool-integration.md#claim-review) owns missing explanations for direct sub-claims. If a GSN strategy or CAE argument exists, assess its explanation when reviewing that element. This keeps one assessment per requested guideline without an exception to the result validator.
+A missing strategy cannot be selected for review. In 0.15.0, only a strategy review could report [AR.2](../index.md#ar2), so the claim reviewer had no way to record that finding. Since 0.16.0 the [Structure pass](lookup.md#claim-review) owns missing explanations for direct sub-claims. If a GSN strategy or CAE argument exists, assess its explanation when reviewing that element. This keeps one assessment per requested guideline without an exception to the result validator.
 
 Apply this rule [branch by branch](../conformance/cases/ar2-mixed-branches.json). A strategy on one branch can coexist with a direct sub-claim on another. [Direct evidence alone](../conformance/cases/ar2-direct-evidence-only.json) needs no decomposition rule. Use [AR.1](../index.md#ar1) for reasoning placed in the wrong element and AR.2 for a missing or unclear inference. Since 0.17.0 a missing strategy alone is not a finding: a claim about two named hoists, supported by one sub-claim for each, already shows its rule ([#123](https://github.com/lasrod/safety-case-core-guidelines/issues/123)). See [#66](https://github.com/lasrod/safety-case-core-guidelines/issues/66) and [PR #117](https://github.com/lasrod/safety-case-core-guidelines/pull/117).
 
@@ -200,7 +200,7 @@ The audit for [#119](https://github.com/lasrod/safety-case-core-guidelines/issue
 
 A reviewer who needs more information records `cannot_judge` with a reason. If the selection itself is unavailable, the tool records `not_performed`.
 
-Package limits bound item counts. Measure the serialized request too. Preserve omission counts when reducing it. See [availability and limits](../tool-integration.md#data-package-availability).
+Package limits bound item counts. Measure the serialized request too. Preserve omission counts when reducing it. See [availability and limits](../tool-integration.md#say-what-is-missing).
 
 - Inaccessible citations — [#77](https://github.com/lasrod/safety-case-core-guidelines/issues/77) and [PR #91](https://github.com/lasrod/safety-case-core-guidelines/pull/91)
 - One availability record — [#80](https://github.com/lasrod/safety-case-core-guidelines/issues/80), [#81](https://github.com/lasrod/safety-case-core-guidelines/issues/81), [#87](https://github.com/lasrod/safety-case-core-guidelines/issues/87) and [PR #92](https://github.com/lasrod/safety-case-core-guidelines/pull/92)
@@ -208,7 +208,7 @@ Package limits bound item counts. Measure the serialized request too. Preserve o
 
 ## Why split claim reviews?
 
-The four [claim review passes](../tool-integration.md#claim-review) divide 36 guidelines by question. Each guideline appears once. Grouping related coverage defects in the sufficiency pass lets one reviewer choose the right finding.
+The four [claim review passes](lookup.md#claim-review) divide 36 guidelines by question. Each guideline appears once. Grouping related coverage defects in the sufficiency pass lets one reviewer choose the right finding.
 
 [![G1 claims 0 to 40 °C. Sn1 reports successful tests from 15 to 25 °C.](../assets/illustrations/findings.svg)](../assets/illustrations/findings.svg)
 

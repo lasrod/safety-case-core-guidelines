@@ -7,7 +7,8 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from build_tool_docs import MarkerError as ToolDocMarkerError, build_outputs as build_tool_doc_outputs
+from build_tool_docs import build_outputs as build_tool_doc_outputs
+from profile_diagrams import DiagramError
 from sccg_common import (
     INDEX,
     TEMPLATES,
@@ -166,7 +167,7 @@ def main() -> int:
         print(f"Updated {TOC.relative_to(root)}")
     try:
         tool_outputs = build_tool_doc_outputs(model)
-    except ToolDocMarkerError as error:
+    except DiagramError as error:
         sys.stderr.write(f"ERROR: {error}\n")
         return 2
     for path, text in tool_outputs.items():

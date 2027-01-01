@@ -35,7 +35,7 @@ BELOW = ("CHILDREN", "STRATEGY", "EVIDENCE_PATH")
 CARDS = {
     ("PARENT", "claim"): ("What the claim supports", "a goal, or a strategy under a goal"),
     ("PARENT", "strategy"): ("The claim it argues for", "usually the goal above"),
-    ("PARENT", "evidence"): ("Directly above it", "a goal or a strategy"),
+    ("PARENT", "evidence"): ("Directly above it", "often a strategy"),
     ("PARENT", "challenge"): ("What it challenges", "an element, or a link between two"),
     ("PARENT", None): ("What it is attached to", "usually a goal or a strategy"),
     ("SUPPORTED_CLAIMS", None): ("Claims it supports", "past any strategy"),

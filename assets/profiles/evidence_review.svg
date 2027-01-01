@@ -18,7 +18,7 @@
 <text x="420" y="171" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">SUPPORTED_CLAIMS</text>
 <rect x="520" y="94" width="180" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
 <text x="610" y="123" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Directly above it</text>
-<text x="610" y="146" font-size="14" fill="#52677a" text-anchor="middle">a goal or a strategy</text>
+<text x="610" y="146" font-size="14" fill="#52677a" text-anchor="middle">often a strategy</text>
 <text x="610" y="171" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">PARENT</text>
 <path d="M360,280 L420,280" stroke="#17324a" stroke-width="2"/>
 <rect x="140" y="234" width="220" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>

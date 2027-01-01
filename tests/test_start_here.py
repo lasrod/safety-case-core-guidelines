@@ -33,3 +33,16 @@ def test_the_page_describes_the_passes_as_they_are():
     split = {p["id"]: p for p in CATALOGUE["review_profiles"] if p.get("review_passes")}
     assert list(split) == ["claim_review"]
     assert len(split["claim_review"]["guideline_ids"]) == 36 and len(split["claim_review"]["review_passes"]) == 4
+
+
+def test_the_validation_code_works(monkeypatch):
+    """The code an integrator copies accepts the page's own example and rejects a broken one."""
+    monkeypatch.chdir(DIST)
+    names = {}
+    exec(re.search(r"```python\n(.*?)```", PAGE, re.DOTALL)[1], names)
+    for package, content in SENT.items():
+        assert names["package_errors"](package, content) == []
+    assert len(names["package_errors"]("SELECTED_ASSUMPTION", {"element_id": "A1"})) == 2
+    result = {**STORED, "sccg_version": CATALOGUE["sccg_version"]}
+    assert names["result_errors"](result) == []
+    assert names["result_errors"]({**result, "passes": []})

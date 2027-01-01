@@ -89,7 +89,7 @@ Register two `boolean_candidate` checks. Read only the selected element’s `tex
 | `SELECTED_CLAIM` | GSN Goal, CAE Claim | `check-claim-requirement-phrasing` |
 | `SELECTED_CHALLENGE` | GSN Counter Claim, CAE Defeater | `check-challenge-requirement-phrasing` |
 
-Use one matcher driven by CL.1’s `requirement_phrasing` terms and the [published rule](../tool-integration.md#claim-contains-requirement-phrasing). Mask embedded quotes without joining phrases across them. Run the same English markers in every locale. Show the interpretation with the candidate and keep CL.1 in the review even when the check is clear. Leave `check-claim-is-proposition` as a suggested check.
+Use one matcher driven by CL.1’s `requirement_phrasing` terms and the [published rule](lookup.md#claim-contains-requirement-phrasing). Mask embedded quotes without joining phrases across them. Run the same English markers in every locale. Show the interpretation with the candidate and keep CL.1 in the review even when the check is clear. Leave `check-claim-is-proposition` as a suggested check.
 
 Verify [all four markers](../conformance/cases/cl1-requirement-markers.json), [quotes](../conformance/cases/cl1-requirement-quotes.json), [clear cases including Japanese](../conformance/cases/cl1-requirement-clear.json) and [ambiguous uses of must](../conformance/cases/cl1-requirement-ambiguous.json). Both ambiguous statements trigger a candidate. The reviewer decides whether either warrants a finding.
 
