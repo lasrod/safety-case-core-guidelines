@@ -9,7 +9,7 @@ The source files are:
 - [content/tool_support/prechecks.yaml](../content/tool_support/prechecks.yaml) defines deterministic candidate checks.
 - [content/tool_support/authoring_guidance.yaml](../content/tool_support/authoring_guidance.yaml) names the guidelines a tool should deliver while an author or an AI agent is writing.
 
-All of it is published in one file, [dist/sccg.full.json](../dist/sccg.full.json): review profiles, data packages and pre-checks at its root, the authoring set under `authoring_guidance`. The diagram layout in [content/tool_support/data_package_diagram_layout.yaml](../content/tool_support/data_package_diagram_layout.yaml) is an input to this site's profile diagrams and is not published.
+All of it is published in one file, [dist/sccg.full.json](../dist/sccg.full.json): review profiles, data packages and pre-checks at its root, the authoring set under `authoring_guidance`.
 
 Validation ensures every review profile and pre-check references existing guideline IDs and data package IDs, and enforces the structural rules below.
 

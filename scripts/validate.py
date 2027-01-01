@@ -19,6 +19,7 @@ from build_dist import build_outputs as build_dist_outputs
 from build_site import MarkerError, render_index, render_toc
 from build_tool_docs import MarkerError as ToolDocMarkerError, build_outputs as build_tool_doc_outputs
 from check_coverage import build_outputs as build_coverage_outputs
+from profile_diagrams import DiagramError
 from release_guard import ReleaseRefError, compare_with_release, find_release_ref
 from sccg_common import (
     RESULT_VOCABULARY,
@@ -141,7 +142,6 @@ def _validate_schemas() -> list[str]:
         (CONTENT / "references.yaml", SCHEMAS / "references.schema.json", "content/references.yaml"),
         (TOOL_SUPPORT_DIR / "review_profiles.yaml", SCHEMAS / "review_profiles.schema.json", "content/tool_support/review_profiles.yaml"),
         (TOOL_SUPPORT_DIR / "data_packages.yaml", SCHEMAS / "data_packages.schema.json", "content/tool_support/data_packages.yaml"),
-        (TOOL_SUPPORT_DIR / "data_package_diagram_layout.yaml", SCHEMAS / "data_package_diagram_layout.schema.json", "content/tool_support/data_package_diagram_layout.yaml"),
         (TOOL_SUPPORT_DIR / "prechecks.yaml", SCHEMAS / "prechecks.schema.json", "content/tool_support/prechecks.yaml"),
         (TOOL_SUPPORT_DIR / "authoring_guidance.yaml", SCHEMAS / "authoring_guidance.schema.json", "content/tool_support/authoring_guidance.yaml"),
     ]
@@ -631,10 +631,6 @@ def _validate_tool_contract(model: dict[str, Any]) -> list[str]:
                 f"[authoring_guidance] category {category['id']!r} is represented by no core rule; a tool "
                 "carrying only this set would never show that family"
             )
-
-    centre = model["review_profile_diagram_layout"]["center"]
-    if centre.get("role") != "selected_element":
-        errors.append("[diagram_layout] the centre slot must carry role 'selected_element'")
     return errors
 
 
@@ -731,6 +727,8 @@ def _validate_generated(model: dict[str, Any]) -> list[str]:
         tool_doc_outputs = build_tool_doc_outputs(model)
     except ToolDocMarkerError as error:
         errors.append(f"[generated] tool-integration.md: {error}")
+    except DiagramError as error:
+        errors.append(f"[generated] profile diagrams: {error}")
     else:
         for path, expected in tool_doc_outputs.items():
             errors.extend(_check_file_current(path, expected, str(path)))

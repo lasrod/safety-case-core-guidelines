@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 446" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">What to send when evidence is reviewed</title>
+<desc id="d">Required: SELECTED_EVIDENCE, EVIDENCE_ITEM, PARENT, INHERITED_CONTEXT, SUPPORTED_CLAIMS. Optional: CHALLENGES, EVIDENCE_BASIS, DIRECT_CONTEXT, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY.</desc>
+<rect width="1060" height="446" fill="#fff"/>
+<text x="30" y="42" font-size="24" fill="#17324a" font-weight="700">What to send when evidence is reviewed</text>
+<rect x="30" y="80" width="690" height="120" rx="12" fill="#f5f7f9"/>
+<text x="44" y="145" font-size="15" fill="#52677a" font-weight="700">Above</text>
+<rect x="30" y="220" width="690" height="120" rx="12" fill="#f5f7f9"/>
+<text x="44" y="285" font-size="15" fill="#52677a" font-weight="700">Selected</text>
+<path d="M560,186 L560,234" stroke="#17324a" stroke-width="2"/>
+<rect x="140" y="94" width="180" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="230" y="123" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Context from above</text>
+<text x="230" y="146" font-size="14" fill="#52677a" text-anchor="middle">still applies to it</text>
+<text x="230" y="171" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">INHERITED_CONTEXT</text>
+<rect x="330" y="94" width="180" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="420" y="123" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Claims it supports</text>
+<text x="420" y="146" font-size="14" fill="#52677a" text-anchor="middle">past any strategy</text>
+<text x="420" y="171" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">SUPPORTED_CLAIMS</text>
+<rect x="520" y="94" width="180" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="610" y="123" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Directly above it</text>
+<text x="610" y="146" font-size="14" fill="#52677a" text-anchor="middle">a goal or a strategy</text>
+<text x="610" y="171" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">PARENT</text>
+<path d="M360,280 L420,280" stroke="#17324a" stroke-width="2"/>
+<rect x="140" y="234" width="220" height="92" rx="10" fill="#eaf3fa" stroke="#1f6fa8" stroke-width="2"/>
+<text x="250" y="263" font-size="17" fill="#17324a" font-weight="700" text-anchor="middle">Its document details</text>
+<text x="250" y="286" font-size="14" fill="#52677a" text-anchor="middle">version, date, section</text>
+<text x="250" y="311" font-size="13" fill="#1f6fa8" font-weight="700" text-anchor="middle">EVIDENCE_ITEM</text>
+<rect x="420" y="234" width="280" height="92" rx="10" fill="#0b7a70" stroke="#0b7a70" stroke-width="2"/>
+<text x="560" y="263" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">The evidence under review</text>
+<text x="560" y="286" font-size="14" fill="#fff" text-anchor="middle">what the reviewer judges</text>
+<text x="560" y="311" font-size="13" fill="#d5f2ee" font-weight="700" text-anchor="middle">SELECTED_EVIDENCE</text>
+<text x="30" y="380" font-size="14" fill="#52677a">Packages can overlap: a claim directly above the evidence is in both PARENT and SUPPORTED_CLAIMS.</text>
+<rect x="750" y="80" width="280" height="342" rx="12" fill="#fff" stroke="#8796a3" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="770" y="110" font-size="16" fill="#17324a" font-weight="700">Optional: send if you have it</text>
+<text x="770" y="144" font-size="15" fill="#17324a">Doubts raised against it</text>
+<text x="770" y="162" font-size="12" fill="#52677a" font-weight="700">CHALLENGES</text>
+<text x="770" y="192" font-size="15" fill="#17324a">Evidence coverage and limits</text>
+<text x="770" y="210" font-size="12" fill="#52677a" font-weight="700">EVIDENCE_BASIS</text>
+<text x="770" y="240" font-size="15" fill="#17324a">Its own context</text>
+<text x="770" y="258" font-size="12" fill="#52677a" font-weight="700">DIRECT_CONTEXT</text>
+<text x="770" y="288" font-size="15" fill="#17324a">Project terms</text>
+<text x="770" y="306" font-size="12" fill="#52677a" font-weight="700">PROJECT_GLOSSARY</text>
+<text x="770" y="336" font-size="15" fill="#17324a">Linked standards</text>
+<text x="770" y="354" font-size="12" fill="#52677a" font-weight="700">STANDARD_LINKS</text>
+<text x="770" y="384" font-size="15" fill="#17324a">Earlier findings and changes</text>
+<text x="770" y="402" font-size="12" fill="#52677a" font-weight="700">CHANGE_HISTORY</text>
+</svg>

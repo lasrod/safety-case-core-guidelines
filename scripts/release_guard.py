@@ -28,6 +28,8 @@ from sccg_common import DuplicateKeyError, parse_json
 
 RELEASE_TAG_RE = re.compile(r"^\d+\.\d+\.\d+$")
 FULL_JSON = "dist/sccg.full.json"
+# In schemas/ up to 0.20.0, but only for this site's diagrams: no release carried it.
+UNPUBLISHED_SCHEMAS = ("data_package_diagram_layout.schema.json",)
 
 
 class ReleaseRefError(RuntimeError):
@@ -146,6 +148,8 @@ def compare_with_release(
         ]
         changed = []
         for name in released:
+            if name in UNPUBLISHED_SCHEMAS:
+                continue
             old_text = _git(root, "show", f"{ref}:schemas/{name}")
             new_text = current_schemas.get(name)
             if new_text is None:

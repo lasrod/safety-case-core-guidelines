@@ -35,8 +35,7 @@ class MarkerError(ValueError):
 
 
 def _load_model() -> dict:
-    # The authored content, not dist/sccg.full.json: the site also needs the
-    # diagram layout, which is not published, and reading one source keeps
+    # The authored content, not dist/sccg.full.json: reading one source keeps
     # the site and the tool documentation from disagreeing.
     return load_content_model()
 
