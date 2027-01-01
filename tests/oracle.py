@@ -17,6 +17,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections import deque
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -210,6 +211,11 @@ class Case:
         for index in (built.children, built.attached):
             for key, values in index.items():
                 index[key] = sorted(dict.fromkeys(values), key=built.order.__getitem__)
+        # An away element has no review of its own, so what it challenges is a parent of the element it repeats.
+        made = {name: [pair for pair in pairs if pair[1] in (CHALLENGE, REL_FROM, REL_TO)] for name, pairs in built.parents.items()}
+        for away, pairs in made.items():
+            if pairs and built.nodes[away].get("cites") in built.nodes:
+                built.parents.setdefault(built.nodes[away]["cites"], []).extend(pairs)
         return built
 
     def _add_challenge(self, target: str, by: str, relationship: dict[str, str] | None, resolution: str | None) -> None:
@@ -232,14 +238,27 @@ class Case:
         return sorted(rows, key=lambda row: self.order[row["id"]])  # stable: keeps the order above for each challenger
 
     def disputed(self, node_id: str, end: str) -> list[dict[str, str]]:
-        """The relationships with this end that the node challenges."""
-        return [{**row["relationship"], **({"resolution": row["resolution"]} if row["resolution"] else {})}
-                for row in self.challenged.get(end, []) if row["id"] == node_id and row["relationship"]]
+        """The relationships with this end that the node challenges, itself or through an away element repeating it."""
+        ends = {tuple(row["relationship"].items()): row["relationship"] for row in self.made_by(node_id, end) if row["relationship"]}
+        found = []
+        for relationship in sorted(ends.values(), key=lambda each: (self.order[each["from_id"]], self.order[each["to_id"]])):
+            resolution = self.agreed(row for row in self.made_by(node_id, end) if row["relationship"] == relationship)
+            found.append({**relationship, **({"resolution": resolution} if resolution else {})})
+        return found
 
     def standing(self, node_id: str, target: str) -> str | None:
         """Where the node's challenge to the target itself stands."""
-        return next((row["resolution"] for row in self.challenged.get(target, [])
-                     if row["id"] == node_id and not row["relationship"]), None)
+        return self.agreed(row for row in self.made_by(node_id, target) if not row["relationship"])
+
+    def made_by(self, node_id: str, target: str) -> list[dict[str, Any]]:
+        """The challenges to the target that the node makes, itself or through an away element repeating it."""
+        return [row for row in self.challenged.get(target, []) if node_id in (row["id"], self.nodes[row["id"]].get("cites"))]
+
+    @staticmethod
+    def agreed(rows: Iterable[dict[str, Any]]) -> str | None:
+        """The one standing these challenges share, or None when they stand differently or one is unknown."""
+        standings = {row["resolution"] for row in rows}
+        return standings.pop() if len(standings) == 1 else None
 
     def role(self, node_id: str) -> str | None:
         node = self.nodes[node_id]
@@ -704,7 +723,8 @@ class Case:
                 selected["undeveloped"] = bool(node["undeveloped"])
             return selected
         if package == "PARENT":
-            kinds = {parent: kind for parent, kind in reversed(self.parents.get(node_id, []))}
+            strongest = (CHALLENGE, SUPPORT, CONTEXT, REL_FROM, REL_TO)
+            kinds = dict(sorted(self.parents.get(node_id, []), key=lambda pair: strongest.index(pair[1]), reverse=True))
             parents = []
             for parent in sent["parent_elements"]:
                 item = self.element(parent)

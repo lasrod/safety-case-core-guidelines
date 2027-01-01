@@ -2,7 +2,22 @@
 
 Steps for a tool that already sends SCCG packets, newest version first. A new integration should begin with [Start here](start-here.md). The general rules for assembling and storing results follow the version sections.
 
-Use the catalogue and both generated validators from one revision. SCCG 0.19.0 uses contract 6.2.0. Upgrade the element mapping and the claim passes together. Keep historical validators with their results, keyed by revision or digest for development snapshots.
+Use the catalogue and both generated validators from one revision. SCCG 0.20.0 uses contract 6.2.0. Upgrade the element mapping and the claim passes together. Keep historical validators with their results, keyed by revision or digest for development snapshots.
+
+## Upgrade from 0.19.0 to 0.20.0
+
+The contract stays at 6.2.0. Four cases are settled ([#133](https://github.com/lasrod/safety-case-core-guidelines/issues/133)). A tool that has none of them only refreshes the catalogue and cached prompts.
+
+| Situation | Send |
+| --- | --- |
+| An element is attached to one parent in several ways | One `relationship_type`: `challenges` first, then supported by, in context of, and end of challenged relationship |
+| Several elements make one challenge together | One row each in `CHALLENGES`, and `resolution` in the `PARENT` of each, all with the standing of the whole challenge |
+| Several relationships have the same kind and ends | One row per challenging element. Omit `resolution` if the records disagree |
+| An away copy of the selected element challenges something | The target in `PARENT` of the original, for every element type and for challenged relationships. Follow it in `INHERITED_CONTEXT` too |
+
+If the original and its copies challenge the same target, give `resolution` only when all of those challenges have the same one. Do not add what a copy supports to `PARENT`.
+
+Compare [challenge-and-support](../conformance/cases/challenge-and-support.json), [challenge-joint](../conformance/cases/challenge-joint.json), [challenge-parallel-relationships](../conformance/cases/challenge-parallel-relationships.json) and [challenge-from-away-copy](../conformance/cases/challenge-from-away-copy.json).
 
 ## Upgrade from 0.18.0 to 0.19.0
 

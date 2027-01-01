@@ -142,7 +142,18 @@ See [#126](https://github.com/lasrod/safety-case-core-guidelines/issues/126).
 
 **Does a challenge to a reused claim concern the original?** It may not. In the [away example](../conformance/cases/challenge-away-copy.json), CG2 objects to using the brake claim for towing. The original lists it, because its reviewer may be the only one who can act. `recorded_on` shows that the objection is to one use.
 
-See [#129](https://github.com/lasrod/safety-case-core-guidelines/issues/129).
+**Who reviews a challenge made through a copy?** The review of the original, because a copy has none. In the [copied challenge example](../conformance/cases/challenge-from-away-copy.json), a pad inspection record is used only to challenge a claim in another module. Without that target in `PARENT`, the record looks unattached and SU.11 looks not applicable.
+
+Some distinctions are left out, because each would need a new field for a rare case:
+
+| Not shown | Where to look |
+| --- | --- |
+| A claim that challenges its parent also supports it | `CHILDREN` of the parent |
+| Two elements made one challenge together | The tool's own field |
+| Which of two relationships with the same kind and ends is challenged | The case |
+| Which copy made a challenge, in the original's packet | `CHALLENGES` of the target |
+
+See [#129](https://github.com/lasrod/safety-case-core-guidelines/issues/129) and [#133](https://github.com/lasrod/safety-case-core-guidelines/issues/133).
 
 ## Who reviews counter-evidence?
 

@@ -931,3 +931,32 @@ def test_challenge_rows_keep_the_published_order_across_relationships_and_copies
     rows = case.payload("G", "CHALLENGES")["challenges"]
     assert [(r["element_id"], r.get("relationship"), r.get("recorded_on")) for r in rows] == [
         ("H", None, None), ("H", ends, None), ("H", None, "B2"), ("H", None, "B1"), ("K", None, None)]
+
+
+@pytest.mark.parametrize("challenge_first", [True, False])
+def test_a_parent_attached_in_two_ways_is_a_challenge_in_any_link_order(challenge_first):
+    links = [{"from": "E", "to": "G", "type": "challenges"}, {"from": "G", "to": "E", "type": "supported_by"}]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "E", "type": "GSN Solution", "text": "E"}],
+        "links": links if challenge_first else links[::-1],
+    }, CATALOGUE)
+    assert [p["relationship_type"] for p in case.payload("E", "PARENT")["parent_elements"]] == ["challenges"]
+
+
+@pytest.mark.parametrize("own, copy, expected", [
+    ("open", "open", "open"), ("answered", "sustained", None), (None, "sustained", None), (None, None, None)])
+def test_an_original_and_its_copy_give_one_standing_only_when_they_agree(own, copy, expected):
+    ends = {"relationship_type": "supported_by", "from_id": "G", "to_id": "E"}
+    made = [(by, {"resolution": each} if each else {}) for by, each in (("H", own), ("AH", copy))]
+    case = Case.load({
+        "nodes": [{"id": "G", "type": "GSN Goal", "text": "G"}, {"id": "E", "type": "GSN Solution", "text": "E"},
+                  {"id": "H", "type": "GSN Counter Claim", "text": "H"},
+                  {"id": "AH", "type": "GSN Counter Claim", "text": "H", "cites": "H"}],
+        "links": [{"from": "G", "to": "E", "type": "supported_by"}]
+        + [{"from": by, "to": "G", "type": "challenges", **each} for by, each in made],
+        "relationship_challenges": [{"challenge": by, **ends, **each} for by, each in made],
+    }, CATALOGUE)
+    goal, evidence = case.payload("H", "PARENT")["parent_elements"]
+    assert goal.get("resolution") == expected
+    for parent in (goal, evidence):
+        assert [entry.get("resolution") for entry in parent["challenged_relationships"]] == [expected]

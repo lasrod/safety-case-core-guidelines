@@ -5,7 +5,7 @@
       "description": "Every challenge recorded in the argument against the selected element, or against a relationship it is an end of, followed one challenges link up from the target. This is the other direction of PARENT for a challenge. Include counter claims, defeaters and evidence that challenges directly. When a challenge is selected, include the challenges to it. Also include the challenges recorded on an away element that repeats the selected element, or on a relationship at it, in the modules the tool has. Leave out challenges to other elements. An empty list means the tool looked and the case records none. A tool that cannot look reports the package as not implemented, which says nothing about the case.",
       "properties": {
         "challenges": {
-          "description": "One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id. The rows recorded on each away element follow in the same way, in argument order of the away elements. Rows with the same challenging element are one challenge, so judge it once.",
+          "description": "One row per challenging element and target, in argument order of the challenging element. For one challenging element, the row for the selected element comes first, then its relationships in argument order of from_id and then to_id. The rows recorded on each away element follow in the same way, in argument order of the away elements. Rows with the same challenging element are one challenge, so judge it once. Several elements can also make one challenge together. Each then has its own row, with the standing of the whole challenge.",
           "items": {
             "$ref": "#/definitions/challenge"
           },
@@ -51,7 +51,7 @@
       "type": "object"
     },
     "CHILDREN": {
-      "description": "Immediate supporting elements below the selection, including references and pattern junctions. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.",
+      "description": "Immediate supporting elements below the selection, including references and pattern junctions. A child is reached by a supported-by link (in CAE, a supports link) from the selected element. Elements attached in context of it are DIRECT_CONTEXT, not children, and a challenge against it is not a child either, unless the same element also supports it. A challenge is reviewed on its own, under challenge_review, with the element it challenges as its PARENT. The relationship is listed from the child's side only, as a context element's is.",
       "properties": {
         "child_elements": {
           "description": "Each element directly below the selected element in the argument, once, in argument order, as element_id, element_type, text, and, for an away element or a module or contract reference, cites (the element or module it stands for, which is developed elsewhere).",
@@ -283,7 +283,7 @@
       "type": "object"
     },
     "INHERITED_CONTEXT": {
-      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent. For a challenge to a relationship, start only at the element the relationship leaves, because the scope of the relationship comes through it. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.",
+      "description": "Context and assumptions inherited from the selected element's ancestors, which are the elements reached by following parents upward along every path. Each inherited element says which of the selected element's parents it comes through, so that where branches with different scopes meet, as when one report supports both a dry-road claim and a wet-road claim, a review judges each scope on its own instead of blending them. For a challenge, start at each challenged target as a parent, including what an away element that repeats the selected element challenges. For a challenge to a relationship, start only at the element the relationship leaves, because the scope of the relationship comes through it. Track visited elements separately for each parent so cycles terminate without losing other routes. Never treat the selected element as its own ancestor. At the top of a confidence argument, which has no parent, each element an assurance claim point naming it marks stands in for a parent. For a point on a relationship that is the element the relationship leaves, and for a point on an element it is that element. Context is then inherited from it and its ancestors, so a confidence argument, and everything below it, reads the scope of what it is about.",
       "properties": {
         "ancestor_assumptions": {
           "description": "Each inherited assumption once, following the same identity, attachment, distance and ordering rules as ancestor_context.",
@@ -309,10 +309,10 @@
       "type": "object"
     },
     "PARENT": {
-      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges, or both ends of a relationship it challenges. Evidence can challenge directly as counter-evidence, and its target is then listed in the same way. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.",
+      "description": "Every element the selected element is directly attached to. For a claim, strategy, or piece of evidence, the elements it supports; for a context, assumption, or justification, the element it qualifies; for a challenge, the element it challenges, or both ends of a relationship it challenges. Evidence can challenge directly as counter-evidence, and its target is then listed in the same way. Also list what an away element that repeats the selected element challenges, in the modules the tool has, because the away element has no review of its own. Do not list what an away element supports or qualifies. SUPPORTED_CLAIMS follows support through away evidence. An argument is not always a tree, and a shared sub-claim or a piece of evidence supporting two claims has several parents, each listed. A guideline judged against the parent is judged against each parent in turn, and a finding says which parent it concerns. For a selected claim, a strategy above it appears here. See SIBLING_CLAIMS for its other claims.",
       "properties": {
         "parent_elements": {
-          "description": "Each element the selected element is directly attached to, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges), resolution (where the selected element challenges the parent itself), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.",
+          "description": "Each element the selected element is directly attached to, or that an away element repeating it challenges, once, in argument order (the order in which the tool holds the elements, so that the same case always gives the same list), as element_id, element_type, text, relationship_type (the kind of link from that parent to the selected element, such as supported by, in context of, or challenges; where there are several, the first in the order its own meaning gives), resolution (where the parent itself is challenged), challenged_relationships (where the parent is an end of a challenged relationship; relationship_type is then end of challenged relationship, unless the parent is also attached in another way), and module (the module the parent is in, where the tool has modules). Empty at the top of the argument, and at the top of a confidence argument, which CONFIDENCE_OF ties to the case instead.",
           "items": {
             "$ref": "#/definitions/parent_element"
           },
@@ -976,7 +976,7 @@
           "description": "The relationship challenged. Omit it when the challenge is to the selected element itself."
         },
         "resolution": {
-          "description": "Where the challenge stands. open means it is neither answered nor accepted, and an undecided reply leaves it open. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. If the tool reads the notation's defeat marks, no mark on the challenge or its target means open. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, rather than assume open.",
+          "description": "Where the challenge stands. open means it is neither answered nor accepted, and an undecided reply leaves it open. answered means the case records why it no longer counts against its target, or a change that meets it. sustained means it has defeated its target. Where several elements make one challenge together, each has the standing of the whole challenge, so sustained does not say that one of them alone defeated the target. If the tool reads the notation's defeat marks, no mark on the challenge or its target means open. Omit the field when the tool cannot tell, or when the case's records of the same challenge disagree, rather than assume open.",
           "enum": [
             "open",
             "answered",
@@ -1007,7 +1007,7 @@
       "type": "object"
     },
     "challenged_relationship": {
-      "description": "A relationship of the argument that a challenge disputes, named by its two ends. List a reasoning step that joins several elements link by link. A challenge to the link between another challenge and the relationship it disputes has no element at one end, so list it as a challenge to that other challenge.",
+      "description": "A relationship of the argument that a challenge disputes, named by its kind and its two ends. Relationships with the same kind and ends count as one, even where the tool holds several, such as one per assurance claim point. List a reasoning step that joins several elements link by link. A challenge to the link between another challenge and the relationship it disputes has no element at one end, so list it as a challenge to that other challenge.",
       "properties": {
         "from_id": {
           "description": "The ID of the element the relationship leaves, such as the claim supported or put in context.",
@@ -1299,7 +1299,7 @@
       "type": "object"
     },
     "parent_element": {
-      "description": "An element the selected element is directly attached to.",
+      "description": "An element the selected element is directly attached to, or that an away element repeating it challenges.",
       "else": {
         "not": {
           "required": [
@@ -1319,7 +1319,7 @@
       },
       "properties": {
         "challenged_relationships": {
-          "description": "For a parent that is an end of a relationship the selected element challenges, each such relationship once, in argument order of from_id and then to_id. The other end is a parent too. Omit the field when no relationship is challenged.",
+          "description": "For a parent that is an end of a relationship the selected element, or an away element that repeats it, challenges, each such relationship once, in argument order of from_id and then to_id. The other end is a parent too. Omit the field when no relationship is challenged.",
           "items": {
             "$ref": "#/definitions/relationship_challenge"
           },
@@ -1366,11 +1366,11 @@
           "type": "string"
         },
         "relationship_type": {
-          "description": "The kind of link from this parent to the selected element, such as supported by, in context of, or challenges.",
+          "description": "The kind of link from this parent to the selected element, such as supported by, in context of, or challenges. If the element is attached to this parent in several ways, give challenges first, then supported by, then in context of, and end of challenged relationship only when there is no other.",
           "type": "string"
         },
         "resolution": {
-          "description": "Only when the selected element challenges this parent itself, where that challenge stands, with the same values and rule as resolution on the challenge item.",
+          "description": "Only when the selected element, or an away element that repeats it, challenges this parent itself, where that challenge stands, with the same values and rule as resolution on the challenge item. When several such challenges reach this parent, give it only if all of them have the same one.",
           "enum": [
             "open",
             "answered",
@@ -1613,7 +1613,7 @@
           "type": "string"
         },
         "resolution": {
-          "description": "Where the challenge to this relationship stands, with the same values and rule as resolution on the challenge item.",
+          "description": "Where the challenge to this relationship stands, with the same values and rule as resolution on the challenge item. When several challenges give this entry, give it only if all of them have the same one.",
           "enum": [
             "open",
             "answered",
@@ -1895,11 +1895,11 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.19.0",
+    "sccg_version": "0.20.0",
     "schema_version": "6.2.0",
     "title": "Safety Case Core Guidelines"
   },
-  "sccg_version": "0.19.0",
+  "sccg_version": "0.20.0",
   "schema_version": "6.2.0",
   "title": "SCCG data package payloads"
 }

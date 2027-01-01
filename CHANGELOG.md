@@ -7,6 +7,15 @@ description: What changed in each version of the SCCG contract and content, and 
 
 What changed in each version, newest first, and what a tool has to do about it. `contract` is `schema_version`, and `content` is `sccg_version`. See [what the two versions promise](tool-integration.md#versioning-and-compatibility). The [upgrade guide](docs/upgrade-guide.md) gives the steps for recent versions.
 
+Changes in content `0.20.0`, from `0.19.0`, with contract `6.2.0` ([#133](https://github.com/lasrod/safety-case-core-guidelines/issues/133)). No guideline, pre-check, field or schema shape changes. Refresh the catalogue and cached prompts, send the revised PARENT rationale of `evidence_review`, and check these in the packet builder:
+
+- **What an away copy challenges**: list it in `PARENT` of the element the copy repeats, whatever its type, and follow it in `INHERITED_CONTEXT`. Without it, evidence used only to challenge in another module looked unattached, and SU.11 not applicable. When several challenges reach one `parent_element` or `relationship_challenge`, give `resolution` only if all have the same one.
+- **A parent attached in several ways**: `relationship_type` is `challenges` first, then supported by, in context of, and end of challenged relationship. An element that supports and challenges the same one stays in its `CHILDREN`.
+- **A challenge made by several elements together**: each `challenge` row in `CHALLENGES` has the standing of the whole challenge.
+- **`challenged_relationship`**: relationships with the same kind and ends are one, so send one row per challenging element.
+
+Compare `challenge-from-away-copy`, `challenge-and-support`, `challenge-joint` and `challenge-parallel-relationships`. Repeat a stored review only if an away copy of its element challenges something, if its evidence both supports and challenges, or if it was sent a different `relationship_type` or `resolution` than these rules give.
+
 Changes in contract `6.2.0`, from `6.1.0` ([#129](https://github.com/lasrod/safety-case-core-guidelines/issues/129)), additive. **`recorded_on`** is optional on `challenge`. It names the away element on which the challenge is recorded.
 
 Changes in content `0.19.0`, from `0.18.0`, with contract `6.2.0` ([#129](https://github.com/lasrod/safety-case-core-guidelines/issues/129)). No guideline, review profile or pre-check changes. A tool that does not send `CHALLENGES` has nothing to change. Otherwise, refresh the catalogue and both validators together, and check these in the packet builder:

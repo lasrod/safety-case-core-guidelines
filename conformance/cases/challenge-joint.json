@@ -1,0 +1,102 @@
+{
+  "$schema": "../fixture.schema.json",
+  "id": "challenge-joint",
+  "description": "Sn1 and CG1 make one challenge to G1 together, and it has defeated G1. Neither defeats it alone. Each has its own row, with the standing of the whole challenge, and the PARENT of each says the same. Nothing says that the challenge was made jointly.",
+  "covers": [],
+  "tags": [
+    "structure"
+  ],
+  "case": {
+    "nodes": [
+      {
+        "id": "G1",
+        "type": "GSN Goal",
+        "text": "Stopping distance meets AC-BRK-04."
+      },
+      {
+        "id": "Sn1",
+        "type": "GSN Solution",
+        "text": "Weighbridge record WB-11: the test vehicle weighed 1,400 kg."
+      },
+      {
+        "id": "CG1",
+        "type": "GSN Counter Claim",
+        "text": "AC-BRK-04 applies to a vehicle of 1,900 kg."
+      }
+    ],
+    "links": [
+      {
+        "from": "Sn1",
+        "to": "G1",
+        "type": "challenges",
+        "resolution": "sustained"
+      },
+      {
+        "from": "CG1",
+        "to": "G1",
+        "type": "challenges",
+        "resolution": "sustained"
+      }
+    ]
+  },
+  "expect": {
+    "packets": [
+      {
+        "element": "G1",
+        "package": "CHALLENGES",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "challenges": [
+            {
+              "element_id": "Sn1",
+              "element_type": "GSN Solution",
+              "text": "Weighbridge record WB-11: the test vehicle weighed 1,400 kg.",
+              "resolution": "sustained"
+            },
+            {
+              "element_id": "CG1",
+              "element_type": "GSN Counter Claim",
+              "text": "AC-BRK-04 applies to a vehicle of 1,900 kg.",
+              "resolution": "sustained"
+            }
+          ]
+        }
+      },
+      {
+        "element": "Sn1",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenges",
+              "resolution": "sustained"
+            }
+          ]
+        }
+      },
+      {
+        "element": "CG1",
+        "package": "PARENT",
+        "state": "available",
+        "omitted": {},
+        "payload": {
+          "parent_elements": [
+            {
+              "element_id": "G1",
+              "element_type": "GSN Goal",
+              "text": "Stopping distance meets AC-BRK-04.",
+              "relationship_type": "challenges",
+              "resolution": "sustained"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
