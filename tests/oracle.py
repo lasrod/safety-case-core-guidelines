@@ -540,7 +540,7 @@ class Case:
             if self.role(node_id) in ("claim", "challenge"):
                 candidates = [child for child in self.children.get(node_id, []) if self.role(child) == "strategy"]
             else:
-                candidates = [parent for parent, link in self.parents.get(node_id, [])
+                candidates = [parent for parent, link in self.attachments(node_id)
                               if link in (SUPPORT, CONTEXT) and self.role(parent) == "strategy"]
             return {"strategy_elements": sorted(dict.fromkeys(candidates), key=self.order.__getitem__)}
         if package == "SUPPORTED_CLAIMS":

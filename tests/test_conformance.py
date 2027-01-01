@@ -983,3 +983,8 @@ def test_evidence_supporting_a_claim_directly_and_through_a_copy_has_one_parent(
     assert case.parent_ids("E") == ["G"]
     assert case.inherited("E")["ancestor_context"] == [{"id": "C", "distance": 1, "through": ["G"]}]
     assert case.supported_claims("E")[1]["G"] == ["AE", "E"]
+
+
+def test_a_strategy_that_evidence_supports_through_a_copy_is_a_connecting_strategy():
+    case = Case.load(FIXTURES["evidence-scope-through-copies.json"]["case"], CATALOGUE)
+    assert [item["element_id"] for item in case.payload("Sn1", "STRATEGY")["strategy_elements"]] == ["S1"]
