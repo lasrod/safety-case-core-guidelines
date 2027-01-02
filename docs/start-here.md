@@ -10,7 +10,7 @@ This page is for a developer adding SCCG to a tool. Everything you need is in on
 Download all three from a [release](https://github.com/lasrod/safety-case-core-guidelines/releases), and keep to that version until you choose to move:
 
 ```bash
-base=https://github.com/lasrod/safety-case-core-guidelines/releases/download/0.20.0
+base=https://github.com/lasrod/safety-case-core-guidelines/releases/download/0.21.0
 curl -fLO $base/sccg.full.json
 curl -fLO $base/data_package_payloads.schema.json
 curl -fLO $base/review_result.schema.json
@@ -111,7 +111,7 @@ The reviewer returns only the list of `assessments`. Your tool adds everything a
 
 ```json
 {
-  "sccg_version": "0.20.0",
+  "sccg_version": "0.21.0",
   "profile_id": "assumption_review",
   "element_id": "A1",
   "element_type": "GSN Assumption",
@@ -170,7 +170,7 @@ Each level turns more `cannot_judge` answers into real ones. Stop where the bene
 
 A profile lists only some of these. Look up a package in the [lookup](lookup.md#packages) when you build it, and skip the rest.
 
-`EVIDENCE_ITEM` holds the details of one document, such as its version and date. In an evidence review, that is the document the selected evidence cites. SCCG does not yet say which one to send for a claim or a justification, so record it as `not_implemented` there.
+`EVIDENCE_ITEM` holds the details of the document the selected evidence cites, such as its version and date. Only evidence reviews and the evidence pre-checks use it.
 
 ### A claim with its neighbours
 
@@ -264,6 +264,6 @@ Tell users what was checked. A level 1 review covers how an element is written. 
 
 ## Keep up to date
 
-The catalogue has two versions. `sccg_version` is the guidelines, and every result records it. `schema_version` is the structure of the files. Check its major number, which is 6 for the code on this page. A minor version adds optional things and does not change what you already read. The [changelog](../CHANGELOG.md) says what each version asks of a tool.
+The catalogue has two versions. `sccg_version` is the guidelines, and every result records it. `schema_version` is the structure of the files. Check its major number, which is 7 for the code on this page. A minor version adds optional things and does not change what you already read. The [changelog](../CHANGELOG.md) says what each version asks of a tool.
 
 To build more than this, go on to [Tool integration](../tool-integration.md).

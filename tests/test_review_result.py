@@ -238,7 +238,8 @@ def test_unbounded_supporting_lists_allow_omissions(package, counts):
       for state in ("available", "empty", "withheld", "not_implemented")],
 ])
 def test_omissions_require_partial_state_and_known_supporting_lists(package, entry):
-    result = _result("claim_review")
+    result = _result("evidence_review" if package == "EVIDENCE_ITEM" else "claim_review")
+    assert _errors(result) == []
     result["package_availability"][package] = entry
     assert _errors(result)
 
@@ -553,3 +554,16 @@ def test_compact_json_keeps_the_data_and_wraps_what_is_too_long() -> None:
     assert '"a": {"é": [1, "x, y: {z}", null, true]}' in text
     assert max(map(len, text.splitlines())) <= 60
     assert json.loads(compact_json_text(SCHEMA)) == SCHEMA
+
+
+def test_only_an_evidence_review_uses_the_details_of_a_document():
+    """Nothing says which document to describe for an element that rests on several (#143)."""
+    using = [p["id"] for p in CATALOGUE["review_profiles"] if "EVIDENCE_ITEM" in p["required_data"] + p["optional_data"]]
+    assert using == ["evidence_review"]
+    for profile_id in ("claim_review", "justification_review"):
+        result = _result(profile_id)
+        result["package_availability"]["EVIDENCE_ITEM"] = {"state": "not_implemented"}
+        assert _errors(result)
+        result = _result(profile_id)
+        _first_pass(result)[0].update(code="cannot_judge", cannot_judge={"package": "EVIDENCE_ITEM", "reason": "No date."})
+        assert _errors(result)

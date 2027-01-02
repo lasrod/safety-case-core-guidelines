@@ -792,7 +792,7 @@
       "role": "supporting"
     },
     {
-      "description": "Control metadata for a cited evidence artifact or evidence reference.",
+      "description": "Control metadata for the document that the selected evidence element cites, such as its version, date and owner. Claim and justification reviews do not use it: each document is reviewed with the evidence element that cites it.",
       "display_name": "Evidence item",
       "field_meanings": {
         "artifact_type": "The kind of artifact cited, such as test report, analysis, or review record.",
@@ -1003,8 +1003,8 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.20.0",
-    "schema_version": "6.2.0",
+    "sccg_version": "0.21.0",
+    "schema_version": "7.0.0",
     "title": "Safety Case Core Guidelines"
   },
   "element_types": [
@@ -5875,10 +5875,6 @@
             "rationale": "Review only the selected claim. A case covered by a sibling under the same strategy, even in other words, is not a gap in this claim. If coverage is uncertain, including when the list is incomplete, do not report the gap here. The strategy review checks the full division of cases."
           },
           {
-            "id": "EVIDENCE_ITEM",
-            "rationale": "Metadata for terminal evidence helps confirm that the traced support is precise and controlled where the claim's credibility depends on the cited artifact (EV.1, EV.3)."
-          },
-          {
             "id": "EVIDENCE_BASIS",
             "rationale": "Coverage, thresholds, scenarios, and limitations help judge whether the evidence is sufficient for the claim's scope, not merely relevant (LF.5, SU.8), and expose unfavourable results the argument must answer (LF.7)."
           },
@@ -5974,7 +5970,6 @@
       "optional_data": [
         "CHALLENGES",
         "SIBLING_CLAIMS",
-        "EVIDENCE_ITEM",
         "EVIDENCE_BASIS",
         "PROJECT_GLOSSARY",
         "STANDARD_LINKS",
@@ -6320,10 +6315,6 @@
             "rationale": "Use support_origins to distinguish support for the selected justification from support for what it qualifies. A rationale explaining an argument choice may need no independent evidence. For a factual assertion, judge whether it needs substantiation and whether the supplied evidence addresses it. Shared evidence alone does not establish circularity. The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7)."
           },
           {
-            "id": "EVIDENCE_ITEM",
-            "rationale": "When the justification cites expert review, prior practice, or proven-in-use evidence, artifact metadata shows whether the cited basis is controlled and reviewable rather than unsupported opinion (SU.3, SU.5)."
-          },
-          {
             "id": "EVIDENCE_BASIS",
             "rationale": "Coverage, thresholds, and comparison basis help judge sufficiency appeals and unjustified comparisons or distinctions (EV.5, LF.4, SU.7)."
           },
@@ -6369,7 +6360,6 @@
         "INHERITED_CONTEXT",
         "STRATEGY",
         "EVIDENCE_PATH",
-        "EVIDENCE_ITEM",
         "EVIDENCE_BASIS",
         "CHANGE_HISTORY"
       ],
@@ -6549,8 +6539,8 @@
       }
     ]
   },
-  "sccg_version": "0.20.0",
-  "schema_version": "6.2.0",
+  "sccg_version": "0.21.0",
+  "schema_version": "7.0.0",
   "source_policy": {
     "summary": "These guidelines draw on several source classes. The wording in this\ndocument is intended to paraphrase source material and established\npractice rather than reproduce source text."
   },

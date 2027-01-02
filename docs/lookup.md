@@ -26,7 +26,7 @@ Look up one thing at a time here. [Tool integration](../tool-integration.md) exp
 
 Required: `SELECTED_CLAIM`, `PARENT`, `CHILDREN`, `STRATEGY`, `DIRECT_CONTEXT`, `INHERITED_CONTEXT`, `EVIDENCE_PATH`, `CONFIDENCE_OF`
 
-Optional: `CHALLENGES`, `SIBLING_CLAIMS`, `EVIDENCE_ITEM`, `EVIDENCE_BASIS`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY`
+Optional: `CHALLENGES`, `SIBLING_CLAIMS`, `EVIDENCE_BASIS`, `PROJECT_GLOSSARY`, `STANDARD_LINKS`, `CHANGE_HISTORY`
 
 | Pass | Question | Guidelines |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Guidelines: [AR.1](../index.md#ar1), [AR.7](../index.md#ar7), [SU.1](../index.md
 
 Required: `SELECTED_JUSTIFICATION`, `PARENT`, `CONFIDENCE_OF`
 
-Optional: `CHALLENGES`, `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_PATH`, `EVIDENCE_ITEM`, `EVIDENCE_BASIS`, `CHANGE_HISTORY`
+Optional: `CHALLENGES`, `INHERITED_CONTEXT`, `STRATEGY`, `EVIDENCE_PATH`, `EVIDENCE_BASIS`, `CHANGE_HISTORY`
 
 Guidelines: [AR.1](../index.md#ar1), [AR.8](../index.md#ar8), [AR.9](../index.md#ar9), [EV.5](../index.md#ev5), [SU.1](../index.md#su1), [SU.3](../index.md#su3), [SU.5](../index.md#su5), [SU.7](../index.md#su7), [LF.3](../index.md#lf3), [LF.4](../index.md#lf4), [RD.1](../index.md#rd1), [RD.5](../index.md#rd5)
 
@@ -283,7 +283,7 @@ The strategies or reasoning elements connecting a claim to the claims that suppo
 
 ### EVIDENCE_ITEM
 
-Control metadata for a cited evidence artifact or evidence reference.
+Control metadata for the document that the selected evidence element cites, such as its version, date and owner. Claim and justification reviews do not use it: each document is reviewed with the evidence element that cites it.
 
 | Field | Type | Required | At most | Meaning |
 | --- | --- | --- | --- | --- |

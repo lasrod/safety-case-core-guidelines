@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 570" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
 <title id="t">What to send when a claim is reviewed</title>
-<desc id="d">Required: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH, CONFIDENCE_OF. Optional: CHALLENGES, SIBLING_CLAIMS, EVIDENCE_ITEM, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY.</desc>
+<desc id="d">Required: SELECTED_CLAIM, PARENT, CHILDREN, STRATEGY, DIRECT_CONTEXT, INHERITED_CONTEXT, EVIDENCE_PATH, CONFIDENCE_OF. Optional: CHALLENGES, SIBLING_CLAIMS, EVIDENCE_BASIS, PROJECT_GLOSSARY, STANDARD_LINKS, CHANGE_HISTORY.</desc>
 <rect width="1060" height="570" fill="#fff"/>
 <text x="30" y="42" font-size="24" fill="#17324a" font-weight="700">What to send when a claim is reviewed</text>
 <rect x="30" y="80" width="690" height="120" rx="12" fill="#f5f7f9"/>
@@ -50,14 +50,12 @@
 <text x="770" y="162" font-size="12" fill="#52677a" font-weight="700">CHALLENGES</text>
 <text x="770" y="192" font-size="15" fill="#17324a">Claims beside it</text>
 <text x="770" y="210" font-size="12" fill="#52677a" font-weight="700">SIBLING_CLAIMS</text>
-<text x="770" y="240" font-size="15" fill="#17324a">Evidence version and section</text>
-<text x="770" y="258" font-size="12" fill="#52677a" font-weight="700">EVIDENCE_ITEM</text>
-<text x="770" y="288" font-size="15" fill="#17324a">Evidence coverage and limits</text>
-<text x="770" y="306" font-size="12" fill="#52677a" font-weight="700">EVIDENCE_BASIS</text>
-<text x="770" y="336" font-size="15" fill="#17324a">Project terms</text>
-<text x="770" y="354" font-size="12" fill="#52677a" font-weight="700">PROJECT_GLOSSARY</text>
-<text x="770" y="384" font-size="15" fill="#17324a">Linked standards</text>
-<text x="770" y="402" font-size="12" fill="#52677a" font-weight="700">STANDARD_LINKS</text>
-<text x="770" y="432" font-size="15" fill="#17324a">Earlier findings and changes</text>
-<text x="770" y="450" font-size="12" fill="#52677a" font-weight="700">CHANGE_HISTORY</text>
+<text x="770" y="240" font-size="15" fill="#17324a">Evidence coverage and limits</text>
+<text x="770" y="258" font-size="12" fill="#52677a" font-weight="700">EVIDENCE_BASIS</text>
+<text x="770" y="288" font-size="15" fill="#17324a">Project terms</text>
+<text x="770" y="306" font-size="12" fill="#52677a" font-weight="700">PROJECT_GLOSSARY</text>
+<text x="770" y="336" font-size="15" fill="#17324a">Linked standards</text>
+<text x="770" y="354" font-size="12" fill="#52677a" font-weight="700">STANDARD_LINKS</text>
+<text x="770" y="384" font-size="15" fill="#17324a">Earlier findings and changes</text>
+<text x="770" y="402" font-size="12" fill="#52677a" font-weight="700">CHANGE_HISTORY</text>
 </svg>
