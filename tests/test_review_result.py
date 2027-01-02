@@ -9,7 +9,7 @@ import pytest
 from jsonschema import Draft7Validator
 
 from conftest import ROOT, Repo
-from sccg_common import review_passes_of
+from sccg_common import compact_json_text, review_passes_of
 
 CATALOGUE = json.loads((ROOT / "dist" / "sccg.full.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "dist" / "review_result.schema.json").read_text(encoding="utf-8"))
@@ -544,3 +544,12 @@ def test_only_types_with_a_role_can_be_reviewed():
     for kind in ("Unknown", "Other", "GSN Choice", "GSN Module Reference", "GSN Contract Reference"):
         assert kind not in selectable
         assert _errors(dict(result, element_type=kind))
+
+
+def test_compact_json_keeps_the_data_and_wraps_what_is_too_long() -> None:
+    data = {"b": [], "a": {"é": [1, "x, y: {z}", None, True]}, "long": ["word" * 5] * 20}
+    text = compact_json_text(data, width=60)
+    assert json.loads(text) == data
+    assert '"a": {"é": [1, "x, y: {z}", null, true]}' in text
+    assert max(map(len, text.splitlines())) <= 60
+    assert json.loads(compact_json_text(SCHEMA)) == SCHEMA
