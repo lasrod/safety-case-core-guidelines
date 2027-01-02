@@ -70,6 +70,7 @@ def test_the_request_code_builds_what_the_page_says(monkeypatch):
     (request,) = build("GSN Assumption", SENT)
     assert request["package_availability"] == STORED["package_availability"]
     assert "pass_instruction" not in request
+    assert (request["profile_id"], request["pass_id"]) == ("assumption_review", None)
     assert [g["id"] for g in request["guidelines"]] == [
         each["guideline_id"] for each in STORED["passes"][0]["assessments"]
     ]
@@ -80,6 +81,7 @@ def test_the_request_code_builds_what_the_page_says(monkeypatch):
         assert [g["id"] for g in request["guidelines"]] == part["guideline_ids"]
         assert part["question"] in request["pass_instruction"] and "{" not in request["pass_instruction"]
         assert request["packages"] == NEIGHBOURS
+        assert (request["profile_id"], request["pass_id"]) == ("claim_review", part["id"])
         assert {row["id"] for row in request["data_rationale"]} == set(NEIGHBOURS)
         json.dumps(request)
     empty = build("GSN Goal", {**NEIGHBOURS, "CHILDREN": {"child_elements": [], "relationship_types": []}})
@@ -87,6 +89,34 @@ def test_the_request_code_builds_what_the_page_says(monkeypatch):
     for profile in CATALOGUE["review_profiles"]:
         for element_type in profile["applies_to"]:
             assert build(element_type, {})
+
+
+def test_the_page_names_the_current_schema_major():
+    assert f"which is {CATALOGUE['schema_version'].split('.')[0]} for the code on this page" in PAGE
+
+
+def test_a_claim_review_is_one_result_with_four_passes(monkeypatch):
+    """The replies, put together as the page says, are a valid result."""
+    requests = _run(BUILD_CODE, monkeypatch)["build_requests"]("GSN Goal", NEIGHBOURS)
+    passes = [
+        {
+            "profile_id": request["profile_id"],
+            "pass_id": request["pass_id"],
+            "status": "completed",
+            "assessments": [{"guideline_id": g["id"], "code": "no_finding"} for g in request["guidelines"]],
+        }
+        for request in requests
+    ]
+    result = {
+        "sccg_version": CATALOGUE["sccg_version"],
+        "profile_id": "claim_review",
+        "element_id": "G2",
+        "element_type": "GSN Goal",
+        "status": "complete",
+        "package_availability": requests[0]["package_availability"],
+        "passes": passes,
+    }
+    assert _run(CHECK_CODE, monkeypatch)["result_errors"](result) == []
 
 
 def test_the_neighbours_are_what_the_packages_mean():

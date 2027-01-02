@@ -88,6 +88,8 @@ def build_requests(element_type, packages):
     whole_profile = [{"id": None, "guideline_ids": profile["guideline_ids"]}]
     for part in profile.get("review_passes", whole_profile):
         request = {
+            "profile_id": profile["id"],
+            "pass_id": part["id"],
             "instruction": sccg["review_result"]["instruction"],
             "answer_format": ANSWER_FORMAT,
             "assessment_codes": sccg["review_result"]["assessment_codes"],
@@ -105,7 +107,7 @@ def build_requests(element_type, packages):
     return requests
 ```
 
-The reviewer returns only the list of `assessments`. Your tool adds everything around it, because only your tool knows what was sent. The stored result can look like this, with the `sccg_version` of the catalogue you loaded.
+The reviewer returns only the list of `assessments`. Your tool adds everything around it, because only your tool knows what was sent. The stored result can look like this, with the `sccg_version` of the catalogue you loaded. For a claim, put the four replies in one result, as four entries in `passes`, each with the `pass_id` of its request.
 
 ```json
 {
@@ -256,12 +258,12 @@ Check each package against its own definition, as above. **The package schema as
 The schemas check the form, not whether the content is right. They accept a wrong parent, a result stored for the wrong element, and a package marked as missing that you did send. So also check in your tool that:
 
 - the element and the package states in the result match the request
-- from level 2, your packages match the [conformance cases](../conformance/README.md).
+- from level 2, your packages match the [conformance cases](../conformance/README.md). For a claim, start with G2 in [this case](../conformance/cases/profiles-structural-packages.json).
 
 Tell users what was checked. A level 1 review covers how an element is written. It does not cover the argument around it.
 
 ## Keep up to date
 
-The catalogue has two versions. `sccg_version` is the guidelines, and every result records it. `schema_version` is the structure of the files. Check its major number. A minor version adds optional things and does not change what you already read. The [changelog](../CHANGELOG.md) says what each version asks of a tool.
+The catalogue has two versions. `sccg_version` is the guidelines, and every result records it. `schema_version` is the structure of the files. Check its major number, which is 6 for the code on this page. A minor version adds optional things and does not change what you already read. The [changelog](../CHANGELOG.md) says what each version asks of a tool.
 
 To build more than this, go on to [Tool integration](../tool-integration.md).

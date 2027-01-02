@@ -8,7 +8,7 @@ Use these to test that your tool runs the pre-checks and builds the packages as 
 | [generated/](https://github.com/lasrod/safety-case-core-guidelines/tree/main/conformance/generated) | Large arguments with defects planted at known places. |
 | [fixture.schema.json](fixture.schema.json) | The format. |
 
-Use the fixtures and the catalogue from the same release.
+Use the fixtures and the catalogue from the same release. On GitHub, choose the release under Tags.
 
 ## Editor examples and structural tests
 
