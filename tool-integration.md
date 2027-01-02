@@ -27,6 +27,15 @@ An entry with an `element_role` can be reviewed, and exactly one profile has it 
 
 If your model is neither GSN nor CAE, map it to the roles. Profiles, packages and repairs all use the same ones.
 
+### Check a claim against its evidence
+
+One review covers one element. To check that a claim is supported by its evidence, run:
+
+1. **A claim review.** It judges the claim's wording and scope, and whether its support is enough as a whole.
+2. **An evidence review of each evidence element under the claim,** directly or through a strategy. It judges that item against the claim it supports.
+
+No package carries the cited document itself. Someone still has to open it and check that its results say what the argument relies on.
+
 ## Collect the packages
 
 A profile lists the packages to send in `required_data` and `optional_data`. Each [profile's picture](docs/lookup.md#profiles) shows where they come from. Only the selected element is mandatory.
