@@ -4,11 +4,11 @@ Use these to test that your tool runs the pre-checks and builds the packages as 
 
 | Folder | What |
 | --- | --- |
-| [cases/](cases/) | Small, hand-written arguments: several for each pre-check, and the packages of all seven profiles. |
-| [generated/](generated/) | Large arguments with defects planted at known places. |
+| [cases/](https://github.com/lasrod/safety-case-core-guidelines/tree/main/conformance/cases) | Small, hand-written arguments: several for each pre-check, and the packages of all seven profiles. |
+| [generated/](https://github.com/lasrod/safety-case-core-guidelines/tree/main/conformance/generated) | Large arguments with defects planted at known places. |
 | [fixture.schema.json](fixture.schema.json) | The format. |
 
-Use the fixtures and the catalogue from the same release.
+Use the fixtures and the catalogue from the same release. On GitHub, choose the release under Tags.
 
 ## Editor examples and structural tests
 
