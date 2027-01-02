@@ -1,4 +1,4 @@
-schema_version: 6.2.0
+schema_version: 7.0.0
 marker_matching: >-
   Run every term of a marker, in every language, on all text. Do not detect the language first, so mixed text needs no special case.
   A marker is present when any of its terms matches.

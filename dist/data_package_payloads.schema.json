@@ -159,7 +159,7 @@
       "type": "object"
     },
     "EVIDENCE_ITEM": {
-      "description": "Control metadata for a cited evidence artifact or evidence reference.",
+      "description": "Control metadata for the document that the selected evidence element cites, such as its version, date and owner. Claim and justification reviews do not use it: each document is reviewed with the evidence element that cites it.",
       "not": {
         "required": [
           "source_type"
@@ -1895,11 +1895,11 @@
       "url": "https://creativecommons.org/licenses/by/4.0/"
     },
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.20.0",
-    "schema_version": "6.2.0",
+    "sccg_version": "0.21.0",
+    "schema_version": "7.0.0",
     "title": "Safety Case Core Guidelines"
   },
-  "sccg_version": "0.20.0",
-  "schema_version": "6.2.0",
+  "sccg_version": "0.21.0",
+  "schema_version": "7.0.0",
   "title": "SCCG data package payloads"
 }

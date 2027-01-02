@@ -58,7 +58,6 @@ OPTIONAL = {
     ("INHERITED_CONTEXT", None): "Context from above",
     ("STRATEGY", None): "The strategy it explains",
     ("EVIDENCE_PATH", None): "Evidence, and the steps to it",
-    ("EVIDENCE_ITEM", None): "Evidence version and section",
     ("EVIDENCE_BASIS", None): "Evidence coverage and limits",
     ("PROJECT_GLOSSARY", None): "Project terms",
     ("STANDARD_LINKS", None): "Linked standards",

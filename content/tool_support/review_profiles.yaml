@@ -1,4 +1,4 @@
-schema_version: 6.2.0
+schema_version: 7.0.0
 element_types:
 - element: GSN Goal
   notation: GSN
@@ -225,7 +225,6 @@ review_profiles:
   optional_data:
   - CHALLENGES
   - SIBLING_CLAIMS
-  - EVIDENCE_ITEM
   - EVIDENCE_BASIS
   - PROJECT_GLOSSARY
   - STANDARD_LINKS
@@ -263,9 +262,6 @@ review_profiles:
     - id: SIBLING_CLAIMS
       rationale: >-
         Review only the selected claim. A case covered by a sibling under the same strategy, even in other words, is not a gap in this claim. If coverage is uncertain, including when the list is incomplete, do not report the gap here. The strategy review checks the full division of cases.
-    - id: EVIDENCE_ITEM
-      rationale: >-
-        Metadata for terminal evidence helps confirm that the traced support is precise and controlled where the claim's credibility depends on the cited artifact (EV.1, EV.3).
     - id: EVIDENCE_BASIS
       rationale: >-
         Coverage, thresholds, scenarios, and limitations help judge whether the evidence is sufficient for the claim's scope, not merely relevant (LF.5, SU.8), and expose unfavourable results the argument must answer (LF.7).
@@ -490,7 +486,6 @@ review_profiles:
   - INHERITED_CONTEXT
   - STRATEGY
   - EVIDENCE_PATH
-  - EVIDENCE_ITEM
   - EVIDENCE_BASIS
   - CHANGE_HISTORY
   data_rationale:
@@ -517,9 +512,6 @@ review_profiles:
     - id: EVIDENCE_PATH
       rationale: >-
         Use support_origins to distinguish support for the selected justification from support for what it qualifies. A rationale explaining an argument choice may need no independent evidence. For a factual assertion, judge whether it needs substantiation and whether the supplied evidence addresses it. Shared evidence alone does not establish circularity. The evidence path helps detect rationale used as hidden support, arguments from ignorance, and low-risk claims resting only on simulation or uneventful operation (AR.8, LF.3, SU.7).
-    - id: EVIDENCE_ITEM
-      rationale: >-
-        When the justification cites expert review, prior practice, or proven-in-use evidence, artifact metadata shows whether the cited basis is controlled and reviewable rather than unsupported opinion (SU.3, SU.5).
     - id: EVIDENCE_BASIS
       rationale: >-
         Coverage, thresholds, and comparison basis help judge sufficiency appeals and unjustified comparisons or distinctions (EV.5, LF.4, SU.7).

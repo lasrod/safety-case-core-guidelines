@@ -17,7 +17,6 @@ Required data:
 Optional data:
 - CHALLENGES
 - SIBLING_CLAIMS
-- EVIDENCE_ITEM
 - EVIDENCE_BASIS
 - PROJECT_GLOSSARY
 - STANDARD_LINKS
@@ -81,7 +80,6 @@ Optional data:
 - INHERITED_CONTEXT
 - STRATEGY
 - EVIDENCE_PATH
-- EVIDENCE_ITEM
 - EVIDENCE_BASIS
 - CHANGE_HISTORY
 
@@ -201,9 +199,7 @@ Optional data:
 
 ### EVIDENCE_ITEM
 
-- claim_review
 - evidence_review
-- justification_review
 
 ### SUPPORTED_CLAIMS
 

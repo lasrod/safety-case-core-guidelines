@@ -22,7 +22,6 @@
                     "CONFIDENCE_OF",
                     "CHALLENGES",
                     "SIBLING_CLAIMS",
-                    "EVIDENCE_ITEM",
                     "EVIDENCE_BASIS",
                     "PROJECT_GLOSSARY",
                     "STANDARD_LINKS",
@@ -52,7 +51,6 @@
                 "CONFIDENCE_OF",
                 "CHALLENGES",
                 "SIBLING_CLAIMS",
-                "EVIDENCE_ITEM",
                 "EVIDENCE_BASIS",
                 "PROJECT_GLOSSARY",
                 "STANDARD_LINKS",
@@ -234,7 +232,7 @@
               "properties": {
                 "package_availability": {
                   "properties": {"SELECTED_JUSTIFICATION": {"properties": {"state": {"const": "available"}}}},
-                  "required": ["SELECTED_JUSTIFICATION", "PARENT", "CONFIDENCE_OF", "CHALLENGES", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_ITEM", "EVIDENCE_BASIS", "CHANGE_HISTORY"]
+                  "required": ["SELECTED_JUSTIFICATION", "PARENT", "CONFIDENCE_OF", "CHALLENGES", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_BASIS", "CHANGE_HISTORY"]
                 }
               }
             },
@@ -252,9 +250,7 @@
         "properties": {
           "element_type": {"enum": ["GSN Justification", "GSN Confidence Argument", "CAE Warrant", "CAE Side-warrant", "CAE Side-claim"]},
           "package_availability": {
-            "propertyNames": {
-              "enum": ["SELECTED_JUSTIFICATION", "PARENT", "CONFIDENCE_OF", "CHALLENGES", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_ITEM", "EVIDENCE_BASIS", "CHANGE_HISTORY"]
-            }
+            "propertyNames": {"enum": ["SELECTED_JUSTIFICATION", "PARENT", "CONFIDENCE_OF", "CHALLENGES", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_BASIS", "CHANGE_HISTORY"]}
           },
           "passes": {"items": {"properties": {"profile_id": {"const": "justification_review"}}}, "maxItems": 1}
         }
@@ -786,7 +782,6 @@
                       "CONFIDENCE_OF",
                       "CHALLENGES",
                       "SIBLING_CLAIMS",
-                      "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
                       "PROJECT_GLOSSARY",
                       "STANDARD_LINKS",
@@ -1177,7 +1172,6 @@
                       "CONFIDENCE_OF",
                       "CHALLENGES",
                       "SIBLING_CLAIMS",
-                      "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
                       "PROJECT_GLOSSARY",
                       "STANDARD_LINKS",
@@ -1649,7 +1643,6 @@
                       "CONFIDENCE_OF",
                       "CHALLENGES",
                       "SIBLING_CLAIMS",
-                      "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
                       "PROJECT_GLOSSARY",
                       "STANDARD_LINKS",
@@ -1976,7 +1969,6 @@
                       "CONFIDENCE_OF",
                       "CHALLENGES",
                       "SIBLING_CLAIMS",
-                      "EVIDENCE_ITEM",
                       "EVIDENCE_BASIS",
                       "PROJECT_GLOSSARY",
                       "STANDARD_LINKS",
@@ -4391,9 +4383,7 @@
         "assessments": {
           "items": {
             "properties": {
-              "cannot_judge": {
-                "properties": {"package": {"enum": ["PARENT", "CONFIDENCE_OF", "CHALLENGES", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_ITEM", "EVIDENCE_BASIS", "CHANGE_HISTORY"]}}
-              },
+              "cannot_judge": {"properties": {"package": {"enum": ["PARENT", "CONFIDENCE_OF", "CHALLENGES", "INHERITED_CONTEXT", "STRATEGY", "EVIDENCE_PATH", "EVIDENCE_BASIS", "CHANGE_HISTORY"]}}},
               "guideline_id": {"enum": ["AR.1", "AR.8", "AR.9", "EV.5", "SU.1", "SU.3", "SU.5", "SU.7", "LF.3", "LF.4", "RD.1", "RD.5"]}
             }
           },
@@ -4647,8 +4637,8 @@
   "document": {
     "license": {"id": "CC-BY-4.0", "name": "Creative Commons Attribution 4.0 International License", "url": "https://creativecommons.org/licenses/by/4.0/"},
     "purpose": "This document consolidates review guidance for safety cases into one\nguideline-based review framework that can be cited during reviews.",
-    "sccg_version": "0.20.0",
-    "schema_version": "6.2.0",
+    "sccg_version": "0.21.0",
+    "schema_version": "7.0.0",
     "title": "Safety Case Core Guidelines"
   },
   "properties": {
@@ -4888,12 +4878,12 @@
     "performed_by": {"description": "Who or what performed the review, so a person can tell an independent review from one by the argument's author.", "minLength": 1, "type": "string"},
     "profile_id": {"enum": ["claim_review", "strategy_review", "evidence_review", "assumption_review", "justification_review", "context_review", "challenge_review"], "type": "string"},
     "reason": {"description": "Why the review was not performed.", "pattern": "\\S", "type": "string"},
-    "sccg_version": {"const": "0.20.0", "description": "The catalogue version the review applied."},
+    "sccg_version": {"const": "0.21.0", "description": "The catalogue version the review applied."},
     "status": {"enum": ["complete", "incomplete", "not_performed"], "type": "string"}
   },
   "required": ["sccg_version", "profile_id", "element_id", "element_type", "status", "passes", "package_availability"],
-  "sccg_version": "0.20.0",
-  "schema_version": "6.2.0",
+  "sccg_version": "0.21.0",
+  "schema_version": "7.0.0",
   "title": "SCCG review result",
   "type": "object"
 }

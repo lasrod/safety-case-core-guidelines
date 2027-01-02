@@ -9,6 +9,14 @@ What changed in each version, newest first, and what a tool has to do about it. 
 
 This page starts at content `0.18.0` and contract `6.0.0`. For older versions, see the [changelog as released with 0.20.0](https://github.com/lasrod/safety-case-core-guidelines/blob/0.20.0/CHANGELOG.md).
 
+Changes in content `0.21.0`, from `0.20.0`, with contract `7.0.0` ([#143](https://github.com/lasrod/safety-case-core-guidelines/issues/143)). No guideline or pre-check changes. Refresh the catalogue, both validators and cached prompts together.
+
+- **`EVIDENCE_ITEM`** is no longer part of `claim_review` and `justification_review`. Stop sending it there. Those reviews never said which document to describe when there are several, and none of their guidelines depends on a document's version, date or owner. They still get the evidence elements in `EVIDENCE_PATH`. `evidence_review` still requires the package, and its description now says which document it is about.
+
+A justification review can no longer see that a document it calls approved is recorded as a draft. To check the documents, [review each evidence element](tool-integration.md#check-a-claim-against-its-evidence) too. A stored review needs repeating only if its packet had `EVIDENCE_ITEM` and a finding relied on it.
+
+Changes in contract `7.0.0`, from `6.2.0` ([#143](https://github.com/lasrod/safety-case-core-guidelines/issues/143)). A result of `claim_review` or `justification_review` must leave `EVIDENCE_ITEM` out of `package_availability`, where contract 6 required it. `cannot_judge` cannot name it either. A tool that reads the package list from the profile only has to accept the new major. No file, key or field changes. Keep checking a stored result against the schema of its own `sccg_version`.
+
 Changes in content `0.20.0`, from `0.19.0`, with contract `6.2.0` ([#133](https://github.com/lasrod/safety-case-core-guidelines/issues/133), [#135](https://github.com/lasrod/safety-case-core-guidelines/issues/135)). No guideline, pre-check, field or schema shape changes. Refresh the catalogue, both validators and cached prompts together. Send the revised PARENT rationale of `claim_review`, `strategy_review`, `evidence_review`, `assumption_review`, `justification_review` and `context_review`, and check these in the packet builder:
 
 - **What an away copy challenges**: list it in `PARENT` of the element the copy repeats, whatever its type, and follow it in `INHERITED_CONTEXT`. Without it, evidence used only to challenge in another module looked unattached, and SU.11 not applicable. When several challenges reach one `parent_element` or `relationship_challenge`, give `resolution` only if all have the same one.
