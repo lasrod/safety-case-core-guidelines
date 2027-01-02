@@ -174,7 +174,7 @@ A profile lists only some of these. Look up a package in the [lookup](lookup.md#
 
 ### A claim with its neighbours
 
-Here G2 is under review:
+Here G2 is under review. The goal about detecting people is left out to keep the example short.
 
 ```text
 G1  Vehicles do not hit people in the warehouse.
